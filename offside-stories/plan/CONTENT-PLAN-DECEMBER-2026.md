@@ -1,14 +1,14 @@
 # Offside Stories: December 2026 content plan (YouTube-first)
 
-**The model:** one YouTube documentary a week. Every Reel is cut from that week's documentary, and Instagram posts carry the topics that work better as slides than as video. Facebook gets everything without extra work: YouTube long-forms are uploaded to it natively, and Instagram Reels and posts reach it through Instagram's auto-share.
+**The model:** one YouTube documentary a week. Every Reel is cut from that week's documentary, and Instagram posts carry the topics that work better as slides than as video. Everything is also posted **directly** to the Facebook Page: long-forms, Reels and Instagram posts. Instagram's auto-share to Facebook stays off, so nothing appears twice.
 
 ## 1. Weekly rhythm (IST)
 
 | Day | What goes out | Where |
 |---|---|---|
 | **Sun** | Long-form documentary, 8–10 min, 16:9 | YouTube + Facebook (native upload) |
-| **Mon · Wed · Fri** | Reel cut from that long-form, 40–60 s, 9:16 | Instagram Reel + YouTube Short (same file); Facebook via auto-share |
-| **Tue · Thu** | Instagram post (carousel or single card), 4:5 | Instagram; Facebook via auto-share |
+| **Mon · Wed · Fri** | Reel cut from that long-form, 40–60 s, 9:16 | Instagram Reel + YouTube Short + Facebook (same file, posted directly) |
+| **Tue · Thu** | Instagram post (carousel or single card), 4:5 | Instagram + Facebook (posted directly) |
 | Sat | Long-form is produced and scheduled (nothing posts) | — |
 
 Exception: **Messi vs Ronaldo** goes out on **Fri 18 Dec**, the anniversary of the 2022 World Cup final.
@@ -19,7 +19,7 @@ Exception: **Messi vs Ronaldo** goes out on **Fri 18 Dec**, the anniversary of t
 |---|---|---|---|---|
 | YouTube | **4** (6, 13, 18, 27 Dec) | **13** Shorts | — | 17 |
 | Instagram | — | **13** Reels | **10** (8 carousels, 2 single cards) | 23 |
-| Facebook | 4 (native) | 13 (auto-share) | 10 (auto-share) | 27 |
+| Facebook | 4 | 13 | 10 | 27 (all posted directly) |
 
 Leicester (LF01) is already live, so the first week's Reels are cut from it.
 
@@ -132,6 +132,6 @@ A scheduled session runs daily at 15:12 IST and follows `plan/AUTOMATION-RUNBOOK
 **Facts are its only safety net.** Every claim needs a source read during that run, and anything unconfirmed is cut. There is no human review before posting, so a wrong fact can still go live. Check the run reports. To pause the automation, tell Claude "pause the Offside Stories automation".
 
 **Do by hand once:**
-- Instagram → Accounts Center → share Reels and posts to Facebook automatically.
+- Keep Instagram → Accounts Center → automatic sharing to Facebook **off** (the automation posts to Facebook itself).
 - Turn on the AI label for Reels in the Instagram app. The API can't set it.
 - Set "altered or synthetic content" to Yes on each YouTube video.

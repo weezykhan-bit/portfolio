@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
+#root{position:relative;width:1080px;height:1920px;background:#0A0A0A;font-family:Inter,sans-serif;color:#F5F5F0;overflow:hidden}
+.a{position:absolute}
+.lg{font-family:'League Gothic';font-weight:400;line-height:.9;text-transform:uppercase;white-space:nowrap}
+#clip{left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#top{left:0;top:0;width:1080px;height:640px;background:linear-gradient(180deg,rgba(10,10,10,.92) 40%,rgba(10,10,10,0))}
+#k{left:90px;top:330px;font-weight:800;font-size:32px;letter-spacing:.16em;color:#FFE600;text-transform:uppercase}
+#sc{left:86px;top:380px;font-size:96px;white-space:normal;width:880px}
+#lab{left:90px;top:1180px;font-family:'League Gothic';font-size:86px;line-height:1;text-transform:uppercase;background:#0A0A0A;padding:12px 24px 2px;border-left:10px solid #FFE600}
+#goal{left:0;top:760px;width:1080px;text-align:center;font-size:330px;color:#FFE600;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#disc{left:90px;top:500px;font-weight:600;font-size:28px;letter-spacing:.06em;color:rgba(245,245,240,.75)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+  <video id="clip" class="a clip" src="assets/goal3d.mp4" data-start="0" data-duration="7" data-track-index="0" muted playsinline></video>
+  <div id="top" class="a"></div>
+  <div id="k" class="a">Man Utd 0–4 Brentford · 19'</div>
+  <div id="sc" class="a lg">How the first goal happened</div>
+  <div id="lab" class="a"><span id="lt">Ouattara's pass</span></div>
+  <div id="goal" class="a lg">Goal</div>
+  <div id="disc" class="a">Recreation with generic figures · positions approximate</div>
+  <audio id="x1" class="clip" src="assets/sfx/whoosh.mp3" data-start="0.5" data-duration="0.57" data-track-index="10" data-volume="0.5"></audio>
+  <audio id="x2" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.95" data-duration="1.0" data-track-index="11" data-volume="0.5"></audio>
+  <audio id="x3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="3.7" data-duration="2.1" data-track-index="12" data-volume="0.6"></audio>
+  <audio id="x4" class="clip" src="assets/sfx/pop.mp3" data-start="3.68" data-duration="0.7" data-track-index="13" data-volume="1.0"></audio>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#k, #sc", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "expo.out" }, 0.05);
+  tl.fromTo("#disc", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+  const st=[[0,"Ouattara's pass"],[1.45,"Wilson spins between two"],[3.0,"20 yards, straight at the keeper"],[3.8,"Brentford 1–0"]], el=document.getElementById("lt"), o={v:0};
+  tl.fromTo(o,{v:0},{v:7,duration:7,ease:"none",onUpdate:()=>{let c=st[0][1];for(const x of st) if(o.v>=x[0]) c=x[1]; el.textContent=c;}},0);
+  tl.fromTo("#lab", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "expo.out" }, 0.55);
+  [1.45,3.0,3.8].forEach(t=>tl.fromTo("#lab", { x: -30, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.25, ease: "power4.out", immediateRender: false }, t));
+  tl.fromTo("#goal", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 3.75);
+  tl.to("#goal", { opacity: 0, duration: 0.3 }, 5.2);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# LF-01 Bosman: facts and sources (checked 29 Nov 2026)
+- Born 30 Oct 1964, Liège. Standard Liège 1982–88. RFC Liège 1988–90 (two-year contract, ~£66k). Belgium U21: 24 caps 1984–86, captain by 1986. Won the 1989–90 Belgian Cup with RFC Liège. — Wikipedia "Jean-Marc Bosman" (Independent 21 Sep 1995; RSSSF)
+- 1990: contract expired. Dunkerque move failed: Liège valued him at ~£500k and wanted it paid up front; Dunkerque refused. Wages cut ~70% (WSJ 2014) / 75% to £500 a month (Independent 1995). — Wikipedia; AFP 2015
+- Saint-Quentin (French D2) from Dec 1990; left March 1991 after liquidation. Saint-Denis (Réunion) 1992. Olympic Charleroi 1993–95. C.S. Visé, retired Aug 1996. — Wikipedia
+- Liège appeal court referral 1 Oct 1993; ECJ judgment 15 Dec 1995, Case C-415/93, ECLI:EU:C:1995:463: free move at contract end within the EU; no quotas on EU nationals. — Wikipedia "Bosman ruling"; EUR-Lex
+- UEFA rule before the ruling: no more than three "foreign" players named per squad in its competitions. — Wikipedia "Bosman ruling"
+- Davids, Ajax to Milan 1996: Europe's first high-profile Bosman. Paul Kane: first UK Bosman (Aberdeen to Viking, 1996). McManaman, Liverpool to Real Madrid 1999: highest-paid British player 1999–2001. — Wikipedia (Observer 2001; BBC)
+- Chelsea's first all-foreign starting XI in English football: 26 Dec 1999 at Southampton, won 2–1. — chelseafc.com; Sky Sports line-ups
+- UEFA, Dec 2005: seeking to repair aspects of the ruling over the rich–poor gap. — BBC 15 Dec 2005
+- Foreign-player share in the big five leagues: 23% (1990) → 71% (2025). — Finalarm/DataPulse 2026 via Wikipedia (weak source; replace if possible)
+- After: ~€400,000 from the ruling, lost to lawyers' fees, tax and investments. Depression, alcoholism. No social aid in 2015. FIFPro handouts. — AFP/Taipei Times 16 Dec 2015; Wikipedia (Gazzetta 2011; Telegraph 2015)
+- April 2013: one-year suspended sentence (later community service) for a 2011 assault. — Wikipedia (WSJ 2014)
+- Quotes: "I got nothing in return except for a few thank yous… Everyone made money, except me." (Le Soir, via AFP 2015). Misson: "players… are no less merchandise that agents trade to the highest bidder" (AFP 2015).
+- UNVERIFIED: parents' garage; unemployment refused; sober since 27 Dec 2007; the TIME "system of slavery" quote (found second-hand only).

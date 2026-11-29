@@ -1,5 +1,12 @@
 # Offside Stories: daily automation runbook
 
+> **Strategy changed on 29 Nov 2026** (`plan/CHANNEL-STRATEGY.md`, research in `plan/research/`). The channel now makes one documentary every two weeks about the money, rules and collapses behind football, plus three Shorts cut from each. Where an older section below conflicts with this box, this box wins:
+> - **Retired topics, never post:** Vardy, Leicester 5000–1, Istanbul 2005, Greece 2004, Barça 6–1 and other "famous comebacks", and "greatest underdogs" lists.
+> - **No standalone Shorts.** Every Short is cut from a published or scripted long-form. The match-day slot (§0b) is **off**.
+> - **Rows with `produce_date` = `owner-session` are never produced or published by the automation.** These are long-forms and teaser Shorts. Three days before their `publish_date`, push a reminder ("LF-01 Bosman due Sunday: script, record, review"). On the date, if it isn't live, report it as missing and post nothing.
+> - **Shorts cut from a long-form (R-x1..3) are skipped** if that long-form isn't live yet. Report it.
+> - **`review` rows:** pull YouTube Studio numbers for the long-forms (CTR, average view duration, views), write a report and push it. Change nothing.
+
 A scheduled session follows this every day at 15:12 IST. It makes whatever is due and posts it. Nothing else.
 
 ## 0. Setup (every run starts on a fresh machine)
@@ -8,7 +15,7 @@ A scheduled session follows this every day at 15:12 IST. It makes whatever is du
 3. HyperFrames launcher: `node .claude/skills/hyperframes/scripts/plugin-cli.mjs` (from the repo root). Read the `/hyperframes` skill before building.
 4. Composio session for app tools. Accounts: Instagram `instagram_relot-ashlar` (IG user 29163511996645815); Facebook `facebook_filago-ens` (Page 1467859606408300); YouTube `offside-stories-channel` (`youtube_gradin-dreamt`). **Never** use the YouTube account aliased `offside-stories` (`youtube_alette-honker`): that is the owner's personal channel. Before any YouTube upload, call YOUTUBE_LIST_CHANNELS mine=true on `offside-stories-channel` and confirm the ID is exactly `UCbvyLTr4LrLwn1Pwufrq0DA`; if not, upload nothing.
 
-## 0b. Match-day slot
+## 0b. Match-day slot (OFF since 29 Nov: standalone Shorts conflict with the strategy)
 Rows with format `match-day` have no fixed topic. On that date: find the biggest Premier League / Champions League fixture of the day (or the most talked-about result of the last 24 h) with firecrawl search (2+ sources), then make a 25–35 s Reel: a **preview** if kick-off is still ≥2 h away (stay neutral on who wins; head-to-head, form, one origin/history fact), otherwise a **reaction** with the key numbers. Never post a preview after kick-off. No betting odds.
 
 ## 1. Decide what is due
@@ -25,7 +32,7 @@ Read `plan/content-queue.csv` (today = IST date).
 - Sensitive topics (Escobar, Karius, Eriksen, Vichai): no jokes, no polls, no sound-effect hits on death or injury, muted music.
 
 ## 3. Formats
-**Long-form (YouTube, 8–10 min, 1920×1080)**: copy the `lf01/` pipeline: `lines.py` → `gen_vo.py` → `build.py` (scene per beat; chapter cards; cold open; brand sign-off) → `check` → snapshot review of ~12 moments → render → `mix.py` (underscore + SFX) → mux → `ffmpeg` small copy (crf 23) for hosting. Also make SRT, chapters, a 1280×720 thumbnail and a 1080×1920 cover.
+**Long-form (YouTube, 15–30 min, 1920×1080; produced only in an owner session, see the top box)**: state the stakes and the stance in the first 60 s; three acts (rise, the decision that broke it, the cost and aftermath) with a cliffhanger before each; title in the "How X did Y" pattern, under 60 characters, with a number where possible; thumbnail with one crest or face, one number and at most three words; pinned comment asking which club to cover next. **Demand test before scripting:** search YouTube for the topic sorted by views. Note the top 3 videos and the best version from the last 12 months in `<project>/DEMAND.md`. If a definitive version above 300K exists from the last 12 months, change the angle or the topic. Older notes for the 8–10 min format: copy the `lf01/` pipeline: `lines.py` → `gen_vo.py` → `build.py` (scene per beat; chapter cards; cold open; brand sign-off) → `check` → snapshot review of ~12 moments → render → `mix.py` (underscore + SFX) → mux → `ffmpeg` small copy (crf 23) for hosting. Also make SRT, chapters, a 1280×720 thumbnail and a 1080×1920 cover.
 - Produce on `produce_date`: upload to YouTube as **private** with title/description/tags/category 17, upload the SRT if a captions tool exists, and schedule the Facebook native upload with FACEBOOK_CREATE_VIDEO_POST (`published=false`, `scheduled_publish_time` = publish_date 18:00 IST).
 - On `publish_date`: switch the YouTube video to **public**. Confirm the Facebook post went live.
 **Reel / Short (9:16, 40–60 s)**: cut from that long-form's script and graphics: re-lay the scenes to 1080×1920 (see ep003 for the vertical system), with its own 6–8 shots, its own hook line in the first 2 s, and burned-in captions. Post as an Instagram Reel (share_to_feed=true, cover_url), as a YouTube Short (same file, title ends "#Shorts") and **directly to the Facebook Page** with FACEBOOK_CREATE_VIDEO_POST (file_url = the GitHub raw link, title + caption; Facebook version of the caption says "Follow Offside Stories for the next story." instead of the @handle). Instagram auto-share to Facebook should be OFF; the owner shared Ep005 from Instagram on 29 Nov, so always run the Facebook duplicate check before posting.
@@ -48,8 +55,8 @@ The APIs cannot attach Instagram/YouTube library or trending music, and baking a
 - Long-form: the FULL version only (YouTube + Facebook); no trending audio on long-form.
 - Never download, rip or bake in commercial music. Never use a track the owner didn't pick inside the app.
 
-## 3d. Visual template v2 (from 29 Nov, Ep005): mandatory for Shorts/Reels
-Start every Short from `ep005/build.py`, not from older episodes. It uses HyperFrames registry items (install with `hyperframes add <name>`), restyled to the brand:
+## 3d. Visual template v2 (from 29 Nov, Ep005): a baseline, not a copy
+YouTube does not monetise "templated or repetitive" channels, so **vary each video's layout, palette accent and scene order**, and give every long-form its own visual motif (e.g. contract paper for Bosman, ledger and debt figures for Napoli). The building blocks come from `ep005/build.py`, which uses HyperFrames registry items (install with `hyperframes add <name>`), restyled to the brand:
 - **Captions: `caption-highlight` style.** One to three words per group, uppercase Inter 900, 64 px, at top 1180 px (inside the Instagram safe zone). The spoken word gets a yellow pill; on yellow scenes, invert it to a black pill with yellow text.
 - **Big numbers: `number-wheel`.** Rolling digits that land on the voice cue (150–1, scores, league positions). Remove its `translateY(0em)` CSS, or GSAP will conflict.
 - **Name cards: `lt-kicker-name`.** A yellow kicker tag drops in, the League Gothic name slams up, and a baseline draws. Hide the kicker with `yPercent: -120`, not a pixel offset, or its edge shows.

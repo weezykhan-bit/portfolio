@@ -1,0 +1,165 @@
+Offside Stories — Topic List & Channel Strategy
+Nov 29, 2026 · @Fowzan Khan
+Summary
+Stop retelling football's famous comebacks. Turn Offside Stories into the channel that explains the money, rules and collapses behind football's big stories, in one 20–30 minute documentary every two weeks.
+Today the channel has 11 subscribers and 6 uploads. Its best video is the Istanbul Short at about 1K views, and the 8.5-minute Leicester video sits at 96 views. Three things hold it back: the most retold stories in football, videos too short to carry several ad breaks, and no point of view.
+Realistic target for year one: 26 long-form videos averaging 50K views, about 1.3M views in total. At a blended $1.5–4 RPM that is roughly ₹1.9–5 lakh in ads. Sponsors come later, once videos reliably clear 20K views. The aim of the first 90 days is not money. It is to find two or three videos that prove one format works.
+What the data says
+The best gaps are topics where one video proved people want the story, but few good versions exist. Every topic below was checked with a YouTube search sorted by views on 29 Nov 2026.
+Topic area
+Proof of demand
+Competition
+Verdict
+Club bankrupt, then reborn
+Como, bankruptcy to Champions League: 1.5M views. A second Como video: 793K
+Napoli and Brescia versions get only 15–21K
+Strong gap
+Rules that changed football (Bosman)
+Bosman and South America: 276K
+Recent English versions get 200–25K. No definitive one exists
+Strong gap
+Multi-club ownership
+The Red Bull system: 452K
+Next best is 74K
+Gap
+"How to destroy a club"
+Five Man United versions between 300K and 736K in the last year
+United itself is now crowded
+Use the format on other clubs
+Player decline ("What happened to X")
+PedTalks: Sancho 454K, Foden 321K
+One strong channel
+Selective
+Forgotten triumphs (Forest, Denmark 92)
+Eurão: How Nottingham Forest conquered Europe. Twice: 1.7M, but three years old. Denmark long-form: 340K
+Mostly short highlights
+Gap with a fresh hook
+Calciopoli
+Four videos above 300K, two above 800K
+Saturated
+Avoid
+Vardy, Istanbul, Leicester
+20+ Shorts this year, most under 1K
+Saturated
+Avoid
+Generic "greatest underdogs"
+Recent 55-minute compilation: 5 views
+Dead
+Avoid
+The pattern is that money and consequences beat inspiration. The 1M+ videos explain why something happened and what it cost. They don't just retell a match.
+Positioning and pillars
+Positioning: the money, rules and decisions behind football's biggest stories. The current tagline, "beyond the 90 minutes", already fits. The content now has to live up to it.
+This angle also pays better. Business and finance audiences earn the highest RPMs on YouTube, so a business-of-football slant lifts the rate above that of plain sports recap.
+Collapse and rebirth. Clubs that went bust, sank or got rebuilt: Napoli, Parma, Brescia, Derby, Bury. This is the anchor pillar, with the strongest proof of demand.
+The rules that changed football. Bosman, Financial Fair Play and PSR, the 115 charges, multi-club ownership. Evergreen, and it can hook onto the news each time a rule is back in the headlines.
+How to sink a club. Opinion-led case studies of bad ownership and bad decisions, using the format proven on Man United and applied to other clubs.
+Forgotten triumphs, retold with stakes. Forest's two European Cups, Denmark 92. Use these sparingly, and only with a new angle, such as what the win cost or what came after.
+Every video takes a clear position in its first 60 seconds ("Bosman didn't free players, he made agents rich"). That is the main gap between this channel and Vizeh or Spot Kick 90, and it is also what keeps the channel clear of YouTube's "generic content" rule.
+First 12 long-form videos
+Open with the two strongest gaps, then rotate pillars so no two videos in a row feel the same. Titles are working drafts. Videos marked "check" haven't been demand-tested yet: before scripting one, search YouTube for its topic sorted by views.
+#
+Working title
+Pillar
+Evidence
+1
+The Man Who Accidentally Broke Football: the Bosman Ruling
+Rules
+276K for one angle, no definitive English version
+2
+Bankrupt in 2004, Champions in 2023: How Napoli Rose Twice
+Collapse
+Como stories: 793K–1.5M. Current Napoli version: 15K
+3
+How One Company Owns 13 Clubs: Multi-Club Ownership Explained
+Rules
+Red Bull: 452K. The rest: under 74K
+4
+How to Sink a Football Club ft. Chelsea's £1bn Spend
+Sink
+Format proven at 300–736K on United. Check Chelsea
+5
+From Baggio to Bankruptcy: The Fall of Brescia
+Collapse
+One weak version at 21K
+6
+The Club Too Small for Europe That Won It Twice: Nottingham Forest
+Triumph
+1.7M three years ago. Forest's return to Europe is the hook
+7
+Parma: The Club Built on a Fraud
+Collapse
+Check
+8
+115 Charges: What Happens If Man City Lose?
+Rules
+Check. Time it to the verdict news
+9
+How to Sink a Football Club ft. Everton
+Sink
+Check
+10
+Denmark Weren't Even in Euro 92. Then They Won It
+Triumph
+Long-form: 340K. Mostly short highlights otherwise
+11
+Derby County: How a Stadium Sale Nearly Killed a Club
+Collapse
+Check
+12
+Who Really Pays for Transfers? The Agent Economy
+Rules
+Check
+Retire these: Vardy, Istanbul 2005, Leicester 5000–1, Greece 2004 and any "greatest underdogs" list. Each is crowded with sub-1K uploads.
+Format, cadence and Shorts
+Publish one long-form video every second Sunday, each 20–30 minutes. Spot Kick 90 reached 20K subscribers on 16 videos with this rhythm, while FromNothingToGlory's 700+ fast uploads now get about 480 views each.
+Element
+Rule
+Length
+20–30 min. Over 8 minutes allows mid-roll ads, and 20+ matches what this niche rewards
+First 60 seconds
+State the stakes and the stance, e.g. "Napoli owed €70m and were thrown into Serie C"
+Structure
+Three acts: rise, the decision that broke it, the cost and aftermath. A cliffhanger before each act
+Title
+The "How X did Y" or "How to sink X" pattern, a number where possible, under 60 characters
+Thumbnail
+One face or crest, one number (€70m, 13 clubs), at most three words
+Shorts
+Three per long-form, cut from its strongest moments, each ending "full story on the channel". No standalone Shorts on retired topics
+Pinned comment
+Ask which club to cover next, and use the answers for the backlog
+Shorts are there to find viewers, not to earn. At a planning range of 10–30 cents per 1,000 views, a million Shorts views pays only about ₹10–30K.
+90-day plan (Dec 2026 – Feb 2027)
+The plan is six long-form videos, with a go or no-go review after video 4.
+By 12 Dec, fix the basics. Change the display name to "Offside Stories". Move the Vardy, Istanbul and Greece Shorts out of "Start here". Script and record Bosman (video 1).
+13 Dec: video 1, Bosman. 27 Dec: video 2, Napoli. Holiday viewing and Q4 ad rates help both.
+10 Jan: video 3, multi-club ownership. 24 Jan: video 4, How to Sink ft. Chelsea.
+Review after video 4. Targets: click-through rate of at least 4% and average view duration of at least 35%. If no video passes, change titles and thumbnails before changing topics. If one clears 20K views, make the next two in the same pillar.
+7 Feb: video 5. 21 Feb: video 6. Pick both from whichever pillar won the review.
+Monetisation milestone: YouTube's Partner Program needs 1,000 subscribers plus 4,000 public watch hours in 12 months. At 25 minutes a video, that is about 9,600 full views, or two 20K-view videos with average retention.
+☐ Rename the channel and clean up the "Start here" links
+☐ Script Bosman with a stated position in the first 60 seconds
+☐ Demand-test topics 7–12 before scripting them
+☐ Share YouTube Studio retention for the Leicester video so its drop-off point can be diagnosed
+Risks
+Risk
+What happens
+Mitigation
+Templated or AI-heavy videos
+YouTube does not monetise generic, repetitive or template-based content, and can remove whole channels from the Partner Program
+An original script with a stated opinion in every video. Vary structure and visuals. Keep a human edit on everything
+Match footage
+Premier League and UEFA clips trigger Content ID claims, which send revenue to the rights holder or block the video
+Use stills, maps, graphics, newspaper scans and licensed stock. Keep any match clip short and commented over
+Topic copying
+Bigger channels can cover the same gap within weeks
+Speed on news hooks (verdicts, takeovers) and depth on evergreen ones
+Burnout on 25-minute scripts
+Cadence slips and the algorithm stops testing the channel
+Batch-research two videos at once and hold one finished video in reserve
+Sources
+YouTube monetisation policies (inauthentic and reused content)
+Tubefilter: inauthentic content policy update, Jul 2026
+ytgrowth: sports RPM benchmarks
+Satura: football Shorts RPM
+Competitor and topic view counts: YouTube public data, pulled 29 Nov 2026

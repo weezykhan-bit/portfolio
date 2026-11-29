@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0A0A0A}
+#root{position:relative;width:1920px;height:1080px;background:#0A0A0A;font-family:Inter,sans-serif;color:#F5F5F0;overflow:hidden}
+.a{position:absolute}
+.lg{font-family:'League Gothic';font-weight:400;line-height:.86;text-transform:uppercase;white-space:nowrap}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.4px);background-size:7px 7px;pointer-events:none}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2.6" data-width="1920" data-height="1080">
+<div id="L-line" class="a" style="left:0;top:349px;width:8px;height:273px;background:#FFE600"></div><div id="L-word" class="a lg" style="left:0;width:1920px;top:380px;text-align:center;font-size:260px"><span style="display:inline-block">O</span><span style="display:inline-block">F</span><span style="display:inline-block">F</span><span style="display:inline-block">S</span><span style="display:inline-block">I</span><span style="display:inline-block">D</span><span id="L-e" style="display:inline-block">E</span></div><div id="L-st" class="a" style="left:0;width:1920px;top:619px;text-align:center;font-weight:900;font-size:62px;letter-spacing:.42em;padding-left:.42em">STORIES</div><div id="tag" class="a" style="left:0;width:1920px;top:720px;text-align:center;font-weight:800;font-size:30px;letter-spacing:.16em;color:#FFE600">BEYOND THE 90 MINUTES</div>
+<div class="grain"></div>
+<audio id="st" class="clip" src="assets/sting.wav" data-start="0" data-duration="2.6" data-track-index="11" data-volume="0.75"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const _eL = document.getElementById("L-e").getBoundingClientRect(), _rL = document.getElementById("root").getBoundingClientRect();
+gsap.set("#L-line", { x: _eL.left - _rL.left - 10 });
+tl.fromTo("#L-line", { scaleY: 0, transformOrigin: "50% 0" }, { scaleY: 1, duration: 0.35, ease: "expo.out" }, 0.1);
+tl.fromTo("#L-word span", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, stagger: 0.045, ease: "power4.out" }, 0.2);
+tl.fromTo("#L-e", { x: -34 }, { x: 26, duration: 0.3, ease: "back.out(2.4)" }, 0.6);
+tl.fromTo("#L-word", { scale: 1.06 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 0.6);
+tl.fromTo("#L-st", { opacity: 0, scaleX: 1.4 }, { opacity: 1, scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.72);
+tl.fromTo("#tag", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.0);
+tl.to("#root > *:not(audio)", { opacity: 0, duration: 0.25 }, 2.3);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script></body></html>

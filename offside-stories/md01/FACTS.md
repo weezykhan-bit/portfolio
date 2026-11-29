@@ -1,0 +1,11 @@
+# MD01 Merseyside derby preview: facts (read 29 Nov 2026)
+- Fixture: Everton v Liverpool, Premier League matchweek 12, Sun 29 Nov 2026, 12:00 GMT, Hill Dickinson Stadium. 249th Merseyside derby. [This Is Anfield; Royal Blue Mersey; Liverpool FC match centre]
+- Origin: Everton founded 1878; played at Anfield from 1884 (owned by chairman John Houlding); dispute → Everton left for Goodison Park in 1892; Houlding created Liverpool FC to use Anfield. [Wikipedia: Merseyside derby]
+- All-time (to 19 Apr 2026): 248 played; Liverpool 102 wins, Everton 68, draws 78. [Wikipedia table; consistent with 249th derby today]
+- Premier League: 68 played; Liverpool 31, Everton 11, draws 26. [Liverpool FC match centre; Wikipedia]
+- Table: Liverpool 4th, 21 pts (W6 D3 L2); Everton 9th, 16 pts (W4 D4 L3). [Yahoo/SB Nation preview; Sports Mole (Liverpool 4th, 21)]
+- Last week: Liverpool 4–0 Man Utd; Everton lost 4–0 at Brentford (Monday). [Yahoo; Royal Blue Mersey; This Is Anfield]
+- Liverpool have won the last three derbies: 2–1 at Everton (19 Apr 2026, Salah 29', Van Dijk 90+10'), 2–1 v Everton (20 Sep 2025), 1–0 (2 Apr 2025). [Liverpool FC match centre; Flashscore; Yahoo]
+- Liverpool top the away table / unbeaten away in the league. [Yahoo; WhoScored]. Everton won 4 of last 5 at home. [Sports Mole]
+- Managers: David Moyes (Everton); Andoni Iraola's first Merseyside derby. [Sports Mole; This Is Anfield]
+- Not used: betting odds (policy), "won 2/3 of last 34/35" (sources disagree).

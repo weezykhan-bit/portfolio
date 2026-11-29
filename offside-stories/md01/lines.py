@@ -1,0 +1,17 @@
+L = [
+("hook", "Liverpool Football Club only exists because of Everton.", None, 0.35),
+("origin", "In 1884, Everton played at Anfield.", "In eighteen eighty-four, Everton played at Anfield.", 0.2),
+("origin", "In 1892, after a row with their landlord, John Houlding, they walked out, to Goodison Park.", "In eighteen ninety-two, after a row with their landlord, John Houlding, they walked out, to Goodison Park.", 0.2),
+("origin", "So Houlding started a new club to fill his empty ground. He called it Liverpool.", None, 0.45),
+("h2h", "Since then: 248 derbies.", "Since then, two hundred and forty-eight derbies.", 0.2),
+("h2h", "Liverpool have won 102. Everton, 68. And 78 draws.", "Liverpool have won a hundred and two. Everton, sixty-eight. And seventy-eight draws.", 0.4),
+("today", "Today is number 249.", "Today is number two hundred and forty-nine.", 0.2),
+("today", "Liverpool are fourth, and beat Manchester United 4–0 last week.", "Liverpool are fourth, and beat Manchester United four nil last week.", 0.2),
+("today", "Everton are ninth, and lost 4–0 at Brentford.", "Everton are ninth, and lost four nil at Brentford.", 0.3),
+("today", "Liverpool have won the last three derbies. The last one here was settled in the 100th minute.", "Liverpool have won the last three derbies. The last one here was settled in the hundredth minute.", 0.45),
+("close", "It's Iraola's first derby. Moyes has the home crowd.", "It's Ee-rye-ola's first derby. Moyes has the home crowd.", 0.3),
+("close", "Form says Liverpool. Derbies don't read the form.", None, 0.3),
+("close", "Blue or red? Tell us who wins.", None, 0.5),
+("brand", "You're watching Offside Stories.", None, 0.25),
+("brand", "Beyond the 90 minutes.", "Beyond the ninety minutes.", 0.0),
+]

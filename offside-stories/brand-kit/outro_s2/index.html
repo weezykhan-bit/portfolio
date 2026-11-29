@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
+#root{position:relative;width:1080px;height:1920px;background:#0A0A0A;font-family:Inter,sans-serif;color:#F5F5F0;overflow:hidden}
+.a{position:absolute}
+.lg{font-family:'League Gothic';font-weight:400;line-height:.86;text-transform:uppercase;white-space:nowrap}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.4px);background-size:7px 7px;pointer-events:none}
+
+#y{left:0;top:0;width:1080px;height:1920px;background:#FFE600;transform-origin:50% 100%}
+.btn{position:absolute;left:140px;width:800px;height:170px;border-radius:85px;background:#0A0A0A;color:#FFE600;display:flex;align-items:center;justify-content:center;gap:28px;font-family:'League Gothic';font-size:120px;text-transform:uppercase}
+.btn i{font-style:normal;font-family:Inter;font-weight:900;font-size:90px;line-height:1}
+#b1{top:560px} #b2{top:780px}
+#hand{left:0;width:1080px;top:1000px;text-align:center;font-weight:900;font-size:38px;letter-spacing:.14em;color:#0A0A0A;text-transform:uppercase}
+#back{left:0;width:1080px;top:1060px;text-align:center;font-size:110px;color:#FFE600}
+#tag{left:0;width:1080px;top:1200px;text-align:center;font-weight:800;font-size:34px;letter-spacing:.14em;color:rgba(245,245,240,.75)}
+
+
+#chip{position:absolute;left:290px;top:1090px;width:500px;height:120px;border-radius:60px;background:#FFE600;color:#0A0A0A;display:flex;align-items:center;justify-content:center;gap:20px;font-family:'League Gothic';font-size:86px;text-transform:uppercase}
+#chip i{font-style:normal;font-family:Inter;font-weight:900;font-size:70px;line-height:1}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2.5" data-width="1080" data-height="1920">
+<div id="L-line" class="a" style="left:0;top:672px;width:8px;height:242px;background:#FFE600"></div><div id="L-word" class="a lg" style="left:0;width:1080px;top:700px;text-align:center;font-size:230px"><span style="display:inline-block">O</span><span style="display:inline-block">F</span><span style="display:inline-block">F</span><span style="display:inline-block">S</span><span style="display:inline-block">I</span><span style="display:inline-block">D</span><span id="L-e" style="display:inline-block">E</span></div><div id="L-st" class="a" style="left:0;width:1080px;top:912px;text-align:center;font-weight:900;font-size:55px;letter-spacing:.42em;padding-left:.42em">STORIES</div>
+
+<div id="chip"><span>Follow</span><i>+</i></div>
+<div class="grain"></div>
+<audio id="vo" class="clip" src="assets/vo.wav" data-start="0.55" data-duration="1.4" data-track-index="10" data-volume="1"></audio>
+<audio id="st" class="clip" src="assets/sting.wav" data-start="0" data-duration="2.5" data-track-index="11" data-volume="0.7"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const _eL = document.getElementById("L-e").getBoundingClientRect(), _rL = document.getElementById("root").getBoundingClientRect();
+gsap.set("#L-line", { x: _eL.left - _rL.left - 10 });
+tl.fromTo("#L-line", { scaleY: 0, transformOrigin: "50% 0" }, { scaleY: 1, duration: 0.35, ease: "expo.out" }, 0.00);
+tl.fromTo("#L-word span", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, stagger: 0.045, ease: "power4.out" }, 0.00);
+tl.fromTo("#L-e", { x: -34 }, { x: 26, duration: 0.3, ease: "back.out(2.4)" }, 0.50);
+tl.fromTo("#L-word", { scale: 1.06 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 0.50);
+tl.fromTo("#L-st", { opacity: 0, scaleX: 1.4 }, { opacity: 1, scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.62);
+
+
+tl.fromTo("#chip", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.75);
+tl.fromTo("#chip", { scale: 1 }, { scale: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut", immediateRender: false }, 1.2);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script></body></html>

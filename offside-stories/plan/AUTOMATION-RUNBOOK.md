@@ -8,6 +8,9 @@ A scheduled session follows this every day at 15:12 IST. It makes whatever is du
 3. HyperFrames launcher: `node .claude/skills/hyperframes/scripts/plugin-cli.mjs` (from the repo root). Read the `/hyperframes` skill before building.
 4. Composio session for app tools. Accounts: Instagram `instagram_relot-ashlar` (IG user 29163511996645815); Facebook `facebook_filago-ens` (Page 1467859606408300); YouTube `offside-stories-channel` (`youtube_gradin-dreamt`). **Never** use the YouTube account aliased `offside-stories` (`youtube_alette-honker`): that is the owner's personal channel. Before any YouTube upload, call YOUTUBE_LIST_CHANNELS mine=true on `offside-stories-channel` and confirm the ID is exactly `UCbvyLTr4LrLwn1Pwufrq0DA`; if not, upload nothing.
 
+## 0b. Match-day slot
+Rows with format `match-day` have no fixed topic. On that date: find the biggest Premier League / Champions League fixture of the day (or the most talked-about result of the last 24 h) with firecrawl search (2+ sources), then make a 25–35 s Reel: a **preview** if kick-off is still ≥2 h away (stay neutral on who wins; head-to-head, form, one origin/history fact), otherwise a **reaction** with the key numbers. Never post a preview after kick-off. No betting odds.
+
 ## 1. Decide what is due
 Read `plan/content-queue.csv` (today = IST date).
 - **Publish** rows where `publish_date` is today, or up to 2 days overdue **and not already live**.
@@ -32,7 +35,7 @@ Brand: black #0A0A0A, off-white #F5F5F0, yellow #FFE600, red #E10600; League Got
 
 ## 3b. Brand kit (same on every video — mandatory)
 Files in `offside-stories/brand-kit/` (pre-rendered MP4s with sound; source HTML alongside):
-- **Shorts / Reels:** NO logo intro (the first 2 s must be the hook). Replace the old in-composition sign-off with **`outro_short.mp4`** (5.6 s): cut the episode at the start of its brand scene and concat the outro (re-encode both to 1080×1920, 30 fps, AAC 48 kHz stereo, then `concat` filter). Last spoken line of the episode should be the question/CTA, not "You're watching Offside Stories".
+- **Shorts / Reels (from 29 Nov, based on our Instagram data: viewers leave at ~12 s):** total length **25–35 s** including outro. Structure: payoff/shock number on screen within the first 3 s; new visual every 1.5–2 s; 3 story beats max; final line = one-word question. NO logo intro. End with **`outro_s2.mp4`** (2.5 s: logo + FOLLOW + "Follow Offside Stories"). `outro_short.mp4` (5.6 s) is retired for Shorts. Cut the episode at the start of its brand scene, re-encode both to 1080×1920 30 fps AAC 48 kHz stereo, concat.
 - **Long-form:** cold open first, then **`intro_long.mp4`** (2.6 s logo sting) before Chapter 1; end with **`outro_long.mp4`** (10 s; leaves space on the right for YouTube end-screen elements — set the end screen to cover its last 8 s).
 - **Music bed** on every video: original procedural score (see `md01/music.py` for Shorts, `lf01/mix.py` for long-form), ducked ~11 dB under the voice, dropping out for 1 s before the final question. Never commercial music.
 - **Hooks:** pick the opening line from `plan/HOOKS.md`; the first frame must already show the hook text.

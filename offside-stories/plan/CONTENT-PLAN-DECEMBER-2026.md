@@ -7,7 +7,7 @@
 | Day | What goes out | Where |
 |---|---|---|
 | **Sun** | Long-form documentary, 8–10 min, 16:9 | YouTube + Facebook (native upload) |
-| **Mon · Wed · Fri** | Reel cut from that long-form, 40–60 s, 9:16 | Instagram Reel + YouTube Short + Facebook (same file, posted directly) |
+| **Mon · Wed · Fri** | Reel cut from that long-form, 25–35 s, 9:16 | Instagram Reel + YouTube Short + Facebook (same file, posted directly) |
 | **Tue · Thu** | Instagram post (carousel or single card), 4:5 | Instagram + Facebook (posted directly) |
 | Sat | Long-form is produced and scheduled (nothing posts) | — |
 
@@ -135,3 +135,10 @@ A scheduled session runs daily at 15:12 IST and follows `plan/AUTOMATION-RUNBOOK
 - Keep Instagram → Accounts Center → automatic sharing to Facebook **off** (the automation posts to Facebook itself).
 - Turn on the AI label for Reels in the Instagram app. The API can't set it.
 - Set "altered or synthetic content" to Yes on each YouTube video.
+
+
+## Update 29 Nov: changes from the first week's data
+Our Instagram Reels reached 100–350 accounts each, but the average watch time was about 12 s on 60 s videos.
+- **Reels and Shorts are now 25–35 s.** The payoff is on screen within 3 s, cuts come every 1.5–2 s, and the outro is 2.5 s.
+- **New match-day slot every weekend** (5, 12, 20 and 26 Dec): a preview of the day's biggest fixture, or a reaction to the biggest result, posted the same day.
+- **Weekly analytics report every Monday.**

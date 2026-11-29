@@ -78,16 +78,42 @@ def textswap(el_id, states, dur):
     return (f'const _s{v} = {js}, _e{v} = document.getElementById("{el_id}"), _o{v} = {{ v: 0 }};\n'
             f'    tl.fromTo(_o{v}, {{ v: 0 }}, {{ v: 1, duration: {dur}, ease: "none", onUpdate: () => {{ const t = _o{v}.v * {dur}; let c = _s{v}[0][1]; for (const x of _s{v}) if (t >= x[0]) c = x[1]; _e{v}.textContent = c; }} }}, 0);')
 
-def scene(cid, css, body, js, pre_js="", extra_css=""):
+
+# --- moving pitch backdrop for the dark scenes (seek-safe: driven by the scene timeline)
+PITCH_SVG = {
+ "circle": '<svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><line x1="0" y1="1200" x2="1400" y2="1200"/><circle cx="700" cy="1200" r="300"/><circle cx="700" cy="1200" r="10" fill="#F5F5F0"/><rect x="250" y="0" width="900" height="360"/><rect x="450" y="0" width="500" height="130"/><rect x="250" y="2040" width="900" height="360"/><rect x="450" y="2270" width="500" height="130"/></g></svg>',
+ "box": '<svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><rect x="100" y="1300" width="1200" height="900"/><rect x="400" y="1900" width="600" height="300"/><path d="M500 1300 A240 240 0 0 1 900 1300"/><circle cx="700" cy="1650" r="10" fill="#F5F5F0"/><line x1="0" y1="2200" x2="1400" y2="2200"/><rect x="560" y="2200" width="280" height="80"/><line x1="0" y1="300" x2="1400" y2="300"/><circle cx="700" cy="300" r="300"/></g></svg>',
+ "lanes": '<svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><line x1="80" y1="0" x2="80" y2="2400"/><line x1="1320" y1="0" x2="1320" y2="2400"/><line x1="80" y1="1200" x2="1320" y2="1200"/><circle cx="700" cy="1200" r="300"/><path d="M80 120 A120 120 0 0 0 200 0"/><path d="M1320 2280 A120 120 0 0 0 1200 2400"/></g></svg>',
+}
+def backdrop(variant, dur, tint=GRE):
+    css = f"""
+    #root .bd{{position:absolute;inset:0;overflow:hidden}}
+    #root .bd .pt{{position:absolute;left:-160px;top:-240px;opacity:.13;transform-origin:50% 50%}}
+    #root .bd .gl{{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}}
+    #root .bd .g1{{left:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.34) 0%,rgba(245,245,240,0) 62%)}}
+    #root .bd .g2{{right:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.28) 0%,rgba(245,245,240,0) 62%)}}
+    #root .bd .tn{{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 105%,{tint}99 0%,rgba(10,10,10,0) 70%)}}
+    #root .bd .vg{{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(10,10,10,0) 45%,rgba(10,10,10,.75) 100%)}}
+"""
+    body = f'<div class="bd" data-layout-ignore><div class="pt">{PITCH_SVG[variant]}</div><div class="tn"></div><div class="gl g1"></div><div class="gl g2"></div><div class="vg"></div></div>'
+    js = (f'tl.fromTo("#root .bd .pt", {{ scale: 1.14, y: 40, rotation: -2 }}, {{ scale: 1, y: -40, rotation: 0, duration: {dur}, ease: "none" }}, 0);\n'
+          f'    tl.fromTo("#root .bd .g1", {{ opacity: .55 }}, {{ opacity: 1, duration: {dur/2:.3f}, yoyo: true, repeat: 1, ease: "sine.inOut" }}, 0);\n'
+          f'    tl.fromTo("#root .bd .g2", {{ opacity: 1 }}, {{ opacity: .5, duration: {dur/2:.3f}, yoyo: true, repeat: 1, ease: "sine.inOut" }}, 0);')
+    return css, body, js
+
+def scene(cid, css, body, js, pre_js="", extra_css="", bg=None, tint=GRE):
+    bcss, bbody, bjs = backdrop(bg, B[cid][1], tint) if bg else ("", "", "")
     return f"""<template>
-  <style>{BASE}{extra_css}{css}
+  <style>{BASE}{bcss}{extra_css}{css}
   </style>
   <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}">
+{bbody}
 {body}
   </div>
   <script>
 {pre_js}
     const tl = gsap.timeline({{ paused: true }});
+    {bjs}
 {js}
     window.__timelines["{cid}"] = tl;
   </script>
@@ -114,7 +140,7 @@ hook = scene(n, f"""
     {blur_in("#h-l", 0.3)}
     {stamp("#h-c", L(n, WD(0, "Then")), -4)}
     tl.to("#h-z, #h-l", {{ opacity: 0, duration: 0.15 }}, {L(n, WD(0, "Then")):.3f});
-""")
+""", bg="circle")
 
 # ------------------------------------------------------------------ ODDS
 n = "odds"
@@ -132,14 +158,14 @@ odds = scene(n, f"""
     tl.to("#o-n .hf-number-wheel-strip", {{ y: (_, el) => el.style.getPropertyValue("--hf-number-target-y"), duration: 0.9, ease: "power3.out", stagger: 0.08 }}, {L(n, WD(1, "150")) - 0.75:.3f});
     tl.fromTo("#o-n", {{ opacity: 0, scale: 1.3 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "expo.out" }}, {L(n, WD(1, "150")) - 0.8:.3f});
     {pop("#o-n", L(n, WD(1, "150")) + 0.15, 1.15)}
-""", pre_js=NW_JS, extra_css=NW_CSS)
+""", pre_js=NW_JS, extra_css=NW_CSS, bg="box", tint="#3a3000")
 
 # ------------------------------------------------------------------ PATH
 n = "path"
 rows = [("Group · 12 June", "Greece 2–1 Portugal", "The hosts", 2, "beat"), ("Quarter-final", "Greece 1–0 France", "The holders", 3, "holders"), ("Semi-final", "Greece 1–0 Czech Rep.", "Silver goal · 105+1'", 4, "Czech")]
 path = scene(n, f"""
     #p-k{{left:120px;top:320px}}
-    #root .pr{{position:absolute;left:120px;width:840px;height:200px;background:#151515;border-left:12px solid {GRE};padding:22px 28px}}
+    #root .pr{{position:absolute;left:120px;width:840px;height:200px;background:rgba(21,21,21,.88);border-left:12px solid {GRE};padding:22px 28px}}
     #root .pr .s{{font-weight:800;font-size:26px;letter-spacing:.14em;color:rgba(245,245,240,.6);text-transform:uppercase}}
     #root .pr .rs{{font-family:'League Gothic';font-size:92px;line-height:1;text-transform:uppercase;margin-top:6px;white-space:nowrap}}
     #root .pr .t{{position:absolute;right:26px;top:24px;font-weight:900;font-size:24px;letter-spacing:.1em;color:{BK};background:{Y};padding:6px 12px;text-transform:uppercase}}
@@ -149,40 +175,43 @@ path = scene(n, f"""
 """, f"""
     {blur_in("#p-k", 0.02)}
     {"".join(f'tl.fromTo("#p-{k}", {{ opacity: 0, x: 120 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }}, {L(n, WD(i, w)) - 0.1:.3f});' + chr(10) + "    " + f'tl.fromTo("#p-{k} .t", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.18, ease: "power4.out" }}, {L(n, WD(i, w)) + 0.25:.3f});' + chr(10) + "    " for k, (s, r, t, i, w) in enumerate(rows))}
-""")
+""", bg="lanes")
 
 # ------------------------------------------------------------------ FINAL
 n = "final"
 final = scene(n, f"""
-    #f-bg{{left:0;top:0;width:{W}px;height:{H}px;object-fit:cover}}
+    #f-bg, #f-bg0{{left:0;top:0;width:{W}px;height:{H}px;object-fit:cover}}
     #f-shade{{left:0;top:0;width:{W}px;height:{H}px;background:linear-gradient(180deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 30%,rgba(10,10,10,0) 46%,rgba(10,10,10,0) 70%,rgba(10,10,10,.6) 100%)}}
     #f-k{{left:90px;top:300px}}
-    #f-board{{left:90px;top:360px;display:flex;align-items:stretch;height:150px;background:{BK};border:3px solid {WH}}}
+    #f-board{{left:90px;top:360px;display:flex;align-items:stretch;height:150px;box-shadow:0 10px 30px rgba(0,0,0,.45)}}
     #f-board .tm{{font-family:'League Gothic';font-size:96px;line-height:1;padding:26px 26px 0;color:{WH};text-transform:uppercase}}
     #f-board .sc{{font-family:'League Gothic';font-size:130px;line-height:150px;padding:0 26px;background:{WH};color:{BK};display:flex}}
     #f-board .sc .dg{{display:inline-block;height:150px;overflow:hidden}}
     #f-board .sc .st{{display:grid}} #f-board .sc .st span{{height:150px;line-height:160px}}
-    #f-board .ck{{font-family:'League Gothic';font-size:96px;line-height:1;padding:26px 24px 0;background:{Y};color:{BK}}}
+    #f-board .ck{{font-family:'League Gothic';font-size:96px;line-height:1;padding:26px 24px 0;background:{Y};color:{BK};opacity:0}}
     #f-lt{{left:90px;top:570px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}}
     #f-lt .kw{{overflow:hidden}}
     #f-lt .kk{{display:inline-block;font-weight:900;font-size:30px;letter-spacing:.12em;color:{BK};background:{Y};padding:8px 16px;text-transform:uppercase}}
     #f-lt .nm{{font-family:'League Gothic';font-size:150px;line-height:.9;color:{WH};text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.6)}}
-    #f-lt .bl{{height:8px;width:100%;background:{Y};transform-origin:0 50%}}
+    #f-lt .bl{{height:8px;width:100%;background:{Y};transform-origin:0 50%;opacity:0}}
     #f-note{{left:90px;top:250px;font-weight:700;font-size:28px;letter-spacing:.04em;color:rgba(245,245,240,.7);text-transform:uppercase}}
 """, f"""
-    <img id="f-bg" class="a" src="assets/3d/header-still.jpg" alt="">
+    <video id="f-bg" class="a clip" src="assets/3d/header.mp4" muted playsinline data-start="0.15" data-duration="{round(B[n][1]-0.15,3)}" data-track-index="1"></video>
+    <img id="f-bg0" class="a" src="assets/3d/header-first.jpg" alt="">
     <div id="f-shade" class="a"></div>
     <div id="f-k" class="a kick y">Final · 4 July 2004 · Lisbon</div>
     <div id="f-board" class="a"><span class="tm" style="background:{POR}">POR</span><span class="sc"><span>0–</span><span class="dg"><span class="st" id="f-st" data-layout-ignore><span>0</span><span>1</span></span></span></span><span class="tm" style="background:{GRE}">GRE</span><span class="ck" id="f-ck">57'</span></div>
     <div id="f-lt" class="a"><div class="kw"><span class="kk" id="f-kk">Header from a corner</span></div><div class="nm" id="f-nm">Charisteas</div><div class="bl" id="f-bl"></div></div>
     <div id="f-note" class="a">Recreation · generic figures · positions approximate</div>
 """, f"""
-    tl.fromTo("#f-bg", {{ scale: 1.12 }}, {{ scale: 1, duration: {B[n][1]}, ease: "none" }}, 0);
+    tl.set("#f-bg0", {{ opacity: 0 }}, 0.2);
+    tl.set("#f-bl", {{ scaleX: 0, opacity: 0 }}, 0);
+    tl.set("#f-nm", {{ opacity: 0 }}, 0);
     tl.fromTo("#f-k, #f-board", {{ opacity: 0, y: -40 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.06 }}, 0);
-    tl.fromTo("#f-ck", {{ clipPath: "inset(0 100% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: 0.25, ease: "expo.out" }}, {L(n, WD(5, "57th")):.3f});
-    tl.fromTo("#f-kk", {{ y: -50 }}, {{ y: 0, duration: 0.42, ease: "back.out(2)" }}, {L(n, WD(5, "corner")) - 0.1:.3f});
-    tl.fromTo("#f-nm", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, {L(n, WD(5, "Charisteas")) - 0.15:.3f});
-    tl.fromTo("#f-bl", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power4.out" }}, {L(n, WD(5, "Charisteas")):.3f});
+    tl.fromTo("#f-ck", {{ opacity: 1, clipPath: "inset(0 100% 0 0)" }}, {{ opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.25, ease: "expo.out" }}, {L(n, WD(5, "57th")):.3f});
+    tl.fromTo("#f-kk", {{ yPercent: -120 }}, {{ yPercent: 0, duration: 0.42, ease: "back.out(2)" }}, {L(n, WD(5, "corner")) - 0.1:.3f});
+    tl.fromTo("#f-nm", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }}, {L(n, WD(5, "Charisteas")) - 0.15:.3f});
+    tl.fromTo("#f-bl", {{ scaleX: 0, opacity: 1 }}, {{ scaleX: 1, opacity: 1, immediateRender: false, duration: 0.5, ease: "power4.out" }}, {L(n, WD(5, "Charisteas")):.3f});
     tl.fromTo("#f-st", {{ y: 0 }}, {{ y: -150, duration: 0.5, ease: "power3.out" }}, {L(n, WD(5, "Charisteas")) + 0.2:.3f});
     tl.fromTo("#f-board", {{ scale: 1.12, transformOrigin: "0 50%" }}, {{ scale: 1, duration: 0.35, ease: "power4.out", immediateRender: false }}, {L(n, WD(5, "Charisteas")) + 0.2:.3f});
     {blur_in("#f-note", 0.4)}
@@ -220,7 +249,7 @@ close = scene(n, f"""
 """, f"""
     {blur_in("#c-q", 0.05, 0.35)}
     tl.fromTo("#c-yn span", {{ opacity: 0, scale: 1.5 }}, {{ opacity: 1, scale: 1, duration: 0.2, stagger: 0.15, ease: "power4.out" }}, {L(n, WD(7, "Yes")):.3f});
-""")
+""", bg="circle", tint="#3a3000")
 
 # ------------------------------------------------------------------ CAPTIONS
 HL = {"never", "won", "2004.", "150–1.", "hosts,", "holders,", "silver", "57th", "charisteas.", "1–0.", "champions", "europe.", "shock", "yes", "no?"}

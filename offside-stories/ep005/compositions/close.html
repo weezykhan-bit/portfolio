@@ -13,12 +13,21 @@
     #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
     #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
 
+    #root .bd{position:absolute;inset:0;overflow:hidden}
+    #root .bd .pt{position:absolute;left:-160px;top:-240px;opacity:.13;transform-origin:50% 50%}
+    #root .bd .gl{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+    #root .bd .g1{left:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.34) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .g2{right:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.28) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .tn{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 105%,#3a300099 0%,rgba(10,10,10,0) 70%)}
+    #root .bd .vg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(10,10,10,0) 45%,rgba(10,10,10,.75) 100%)}
+
     #c-q{left:0;width:1080px;top:400px;text-align:center;font-size:170px;line-height:.95;white-space:normal}
     #c-yn{left:0;width:1080px;top:780px;display:flex;justify-content:center;gap:40px}
     #c-yn span{font-family:'League Gothic';font-size:110px;line-height:1;padding:12px 50px 2px;text-transform:uppercase}
 
   </style>
   <div id="root" data-composition-id="close" data-width="1080" data-height="1920">
+<div class="bd" data-layout-ignore><div class="pt"><svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><line x1="0" y1="1200" x2="1400" y2="1200"/><circle cx="700" cy="1200" r="300"/><circle cx="700" cy="1200" r="10" fill="#F5F5F0"/><rect x="250" y="0" width="900" height="360"/><rect x="450" y="0" width="500" height="130"/><rect x="250" y="2040" width="900" height="360"/><rect x="450" y="2270" width="500" height="130"/></g></svg></div><div class="tn"></div><div class="gl g1"></div><div class="gl g2"></div><div class="vg"></div></div>
 
     <div id="c-q" class="a lg">Greatest shock<br>in football?</div>
     <div id="c-yn" class="a"><span style="background:#FFE600;color:#0A0A0A">Yes</span><span style="background:#F5F5F0;color:#0A0A0A">No</span></div>
@@ -27,6 +36,9 @@
   <script>
 
     const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root .bd .pt", { scale: 1.14, y: 40, rotation: -2 }, { scale: 1, y: -40, rotation: 0, duration: 4.418, ease: "none" }, 0);
+    tl.fromTo("#root .bd .g1", { opacity: .55 }, { opacity: 1, duration: 2.209, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#root .bd .g2", { opacity: 1 }, { opacity: .5, duration: 2.209, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
 
     tl.fromTo("#c-q", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.050);
     tl.fromTo("#c-yn span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.15, ease: "power4.out" }, 1.953);

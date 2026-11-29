@@ -13,14 +13,23 @@
     #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
     #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
 
+    #root .bd{position:absolute;inset:0;overflow:hidden}
+    #root .bd .pt{position:absolute;left:-160px;top:-240px;opacity:.13;transform-origin:50% 50%}
+    #root .bd .gl{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+    #root .bd .g1{left:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.34) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .g2{right:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.28) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .tn{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 105%,#0D5EAF99 0%,rgba(10,10,10,0) 70%)}
+    #root .bd .vg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(10,10,10,0) 45%,rgba(10,10,10,.75) 100%)}
+
     #p-k{left:120px;top:320px}
-    #root .pr{position:absolute;left:120px;width:840px;height:200px;background:#151515;border-left:12px solid #0D5EAF;padding:22px 28px}
+    #root .pr{position:absolute;left:120px;width:840px;height:200px;background:rgba(21,21,21,.88);border-left:12px solid #0D5EAF;padding:22px 28px}
     #root .pr .s{font-weight:800;font-size:26px;letter-spacing:.14em;color:rgba(245,245,240,.6);text-transform:uppercase}
     #root .pr .rs{font-family:'League Gothic';font-size:92px;line-height:1;text-transform:uppercase;margin-top:6px;white-space:nowrap}
     #root .pr .t{position:absolute;right:26px;top:24px;font-weight:900;font-size:24px;letter-spacing:.1em;color:#0A0A0A;background:#FFE600;padding:6px 12px;text-transform:uppercase}
 
   </style>
   <div id="root" data-composition-id="path" data-width="1080" data-height="1920">
+<div class="bd" data-layout-ignore><div class="pt"><svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><line x1="80" y1="0" x2="80" y2="2400"/><line x1="1320" y1="0" x2="1320" y2="2400"/><line x1="80" y1="1200" x2="1320" y2="1200"/><circle cx="700" cy="1200" r="300"/><path d="M80 120 A120 120 0 0 0 200 0"/><path d="M1320 2280 A120 120 0 0 0 1200 2400"/></g></svg></div><div class="tn"></div><div class="gl g1"></div><div class="gl g2"></div><div class="vg"></div></div>
 
     <div id="p-k" class="a kick y">The road to the final</div>
     <div class="pr" id="p-0" style="top:380px"><div class="s">Group · 12 June</div><div class="rs">Greece 2–1 Portugal</div><div class="t">The hosts</div></div><div class="pr" id="p-1" style="top:605px"><div class="s">Quarter-final</div><div class="rs">Greece 1–0 France</div><div class="t">The holders</div></div><div class="pr" id="p-2" style="top:830px"><div class="s">Semi-final</div><div class="rs">Greece 1–0 Czech Rep.</div><div class="t">Silver goal · 105+1'</div></div>
@@ -29,6 +38,9 @@
   <script>
 
     const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root .bd .pt", { scale: 1.14, y: 40, rotation: -2 }, { scale: 1, y: -40, rotation: 0, duration: 7.176, ease: "none" }, 0);
+    tl.fromTo("#root .bd .g1", { opacity: .55 }, { opacity: 1, duration: 3.588, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#root .bd .g2", { opacity: 1 }, { opacity: .5, duration: 3.588, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
 
     tl.fromTo("#p-k", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.020);
     tl.fromTo("#p-0", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.919);

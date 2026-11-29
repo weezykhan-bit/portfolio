@@ -13,6 +13,14 @@
     #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
     #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
 
+    #root .bd{position:absolute;inset:0;overflow:hidden}
+    #root .bd .pt{position:absolute;left:-160px;top:-240px;opacity:.13;transform-origin:50% 50%}
+    #root .bd .gl{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+    #root .bd .g1{left:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.34) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .g2{right:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.28) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .tn{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 105%,#3a300099 0%,rgba(10,10,10,0) 70%)}
+    #root .bd .vg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(10,10,10,0) 45%,rgba(10,10,10,.75) 100%)}
+
   .hf-number-wheel {
     display: inline-flex;
     align-items: baseline;
@@ -42,6 +50,7 @@
 
   </style>
   <div id="root" data-composition-id="odds" data-width="1080" data-height="1920">
+<div class="bd" data-layout-ignore><div class="pt"><svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><rect x="100" y="1300" width="1200" height="900"/><rect x="400" y="1900" width="600" height="300"/><path d="M500 1300 A240 240 0 0 1 900 1300"/><circle cx="700" cy="1650" r="10" fill="#F5F5F0"/><line x1="0" y1="2200" x2="1400" y2="2200"/><rect x="560" y="2200" width="280" height="80"/><line x1="0" y1="300" x2="1400" y2="300"/><circle cx="700" cy="300" r="300"/></g></svg></div><div class="tn"></div><div class="gl g1"></div><div class="gl g2"></div><div class="vg"></div></div>
 
     <div id="o-k" class="a kick g">June 2004 · some bookmakers</div>
     <div id="o-n" class="a lg"><span class="hf-number-wheel" data-value="150"></span>–1</div>
@@ -102,6 +111,9 @@
   })();
 
     const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root .bd .pt", { scale: 1.14, y: 40, rotation: -2 }, { scale: 1, y: -40, rotation: 0, duration: 3.873, ease: "none" }, 0);
+    tl.fromTo("#root .bd .g1", { opacity: .55 }, { opacity: 1, duration: 1.937, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#root .bd .g2", { opacity: 1 }, { opacity: .5, duration: 1.937, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
 
     tl.fromTo("#o-k, #o-l", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.050);
     tl.to("#o-n .hf-number-wheel-strip", { y: (_, el) => el.style.getPropertyValue("--hf-number-target-y"), duration: 0.9, ease: "power3.out", stagger: 0.08 }, 2.105);

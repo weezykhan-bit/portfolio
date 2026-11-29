@@ -30,6 +30,13 @@ Read `plan/content-queue.csv` (today = IST date).
 
 Brand: black #0A0A0A, off-white #F5F5F0, yellow #FFE600, red #E10600; League Gothic + Inter; sign-off "OFFSIDE STORIES · Beyond the 90 minutes." No match footage, no broadcast audio, no AI-generated faces of real people. Photos: only CC BY / CC0 / public domain from Wikimedia Commons (never CC BY-SA), credited; if Commons rate-limits this machine, use graphic panels instead.
 
+## 3b. Brand kit (same on every video — mandatory)
+Files in `offside-stories/brand-kit/` (pre-rendered MP4s with sound; source HTML alongside):
+- **Shorts / Reels:** NO logo intro (the first 2 s must be the hook). Replace the old in-composition sign-off with **`outro_short.mp4`** (5.6 s): cut the episode at the start of its brand scene and concat the outro (re-encode both to 1080×1920, 30 fps, AAC 48 kHz stereo, then `concat` filter). Last spoken line of the episode should be the question/CTA, not "You're watching Offside Stories".
+- **Long-form:** cold open first, then **`intro_long.mp4`** (2.6 s logo sting) before Chapter 1; end with **`outro_long.mp4`** (10 s; leaves space on the right for YouTube end-screen elements — set the end screen to cover its last 8 s).
+- **Music bed** on every video: original procedural score (see `md01/music.py` for Shorts, `lf01/mix.py` for long-form), ducked ~11 dB under the voice, dropping out for 1 s before the final question. Never commercial music.
+- **Hooks:** pick the opening line from `plan/HOOKS.md`; the first frame must already show the hook text.
+
 ## 4. Hosting media for Instagram/Facebook
 Copy files to `social/` in the repo, commit, push to the branch you are allowed to push to, then use `https://raw.githubusercontent.com/weezykhan-bit/portfolio/<that-branch>/social/<file>`. Verify md5 of the hosted file before creating a container. Keep files under 95 MB (use the crf 23 copy).
 

@@ -28,7 +28,7 @@ Read `plan/content-queue.csv` (today = IST date).
 **Long-form (YouTube, 8–10 min, 1920×1080)**: copy the `lf01/` pipeline: `lines.py` → `gen_vo.py` → `build.py` (scene per beat; chapter cards; cold open; brand sign-off) → `check` → snapshot review of ~12 moments → render → `mix.py` (underscore + SFX) → mux → `ffmpeg` small copy (crf 23) for hosting. Also make SRT, chapters, a 1280×720 thumbnail and a 1080×1920 cover.
 - Produce on `produce_date`: upload to YouTube as **private** with title/description/tags/category 17, upload the SRT if a captions tool exists, and schedule the Facebook native upload with FACEBOOK_CREATE_VIDEO_POST (`published=false`, `scheduled_publish_time` = publish_date 18:00 IST).
 - On `publish_date`: switch the YouTube video to **public**. Confirm the Facebook post went live.
-**Reel / Short (9:16, 40–60 s)**: cut from that long-form's script and graphics: re-lay the scenes to 1080×1920 (see ep003 for the vertical system), with its own 6–8 shots, its own hook line in the first 2 s, and burned-in captions. Post as an Instagram Reel (share_to_feed=true, cover_url), as a YouTube Short (same file, title ends "#Shorts") and **directly to the Facebook Page** with FACEBOOK_CREATE_VIDEO_POST (file_url = the GitHub raw link, title + caption; Facebook version of the caption says "Follow Offside Stories for the next story." instead of the @handle). Instagram auto-share to Facebook is deliberately OFF: always post to Facebook yourself.
+**Reel / Short (9:16, 40–60 s)**: cut from that long-form's script and graphics: re-lay the scenes to 1080×1920 (see ep003 for the vertical system), with its own 6–8 shots, its own hook line in the first 2 s, and burned-in captions. Post as an Instagram Reel (share_to_feed=true, cover_url), as a YouTube Short (same file, title ends "#Shorts") and **directly to the Facebook Page** with FACEBOOK_CREATE_VIDEO_POST (file_url = the GitHub raw link, title + caption; Facebook version of the caption says "Follow Offside Stories for the next story." instead of the @handle). Instagram auto-share to Facebook should be OFF; the owner shared Ep005 from Instagram on 29 Nov, so always run the Facebook duplicate check before posting.
 **Instagram carousel (1080×1350, 6–8 slides)**: render slides as HyperFrames snapshots; host on GitHub raw; INSTAGRAM_CREATE_CAROUSEL_CONTAINER with `child_image_urls`; publish. Last slide: "Full stories on YouTube, link in bio". Then post the same slides to the Facebook Page directly as a multi-photo post (find the Facebook photo/multi-photo post tool with COMPOSIO_SEARCH_TOOLS; host images on GitHub raw), with the Facebook version of the caption.
 
 Brand: black #0A0A0A, off-white #F5F5F0, yellow #FFE600, red #E10600; League Gothic + Inter; sign-off "OFFSIDE STORIES · Beyond the 90 minutes." No match footage, no broadcast audio, no AI-generated faces of real people. Photos: only CC BY / CC0 / public domain from Wikimedia Commons (never CC BY-SA), credited; if Commons rate-limits this machine, use graphic panels instead.
@@ -47,6 +47,30 @@ The APIs cannot attach Instagram/YouTube library or trending music, and baking a
 - **Fallback:** a second scheduled run at 19:23 IST checks Instagram and YouTube for today's due items. If either is still missing, it posts the **FULL** version there (Instagram with `audio_name` = "Offside Stories – Original Score"; YouTube Short as usual), once, after re-checking that nothing was posted in the meantime.
 - Long-form: the FULL version only (YouTube + Facebook); no trending audio on long-form.
 - Never download, rip or bake in commercial music. Never use a track the owner didn't pick inside the app.
+
+## 3d. Visual template v2 (from 29 Nov, Ep005): mandatory for Shorts/Reels
+Start every Short from `ep005/build.py`, not from older episodes. It uses HyperFrames registry items (install with `hyperframes add <name>`), restyled to the brand:
+- **Captions: `caption-highlight` style.** One to three words per group, uppercase Inter 900, 64 px, at top 1180 px (inside the Instagram safe zone). The spoken word gets a yellow pill; on yellow scenes, invert it to a black pill with yellow text.
+- **Big numbers: `number-wheel`.** Rolling digits that land on the voice cue (150–1, scores, league positions). Remove its `translateY(0em)` CSS, or GSAP will conflict.
+- **Name cards: `lt-kicker-name`.** A yellow kicker tag drops in, the League Gothic name slams up, and a baseline draws. Hide the kicker with `yPercent: -120`, not a pixel offset, or its edge shows.
+- **Key moment: `editorial-flash-overlay`.** Use it once per video on the goal or peak (hit at 58% of the mount duration). Raise its GSAP to 3.15.0.
+- **Texture: `grain-overlay`.** One per video on the root, opacity 0.07.
+- **No plain black scenes.** Use `backdrop()` (moving pitch lines, floodlight glow, team-colour haze at the bottom) on every dark scene.
+- **Before rendering, send a sample board** (6 snapshot frames: `snapshot` then a labelled grid via SendUserFile) when the owner is in the loop. The owner asked to see the look before a render.
+
+## 3e. 3D recreations (Higgsfield 3D Jutsu, free)
+Use one 3D shot per video, only for the single key moment (the goal, the save). Rules:
+- **Figures:** generic faceless figures only, with no names, numbers or likenesses. Show on screen "Recreation · generic figures · positions approximate", and set the YouTube altered-content flag to Yes.
+- **Camera:** about 6 m high, 15–18 m from the box, lens 32. Wider than that and the players read as dots on a phone.
+- **Rendering:** EEVEE at 540×960, 8 samples. Render frames 1–56 in query chunks of at most 14 frames. Queue one or two chunks at a time: a queued job expires after ~6.5 min (QUEUE_DEADLINE_EXCEEDED), so don't stack four.
+- **Assembly:** use `ep005/3d/assemble.sh`, which slows the clip so the contact frame lands on the voice cue. Use `minterpolate=mi_mode=blend`. Never use `mci`, which shreds the ball and thin lines.
+- **Budget:** about 25 min of rendering. The automation skips 3D if the run is short on time; graphics alone are acceptable.
+
+## 3f. Owner-in-the-loop Reels (from 29 Nov)
+When the owner is in the session, the order is:
+1. Draft (both versions) → send to the owner. Do **not** post.
+2. The owner posts to Instagram themselves with trending audio. They may also share it to Facebook from the Instagram post.
+3. The owner says "post <episode>". Check all three platforms. Upload FULL to YouTube Shorts. Post to Facebook **only if** it isn't already on the Page (an Instagram share appears within seconds with the same caption).
 
 ## 4. Hosting media for Instagram/Facebook
 Copy files to `social/` in the repo, commit, push to the branch you are allowed to push to, then use `https://raw.githubusercontent.com/weezykhan-bit/portfolio/<that-branch>/social/<file>`. Verify md5 of the hosted file before creating a container. Keep files under 95 MB (use the crf 23 copy).

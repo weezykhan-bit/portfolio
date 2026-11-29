@@ -36,7 +36,7 @@ Leicester (LF01) is already live, so the first week's Reels are cut from it.
 | Tue 8 | Carousel | Istanbul 2005, minute by minute |
 | Wed 9 | Reel | The silver goal: Greece v Czech Republic |
 | Thu 10 | Carousel | Balotelli: true or false? |
-| Fri 11 | Reel | Charisteas: the header that won Euro 2004 |
+| Fri 11 | Reel | Portugal lost to Greece twice in one tournament |
 | **Sun 13** | **Long-form LF03** | **Two Minutes From Defeat** (Agüero 93:20 · Drogba, Munich 2012 · Barça 6–1) |
 | Mon 14 | Reel | Agüero 93:20 |
 | Tue 15 | Carousel | Suárez's handball v Ghana: cheat or hero? |
@@ -142,3 +142,9 @@ Our Instagram Reels reached 100–350 accounts each, but the average watch time 
 - **Reels and Shorts are now 25–35 s.** The payoff is on screen within 3 s, cuts come every 1.5–2 s, and the outro is 2.5 s.
 - **New match-day slot every weekend** (5, 12, 20 and 26 Dec): a preview of the day's biggest fixture, or a reaction to the biggest result, posted the same day.
 - **Weekly analytics report every Monday.**
+
+## Update 29 Nov (evening): Ep005 and template v2
+- **Ep005, Greece 2004 Short, went live early on 29 Nov** (Instagram with trending audio, Facebook through Instagram's share, YouTube Short [u9PoMbBKfuQ](https://youtu.be/u9PoMbBKfuQ)). It used the Charisteas header beat, so the 11 Dec Reel now covers **Portugal beaten twice** instead. LF02 (6 Dec) reuses the Ep005 facts and 3D clip.
+- **New standard look** for every Short (runbook §3d): word-highlight captions, rolling numbers, kicker name cards, a flash on the key moment, film grain, and moving pitch backdrops. No plain black frames.
+- **3D recreation** of the key moment where time allows (runbook §3e). Faceless figures, with the disclaimer on screen.
+- **Owner-in-the-loop flow** (runbook §3f): draft first, the owner adds trending audio on Instagram, then "post <episode>" sends it to YouTube and, if needed, Facebook.

@@ -1,0 +1,16 @@
+L = [
+("hook", "Manchester United are in the Premier League relegation zone.", None, 0.35),
+("match", "Saturday. Old Trafford. Pochettino's first home game.", None, 0.25),
+("match", "Brentford won 4–0.", "Brentford won four nil.", 0.3),
+("match", "Callum Wilson scored twice before half-time. Brentford had not won here since 1937.", "Callum Wilson scored twice before half-time. Brentford had not won here since nineteen thirty-seven.", 0.45),
+("twice", "A week earlier, Liverpool had also beaten them 4–0.", "A week earlier, Liverpool had also beaten them four nil.", 0.3),
+("twice", "The last time that happened in the league? 1963.", "The last time that happened in the league? Nineteen sixty-three.", 0.5),
+("stats", "19th. Eight points. One win in twelve.", "Nineteenth. Eight points. One win in twelve.", 0.35),
+("stats", "Ten league games without a win. Their longest run since 1990.", "Ten league games without a win. Their longest run since nineteen ninety.", 0.35),
+("stats", "No clean sheet in twelve league games, for the first time since 1930. That season, United finished bottom.", "No clean sheet in twelve league games, for the first time since nineteen thirty. That season, United finished bottom.", 0.35),
+("stats", "And no Premier League team had ever conceded twice in seven halves in a row. Until now.", None, 0.5),
+("quote", "Pochettino said: you cannot win only with the badge and with the history.", "Pochettino said, you cannot win only with the badge, and with the history.", 0.45),
+("close", "United have never been relegated from the Premier League. Can he keep it that way?", None, 0.6),
+("brand", "You're watching Offside Stories.", None, 0.25),
+("brand", "Beyond the 90 minutes.", "Beyond the ninety minutes.", 0.0),
+]

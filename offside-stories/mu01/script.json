@@ -1,0 +1,114 @@
+[
+ {
+  "beat": "hook",
+  "show": "Manchester United are in the Premier League relegation zone.",
+  "say": "Manchester United are in the Premier League relegation zone.",
+  "start": 0.3,
+  "dur": 3.596,
+  "gap": 0.35
+ },
+ {
+  "beat": "match",
+  "show": "Saturday. Old Trafford. Pochettino's first home game.",
+  "say": "Saturday. Old Trafford. Pochettino's first home game.",
+  "start": 4.246,
+  "dur": 3.426,
+  "gap": 0.25
+ },
+ {
+  "beat": "match",
+  "show": "Brentford won 4–0.",
+  "say": "Brentford won four nil.",
+  "start": 7.922,
+  "dur": 1.666,
+  "gap": 0.3
+ },
+ {
+  "beat": "match",
+  "show": "Callum Wilson scored twice before half-time. Brentford had not won here since 1937.",
+  "say": "Callum Wilson scored twice before half-time. Brentford had not won here since nineteen thirty-seven.",
+  "start": 9.888,
+  "dur": 6.253,
+  "gap": 0.45
+ },
+ {
+  "beat": "twice",
+  "show": "A week earlier, Liverpool had also beaten them 4–0.",
+  "say": "A week earlier, Liverpool had also beaten them four nil.",
+  "start": 17.791,
+  "dur": 3.334,
+  "gap": 0.3
+ },
+ {
+  "beat": "twice",
+  "show": "The last time that happened in the league? 1963.",
+  "say": "The last time that happened in the league? Nineteen sixty-three.",
+  "start": 21.425,
+  "dur": 3.653,
+  "gap": 0.5
+ },
+ {
+  "beat": "stats",
+  "show": "19th. Eight points. One win in twelve.",
+  "say": "Nineteenth. Eight points. One win in twelve.",
+  "start": 27.378,
+  "dur": 2.88,
+  "gap": 0.35
+ },
+ {
+  "beat": "stats",
+  "show": "Ten league games without a win. Their longest run since 1990.",
+  "say": "Ten league games without a win. Their longest run since nineteen ninety.",
+  "start": 30.608,
+  "dur": 4.335,
+  "gap": 0.35
+ },
+ {
+  "beat": "stats",
+  "show": "No clean sheet in twelve league games, for the first time since 1930. That season, United finished bottom.",
+  "say": "No clean sheet in twelve league games, for the first time since nineteen thirty. That season, United finished bottom.",
+  "start": 35.293,
+  "dur": 7.163,
+  "gap": 0.35
+ },
+ {
+  "beat": "stats",
+  "show": "And no Premier League team had ever conceded twice in seven halves in a row. Until now.",
+  "say": "And no Premier League team had ever conceded twice in seven halves in a row. Until now.",
+  "start": 42.806,
+  "dur": 5.581,
+  "gap": 0.5
+ },
+ {
+  "beat": "quote",
+  "show": "Pochettino said: you cannot win only with the badge and with the history.",
+  "say": "Pochettino said, you cannot win only with the badge, and with the history.",
+  "start": 48.887,
+  "dur": 4.317,
+  "gap": 0.45
+ },
+ {
+  "beat": "close",
+  "show": "United have never been relegated from the Premier League. Can he keep it that way?",
+  "say": "United have never been relegated from the Premier League. Can he keep it that way?",
+  "start": 53.654,
+  "dur": 4.611,
+  "gap": 0.6
+ },
+ {
+  "beat": "brand",
+  "show": "You're watching Offside Stories.",
+  "say": "You're watching Offside Stories.",
+  "start": 58.865,
+  "dur": 1.936,
+  "gap": 0.25
+ },
+ {
+  "beat": "brand",
+  "show": "Beyond the 90 minutes.",
+  "say": "Beyond the ninety minutes.",
+  "start": 61.051,
+  "dur": 1.467,
+  "gap": 0.0
+ }
+]

@@ -1,0 +1,11 @@
+# MU01 facts (sources read 29 Nov 2026)
+- Man Utd 0–4 Brentford, Old Trafford, 28 Nov 2026: Wilson 19', 32'; Ajer 82'; Schade 90+1'. Pochettino's first home game. Brentford's first win at Old Trafford since 1937. [Guardian match report; Reuters]
+- Liverpool 4–0 Man Utd the previous Sunday (Pochettino's first game). [Reuters; Guardian]
+- First back-to-back league defeats by 4+ since December 1963 (Boxing Day 1963). [Guardian/Opta; Reuters]
+- 19th, 8 points, one win from 12 games. [Reuters; Yahoo: 8 pts after 12]
+- 10 league games without a win (D5 L5), longest since the 11-game run Nov 1989–Feb 1990. [Guardian/Opta]
+- No clean sheet in first 12 league games: first time since 1930–31, when they finished bottom. [Guardian/Opta; Reuters]
+- First team in PL history to concede at least twice in seven consecutive halves. [Guardian/Opta; Reuters]
+- Match stats: possession 60–40 Man Utd; shots 25 (5 on target) v 12 (4). [Guardian]
+- Quote: "OK, we are Manchester United, but you cannot win only with the badge and with the history." Pochettino, post-match. [Yahoo Sports]
+- Never relegated from the Premier League (one of six ever-present clubs). [Yahoo Sports]

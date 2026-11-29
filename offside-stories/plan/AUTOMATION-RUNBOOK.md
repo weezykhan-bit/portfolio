@@ -40,6 +40,14 @@ Files in `offside-stories/brand-kit/` (pre-rendered MP4s with sound; source HTML
 - **Music bed** on every video: original procedural score (see `md01/music.py` for Shorts, `lf01/mix.py` for long-form), ducked ~11 dB under the voice, dropping out for 1 s before the final question. Never commercial music.
 - **Hooks:** pick the opening line from `plan/HOOKS.md`; the first frame must already show the hook text.
 
+## 3c. Audio and trending sounds (from 29 Nov)
+The APIs cannot attach Instagram/YouTube library or trending music, and baking a commercial song into the file triggers muting/Content ID claims. So every Short/Reel is delivered in **two versions**:
+- **FULL** = voice + SFX + our original procedural score (ducked ~11 dB under the voice). Post this to **Facebook immediately** (FACEBOOK_CREATE_VIDEO_POST).
+- **NOMUSIC** = voice + SFX only (same picture, same outro). Do **not** post it yourself to Instagram or YouTube. Instead, in the session report: send the NOMUSIC file to the owner with SendUserFile (status "proactive", display "attach"), plus a push notification, the ready-to-paste Instagram caption and YouTube title/description, and **3 trending-sound suggestions**: search the web (firecrawl) for this week's published "trending Instagram Reels audio" / "trending YouTube Shorts sounds" lists, prefer instrumental or chant-style tracks that suit football, and list title + artist + source link. Tell the owner: set the track to about 10% so the voice stays clear, turn on the AI label, and post.
+- **Fallback:** a second scheduled run at 19:23 IST checks Instagram and YouTube for today's due items. If either is still missing, it posts the **FULL** version there (Instagram with `audio_name` = "Offside Stories – Original Score"; YouTube Short as usual), once, after re-checking that nothing was posted in the meantime.
+- Long-form: the FULL version only (YouTube + Facebook); no trending audio on long-form.
+- Never download, rip or bake in commercial music. Never use a track the owner didn't pick inside the app.
+
 ## 4. Hosting media for Instagram/Facebook
 Copy files to `social/` in the repo, commit, push to the branch you are allowed to push to, then use `https://raw.githubusercontent.com/weezykhan-bit/portfolio/<that-branch>/social/<file>`. Verify md5 of the hosted file before creating a container. Keep files under 95 MB (use the crf 23 copy).
 

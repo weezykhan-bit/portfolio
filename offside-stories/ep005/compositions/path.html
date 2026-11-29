@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #p-k{left:120px;top:320px}
+    #root .pr{position:absolute;left:120px;width:840px;height:200px;background:#151515;border-left:12px solid #0D5EAF;padding:22px 28px}
+    #root .pr .s{font-weight:800;font-size:26px;letter-spacing:.14em;color:rgba(245,245,240,.6);text-transform:uppercase}
+    #root .pr .rs{font-family:'League Gothic';font-size:92px;line-height:1;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+    #root .pr .t{position:absolute;right:26px;top:24px;font-weight:900;font-size:24px;letter-spacing:.1em;color:#0A0A0A;background:#FFE600;padding:6px 12px;text-transform:uppercase}
+
+  </style>
+  <div id="root" data-composition-id="path" data-width="1080" data-height="1920">
+
+    <div id="p-k" class="a kick y">The road to the final</div>
+    <div class="pr" id="p-0" style="top:380px"><div class="s">Group · 12 June</div><div class="rs">Greece 2–1 Portugal</div><div class="t">The hosts</div></div><div class="pr" id="p-1" style="top:605px"><div class="s">Quarter-final</div><div class="rs">Greece 1–0 France</div><div class="t">The holders</div></div><div class="pr" id="p-2" style="top:830px"><div class="s">Semi-final</div><div class="rs">Greece 1–0 Czech Rep.</div><div class="t">Silver goal · 105+1'</div></div>
+
+  </div>
+  <script>
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#p-k", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.020);
+    tl.fromTo("#p-0", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.919);
+    tl.fromTo("#p-0 .t", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.out" }, 1.269);
+    tl.fromTo("#p-1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 3.194);
+    tl.fromTo("#p-1 .t", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.out" }, 3.544);
+    tl.fromTo("#p-2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 4.901);
+    tl.fromTo("#p-2 .t", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.out" }, 5.251);
+    
+
+    window.__timelines["path"] = tl;
+  </script>
+</template>

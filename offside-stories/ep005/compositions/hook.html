@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #h-k{left:120px;top:320px}
+    #h-z{left:110px;top:370px;font-size:420px}
+    #h-l{left:120px;top:740px;width:840px;font-weight:800;font-size:36px;letter-spacing:.08em;line-height:1.25;text-transform:uppercase}
+    #h-c{left:96px;top:520px;font-family:'League Gothic';font-size:150px;line-height:.95;color:#0A0A0A;background:#FFE600;padding:14px 30px 4px;text-transform:uppercase;text-align:center}
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+    <div id="h-k" class="a kick y">Greece · Euro 2004</div>
+    <div id="h-z" class="a lg">0</div>
+    <div id="h-l" class="a">Wins at a major tournament before 2004</div>
+    <div id="h-c" class="a">Champions<br>of Europe</div>
+
+  </div>
+  <script>
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#h-z", { scale: 1.25, transformOrigin: "0 60%" }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#h-l", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.300);
+    tl.fromTo("#h-c", { opacity: 0, scale: 1.5, rotation: -4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.16, ease: "power4.out" }, 3.671);
+    tl.fromTo("#h-c", { x: 0 }, { x: 7, duration: 0.033, yoyo: true, repeat: 3, ease: "none" }, 3.831);
+    tl.to("#h-z, #h-l", { opacity: 0, duration: 0.15 }, 3.671);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

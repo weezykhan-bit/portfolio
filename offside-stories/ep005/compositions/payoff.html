@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #root{background:#FFE600;color:#0A0A0A}
+    #y-k{left:0;width:1080px;top:360px;text-align:center;font-weight:900;font-size:38px;letter-spacing:.16em;color:#0A0A0A}
+    #y-s{left:0;width:1080px;top:420px;text-align:center;font-size:400px;color:#0A0A0A}
+    #y-c{left:0;width:1080px;top:790px;text-align:center;font-family:'League Gothic';font-size:120px;line-height:1;color:#0A0A0A;text-transform:uppercase}
+    #y-o{left:0;width:1080px;top:930px;text-align:center;font-weight:900;font-size:36px;letter-spacing:.12em;color:#0A0A0A}
+
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1080" data-height="1920">
+
+    <div id="y-k" class="a">GREECE · EURO 2004</div>
+    <div id="y-s" class="a lg">1–0</div>
+    <div id="y-c" class="a">Champions of Europe</div>
+    <div id="y-o" class="a">FROM 150–1</div>
+
+  </div>
+  <script>
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#y-s", { opacity: 0, scale: 1.4, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.05);
+    tl.fromTo("#y-k", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.200);
+    tl.fromTo("#y-c", { opacity: 0, scale: 1.5, rotation: -2 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.16, ease: "power4.out" }, 0.806);
+    tl.fromTo("#y-c", { x: 0 }, { x: 7, duration: 0.033, yoyo: true, repeat: 3, ease: "none" }, 0.966);
+    tl.fromTo("#y-o", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.763);
+
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>

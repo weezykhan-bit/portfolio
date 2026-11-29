@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #f-bg{left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+    #f-shade{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 30%,rgba(10,10,10,0) 46%,rgba(10,10,10,0) 70%,rgba(10,10,10,.6) 100%)}
+    #f-k{left:90px;top:300px}
+    #f-board{left:90px;top:360px;display:flex;align-items:stretch;height:150px;background:#0A0A0A;border:3px solid #F5F5F0}
+    #f-board .tm{font-family:'League Gothic';font-size:96px;line-height:1;padding:26px 26px 0;color:#F5F5F0;text-transform:uppercase}
+    #f-board .sc{font-family:'League Gothic';font-size:130px;line-height:150px;padding:0 26px;background:#F5F5F0;color:#0A0A0A;display:flex}
+    #f-board .sc .dg{display:inline-block;height:150px;overflow:hidden}
+    #f-board .sc .st{display:grid} #f-board .sc .st span{height:150px;line-height:160px}
+    #f-board .ck{font-family:'League Gothic';font-size:96px;line-height:1;padding:26px 24px 0;background:#FFE600;color:#0A0A0A}
+    #f-lt{left:90px;top:570px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+    #f-lt .kw{overflow:hidden}
+    #f-lt .kk{display:inline-block;font-weight:900;font-size:30px;letter-spacing:.12em;color:#0A0A0A;background:#FFE600;padding:8px 16px;text-transform:uppercase}
+    #f-lt .nm{font-family:'League Gothic';font-size:150px;line-height:.9;color:#F5F5F0;text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+    #f-lt .bl{height:8px;width:100%;background:#FFE600;transform-origin:0 50%}
+    #f-note{left:90px;top:250px;font-weight:700;font-size:28px;letter-spacing:.04em;color:rgba(245,245,240,.7);text-transform:uppercase}
+
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+
+    <img id="f-bg" class="a" src="assets/3d/header-still.jpg" alt="">
+    <div id="f-shade" class="a"></div>
+    <div id="f-k" class="a kick y">Final · 4 July 2004 · Lisbon</div>
+    <div id="f-board" class="a"><span class="tm" style="background:#C8102E">POR</span><span class="sc"><span>0–</span><span class="dg"><span class="st" id="f-st" data-layout-ignore><span>0</span><span>1</span></span></span></span><span class="tm" style="background:#0D5EAF">GRE</span><span class="ck" id="f-ck">57'</span></div>
+    <div id="f-lt" class="a"><div class="kw"><span class="kk" id="f-kk">Header from a corner</span></div><div class="nm" id="f-nm">Charisteas</div><div class="bl" id="f-bl"></div></div>
+    <div id="f-note" class="a">Recreation · generic figures · positions approximate</div>
+
+  </div>
+  <script>
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#f-bg", { scale: 1.12 }, { scale: 1, duration: 5.473, ease: "none" }, 0);
+    tl.fromTo("#f-k, #f-board", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.06 }, 0);
+    tl.fromTo("#f-ck", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.25, ease: "expo.out" }, 2.639);
+    tl.fromTo("#f-kk", { y: -50 }, { y: 0, duration: 0.42, ease: "back.out(2)" }, 4.014);
+    tl.fromTo("#f-nm", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 4.456);
+    tl.fromTo("#f-bl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, 4.606);
+    tl.fromTo("#f-st", { y: 0 }, { y: -150, duration: 0.5, ease: "power3.out" }, 4.806);
+    tl.fromTo("#f-board", { scale: 1.12, transformOrigin: "0 50%" }, { scale: 1, duration: 0.35, ease: "power4.out", immediateRender: false }, 4.806);
+    tl.fromTo("#f-note", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.400);
+
+    window.__timelines["final"] = tl;
+  </script>
+</template>

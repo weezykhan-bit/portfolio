@@ -1,0 +1,66 @@
+[
+ {
+  "beat": "hook",
+  "show": "They had never won a match at a major tournament. Then they won Euro 2004.",
+  "say": "They had never won a match at a major tournament. Then they won Euro two thousand and four.",
+  "start": 0.3,
+  "dur": 5.2,
+  "gap": 0.25
+ },
+ {
+  "beat": "odds",
+  "show": "Some bookmakers had Greece at 150–1.",
+  "say": "Some bookmakers had Greece at a hundred and fifty to one.",
+  "start": 5.75,
+  "dur": 3.673,
+  "gap": 0.2
+ },
+ {
+  "beat": "path",
+  "show": "Game one: they beat the hosts, Portugal.",
+  "say": "Game one: they beat the hosts, Portugal.",
+  "start": 9.623,
+  "dur": 2.38,
+  "gap": 0.15
+ },
+ {
+  "beat": "path",
+  "show": "Then the holders, France.",
+  "say": "Then the holders, France.",
+  "start": 12.153,
+  "dur": 1.638,
+  "gap": 0.15
+ },
+ {
+  "beat": "path",
+  "show": "Then the Czech Republic, with a silver goal.",
+  "say": "Then the Czech Republic, with a silver goal.",
+  "start": 13.941,
+  "dur": 2.608,
+  "gap": 0.25
+ },
+ {
+  "beat": "final",
+  "show": "The final: Portugal again, in Lisbon. 57th minute. A corner. Charisteas.",
+  "say": "The final. Portugal again, in Lisbon. Fifty-seventh minute. A corner. Kha-ris-tay-as.",
+  "start": 16.799,
+  "dur": 5.223,
+  "gap": 0.25
+ },
+ {
+  "beat": "payoff",
+  "show": "1–0. Champions of Europe.",
+  "say": "One nil. Champions of Europe.",
+  "start": 22.272,
+  "dur": 2.0,
+  "gap": 0.35
+ },
+ {
+  "beat": "close",
+  "show": "Greatest shock in football? Yes or no?",
+  "say": "Greatest shock in football? Yes or no?",
+  "start": 25.422,
+  "dur": 2.602,
+  "gap": 0.0
+ }
+]

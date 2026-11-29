@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #c-q{left:0;width:1080px;top:400px;text-align:center;font-size:170px;line-height:.95;white-space:normal}
+    #c-yn{left:0;width:1080px;top:780px;display:flex;justify-content:center;gap:40px}
+    #c-yn span{font-family:'League Gothic';font-size:110px;line-height:1;padding:12px 50px 2px;text-transform:uppercase}
+
+  </style>
+  <div id="root" data-composition-id="close" data-width="1080" data-height="1920">
+
+    <div id="c-q" class="a lg">Greatest shock<br>in football?</div>
+    <div id="c-yn" class="a"><span style="background:#FFE600;color:#0A0A0A">Yes</span><span style="background:#F5F5F0;color:#0A0A0A">No</span></div>
+
+  </div>
+  <script>
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c-q", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.050);
+    tl.fromTo("#c-yn span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.15, ease: "power4.out" }, 1.953);
+
+    window.__timelines["close"] = tl;
+  </script>
+</template>

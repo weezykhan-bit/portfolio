@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.88;text-transform:uppercase;white-space:nowrap}
+    #root .tw{font-family:'IBM Plex Mono',monospace;font-weight:700}
+    #root .kick{font-weight:800;font-size:30px;letter-spacing:.16em;text-transform:uppercase}
+    #root .stamp{font-family:'League Gothic';text-transform:uppercase;color:#D7261E;border:8px solid #D7261E;padding:14px 30px 4px;line-height:1;white-space:nowrap;mix-blend-mode:multiply}
+    #root .paper{position:absolute;inset:0;background:#ECE5D3;background-image:radial-gradient(ellipse 120% 90% at 50% 40%,rgba(255,255,255,.35),rgba(120,100,60,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+    #root .vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+
+    #s-yr{left:0;width:1920px;top:250px;text-align:center;font-size:400px;color:#1B1A17}
+    #s-k{left:0;width:1920px;top:180px;text-align:center;color:#D7261E}
+    #s-tl{left:260px;top:760px;width:1400px;height:6px;background:#1B1A17;transform-origin:0 50%}
+    #root .stp{top:800px;font-size:44px;border-width:5px;padding:8px 18px 0}
+
+  </style>
+  <div id="root" data-composition-id="sued" data-width="1920" data-height="1080">
+
+    <div class="paper"></div><div class="vig"></div>
+    <div id="s-k" class="a kick">Bosman v. RFC Liège, URBSFA &amp; UEFA</div>
+    <div id="s-yr" class="a lg"><span id="s-y">1990</span></div>
+    <div id="s-tl" class="a"></div>
+    <div id="s1" class="a stamp stp" style="left:220px">1990 · Liège</div>
+    <div id="s2" class="a stamp stp" style="left:740px">1993 · Appeal court</div>
+    <div id="s3" class="a stamp stp" style="left:1330px">1995 · Luxembourg</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 3.718 }, 0);
+
+    tl.fromTo("#s-k", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0.100);
+    const _ss_y = [[0, "1990"], [2.156, "1991"], [2.476, "1992"], [2.796, "1993"], [3.116, "1994"], [3.436, "1995"]], _es_y = document.getElementById("s-y"), _os_y = { v: 0 };
+    tl.fromTo(_os_y, { v: 0 }, { v: 1, duration: 3.718, ease: "none", onUpdate: () => { const t = _os_y.v * 3.718; let c = _ss_y[0][1]; for (const x of _ss_y) if (t >= x[0]) c = x[1]; _es_y.textContent = c; } }, 0);
+    tl.fromTo("#s-tl", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "none" }, 1.636);
+    tl.fromTo("#s1", { opacity: 0, scale: 1.4, rotation: -3 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.14, ease: "power4.in" }, 0.688);
+    tl.fromTo("#s1", { x: 0 }, { x: 6, duration: 0.03, yoyo: true, repeat: 3, ease: "none" }, 0.828);
+    tl.fromTo("#s2", { opacity: 0, scale: 1.4, rotation: 2 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.14, ease: "power4.in" }, 2.736);
+    tl.fromTo("#s2", { x: 0 }, { x: 6, duration: 0.03, yoyo: true, repeat: 3, ease: "none" }, 2.876);
+    tl.fromTo("#s3", { opacity: 0, scale: 1.4, rotation: -2 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.14, ease: "power4.in" }, 2.985);
+    tl.fromTo("#s3", { x: 0 }, { x: 6, duration: 0.03, yoyo: true, repeat: 3, ease: "none" }, 3.125);
+
+    window.__timelines["sued"] = tl;
+  </script>
+</template>

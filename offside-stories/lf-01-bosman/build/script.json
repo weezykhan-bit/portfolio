@@ -1,0 +1,122 @@
+[
+ {
+  "beat": "free",
+  "show": "Every summer, a footballer walks out of his club for nothing.",
+  "say": "Every summer, a footballer walks out of his club for nothing.",
+  "start": 0.4,
+  "dur": 3.319,
+  "gap": 0.35
+ },
+ {
+  "beat": "free",
+  "show": "No fee. No permission.",
+  "say": "No fee. No permission.",
+  "start": 4.069,
+  "dur": 1.778,
+  "gap": 0.25
+ },
+ {
+  "beat": "free",
+  "show": "And a signing-on bonus worth more than most people earn in a lifetime.",
+  "say": "And a signing-on bonus worth more than most people earn in a lifetime.",
+  "start": 6.097,
+  "dur": 4.483,
+  "gap": 0.6
+ },
+ {
+  "beat": "lock",
+  "show": "That's possible because of one man.",
+  "say": "That's possible because of one man.",
+  "start": 11.18,
+  "dur": 2.494,
+  "gap": 0.35
+ },
+ {
+  "beat": "lock",
+  "show": "In 1990 he was a twenty-five-year-old midfielder in Belgium.",
+  "say": "In nineteen ninety he was a twenty-five-year-old midfielder in Belgium.",
+  "start": 14.024,
+  "dur": 4.832,
+  "gap": 0.3
+ },
+ {
+  "beat": "lock",
+  "show": "His contract had ended. Another club wanted him.",
+  "say": "His contract had ended. Another club wanted him.",
+  "start": 19.156,
+  "dur": 3.3,
+  "gap": 0.25
+ },
+ {
+  "beat": "lock",
+  "show": "And his own club still refused to let him go.",
+  "say": "And his own club still refused to let him go.",
+  "start": 22.706,
+  "dur": 3.125,
+  "gap": 0.6
+ },
+ {
+  "beat": "sued",
+  "show": "So he sued. And he kept fighting for five years.",
+  "say": "So he sued. And he kept fighting for five years.",
+  "start": 26.431,
+  "dur": 3.118,
+  "gap": 0.6
+ },
+ {
+  "beat": "broke",
+  "show": "When he won, he broke the transfer system European football had run on for most of the century.",
+  "say": "When he won, he broke the transfer system European football had run on for most of the century.",
+  "start": 30.149,
+  "dur": 6.04,
+  "gap": 0.35
+ },
+ {
+  "beat": "broke",
+  "show": "Players got their freedom. Wages exploded.",
+  "say": "Players got their freedom. Wages exploded.",
+  "start": 36.539,
+  "dur": 3.069,
+  "gap": 0.25
+ },
+ {
+  "beat": "broke",
+  "show": "Agents became some of the most powerful people in the sport.",
+  "say": "Agents became some of the most powerful people in the sport.",
+  "start": 39.858,
+  "dur": 3.499,
+  "gap": 0.7
+ },
+ {
+  "beat": "nothing",
+  "show": "And the man who made it all possible?",
+  "say": "And the man who made it all possible?",
+  "start": 44.057,
+  "dur": 2.239,
+  "gap": 0.5
+ },
+ {
+  "beat": "nothing",
+  "show": "It left him with nothing.",
+  "say": "It left him with nothing.",
+  "start": 46.796,
+  "dur": 1.68,
+  "gap": 1.0
+ },
+ {
+  "beat": "title",
+  "show": "This is the story of Jean-Marc Bosman.",
+  "say": "This is the story of Jean-Marc Boss-man.",
+  "start": 49.476,
+  "dur": 2.947,
+  "gap": 0.3
+ },
+ {
+  "beat": "title",
+  "show": "How one stubborn player accidentally broke football, and why the people who got rich weren't the ones you'd expect.",
+  "say": "How one stubborn player accidentally broke football, and why the people who got rich weren't the ones you'd expect.",
+  "start": 52.723,
+  "dur": 6.795,
+  "gap": 0.0
+ }
+]

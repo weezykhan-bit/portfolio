@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.88;text-transform:uppercase;white-space:nowrap}
+    #root .tw{font-family:'IBM Plex Mono',monospace;font-weight:700}
+    #root .kick{font-weight:800;font-size:30px;letter-spacing:.16em;text-transform:uppercase}
+    #root .stamp{font-family:'League Gothic';text-transform:uppercase;color:#D7261E;border:8px solid #D7261E;padding:14px 30px 4px;line-height:1;white-space:nowrap;mix-blend-mode:multiply}
+    #root .paper{position:absolute;inset:0;background:#ECE5D3;background-image:radial-gradient(ellipse 120% 90% at 50% 40%,rgba(255,255,255,.35),rgba(120,100,60,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+    #root .vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+
+    #b-np{left:300px;top:70px;width:1320px;height:760px;background:#EFE9DA;color:#1B1A17;padding:40px 60px;box-shadow:0 30px 80px rgba(0,0,0,.4);transform:rotate(1deg);font-family:'EB Garamond',serif}
+    #b-np .mh{display:flex;justify-content:space-between;border-bottom:3px double #1B1A17;padding-bottom:10px;font-size:28px;letter-spacing:.14em;text-transform:uppercase}
+    #b-np .hd{font-family:'League Gothic';font-size:150px;line-height:.9;margin-top:30px;text-transform:uppercase}
+    #b-np .sub{font-size:34px;margin-top:22px;font-style:italic;width:900px}
+    #b-np .cols{margin-top:30px;height:220px;background:repeating-linear-gradient(180deg,rgba(27,26,23,.35) 0 4px,transparent 4px 18px);width:1200px}
+    #b-lock{left:1470px;top:500px;width:220px;height:264px;color:#FFE600;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4))}
+    #b-tiles{left:150px;top:840px;width:1620px;display:flex;gap:30px}
+    #b-tiles div{flex:1;background:#0A0A0A;color:#F5F5F0;padding:24px 30px 16px;display:flex;align-items:center;gap:22px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+    #b-tiles b{font-family:'League Gothic';font-weight:400;font-size:80px;line-height:1;color:#FFE600}
+    #b-tiles span{font-family:'League Gothic';font-size:60px;line-height:1;text-transform:uppercase}
+
+  </style>
+  <div id="root" data-composition-id="broke" data-width="1920" data-height="1080">
+
+    <div class="paper"></div><div class="vig"></div>
+    <div id="b-np" class="a">
+      <div class="mh"><span>Édition spéciale</span><span>Vendredi 15 décembre 1995</span><span>Luxembourg</span></div>
+      <div class="hd">La Cour donne<br>raison à Bosman</div>
+      <div class="sub">The European Court of Justice rules for Jean-Marc Bosman: football's transfer system breaks EU law.</div>
+      <div class="cols"></div>
+    </div>
+    <div id="b-lock" class="a" data-layout-ignore><svg viewBox="0 0 200 240" width="100%" height="100%"><path class="sh" d="M50 110 V70 a50 50 0 0 1 100 0 V110" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>
+<rect x="20" y="104" width="160" height="126" rx="18" fill="currentColor"/><circle cx="100" cy="156" r="16" fill="#0A0A0A"/><rect x="93" y="160" width="14" height="38" rx="5" fill="#0A0A0A"/></svg></div>
+    <div id="b-tiles" class="a"><div id="bt1"><b>01</b><span>Players: free</span></div><div id="bt2"><b>02</b><span>Wages: exploded</span></div><div id="bt3"><b>03</b><span>Agents: in charge</span></div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 13.908 }, 0);
+
+    tl.fromTo("#b-np", { opacity: 0, y: 900, rotation: 8 }, { opacity: 1, y: 0, rotation: 1, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#b-np", { scale: 1 }, { scale: 1.05, duration: 13.908, ease: "none" }, 0.6);
+    tl.fromTo("#b-lock", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.789);
+    tl.fromTo("#b-lock .sh", { y: 0 }, { y: -34, duration: 0.22, ease: "back.out(3)" }, 1.275);
+    tl.fromTo("#bt1", { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 8.011);
+    tl.fromTo("#bt2", { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 9.056);
+    tl.fromTo("#bt3", { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 9.959);
+
+    window.__timelines["broke"] = tl;
+  </script>
+</template>

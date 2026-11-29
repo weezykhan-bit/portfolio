@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.88;text-transform:uppercase;white-space:nowrap}
+    #root .tw{font-family:'IBM Plex Mono',monospace;font-weight:700}
+    #root .kick{font-weight:800;font-size:30px;letter-spacing:.16em;text-transform:uppercase}
+    #root .stamp{font-family:'League Gothic';text-transform:uppercase;color:#D7261E;border:8px solid #D7261E;padding:14px 30px 4px;line-height:1;white-space:nowrap;mix-blend-mode:multiply}
+    #root .paper{position:absolute;inset:0;background:#ECE5D3;background-image:radial-gradient(ellipse 120% 90% at 50% 40%,rgba(255,255,255,.35),rgba(120,100,60,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+    #root .vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+
+    #t-name{left:0;width:1920px;top:300px;text-align:center;font-size:220px;color:#F5F5F0}
+    #t-k{left:0;width:1920px;top:250px;text-align:center;color:#FFE600}
+    #t-card{left:0;width:1920px;top:250px;text-align:center;font-size:190px;line-height:.92;color:#F5F5F0}
+    #t-card .br{color:#D7261E;display:inline-block}
+    #t-tag{left:0;width:1920px;top:880px;text-align:center;color:rgba(245,245,240,.7)}
+
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+
+    <div id="t-k" class="a kick">This is the story of</div>
+    <div id="t-name" class="a lg">Jean-Marc Bosman</div>
+    <div id="t-card" class="a lg">The man who<br>accidentally <span class="br">broke</span><br>football</div>
+    <div id="t-tag" class="a kick">Offside Stories · Beyond the 90 minutes</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 14.294 }, 0);
+
+    tl.fromTo("#t-k", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0.100);
+    tl.fromTo("#t-name", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 1.991);
+    tl.fromTo("#t-name", { scale: 1 }, { scale: 1.06, duration: 3, ease: "none", immediateRender: false }, 2.491);
+    tl.to("#t-name, #t-k", { opacity: 0, duration: 0.25 }, 5.897);
+    tl.fromTo("#t-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.097);
+    tl.fromTo("#t-card .br", { rotation: 0, y: 0 }, { rotation: -4, y: 8, duration: 0.12, ease: "power4.in" }, 5.676);
+    tl.fromTo("#t-tag", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 7.335);
+
+    window.__timelines["title"] = tl;
+  </script>
+</template>

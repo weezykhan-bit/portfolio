@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.88;text-transform:uppercase;white-space:nowrap}
+    #root .tw{font-family:'IBM Plex Mono',monospace;font-weight:700}
+    #root .kick{font-weight:800;font-size:30px;letter-spacing:.16em;text-transform:uppercase}
+    #root .stamp{font-family:'League Gothic';text-transform:uppercase;color:#D7261E;border:8px solid #D7261E;padding:14px 30px 4px;line-height:1;white-space:nowrap;mix-blend-mode:multiply}
+    #root .paper{position:absolute;inset:0;background:#ECE5D3;background-image:radial-gradient(ellipse 120% 90% at 50% 40%,rgba(255,255,255,.35),rgba(120,100,60,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+    #root .vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+
+    #l-doc{left:560px;top:90px;width:800px;height:900px;background:#F7F2E4;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:70px 80px;color:#1B1A17;transform:rotate(-1.5deg)}
+    #l-doc .h{font-family:'League Gothic';font-size:64px;letter-spacing:.04em;text-transform:uppercase;border-bottom:4px solid #1B1A17;padding-bottom:10px;margin-bottom:36px}
+    #l-doc .row{display:flex;gap:20px;font-size:34px;line-height:1.9}
+    #l-doc .row b{width:220px;flex:none;font-weight:700;color:#6b6456;font-family:Inter;font-size:28px;letter-spacing:.12em;text-transform:uppercase;padding-top:10px}
+    #l-exp{left:1010px;top:560px;font-size:110px}
+    #l-note{left:1330px;top:250px;width:420px;background:#FFE600;color:#0A0A0A;padding:26px 30px;font-size:32px;line-height:1.3;transform:rotate(4deg);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+    #l-lock{left:700px;top:640px;width:250px;height:300px;color:#26231d;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+    #l-ref{left:1080px;top:820px;font-size:100px}
+    #l-k{left:120px;top:120px;color:#1B1A17}
+    #l-age{left:120px;top:170px;font-size:120px;color:#1B1A17}
+
+  </style>
+  <div id="root" data-composition-id="lock" data-width="1920" data-height="1080">
+
+    <div class="paper"></div><div class="vig"></div>
+    <div id="l-k" class="a kick">1990 · Belgium</div>
+    <div id="l-age" class="a lg">Age 25<br>Midfielder</div>
+    <div id="l-doc" class="a tw">
+      <div class="h">Player contract</div>
+      <div class="row"><b>Club</b><span id="t1"></span></div>
+      <div class="row"><b>Player</b><span id="t2"></span></div>
+      <div class="row"><b>Position</b><span id="t3"></span></div>
+      <div class="row"><b>Expires</b><span id="t4"></span></div>
+    </div>
+    <div id="l-exp" class="a stamp">Expired</div>
+    <div id="l-note" class="a tw">Offer received:<br>USL Dunkerque (France)</div>
+    <div id="l-lock" class="a"><svg viewBox="0 0 200 240" width="100%" height="100%"><path class="sh" d="M50 110 V70 a50 50 0 0 1 100 0 V110" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>
+<rect x="20" y="104" width="160" height="126" rx="18" fill="currentColor"/><circle cx="100" cy="156" r="16" fill="#0A0A0A"/><rect x="93" y="160" width="14" height="38" rx="5" fill="#0A0A0A"/></svg></div>
+    <div id="l-ref" class="a stamp" style="font-size:90px">Transfer refused</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 15.251 }, 0);
+
+    tl.fromTo("#l-doc", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 0.000);
+    tl.fromTo("#l-doc", { scale: 1.06 }, { scale: 1, duration: 15.251, ease: "none" }, 0);
+    const _st1 = [[0, ""], [1.962, "R"], [2.003, "RF"], [2.045, "RFC"], [2.087, "RFC "], [2.128, "RFC L"], [2.17, "RFC Li"], [2.212, "RFC Li\u00e8"], [2.253, "RFC Li\u00e8g"], [2.295, "RFC Li\u00e8ge"]], _et1 = document.getElementById("t1"), _ot1 = { v: 0 };
+    tl.fromTo(_ot1, { v: 0 }, { v: 1, duration: 15.251, ease: "none", onUpdate: () => { const t = _ot1.v * 15.251; let c = _st1[0][1]; for (const x of _st1) if (t >= x[0]) c = x[1]; _et1.textContent = c; } }, 0);
+    const _st2 = [[0, ""], [2.474, "B"], [2.515, "BO"], [2.557, "BOS"], [2.599, "BOSM"], [2.64, "BOSMA"], [2.682, "BOSMAN"], [2.724, "BOSMAN,"], [2.765, "BOSMAN, "], [2.807, "BOSMAN, J"], [2.849, "BOSMAN, Je"], [2.89, "BOSMAN, Jea"], [2.932, "BOSMAN, Jean"], [2.974, "BOSMAN, Jean-"], [3.015, "BOSMAN, Jean-M"], [3.057, "BOSMAN, Jean-Ma"], [3.099, "BOSMAN, Jean-Mar"], [3.14, "BOSMAN, Jean-Marc"]], _et2 = document.getElementById("t2"), _ot2 = { v: 0 };
+    tl.fromTo(_ot2, { v: 0 }, { v: 1, duration: 15.251, ease: "none", onUpdate: () => { const t = _ot2.v * 15.251; let c = _st2[0][1]; for (const x of _st2) if (t >= x[0]) c = x[1]; _et2.textContent = c; } }, 0);
+    tl.fromTo("#l-k, #l-age", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 3.374);
+    const _st3 = [[0, ""], [6.217, "M"], [6.258, "Mi"], [6.3, "Mid"], [6.342, "Midf"], [6.383, "Midfi"], [6.425, "Midfie"], [6.467, "Midfiel"], [6.508, "Midfield"], [6.55, "Midfielde"], [6.592, "Midfielder"]], _et3 = document.getElementById("t3"), _ot3 = { v: 0 };
+    tl.fromTo(_ot3, { v: 0 }, { v: 1, duration: 15.251, ease: "none", onUpdate: () => { const t = _ot3.v * 15.251; let c = _st3[0][1]; for (const x of _st3) if (t >= x[0]) c = x[1]; _et3.textContent = c; } }, 0);
+    const _st4 = [[0, ""], [8.582, "1"], [8.637, "19"], [8.693, "199"], [8.748, "1990"]], _et4 = document.getElementById("t4"), _ot4 = { v: 0 };
+    tl.fromTo(_ot4, { v: 0 }, { v: 1, duration: 15.251, ease: "none", onUpdate: () => { const t = _ot4.v * 15.251; let c = _st4[0][1]; for (const x of _st4) if (t >= x[0]) c = x[1]; _et4.textContent = c; } }, 0);
+    tl.fromTo("#l-exp", { opacity: 0, scale: 1.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.14, ease: "power4.in" }, 9.426);
+    tl.fromTo("#l-exp", { x: 0 }, { x: 6, duration: 0.03, yoyo: true, repeat: 3, ease: "none" }, 9.566);
+    tl.fromTo("#l-note", { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 9.846);
+    tl.fromTo("#l-lock", { opacity: 0, y: -260, scale: 1.2 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.in" }, 13.267);
+    tl.fromTo("#l-doc, #l-note", { x: 0 }, { x: 5, duration: 0.03, yoyo: true, repeat: 3 }, 13.547);
+    tl.fromTo("#l-ref", { opacity: 0, scale: 1.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.14, ease: "power4.in" }, 14.674);
+    tl.fromTo("#l-ref", { x: 0 }, { x: 6, duration: 0.03, yoyo: true, repeat: 3, ease: "none" }, 14.814);
+
+    window.__timelines["lock"] = tl;
+  </script>
+</template>

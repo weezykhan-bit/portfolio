@@ -63,8 +63,8 @@ S.append(slide(6, f'''
 S.append(slide(7, f'''
   <div class="kick" style="left:70px;top:110px">THE TWIST</div>
   <div class="h1" style="left:70px;top:190px;width:940px">Players got rich. Agents took over.<br><span style="color:{R}">Bosman ended up broke.</span></div>
-  <div class="paper" style="left:70px;top:720px;width:940px;text-align:center"><b style="font-size:64px;font-family:'League Gothic';font-weight:400">FULL DOCUMENTARY · 13 DEC</b><br>YouTube · link in bio</div>
-  <div class="save" style="left:170px;top:1000px;width:740px">🔖 SAVE THIS for Sunday</div>'''))
+  <div class="paper" style="left:70px;top:720px;width:940px;text-align:center"><b style="font-size:64px;font-family:'League Gothic';font-weight:400">FULL VIDEO OUT SOON</b><br>YouTube · link in bio</div>
+  <div class="save" style="left:170px;top:1000px;width:740px">🔖 SAVE THIS for later</div>'''))
 html = f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>

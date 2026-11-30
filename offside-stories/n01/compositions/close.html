@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #root .bd{position:absolute;inset:0;overflow:hidden}
+    #root .bd .pt{position:absolute;left:-160px;top:-240px;opacity:.13;transform-origin:50% 50%}
+    #root .bd .gl{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+    #root .bd .g1{left:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.34) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .g2{right:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.28) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .tn{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 105%,#5a000099 0%,rgba(10,10,10,0) 70%)}
+    #root .bd .vg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(10,10,10,0) 45%,rgba(10,10,10,.75) 100%)}
+
+    #q-k{left:0;width:1080px;top:280px;text-align:center}
+    #q-t{left:190px;top:330px;width:700px;height:300px;background:#F5F5F0;color:#0A0A0A;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    #q-t b{font-family:'League Gothic';font-weight:400;font-size:110px;line-height:1;text-transform:uppercase}
+    #q-t span{font-weight:800;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:#E10600}
+    #q-q{left:0;width:1080px;top:700px;text-align:center;font-size:150px;opacity:0}
+    #q-yn{left:0;width:1080px;top:880px;display:flex;justify-content:center;gap:40px}
+    #q-yn span{font-family:'League Gothic';font-size:110px;line-height:1;padding:12px 44px 2px;text-transform:uppercase;opacity:0}
+
+  </style>
+  <div id="root" data-composition-id="close" data-width="1080" data-height="1920">
+<div class="bd" data-layout-ignore><div class="pt"><svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><line x1="0" y1="1200" x2="1400" y2="1200"/><circle cx="700" cy="1200" r="300"/><circle cx="700" cy="1200" r="10" fill="#F5F5F0"/><rect x="250" y="0" width="900" height="360"/><rect x="450" y="0" width="500" height="130"/><rect x="250" y="2040" width="900" height="360"/><rect x="450" y="2270" width="500" height="130"/></g></svg></div><div class="tn"></div><div class="gl g1"></div><div class="gl g2"></div><div class="vg"></div></div>
+
+    <div id="q-k" class="a kick y">And the fans got</div>
+    <div id="q-t" class="a"><span>Ticket prices</span><b>↑ Higher</b></div>
+    <div id="q-q" class="a lg">Who should pay?</div>
+    <div id="q-yn" class="a"><span style="background:#FFE600;color:#0A0A0A">Owners</span><span style="background:#F5F5F0;color:#0A0A0A">Fans</span></div>
+
+  </div>
+  <script>
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root .bd .pt", { scale: 1.14, y: 40, rotation: -2 }, { scale: 1, y: -40, rotation: 0, duration: 5.992, ease: "none" }, 0);
+    tl.fromTo("#root .bd .g1", { opacity: .55 }, { opacity: 1, duration: 2.996, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#root .bd .g2", { opacity: 1 }, { opacity: .5, duration: 2.996, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+
+    tl.fromTo("#q-k", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.050);
+    tl.fromTo("#q-t", { opacity: 0, rotation: -8, scale: .7 }, { opacity: 1, rotation: -3, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.898);
+    tl.fromTo("#q-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.315);
+    tl.fromTo("#q-yn span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.18, ease: "power4.out" }, 3.302);
+
+    window.__timelines["close"] = tl;
+  </script>
+</template>

@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif}
+    #root *{box-sizing:border-box;margin:0}
+    #root .a{position:absolute}
+    #root .lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+    #root .kick{font-weight:800;font-size:36px;letter-spacing:.14em;text-transform:uppercase}
+    #root .y{color:#FFE600} #root .r{color:#E10600} #root .g{color:rgba(245,245,240,.45)}
+    #root .nc{position:absolute;left:120px;display:flex;align-items:stretch;height:84px}
+    #root .nc b{width:12px;background:#FFE600;display:block}
+    #root .nc span{background:#F5F5F0;color:#0A0A0A;font-weight:900;font-size:40px;letter-spacing:.02em;padding:16px 22px 0;text-transform:uppercase;white-space:nowrap}
+    #root .nc i{background:#0A0A0A;color:#F5F5F0;font-style:normal;font-weight:700;font-size:28px;letter-spacing:.12em;padding:26px 20px 0;text-transform:uppercase;border:3px solid #F5F5F0;border-left:0;white-space:nowrap}
+    #root .chip{display:inline-block;font-family:'League Gothic';font-size:70px;line-height:1;padding:8px 18px 0;color:#F5F5F0}
+    #root .agg{font-weight:800;font-size:36px;letter-spacing:.12em;text-transform:uppercase}
+
+    #root .bd{position:absolute;inset:0;overflow:hidden}
+    #root .bd .pt{position:absolute;left:-160px;top:-240px;opacity:.13;transform-origin:50% 50%}
+    #root .bd .gl{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+    #root .bd .g1{left:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.34) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .g2{right:-700px;top:-760px;background:radial-gradient(circle,rgba(245,245,240,.28) 0%,rgba(245,245,240,0) 62%)}
+    #root .bd .tn{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 105%,#5a000099 0%,rgba(10,10,10,0) 70%)}
+    #root .bd .vg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(10,10,10,0) 45%,rgba(10,10,10,.75) 100%)}
+
+  .hf-number-wheel {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--hf-wheel-gap, 0.02em);
+    color: var(--hf-wheel-color, inherit);
+    font-variant-numeric: tabular-nums;
+  }
+  .hf-number-wheel-digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .hf-number-wheel-strip {
+    display: grid;
+    
+    will-change: transform;
+  }
+  .hf-number-wheel-strip span {
+    height: 1em;
+    line-height: 1em;
+  }
+
+    #root .hf-number-wheel{line-height:1em}
+    #c-k{left:0;width:1080px;top:300px;text-align:center}
+    #c-h{left:0;width:1080px;top:360px;text-align:center;font-size:190px;line-height:.9;white-space:normal}
+    #c-st{left:250px;top:770px;font-family:'League Gothic';font-size:96px;line-height:1;color:#E10600;border:8px solid #E10600;padding:12px 30px 2px;text-transform:uppercase}
+    #c-big{left:0;width:1080px;top:330px;text-align:center;font-size:330px;color:#FFE600;opacity:0}
+    #c-lab{left:0;width:1080px;top:690px;text-align:center;font-family:'League Gothic';font-size:92px;line-height:1;text-transform:uppercase;opacity:0;white-space:normal;padding:0 90px}
+    #c-src{left:0;width:1080px;top:900px;text-align:center;font-weight:700;font-size:28px;letter-spacing:.12em;color:rgba(245,245,240,.6);text-transform:uppercase;opacity:0}
+
+  </style>
+  <div id="root" data-composition-id="cut" data-width="1080" data-height="1920">
+<div class="bd" data-layout-ignore><div class="pt"><svg viewBox="0 0 1400 2400" width="1400" height="2400"><g fill="none" stroke="#F5F5F0" stroke-width="6"><line x1="0" y1="1200" x2="1400" y2="1200"/><circle cx="700" cy="1200" r="300"/><circle cx="700" cy="1200" r="10" fill="#F5F5F0"/><rect x="250" y="0" width="900" height="360"/><rect x="450" y="0" width="500" height="130"/><rect x="250" y="2040" width="900" height="360"/><rect x="450" y="2270" width="500" height="130"/></g></svg></div><div class="tn"></div><div class="gl g1"></div><div class="gl g2"></div><div class="vg"></div></div>
+
+    <div id="c-k" class="a kick y">Manchester United</div>
+    <div id="c-h" class="a lg">Cut hundreds<br>of jobs</div>
+    <div id="c-st" class="a">To save money</div>
+    <div id="c-big" class="a lg">$<span class="hf-number-wheel" data-value="100"></span>M+</div>
+    <div id="c-lab" class="a">Paid out to sack<br>managers &amp; staff</div>
+    <div id="c-src" class="a">Since 2013 · AP</div>
+
+  </div>
+  <script>
+
+  (function () {
+    const vars =
+      window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+
+    // Unrecognised overrides return to their declared defaults.
+    const spins = { single: 0, double: 1, triple: 2 };
+    const gaps = { tight: "0em", standard: "0.02em", wide: "0.14em" };
+    const tones = {
+      inherit: "inherit",
+      ink: "#18181b",
+      paper: "#fafafa",
+      accent: "var(--brand, #34d399)",
+    };
+    const pick = (table, value, fallback) =>
+      Object.prototype.hasOwnProperty.call(table, value) ? table[value] : table[fallback];
+
+    const cycles = pick(spins, vars.spin, "single");
+    const gap = pick(gaps, vars.spacing, "standard");
+    const tone = pick(tones, vars.tone, "inherit");
+
+    document.querySelectorAll(".hf-number-wheel").forEach((el) => {
+      if (el.dataset.hfNumberWheelReady === "1") return;
+      el.style.setProperty("--hf-wheel-gap", gap);
+      el.style.setProperty("--hf-wheel-color", tone);
+      const value = el.dataset.value || "0";
+      el.textContent = "";
+      for (const char of value) {
+        if (!/\d/.test(char)) {
+          el.append(document.createTextNode(char));
+          continue;
+        }
+        const stops = cycles * 10 + Number(char);
+        const frame = document.createElement("span");
+        frame.className = "hf-number-wheel-digit";
+        const strip = document.createElement("span");
+        strip.className = "hf-number-wheel-strip";
+        strip.style.setProperty("--hf-number-target-y", `${-stops}em`);
+        for (let i = 0; i <= stops; i++) {
+          const step = document.createElement("span");
+          step.textContent = String(i % 10);
+          strip.appendChild(step);
+        }
+        frame.appendChild(strip);
+        el.appendChild(frame);
+      }
+      el.dataset.hfNumberWheelReady = "1";
+    });
+  })();
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root .bd .pt", { scale: 1.14, y: 40, rotation: -2 }, { scale: 1, y: -40, rotation: 0, duration: 8.171, ease: "none" }, 0);
+    tl.fromTo("#root .bd .g1", { opacity: .55 }, { opacity: 1, duration: 4.085, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#root .bd .g2", { opacity: 1 }, { opacity: .5, duration: 4.085, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+
+    tl.fromTo("#c-h", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#c-st", { opacity: 0, scale: 1.5, rotation: -5 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.16, ease: "power4.out" }, 3.278);
+    tl.fromTo("#c-st", { x: 0 }, { x: 7, duration: 0.033, yoyo: true, repeat: 3, ease: "none" }, 3.438);
+    tl.to("#c-h, #c-st, #c-k", { opacity: 0, y: -40, duration: 0.2 }, 4.168);
+    tl.set("#c-big", { opacity: 1 }, 4.478);
+    tl.to("#c-big .hf-number-wheel-strip", { y: (_, el) => el.style.getPropertyValue("--hf-number-target-y"), duration: 0.8, ease: "power3.out", stagger: 0.06 }, 4.478);
+    tl.fromTo("#c-lab", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.914);
+    tl.fromTo("#c-src", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 7.524);
+
+    window.__timelines["cut"] = tl;
+  </script>
+</template>

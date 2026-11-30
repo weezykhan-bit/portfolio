@@ -1,8 +1,7 @@
 {
   "enabledPlugins": {
     "ponytail@ponytail": true,
-    "hyperframes@hyperframes": true,
-    "humanizer@humanizer": true
+    "hyperframes@hyperframes": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -15,12 +14,6 @@
       "source": {
         "source": "github",
         "repo": "heygen-com/hyperframes"
-      }
-    },
-    "humanizer": {
-      "source": {
-        "source": "github",
-        "repo": "blader/humanizer"
       }
     }
   }

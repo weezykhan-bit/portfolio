@@ -1,27 +1,36 @@
 id,publish_date,produce_date,format,platforms,topic,source_or_angle,notes
-P-B1,2026-12-08,2026-12-08,ig-carousel,IG+FB,"Before Bosman: how a player could be held by a club after his contract ended","Pillar: Rules. Facts from the ECJ judgment C-415/93 (15 Dec 1995) + 2 reliable sources; 6–8 slides","Last slide: full documentary on YouTube 13 Dec"
-R-B0,2026-12-10,owner-session,reel,IG+YT-Short+FB,"Bosman teaser: the man who accidentally broke football","Cut from the LF-01 script (must be locked by 8 Dec); 25–35 s; stance in first 3 s","OWNER-IN-LOOP: draft only, owner posts IG; ends 'Full story Sunday on the channel'"
-LF-01,2026-12-13,owner-session,long-form,YT + FB native,"The Man Who Accidentally Broke Football: the Bosman Ruling","Pillar: Rules. Stance in first 60 s (e.g. 'Bosman didn't free players, he made agents rich' — only if sourced). 3 acts: rise / the decision / the cost","15–18 min (test length); OWNER-IN-LOOP: draft → owner approves → publish; never auto-published"
-R-B1,2026-12-15,2026-12-15,reel,IG+YT-Short+FB,"Bosman Short 1: 'His contract ended. His club still owned him.'","Cut from LF-01 Act 1; anniversary of the ruling","Ends 'Full story on the channel'; pin LF link"
-P-B2,2026-12-16,2026-12-16,ig-carousel,IG+FB,"Bosman: 5 things that changed after 1995","Facts from LF-01/FACTS.md only","Pinned/first comment: which club next?"
-R-B2,2026-12-18,2026-12-18,reel,IG+YT-Short+FB,"Bosman Short 2: 'This man made footballers millions. It left him broke.'","Cut from LF-01 Act 3 (NOT 'he got nothing': he received ~€400k, AFP 2015)",
-R-B3,2026-12-21,2026-12-21,reel,IG+YT-Short+FB,"Bosman Short 3: McManaman turned a free transfer into a record salary","Cut from LF-01 Act 2; say 'at the time'",
-R-N0,2026-12-24,owner-session,reel,IG+YT-Short+FB,"Napoli teaser: bankrupt in 2004","Cut from the LF-02 script (locked by 22 Dec); 25–35 s","OWNER-IN-LOOP"
-LF-02,2026-12-27,owner-session,long-form,YT + FB native,"Bankrupt in 2004, Champions in 2023: How Napoli Rose Twice","Pillar: Collapse. 3 acts; debts, Serie C, De Laurentiis, 2023 title — every number sourced","20–25 min if LF-01 retention allows; OWNER-IN-LOOP"
-R-N1,2026-12-29,2026-12-29,reel,IG+YT-Short+FB,"Napoli Short 1","Cut from LF-02",
-P-N1,2026-12-30,2026-12-30,ig-carousel,IG+FB,"Napoli: from Serie C to Scudetto in numbers","Facts from LF-02/FACTS.md only",
-R-N2,2026-12-31,2026-12-31,reel,IG+YT-Short+FB,"Napoli Short 2","Cut from LF-02",
-R-N3,2027-01-02,2027-01-02,reel,IG+YT-Short+FB,"Napoli Short 3","Cut from LF-02",
-R-M0,2027-01-07,owner-session,reel,IG+YT-Short+FB,"Multi-club teaser","Cut from LF-03 script","OWNER-IN-LOOP"
-LF-03,2027-01-10,owner-session,long-form,YT + FB native,"How One Company Owns 13 Clubs: Multi-Club Ownership Explained","Pillar: Rules. Verify the '13 clubs' figure and which group before titling","OWNER-IN-LOOP"
-R-M1,2027-01-12,2027-01-12,reel,IG+YT-Short+FB,"Multi-club Short 1","Cut from LF-03",
-R-M2,2027-01-14,2027-01-14,reel,IG+YT-Short+FB,"Multi-club Short 2","Cut from LF-03",
-R-M3,2027-01-16,2027-01-16,reel,IG+YT-Short+FB,"Multi-club Short 3","Cut from LF-03",
-R-C0,2027-01-21,owner-session,reel,IG+YT-Short+FB,"Chelsea teaser","Cut from LF-04 script","OWNER-IN-LOOP; demand-test 'How to sink' Chelsea first"
-LF-04,2027-01-24,owner-session,long-form,YT + FB native,"How to Sink a Football Club ft. Chelsea's £1bn Spend","Pillar: Sink. Opinion-led; spend figures 'reported' with sources","OWNER-IN-LOOP; CHECK demand before scripting"
-R-C1,2027-01-26,2027-01-26,reel,IG+YT-Short+FB,"Chelsea Short 1","Cut from LF-04",
-R-C2,2027-01-28,2027-01-28,reel,IG+YT-Short+FB,"Chelsea Short 2","Cut from LF-04",
-R-C3,2027-01-30,2027-01-30,reel,IG+YT-Short+FB,"Chelsea Short 3","Cut from LF-04",
-REVIEW-1,2027-01-31,2027-01-31,review,report,"Go/no-go review after 4 long-forms","CTR ≥4% and AVD ≥35% per video; if none pass, change titles/thumbnails before topics; if one clears 20K, next two in same pillar","Report only; owner decides LF-05/06 topics"
-LF-05,2027-02-07,owner-session,long-form,YT + FB native,"TBD from winning pillar (review 31 Jan)","Candidates: Brescia, Forest, Parma, 115 charges, Everton, Denmark 92, Derby, agents","OWNER-IN-LOOP"
-LF-06,2027-02-21,owner-session,long-form,YT + FB native,"TBD from winning pillar","",""
+N-01,2026-11-30,2026-11-30,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+N-02,2026-12-07,2026-12-07,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+P-B1,2026-12-08,2026-12-08,ig-carousel,IG+FB,Before Bosman: how a player could be held by a club after his contract ended,Pillar: Rules. Facts from the ECJ judgment C-415/93 (15 Dec 1995) + 2 reliable sources; 6–8 slides,Last slide: full documentary on YouTube 13 Dec
+R-B0,2026-12-10,owner-session,reel,IG+YT-Short+FB,Bosman teaser: the man who accidentally broke football,Cut from the LF-01 script (must be locked by 8 Dec); 25–35 s; stance in first 3 s,"OWNER-IN-LOOP: draft only, owner posts IG; ends 'Full story Sunday on the channel'"
+LF-01,2026-12-13,owner-session,long-form,YT + FB native,The Man Who Accidentally Broke Football: the Bosman Ruling,"Pillar: Rules. Stance in first 60 s (e.g. 'Bosman didn't free players, he made agents rich' — only if sourced). 3 acts: rise / the decision / the cost",15–18 min (test length); OWNER-IN-LOOP: draft → owner approves → publish; never auto-published
+N-03,2026-12-14,2026-12-14,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-B1,2026-12-15,2026-12-15,reel,IG+YT-Short+FB,Bosman Short 1: 'His contract ended. His club still owned him.',Cut from LF-01 Act 1; anniversary of the ruling,Ends 'Full story on the channel'; pin LF link
+P-B2,2026-12-16,2026-12-16,ig-carousel,IG+FB,Bosman: 5 things that changed after 1995,Facts from LF-01/FACTS.md only,Pinned/first comment: which club next?
+R-B2,2026-12-18,2026-12-18,reel,IG+YT-Short+FB,Bosman Short 2: 'This man made footballers millions. It left him broke.',"Cut from LF-01 Act 3 (NOT 'he got nothing': he received ~€400k, AFP 2015)",
+N-04,2026-12-21,2026-12-21,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-B3,2026-12-21,2026-12-21,reel,IG+YT-Short+FB,Bosman Short 3: McManaman turned a free transfer into a record salary,Cut from LF-01 Act 2; say 'at the time',
+R-N0,2026-12-24,owner-session,reel,IG+YT-Short+FB,Napoli teaser: bankrupt in 2004,Cut from the LF-02 script (locked by 22 Dec); 25–35 s,OWNER-IN-LOOP
+LF-02,2026-12-27,owner-session,long-form,YT + FB native,"Bankrupt in 2004, Champions in 2023: How Napoli Rose Twice","Pillar: Collapse. 3 acts; debts, Serie C, De Laurentiis, 2023 title — every number sourced",20–25 min if LF-01 retention allows; OWNER-IN-LOOP
+N-05,2026-12-28,2026-12-28,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-N1,2026-12-29,2026-12-29,reel,IG+YT-Short+FB,Napoli Short 1,Cut from LF-02,
+P-N1,2026-12-30,2026-12-30,ig-carousel,IG+FB,Napoli: from Serie C to Scudetto in numbers,Facts from LF-02/FACTS.md only,
+R-N2,2026-12-31,2026-12-31,reel,IG+YT-Short+FB,Napoli Short 2,Cut from LF-02,
+R-N3,2027-01-02,2027-01-02,reel,IG+YT-Short+FB,Napoli Short 3,Cut from LF-02,
+N-06,2027-01-04,2027-01-04,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-M0,2027-01-07,owner-session,reel,IG+YT-Short+FB,Multi-club teaser,Cut from LF-03 script,OWNER-IN-LOOP
+LF-03,2027-01-10,owner-session,long-form,YT + FB native,How One Company Owns 13 Clubs: Multi-Club Ownership Explained,Pillar: Rules. Verify the '13 clubs' figure and which group before titling,OWNER-IN-LOOP
+N-07,2027-01-11,2027-01-11,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-M1,2027-01-12,2027-01-12,reel,IG+YT-Short+FB,Multi-club Short 1,Cut from LF-03,
+R-M2,2027-01-14,2027-01-14,reel,IG+YT-Short+FB,Multi-club Short 2,Cut from LF-03,
+R-M3,2027-01-16,2027-01-16,reel,IG+YT-Short+FB,Multi-club Short 3,Cut from LF-03,
+N-08,2027-01-18,2027-01-18,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-C0,2027-01-21,owner-session,reel,IG+YT-Short+FB,Chelsea teaser,Cut from LF-04 script,OWNER-IN-LOOP; demand-test 'How to sink' Chelsea first
+LF-04,2027-01-24,owner-session,long-form,YT + FB native,How to Sink a Football Club ft. Chelsea's £1bn Spend,Pillar: Sink. Opinion-led; spend figures 'reported' with sources,OWNER-IN-LOOP; CHECK demand before scripting
+N-09,2027-01-25,2027-01-25,news-short,IG+YT-Short+FB,News Short through a pillar: this week's football money/rules/decisions story (chosen on the day),"2+ sources read that day; angle must be money, rules or decisions (e.g. cost of a sacking, a club in financial trouble, a ruling, an ownership deal); claim on screen in frame 1; 20–25 s",OWNER-IN-LOOP when owner is in session (trending audio); otherwise FULL version
+R-C1,2027-01-26,2027-01-26,reel,IG+YT-Short+FB,Chelsea Short 1,Cut from LF-04,
+R-C2,2027-01-28,2027-01-28,reel,IG+YT-Short+FB,Chelsea Short 2,Cut from LF-04,
+R-C3,2027-01-30,2027-01-30,reel,IG+YT-Short+FB,Chelsea Short 3,Cut from LF-04,
+REVIEW-1,2027-01-31,2027-01-31,review,report,Go/no-go review after 4 long-forms,"CTR ≥4% and AVD ≥35% per video; if none pass, change titles/thumbnails before topics; if one clears 20K, next two in same pillar",Report only; owner decides LF-05/06 topics
+LF-05,2027-02-07,owner-session,long-form,YT + FB native,TBD from winning pillar (review 31 Jan),"Candidates: Brescia, Forest, Parma, 115 charges, Everton, Denmark 92, Derby, agents",OWNER-IN-LOOP
+LF-06,2027-02-21,owner-session,long-form,YT + FB native,TBD from winning pillar,,

@@ -49,3 +49,10 @@ These change the doc's plan. Overrule any of them if you disagree:
 - [ ] Share YouTube Studio retention for the Leicester video, to find its drop-off point
 - [ ] Bosman: approve the stance line before scripting (it must be backed by sources)
 - [ ] Turn off Instagram → Facebook sharing, or tell Claude to stop posting to Facebook
+
+## Update 30 Nov: Instagram audit (27–29 Nov, 6 Reels)
+- Topical beats history 2–10×: derby 1,385 views / 15.2 s average watch; Man United 542; history Reels 131–447. → **Weekly news Short every Monday, told through a pillar** (replaces the dropped match-day slot).
+- Vardy: best share rate (5.5 per 100 reached) but 4.8 s average watch → the openings are the bottleneck. History Shorts are now 20–25 s, with the claim in frame 1.
+- Greece (v2 template + trending audio): weakest. That confirms retiring famous-comeback topics; the template doesn't decide reach.
+- Saves are near 0 → carousels are the saves test (first: 8 Dec).
+- Follow conversion is 0.5% (12 followers / ~2,400 reached) → profile fixes: Instagram name field with keywords; YouTube name "Offside Stories" and a long-form description.

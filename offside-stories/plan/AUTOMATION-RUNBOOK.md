@@ -2,7 +2,9 @@
 
 > **Strategy changed on 29 Nov 2026** (`plan/CHANNEL-STRATEGY.md`, research in `plan/research/`). The channel now makes one documentary every two weeks about the money, rules and collapses behind football, plus three Shorts cut from each. Where an older section below conflicts with this box, this box wins:
 > - **Retired topics, never post:** Vardy, Leicester 5000–1, Istanbul 2005, Greece 2004, Barça 6–1 and other "famous comebacks", and "greatest underdogs" lists.
-> - **No standalone Shorts.** Every Short is cut from a published or scripted long-form. The match-day slot (§0b) is **off**.
+> - **Shorts come from two sources only:** (a) cut from a published or scripted long-form, or (b) the **weekly news Short** (`news-short` rows, every Monday). It tells this week's football story through a pillar: money, rules or decisions, never a plain match preview or recap. Data from 27–29 Nov: the two topical Reels (derby 1,385 views, Man United 542) beat every history Reel (131–447). The old match-day slot (§0b) stays off; the news Short replaces it.
+> - **Shorts craft rules (from the 29 Nov audit):** the claim on screen at full size in frame 1, already moving, with no logo and no build-up. A cut every ~1.5 s. **20–25 s for history Shorts**, at most 30 s for news. The Vardy Reel had the best share rate (5.5 per 100 reached) but lost viewers at 4.8 s, so openings are the bottleneck, not ideas.
+> - **Carousels earn saves** (0–3 saves per Reel so far). End every carousel with a reason to save it.
 > - **Rows with `produce_date` = `owner-session` are never produced or published by the automation.** These are long-forms and teaser Shorts. Three days before their `publish_date`, push a reminder ("LF-01 Bosman due Sunday: script, record, review"). On the date, if it isn't live, report it as missing and post nothing.
 > - **Shorts cut from a long-form (R-x1..3) are skipped** if that long-form isn't live yet. Report it.
 > - **`review` rows:** pull YouTube Studio numbers for the long-forms (CTR, average view duration, views), write a report and push it. Change nothing.

@@ -101,6 +101,14 @@ async def test_a_correction_replaces_only_that_field():
     assert (caller.record.days, caller.record.crew_size) == ("3", "120")
 
 
+async def test_null_fields_from_the_model_are_ignored():
+    caller = SalesCaller(make_record())
+    await caller.save_lead_details(None, days="2")
+    await caller.save_lead_details(None, days=None, question_asked=None)
+    assert caller.record.days == "2"
+    assert caller.record.questions == []
+
+
 async def test_questions_are_collected_without_repeats():
     caller = SalesCaller(make_record())
     await caller.save_lead_details(None, question_asked="pricing")

@@ -162,11 +162,9 @@ class SalesCaller(Agent):
         changed = {k: v.strip() for k, v in updates.items() if v and v.strip()}
         for key, value in changed.items():
             setattr(self.record, key, value)
-        if (
-            question_asked.strip()
-            and question_asked.strip() not in self.record.questions
-        ):
-            self.record.questions.append(question_asked.strip())
+        question = (question_asked or "").strip()
+        if question and question not in self.record.questions:
+            self.record.questions.append(question)
         logger.info("lead details updated: %s", changed or "(no new fields)")
         still_unknown = [
             k
@@ -330,10 +328,17 @@ async def sales_call(ctx: JobContext):
         ),
     )
 
+    # If the call ends any other way than end_call (the lead hangs up, the line drops,
+    # or the process is stopped), still keep what was said. The shutdown callback runs
+    # however the job ends; the close event alone does not fire on every exit path.
     @session.on("close")
     def _on_close(_ev) -> None:
-        # The lead hung up or the line dropped before end_call: still keep what was said.
         save_record(record, session)
+
+    async def _on_shutdown(_reason: str = "") -> None:
+        save_record(record, session)
+
+    ctx.add_shutdown_callback(_on_shutdown)
 
     await session.start(
         agent=SalesCaller(record),

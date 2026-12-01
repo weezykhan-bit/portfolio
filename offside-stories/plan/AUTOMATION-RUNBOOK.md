@@ -114,3 +114,8 @@ Pacing rule (retention research, 1 Dec): change the visual, not just the text, e
 - **YouTube API quota** runs out after about 2 uploads + edits in a day and resets at 08:00 UTC: do uploads first, metadata edits last.
 
 - **Run times (from 2 Dec):** daily run 17:17 IST, evening check 21:23 IST (older text in this file that says 15:12 and 19:23 means these).
+
+## 3i. "Comment FILM" test (from 2 Dec, owner asked for it)
+- Live on the transfer explainer Reel (IG media 17976958997948152) as a comment from the account: "Comment FILM and I'll DM you our full documentary…". The owner pins it and sends the DMs by hand (the API cannot start a DM).
+- Every daily run and evening check: list comments on Reels from the last 7 days (INSTAGRAM_GET_IG_MEDIA_COMMENTS). For each comment containing "film" (any case) from someone other than offsi.des that has no reply from us, reply once with INSTAGRAM_POST_IG_COMMENT_REPLIES: "Sending it now, check your DMs 🎬". Then tell the owner in the report who to DM (usernames) and the link https://youtu.be/EXy0j8lvZfc. Never reply twice to the same comment.
+- Review on 14 Dec: number of FILM comments and whether the Reel's reach beat the others. Keep it only if it produced comments.

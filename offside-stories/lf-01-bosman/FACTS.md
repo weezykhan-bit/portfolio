@@ -12,3 +12,12 @@
 - April 2013: one-year suspended sentence (later community service) for a 2011 assault. — Wikipedia (WSJ 2014)
 - Quotes: "I got nothing in return except for a few thank yous… Everyone made money, except me." (Le Soir, via AFP 2015). Misson: "players… are no less merchandise that agents trade to the highest bidder" (AFP 2015).
 - UNVERIFIED: parents' garage; unemployment refused; sober since 27 Dec 2007; the TIME "system of slavery" quote (found second-hand only).
+
+## Added 1 Dec 2026 (full-film build)
+- T-shirts ("Who's the Boz"): sold only one, to his lawyer's son. Testimonial fell through; played Lille in front of ~2,000. Sold second house and Porsche Carrera to pay taxes. — Wikipedia "Jean-Marc Bosman" (After the ruling)
+- Olympic Charleroi 1993–94 = Belgian Third Division; C.S. Visé 1995–96 = Belgian Fourth Division, 7 league matches. — Wikipedia career table
+- "Footballers… became workers, free and in charge of their own destiny" (Bosman) and Misson "merchandise" line. — AFP via Taipei Times, 16 Dec 2015
+- 2021 study: ruling made national teams more competitive, Champions League less so. — Wikipedia "Bosman ruling" (summarising a 2021 study)
+- Pre-contract with another club allowed with ≤6 months left. — Wikipedia "Bosman ruling"
+- FIFPro complaint to the European Commission, 18 Sep 2015, calling the transfer system "anti-competitive, unjustified and illegal". — France 24/AFP 2017; football-legal.com
+- FIX: Eastham. The script said he sued in 1963 "and moved to Arsenal". He moved to Arsenal in 1960; the High Court ruled in 1963. The narration now says "In 1963, he won." (Owner script take P-number for this line needs the same change.)

@@ -127,3 +127,41 @@ def test_opening_uses_first_name_only():
 def test_opening_without_a_usable_name_stays_generic():
     assert opening_line("") == "Hi, नमस्ते जी... कैसे हैं आप?"
     assert opening_line("Shree Ganesh Films Pvt Ltd") == "Hi, नमस्ते जी... कैसे हैं आप?"
+
+
+# --- records survive an abrupt end -------------------------------------------
+
+
+async def test_details_are_on_disk_before_the_call_ends():
+    caller = SalesCaller(make_record(started_at="2026-12-01T19:08:49+05:30"))
+    await caller.save_lead_details(None, shoot_type="ad film", dates="January")
+
+    saved = json.loads(agent.record_path(caller.record).read_text())["result"]
+    assert saved["shoot_type"] == "ad film"
+    assert saved["dates"] == "January"
+    assert saved["status"] == "in progress"
+    assert saved["ended_at"] == ""
+
+
+def test_finalise_marks_ended_once_and_keeps_one_file():
+    record = make_record(started_at="2026-12-01T19:08:49+05:30")
+    agent.finalise(record, None)
+    first_end = record.ended_at
+    agent.finalise(record, None)
+
+    assert record.status == "ended"
+    assert record.outcome == "No conversation"
+    assert record.ended_at == first_end
+    assert len(list(agent.CALLS_DIR.iterdir())) == 1
+
+
+# --- opting out --------------------------------------------------------------
+
+
+async def test_opt_out_is_recorded_immediately():
+    caller = SalesCaller(make_record(started_at="2026-12-01T19:08:49+05:30"))
+    await caller.record_do_not_call(None)
+
+    assert agent.on_do_not_call_list("+91 98765 43210")
+    saved = json.loads(agent.record_path(caller.record).read_text())["result"]
+    assert saved["do_not_call"] is True

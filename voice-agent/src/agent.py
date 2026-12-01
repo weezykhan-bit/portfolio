@@ -83,6 +83,7 @@ class CallRecord:
     next_step: str = ""
     callback_time: str = ""
     do_not_call: bool = False
+    status: str = "in progress"
     ended_at: str = ""
 
 
@@ -166,12 +167,27 @@ class SalesCaller(Agent):
         if question and question not in self.record.questions:
             self.record.questions.append(question)
         logger.info("lead details updated: %s", changed or "(no new fields)")
+        checkpoint(self.record, context.session if context else None)
         still_unknown = [
             k
             for k in ("shoot_type", "dates", "days", "crew_size", "needs")
             if not getattr(self.record, k)
         ]
         return json.dumps({"saved": changed, "still_unknown": still_unknown})
+
+    @function_tool
+    async def record_do_not_call(self, context: RunContext) -> str:
+        """Put this lead on the do-not-call list.
+
+        Call this immediately, before you reply, as soon as the lead asks not to be
+        called again (e.g. "don't call me", "dobara call mat karna", "number delete karo").
+        Then apologise, confirm they won't be called again, say goodbye and call end_call.
+        """
+        self.record.do_not_call = True
+        add_to_do_not_call(self.record.phone_number)
+        checkpoint(self.record, context.session if context else None)
+        logger.info("lead added to do-not-call list")
+        return "Added to the do-not-call list."
 
     @function_tool
     async def end_call(
@@ -205,7 +221,10 @@ class SalesCaller(Agent):
         self.record.interest = interest
         self.record.next_step = next_step
         self.record.callback_time = callback_time
-        self.record.do_not_call = do_not_call or outcome == "Do not call"
+        # An opt-out recorded earlier in the call is never undone here.
+        self.record.do_not_call = (
+            self.record.do_not_call or do_not_call or outcome == "Do not call"
+        )
         if self.record.do_not_call:
             add_to_do_not_call(self.record.phone_number)
 
@@ -213,28 +232,44 @@ class SalesCaller(Agent):
         await finish_call(self.record, context.session)
 
 
-def save_record(record: CallRecord, session: AgentSession) -> None:
-    """Write the call record and transcript once; later calls do nothing."""
-    if record.ended_at:
-        return
-    now = datetime.now(IST)
-    record.outcome = record.outcome or "No conversation"
-    record.ended_at = now.isoformat(timespec="seconds")
+def record_path(record: CallRecord) -> Path:
+    """One file per call, named after when it started."""
+    stamp = record.started_at[:19].replace("-", "").replace(":", "").replace("T", "-")
+    return CALLS_DIR / f"{stamp or 'unknown'}.json"
+
+
+def checkpoint(record: CallRecord, session: AgentSession | None) -> None:
+    """Write the record as it stands now.
+
+    Called at the start of the call and after every change, so a call that ends
+    abruptly (lead hangs up, line drops, process killed) still leaves what was said
+    on disk. A call that never reaches end_call stays marked "in progress".
+    """
     CALLS_DIR.mkdir(parents=True, exist_ok=True)
-    out = CALLS_DIR / f"{now:%Y%m%d-%H%M%S}.json"
-    out.write_text(
+    transcript = session.history.to_dict() if session is not None else {}
+    record_path(record).write_text(
         json.dumps(
-            {"result": asdict(record), "transcript": session.history.to_dict()},
+            {"result": asdict(record), "transcript": transcript},
             ensure_ascii=False,
             indent=2,
         )
     )
-    logger.info("call saved to %s: %s", out, record.outcome)
+
+
+def finalise(record: CallRecord, session: AgentSession | None) -> None:
+    """Mark the call ended and write it; later calls do nothing."""
+    if record.status == "ended":
+        return
+    record.outcome = record.outcome or "No conversation"
+    record.status = "ended"
+    record.ended_at = datetime.now(IST).isoformat(timespec="seconds")
+    checkpoint(record, session)
+    logger.info("call saved to %s: %s", record_path(record), record.outcome)
 
 
 async def finish_call(record: CallRecord, session: AgentSession) -> None:
     """Save the call, then hang up."""
-    save_record(record, session)
+    finalise(record, session)
     ctx = get_job_context()
     if ctx is not None:
         try:
@@ -333,10 +368,16 @@ async def sales_call(ctx: JobContext):
     # however the job ends; the close event alone does not fire on every exit path.
     @session.on("close")
     def _on_close(_ev) -> None:
-        save_record(record, session)
+        finalise(record, session)
 
     async def _on_shutdown(_reason: str = "") -> None:
-        save_record(record, session)
+        finalise(record, session)
+
+    # Transcript lines are added as they're spoken; keep the file current with them.
+    @session.on("conversation_item_added")
+    def _on_item(_ev) -> None:
+        if record.status != "ended":
+            checkpoint(record, session)
 
     ctx.add_shutdown_callback(_on_shutdown)
 

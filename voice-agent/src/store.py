@@ -243,6 +243,33 @@ class SheetStore:
     async def save_call(self, result: dict[str, Any], transcript: str) -> None:
         await self._append(CALLS_TAB, CALL_HEADER, call_row(result, transcript))
 
+    async def rows(self, tab: str, last_column: str = "AZ") -> list[dict[str, str]]:
+        """Every data row of a tab as a dict keyed by its header. Read-only.
+
+        Each dict also has "_row": the row's number in the sheet (the header is 1).
+        Returns [] for a tab that doesn't exist.
+        """
+        try:
+            data = await self._request(
+                "GET", self._range(tab, f"A1:{last_column}"), None, None
+            )
+        except RuntimeError as e:
+            if "Unable to parse range" in str(e):
+                return []
+            raise
+        values = data.get("values", [])
+        if not values:
+            return []
+        header = [h.strip() for h in values[0]]
+        out = []
+        for number, row in enumerate(values[1:], start=2):
+            if not any(cell.strip() for cell in row):
+                continue
+            record = {h: (row[i] if i < len(row) else "") for i, h in enumerate(header)}
+            record["_row"] = str(number)
+            out.append(record)
+        return out
+
 
 def load_service_account() -> dict[str, Any] | None:
     """The service account key, from GOOGLE_SERVICE_ACCOUNT_JSON (the key's contents)

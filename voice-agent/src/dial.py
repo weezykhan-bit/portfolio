@@ -13,6 +13,8 @@ Run it from voice-agent/ on a machine where the Twilio CLI is logged in. It:
 Needs LIVEKIT_URL / LIVEKIT_API_KEY / LIVEKIT_API_SECRET (from .env.local) and
 TWILIO_FROM_NUMBER, a phone number on your Twilio account. Set SHEET_ID and
 GOOGLE_SERVICE_ACCOUNT_FILE to use the same do-not-call sheet as the agent.
+
+The dashboard (src/dashboard.py) places calls through `start_call` too.
 """
 
 from __future__ import annotations
@@ -22,7 +24,6 @@ import asyncio
 import json
 import os
 import shutil
-import subprocess
 import sys
 import time
 
@@ -32,30 +33,43 @@ from livekit import api
 load_dotenv(".env.local")
 
 from agent import dial_refusal, lead_identity, normalise_number  # noqa: E402
-from store import get_store  # noqa: E402
+from store import SheetStore, get_store  # noqa: E402
 
 
-def twilio_cli() -> str:
-    path = os.getenv("TWILIO_CLI") or shutil.which("twilio")
-    if not path:
-        raise SystemExit("Twilio CLI not found. Set TWILIO_CLI to its full path.")
-    return path
+def twilio_cli() -> str | None:
+    return os.getenv("TWILIO_CLI") or shutil.which("twilio")
 
 
-async def place_call(number: str, name: str, role: str, country: str) -> int:
+def line_problem() -> str | None:
+    """Why no call can be placed at all right now, or None if a line is set up."""
+    if not os.getenv("TWILIO_FROM_NUMBER", "").strip():
+        return "no phone line is connected yet (TWILIO_FROM_NUMBER is not set)"
+    if not twilio_cli():
+        return "the Twilio command-line tool was not found (set TWILIO_CLI to its path)"
+    return None
+
+
+async def start_call(
+    number: str,
+    name: str = "",
+    role: str = "",
+    country: str = "IN",
+    store: SheetStore | None = None,
+) -> tuple[bool, str]:
+    """Run the pre-dial checks, then ask Twilio to ring `number`.
+
+    Returns (started, message). Never raises for an expected refusal.
+    """
     number = normalise_number(number)
     if not number.startswith("+"):
-        raise SystemExit("Give the number in international form, e.g. +919930989222")
-    from_number = os.getenv("TWILIO_FROM_NUMBER", "").strip()
-    if not from_number:
-        raise SystemExit(
-            "TWILIO_FROM_NUMBER is not set (a number on your Twilio account)"
-        )
+        return False, "Number must be in international form, e.g. +919930989222"
+    problem = line_problem()
+    if problem:
+        return False, problem
 
-    refusal = await dial_refusal(number, get_store())
+    refusal = await dial_refusal(number, store if store is not None else get_store())
     if refusal:
-        print(f"Not dialling {number}: {refusal}")
-        return 2
+        return False, f"Not dialling: {refusal}"
 
     identity = lead_identity(number)
     room = f"call-{number.lstrip('+')}-{int(time.time())}"
@@ -85,33 +99,32 @@ async def place_call(number: str, name: str, role: str, country: str) -> int:
                 ],
             )
         )
+    except Exception as e:
+        return False, f"LiveKit could not open the call: {e}"
     finally:
         await lkapi.aclose()
 
     # Twilio fetches the call's instructions from the https form of the stream URL.
     twiml_url = session.connect_url.replace("wss://", "https://", 1)
-    result = subprocess.run(
-        [
-            twilio_cli(),
-            "api:core:calls:create",
-            "--from",
-            from_number,
-            "--to",
-            number,
-            "--url",
-            twiml_url,
-            "--properties",
-            "sid,status",
-        ],
-        capture_output=True,
-        text=True,
+    proc = await asyncio.create_subprocess_exec(
+        twilio_cli(),
+        "api:core:calls:create",
+        "--from",
+        os.environ["TWILIO_FROM_NUMBER"].strip(),
+        "--to",
+        number,
+        "--url",
+        twiml_url,
+        "--properties",
+        "sid,status",
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
     )
-    if result.returncode != 0:
-        print(f"Twilio refused the call: {(result.stderr or result.stdout).strip()}")
-        return 1
-    print(result.stdout.strip())
-    print(f"Ringing {number}. LiveKit room: {room}")
-    return 0
+    out, err = await proc.communicate()
+    if proc.returncode != 0:
+        detail = (err or out).decode(errors="replace").strip()
+        return False, f"Twilio refused the call: {detail}"
+    return True, f"Ringing {number} (room {room})"
 
 
 def main() -> None:
@@ -121,7 +134,11 @@ def main() -> None:
     parser.add_argument("--role", default="", help="lead's role, e.g. Producer")
     parser.add_argument("--country", default="IN", help="destination country code")
     args = parser.parse_args()
-    sys.exit(asyncio.run(place_call(args.number, args.name, args.role, args.country)))
+    started, message = asyncio.run(
+        start_call(args.number, args.name, args.role, args.country)
+    )
+    print(message)
+    sys.exit(0 if started else 1)
 
 
 if __name__ == "__main__":

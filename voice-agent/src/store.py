@@ -68,6 +68,24 @@ def call_row(result: dict[str, Any], transcript: str) -> list[str]:
     return row
 
 
+def _client_session():
+    """An HTTPS session that verifies certificates against certifi's CA bundle.
+
+    Python has no CA bundle of its own on macOS or in slim container images, so
+    relying on the system default fails there with CERTIFICATE_VERIFY_FAILED.
+    """
+    import ssl
+
+    import aiohttp
+    import certifi
+
+    context = ssl.create_default_context(cafile=certifi.where())
+    return aiohttp.ClientSession(
+        timeout=aiohttp.ClientTimeout(total=10),
+        connector=aiohttp.TCPConnector(ssl=context),
+    )
+
+
 # A request function: (method, url, json_body_or_None, params_or_None) -> parsed JSON.
 Requester = Callable[
     [str, str, "dict[str, Any] | None", "dict[str, str] | None"],
@@ -99,7 +117,6 @@ class SheetStore:
     async def _access_token(self) -> str:
         if self._token and time.time() < self._token_expiry - 60:
             return self._token
-        import aiohttp
         import jwt
 
         now = int(time.time())
@@ -119,9 +136,8 @@ class SheetStore:
             "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
             "assertion": assertion,
         }
-        timeout = aiohttp.ClientTimeout(total=10)
         async with (
-            aiohttp.ClientSession(timeout=timeout) as s,
+            _client_session() as s,
             s.post(token_uri, data=grant) as r,
         ):
             body = await r.json()
@@ -140,13 +156,10 @@ class SheetStore:
         body: dict[str, Any] | None,
         params: dict[str, str] | None,
     ) -> dict[str, Any]:
-        import aiohttp
-
         token = await self._access_token()
         headers = {"Authorization": f"Bearer {token}"}
-        timeout = aiohttp.ClientTimeout(total=10)
         async with (
-            aiohttp.ClientSession(timeout=timeout) as s,
+            _client_session() as s,
             s.request(method, url, json=body, params=params, headers=headers) as r,
         ):
             data = await r.json()

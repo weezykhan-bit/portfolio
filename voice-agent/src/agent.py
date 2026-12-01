@@ -339,6 +339,36 @@ async def finish_call(
     session.shutdown()
 
 
+ANSWER_TIMEOUT = 75  # seconds to wait for the lead to pick up
+
+
+def lead_identity(phone_number: str) -> str:
+    return f"lead-{normalise_number(phone_number)}"
+
+
+async def dial_refusal(phone_number: str, store: SheetStore | None) -> str | None:
+    """Why this number must not be dialled right now, or None if it may be.
+
+    Every route that places a call runs this first.
+    """
+    now = datetime.now(IST)
+    if on_do_not_call_list(phone_number):
+        return "number is on the do-not-call list"
+    if not within_calling_hours(now):
+        return f"outside calling hours ({now:%H:%M} IST)"
+    if store is not None:
+        # If the sheet can't be read we don't know who has opted out: don't dial.
+        try:
+            if await asyncio.wait_for(
+                store.is_do_not_call(phone_number), SHEET_TIMEOUT
+            ):
+                return "number is on the do-not-call sheet"
+        except Exception:
+            logger.exception("do-not-call sheet check failed")
+            return "could not check the do-not-call sheet"
+    return None
+
+
 server = AgentServer()
 
 
@@ -364,32 +394,35 @@ async def sales_call(ctx: JobContext):
     await ctx.connect()
 
     participant_identity = None
-    if phone_number:
+    if phone_number and dial.get("via") == "twilio":
+        # dial.py already ran the do-not-call and calling-hours checks and asked
+        # Twilio to ring the lead. They only appear in the room once they answer.
+        participant_identity = dial.get("participant_identity") or lead_identity(
+            phone_number
+        )
+        try:
+            await asyncio.wait_for(
+                ctx.wait_for_participant(identity=participant_identity),
+                ANSWER_TIMEOUT,
+            )
+        except asyncio.TimeoutError:
+            logger.info("call to %s was not answered", phone_number)
+            await publish(record, None, store)
+            ctx.shutdown()
+            return
+    elif phone_number:
         trunk_id = os.getenv("SIP_OUTBOUND_TRUNK_ID", "")
-        now = datetime.now(IST)
-        refusal = None
-        if not trunk_id:
-            refusal = "SIP_OUTBOUND_TRUNK_ID is not set"
-        elif on_do_not_call_list(phone_number):
-            refusal = "number is on the do-not-call list"
-        elif not within_calling_hours(now):
-            refusal = f"outside calling hours ({now:%H:%M} IST)"
-        elif store is not None:
-            # If the sheet can't be read we don't know who has opted out: don't dial.
-            try:
-                if await asyncio.wait_for(
-                    store.is_do_not_call(phone_number), SHEET_TIMEOUT
-                ):
-                    refusal = "number is on the do-not-call sheet"
-            except Exception:
-                logger.exception("do-not-call sheet check failed")
-                refusal = "could not check the do-not-call sheet"
+        refusal = (
+            "SIP_OUTBOUND_TRUNK_ID is not set"
+            if not trunk_id
+            else await dial_refusal(phone_number, store)
+        )
         if refusal:
             logger.warning("not dialling %s: %s", phone_number, refusal)
             ctx.shutdown()
             return
 
-        participant_identity = f"lead-{normalise_number(phone_number)}"
+        participant_identity = lead_identity(phone_number)
         try:
             await ctx.api.sip.create_sip_participant(
                 api.CreateSIPParticipantRequest(

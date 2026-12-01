@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
+#root{position:relative;width:1080px;height:1920px;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif;overflow:hidden}
+.a{position:absolute}
+.lg{font-family:'League Gothic',sans-serif;line-height:.9;text-transform:uppercase}
+.kick{font-weight:800;font-size:32px;letter-spacing:.16em;text-transform:uppercase}
+#frame{left:0;top:0;width:1080px;height:1920px;opacity:1}
+#k{left:60px;top:150px;color:#FFE600}
+#h1{left:56px;top:205px;font-size:128px;color:#F5F5F0}
+#h2{left:56px;top:430px;font-size:128px;color:#FFE600}
+#slot{left:0;top:620px;width:1080px;height:608px;background:#222;outline:4px solid #FFE600}
+#yt{left:60px;top:1690px;width:960px;display:flex;align-items:center;gap:24px}
+#yt .b{background:#D7261E;color:#fff;font-family:'League Gothic';font-size:58px;padding:10px 26px 2px;text-transform:uppercase}
+#yt span{font-size:34px;font-weight:700;color:rgba(245,245,240,.85)}
+#end{inset:0;background:#0A0A0A;opacity:0}
+#e1{left:60px;top:600px;font-size:150px;color:#F5F5F0;width:960px;white-space:normal}
+#e2{left:60px;top:1040px;font-size:56px;color:#0A0A0A;background:#FFE600;padding:16px 30px 6px}
+#e3{left:60px;top:1180px;font-size:40px;font-weight:700;color:rgba(245,245,240,.8)}
+#e4{left:60px;top:540px;color:#D7261E}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="1080" data-height="1920">
+  <div id="frame" class="a">
+    <div id="k" class="a kick">Offside Stories · Documentary</div>
+    <div id="h1" class="a lg">He freed every<br>footballer.</div>
+    <div id="h2" class="a lg">Then went broke.</div>
+    <div id="slot" class="a"></div>
+    <div id="yt" class="a"><div class="b">Full film on YouTube</div><span>link in bio</span></div>
+  </div>
+  <div id="end" class="a">
+    <div id="e4" class="a kick">The Bosman story · 11 min</div>
+    <div id="e1" class="a lg">How one stubborn player broke football</div>
+    <div id="e2" class="a lg">Watch the full documentary on YouTube</div>
+    <div id="e3" class="a">Offside Stories · link in bio</div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: 2 }, 0);
+tl.set("#end", { opacity: 1 }, 1.5);
+window.__timelines["main"] = tl;
+</script>
+</body></html>

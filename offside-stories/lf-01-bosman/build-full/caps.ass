@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display,62,&H00F0F5F5,&H00F0F5F5,&H000A0A0A,&H000A0A0A,1,0,0,0,100,100,0,0,1,0,0,8,70,70,1300,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:01.13,Cap,,0,0,0,,EVERY SUMMER,
+Dialogue: 0,0:00:01.13,0:00:02.76,Cap,,0,0,0,,A FOOTBALLER WALKS OUT OF HIS
+Dialogue: 0,0:00:02.76,0:00:03.72,Cap,,0,0,0,,CLUB FOR NOTHING.
+Dialogue: 0,0:00:04.07,0:00:05.85,Cap,,0,0,0,,NO FEE. NO PERMISSION.
+Dialogue: 0,0:00:06.10,0:00:07.94,Cap,,0,0,0,,AND A SIGNING-ON BONUS WORTH
+Dialogue: 0,0:00:07.94,0:00:09.85,Cap,,0,0,0,,MORE THAN MOST PEOPLE EARN IN
+Dialogue: 0,0:00:09.85,0:00:10.58,Cap,,0,0,0,,A LIFETIME.
+Dialogue: 0,0:00:11.18,0:00:13.38,Cap,,0,0,0,,THAT'S POSSIBLE BECAUSE OF ONE
+Dialogue: 0,0:00:13.38,0:00:13.67,Cap,,0,0,0,,MAN.
+Dialogue: 0,0:00:14.02,0:00:17.05,Cap,,0,0,0,,IN 1990 HE WAS A TWENTY-FIVE-YEAR-OLD
+Dialogue: 0,0:00:17.05,0:00:18.86,Cap,,0,0,0,,MIDFIELDER IN BELGIUM.
+Dialogue: 0,0:00:19.16,0:00:20.77,Cap,,0,0,0,,HIS CONTRACT HAD ENDED.
+Dialogue: 0,0:00:20.77,0:00:22.46,Cap,,0,0,0,,ANOTHER CLUB WANTED HIM.
+Dialogue: 0,0:00:22.71,0:00:24.84,Cap,,0,0,0,,AND HIS OWN CLUB STILL REFUSED
+Dialogue: 0,0:00:24.84,0:00:25.83,Cap,,0,0,0,,TO LET HIM GO.
+Dialogue: 0,0:00:26.43,0:00:28.55,Cap,,0,0,0,,SO HE SUED. AND HE KEPT FIGHTING
+Dialogue: 0,0:00:28.55,0:00:29.55,Cap,,0,0,0,,FOR FIVE YEARS.
+Dialogue: 0,0:00:30.15,0:00:32.36,Cap,,0,0,0,,WHEN HE WON, HE BROKE THE TRANSFER
+Dialogue: 0,0:00:32.36,0:00:34.18,Cap,,0,0,0,,SYSTEM EUROPEAN FOOTBALL HAD
+Dialogue: 0,0:00:34.18,0:00:36.19,Cap,,0,0,0,,RUN ON FOR MOST OF THE CENTURY.
+Dialogue: 0,0:00:36.54,0:00:38.49,Cap,,0,0,0,,PLAYERS GOT THEIR FREEDOM.
+Dialogue: 0,0:00:38.49,0:00:39.61,Cap,,0,0,0,,WAGES EXPLODED.
+Dialogue: 0,0:00:39.86,0:00:41.64,Cap,,0,0,0,,AGENTS BECAME SOME OF THE MOST
+Dialogue: 0,0:00:41.64,0:00:43.36,Cap,,0,0,0,,POWERFUL PEOPLE IN THE SPORT.
+Dialogue: 0,0:00:44.06,0:00:45.74,Cap,,0,0,0,,AND THE MAN WHO MADE IT ALL
+Dialogue: 0,0:00:45.74,0:00:46.30,Cap,,0,0,0,,POSSIBLE?
+Dialogue: 0,0:00:46.80,0:00:48.48,Cap,,0,0,0,,IT LEFT HIM WITH NOTHING.
+Dialogue: 0,0:00:49.48,0:00:51.87,Cap,,0,0,0,,THIS IS THE STORY OF JEAN-MARC
+Dialogue: 0,0:00:51.87,0:00:52.42,Cap,,0,0,0,,BOSMAN.
+Dialogue: 0,0:00:52.72,0:00:54.91,Cap,,0,0,0,,HOW ONE STUBBORN PLAYER ACCIDENTALLY
+Dialogue: 0,0:00:54.91,0:00:55.82,Cap,,0,0,0,,BROKE FOOTBALL,
+Dialogue: 0,0:00:55.82,0:00:57.70,Cap,,0,0,0,,AND WHY THE PEOPLE WHO GOT RICH
+Dialogue: 0,0:00:57.70,0:00:59.52,Cap,,0,0,0,,WEREN'T THE ONES YOU'D EXPECT.

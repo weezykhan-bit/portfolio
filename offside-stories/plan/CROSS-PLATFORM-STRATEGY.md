@@ -78,3 +78,14 @@ Your viewers are in India, Malaysia, Indonesia, Singapore and the UK. The daily 
 3. Record your own voice for the films.
 4. In YouTube Studio: tick "altered content" on AI-voice videos, add end screens, pin a comment.
 5. Add the Bosman film to your Instagram bio link.
+
+## 10. Monetisation path (added 1 Dec, rules checked the same day)
+**Goal order: YouTube first. Instagram and Facebook payouts are not something to plan around.**
+- **YouTube Partner Program:** 1,000 subscribers AND either 4,000 public watch hours in 12 months or 10 million Shorts views in 90 days (YouTube Help, "YouTube Partner Program overview & eligibility"). Watch time from the Shorts feed does not count towards the 4,000 hours, so the films have to earn them.
+- **Where we are:** 15 subscribers; about 2 qualifying watch hours (Leicester film); about 1,900 Shorts views in 5 days.
+- **What 4,000 hours means:** at 4 minutes watched per view, about 60,000 film views in a year. Realistic range if the films improve: 9–18 months.
+- **Biggest risk: YouTube's "inauthentic content" policy** (renamed 15 Jul 2025, clarified Jul 2026). AI narration is allowed; channels whose videos look template-made or mass-produced are refused at review. Protection: the owner's own voice, original research with sources on screen, and a visibly different structure per film.
+- **Facebook Content Monetization:** invite-only; no published follower threshold (express interest in Professional Dashboard → Monetization).
+- **Instagram:** no ad revenue share. Gifts from 500 followers, Subscriptions from 10,000, Bonuses invite-only; all limited to listed countries, so check the Professional Dashboard.
+- **Film length:** 8–10 minutes (8 minutes is where mid-roll ads start), not 7–9.
+- **Earlier income, once there is an audience (about 5,000+ subscribers):** sponsors and affiliate links in film descriptions. Not worth chasing before then.

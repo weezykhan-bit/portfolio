@@ -94,3 +94,12 @@ Copy files to `social/` in the repo, commit, push to the branch you are allowed 
 
 ## 6. Report
 End the run with a short report: what was posted (links), what was skipped and why, and any fact that was cut. Commit the new project folder (code, lines, FACTS.md, captions; no mp4/wav) to your branch.
+
+## 3g. Locked templates (owner approved 1 Dec 2026)
+House style stays court-file paper + black chapter cards (gallery: `templates/animation-styles-16x9.jpg`, `-9x16.jpg`). Five additions are locked; reference build in `templates/napoli-sample/` (`napoli_sample.py`):
+- **L · Headline slam**: default FIRST FRAME of every Reel/Short (the claim, ≤4 words, on black). Not for film openings.
+- **K · Decline chart**: a club's fall over time (tier, debt, points). Dots must appear as the line reaches them.
+- **J · Before / after split**: two dated states of one club or player. Every label sourced.
+- **A · Bar-chart race**: money comparisons over years. ONLY with sourced figures for every club and year shown (club accounts, Deloitte Money League); never placeholder data in a published video. If the numbers can't be sourced, use the static data chart (style 05) instead.
+- **Tactics board**: to explain a rule or a system (offside, a selling model, a transfer loophole). Not for a single scoreline. Player positions are illustrative unless the line-up is sourced; say "illustrative" on screen when it isn't.
+Pacing rule (retention research, 1 Dec): change the visual, not just the text, every 10–15 s: a new layout, chart, stamp or scene.

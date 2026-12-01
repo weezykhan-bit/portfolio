@@ -111,6 +111,8 @@ Pacing rule (retention research, 1 Dec): change the visual, not just the text, e
 - **Facebook:** same file and text as Instagram, direct YouTube link, club/player in the title.
 - **Audio:** §3c stands. Match-day and news Reels: send the owner the NOMUSIC file + 3 trending-sound suggestions; the evening check posts the FULL version if the owner hasn't. Cut-down and Explained Shorts: post the FULL version directly.
 - **Length:** every Reel/Short 20–25 s (hard cap 30); second visual by second 2; no carousels.
+- **Keyword line (from 2 Dec, owner asked for it):** every Instagram and Facebook caption ends with one keyword line, after the hashtags and a line containing only "·". It sits below the "more" fold, so viewers don't see it unless they expand the caption. 6–8 phrases, lower case, separated by " · ": 3–4 from the core bank + 3–4 specific to the post (club, player, competition, the search phrase). Real phrases people search for, relevant to that Reel only; never unrelated trending terms. Core bank: football finance explained · football business · how football transfers work · football transfers explained · football agents · premier league money · football history · football documentary · football explained · soccer business. On YouTube the same phrases go in the tags, not the description.
+- **No invisible text inside the video.** Keywords in the picture are the visible ones: the kicker line, the headline and the burned-in captions, and they are spoken in the voice-over.
 - **YouTube API quota** runs out after about 2 uploads + edits in a day and resets at 08:00 UTC: do uploads first, metadata edits last.
 
 - **Run times (from 2 Dec):** daily run 17:17 IST, evening check 21:23 IST (older text in this file that says 15:12 and 19:23 means these).

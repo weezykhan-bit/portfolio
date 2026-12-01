@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
+#root{position:relative;width:1080px;height:1920px;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif;overflow:hidden}
+.a{position:absolute}.f{position:absolute;inset:0;opacity:0}
+.lg{font-family:'League Gothic',sans-serif;line-height:.9;text-transform:uppercase}
+.kick{font-weight:800;font-size:34px;letter-spacing:.16em;text-transform:uppercase}
+.bx{position:absolute;background:#F7F2E4;color:#1B1A17;box-shadow:0 20px 44px rgba(0,0,0,.3);padding:30px 38px}
+.bx .kick{font-size:28px;color:#6b6456}.bx .lg{font-size:112px;margin-top:8px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+  <div id="f1" class="f">
+    <div class="a kick" style="left:0;width:1080px;top:330px;text-align:center;color:#FFE600">How a transfer works</div>
+    <div class="a lg" style="left:0;width:1080px;top:420px;text-align:center;font-size:250px">Most<br>transfers<br>cost<br><span style="color:#FFE600">nothing.</span></div>
+    <div class="a" style="left:0;width:1080px;top:1440px;text-align:center;font-size:46px;font-weight:700;color:rgba(245,245,240,.8)">Really. Tap →</div>
+  </div>
+  <div id="f2" class="f" style="background:#FFE600;color:#0A0A0A">
+    <div class="a kick" style="left:0;width:1080px;top:300px;text-align:center">International transfers · 2025</div>
+    <div class="a lg" style="left:0;width:1080px;top:350px;text-align:center;font-size:520px">18%</div>
+    <div class="a lg" style="left:0;width:1080px;top:830px;text-align:center;font-size:150px">had a fee</div>
+    <div class="a" style="left:90px;top:1060px;width:900px;background:#0A0A0A;color:#F5F5F0;padding:36px 44px">
+      <div class="kick" style="font-size:28px;color:#FFE600">And the agents?</div>
+      <div class="lg" style="font-size:170px;margin-top:10px">$1.37 billion</div>
+      <div style="font-size:34px;font-weight:700;margin-top:8px">paid to them by clubs</div>
+    </div>
+    <div class="a" style="left:0;width:1080px;top:1560px;text-align:center;font-size:34px;font-weight:700">Source: FIFA, 2025</div>
+  </div>
+  <div id="f3" class="f">
+    <div class="a kick" style="left:80px;top:240px;color:#D7261E">New Reel · 25 seconds</div>
+    <div class="a lg" style="left:74px;top:310px;font-size:150px">How does a<br>football transfer<br><span style="color:#FFE600">actually work?</span></div>
+    <div class="a" style="left:300px;top:820px;width:480px;height:853px;border:8px solid #FFE600;background:url(assets/cover.jpg) center/cover;transform:rotate(2deg);box-shadow:0 30px 70px rgba(0,0,0,.6)"></div>
+    <div class="a lg" style="left:0;width:1080px;top:1730px;text-align:center"><span style="display:inline-block;font-size:76px;background:#D7261E;color:#fff;padding:16px 34px 6px">Watch it on our profile</span></div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: 3 }, 0);
+tl.set("#f1", { opacity: 1 }, 0); tl.set("#f1", { opacity: 0 }, 1); tl.set("#f2", { opacity: 1 }, 1); tl.set("#f2", { opacity: 0 }, 2); tl.set("#f3", { opacity: 1 }, 2);
+window.__timelines["main"] = tl;
+</script></body></html>

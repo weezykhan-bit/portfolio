@@ -170,3 +170,43 @@ async def test_sheet_failure_keeps_the_call_and_opt_out_locally():
     assert agent.on_do_not_call_list("+91 98765 43210")
     assert agent.record_path(caller.record).exists()
     assert caller.record.status == "ended"
+
+
+# --- the checks every dialling route runs first ------------------------------
+
+
+@pytest.fixture
+def any_hour(monkeypatch):
+    monkeypatch.setenv("CALL_HOURS_START", "0")
+    monkeypatch.setenv("CALL_HOURS_END", "24")
+
+
+async def test_a_clean_number_in_hours_may_be_dialled(any_hour):
+    assert await agent.dial_refusal("+91 98765 43210", make_store(FakeSheets())) is None
+
+
+async def test_number_on_the_local_list_is_refused(any_hour):
+    agent.add_to_do_not_call("+91 98765 43210")
+    reason = await agent.dial_refusal("+919876543210", None)
+    assert reason == "number is on the do-not-call list"
+
+
+async def test_number_on_the_sheet_is_refused(any_hour):
+    fake = FakeSheets()
+    fake.tabs[DNC_TAB] = [DNC_HEADER, ["+91 98765 43210", "", ""]]
+    reason = await agent.dial_refusal("+919876543210", make_store(fake))
+    assert reason == "number is on the do-not-call sheet"
+
+
+async def test_unreachable_sheet_means_do_not_dial(any_hour):
+    reason = await agent.dial_refusal(
+        "+91 98765 43210", make_store(FakeSheets(fail=True))
+    )
+    assert reason == "could not check the do-not-call sheet"
+
+
+async def test_outside_calling_hours_is_refused(monkeypatch):
+    monkeypatch.setenv("CALL_HOURS_START", "0")
+    monkeypatch.setenv("CALL_HOURS_END", "0")
+    reason = await agent.dial_refusal("+91 98765 43210", None)
+    assert reason.startswith("outside calling hours")

@@ -14,6 +14,7 @@ keeps the do-not-call list and refuses to dial numbers that are on it or outside
 calling hours.
 """
 
+import asyncio
 import json
 import logging
 import os
@@ -42,6 +43,7 @@ from livekit.agents import (
 from livekit.plugins import ai_coustics
 
 from script import instructions, opening_line
+from store import SheetStore, get_store
 
 logger = logging.getLogger("agent")
 
@@ -117,8 +119,9 @@ def within_calling_hours(now: datetime) -> bool:
 
 
 class SalesCaller(Agent):
-    def __init__(self, record: CallRecord) -> None:
+    def __init__(self, record: CallRecord, store: SheetStore | None = None) -> None:
         self.record = record
+        self.store = store
         super().__init__(
             instructions=instructions(
                 caller_name=os.getenv("CALLER_NAME", "Rajesh"),
@@ -187,6 +190,7 @@ class SalesCaller(Agent):
         self.record.do_not_call = True
         add_to_do_not_call(self.record.phone_number)
         checkpoint(self.record, context.session if context else None)
+        await sheet_opt_out(self.store, self.record)
         logger.info("lead added to do-not-call list")
         return "Added to the do-not-call list."
 
@@ -228,9 +232,10 @@ class SalesCaller(Agent):
         )
         if self.record.do_not_call:
             add_to_do_not_call(self.record.phone_number)
+            await sheet_opt_out(self.store, self.record)
 
         await context.wait_for_playout()
-        await finish_call(self.record, context.session)
+        await finish_call(self.record, context.session, self.store)
 
 
 def record_path(record: CallRecord) -> Path:
@@ -257,20 +262,74 @@ def checkpoint(record: CallRecord, session: AgentSession | None) -> None:
     )
 
 
-def finalise(record: CallRecord, session: AgentSession | None) -> None:
-    """Mark the call ended and write it; later calls do nothing."""
+def finalise(record: CallRecord, session: AgentSession | None) -> bool:
+    """Mark the call ended and write it locally. True only the first time."""
     if record.status == "ended":
-        return
+        return False
     record.outcome = record.outcome or "No conversation"
     record.status = "ended"
     record.ended_at = datetime.now(IST).isoformat(timespec="seconds")
     checkpoint(record, session)
     logger.info("call saved to %s: %s", record_path(record), record.outcome)
+    return True
 
 
-async def finish_call(record: CallRecord, session: AgentSession) -> None:
+def transcript_text(session: AgentSession | None) -> str:
+    """The conversation as plain "Agent: ..." / "Lead: ..." lines."""
+    if session is None:
+        return ""
+    lines = []
+    for item in session.history.items:
+        if getattr(item, "type", "") != "message":
+            continue
+        speaker = {"assistant": "Agent", "user": "Lead"}.get(item.role)
+        text = (item.text_content or "").strip()
+        if speaker and text:
+            lines.append(f"{speaker}: {text}")
+    return "\n".join(lines)
+
+
+SHEET_TIMEOUT = 12  # seconds; a slow sheet must never hang a call
+
+
+async def sheet_opt_out(store: SheetStore | None, record: CallRecord) -> bool:
+    """Copy an opt-out to the sheet. The local list already has it either way."""
+    if store is None or not record.phone_number:
+        return False
+    try:
+        await asyncio.wait_for(
+            store.add_do_not_call(record.phone_number, record.lead_name),
+            SHEET_TIMEOUT,
+        )
+        return True
+    except Exception:
+        logger.exception("could not write the opt-out to the sheet; kept locally")
+        return False
+
+
+async def publish(
+    record: CallRecord, session: AgentSession | None, store: SheetStore | None
+) -> None:
+    """End the call's record: write it locally, then to the sheet. Runs once."""
+    if not finalise(record, session) or store is None:
+        return
+    try:
+        await asyncio.wait_for(
+            store.save_call(asdict(record), transcript_text(session)), SHEET_TIMEOUT
+        )
+        logger.info("call written to the sheet")
+    except Exception:
+        logger.exception(
+            "could not write the call to the sheet; it is still in %s",
+            record_path(record),
+        )
+
+
+async def finish_call(
+    record: CallRecord, session: AgentSession, store: SheetStore | None = None
+) -> None:
     """Save the call, then hang up."""
-    finalise(record, session)
+    await publish(record, session, store)
     ctx = get_job_context()
     if ctx is not None:
         try:
@@ -295,6 +354,13 @@ async def sales_call(ctx: JobContext):
     )
     ctx.log_context_fields = {"room": ctx.room.name}
 
+    store = get_store()
+    if store is None:
+        logger.warning(
+            "no Google Sheet configured: call records and the do-not-call list "
+            "stay on this machine's disk only"
+        )
+
     await ctx.connect()
 
     participant_identity = None
@@ -308,6 +374,16 @@ async def sales_call(ctx: JobContext):
             refusal = "number is on the do-not-call list"
         elif not within_calling_hours(now):
             refusal = f"outside calling hours ({now:%H:%M} IST)"
+        elif store is not None:
+            # If the sheet can't be read we don't know who has opted out: don't dial.
+            try:
+                if await asyncio.wait_for(
+                    store.is_do_not_call(phone_number), SHEET_TIMEOUT
+                ):
+                    refusal = "number is on the do-not-call sheet"
+            except Exception:
+                logger.exception("do-not-call sheet check failed")
+                refusal = "could not check the do-not-call sheet"
         if refusal:
             logger.warning("not dialling %s: %s", phone_number, refusal)
             ctx.shutdown()
@@ -367,12 +443,18 @@ async def sales_call(ctx: JobContext):
     # If the call ends any other way than end_call (the lead hangs up, the line drops,
     # or the process is stopped), still keep what was said. The shutdown callback runs
     # however the job ends; the close event alone does not fire on every exit path.
+    pending: set[asyncio.Task] = set()
+
     @session.on("close")
     def _on_close(_ev) -> None:
-        finalise(record, session)
+        task = asyncio.create_task(publish(record, session, store))
+        pending.add(task)
+        task.add_done_callback(pending.discard)
 
     async def _on_shutdown(_reason: str = "") -> None:
-        finalise(record, session)
+        await publish(record, session, store)
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
 
     # Transcript lines are added as they're spoken; keep the file current with them.
     @session.on("conversation_item_added")
@@ -383,7 +465,7 @@ async def sales_call(ctx: JobContext):
     ctx.add_shutdown_callback(_on_shutdown)
 
     await session.start(
-        agent=SalesCaller(record),
+        agent=SalesCaller(record, store),
         room=ctx.room,
         room_options=room_io.RoomOptions(
             participant_identity=participant_identity,

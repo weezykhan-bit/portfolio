@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
+#root{position:relative;width:1080px;height:1920px;background:#0A0A0A;color:#F5F5F0;font-family:Inter,sans-serif;overflow:hidden}
+.a{position:absolute}.f{position:absolute;inset:0;opacity:0}
+.lg{font-family:'League Gothic',sans-serif;line-height:.9;text-transform:uppercase}
+.kick{font-weight:800;font-size:34px;letter-spacing:.16em;text-transform:uppercase}
+.paper{position:absolute;inset:0;background:#ECE5D3;background-image:radial-gradient(ellipse 120% 90% at 50% 40%,rgba(255,255,255,.35),rgba(120,100,60,.3))}
+.stamp{position:absolute;font-family:'League Gothic';text-transform:uppercase;color:#D7261E;border:9px solid #D7261E;padding:16px 34px 4px;line-height:1;white-space:nowrap}
+.doc{position:absolute;background:#F7F2E4;box-shadow:0 30px 80px rgba(0,0,0,.35);color:#1B1A17;padding:60px 64px;font-family:'IBM Plex Mono',monospace;font-weight:700}
+.doc .h{font-family:'League Gothic';font-size:76px;text-transform:uppercase;border-bottom:5px solid #1B1A17;padding-bottom:10px;margin-bottom:30px}
+.doc .r{font-size:38px;line-height:2;display:flex;gap:20px}.doc .r b{width:230px;color:#6b6456;font-family:Inter;font-size:30px;letter-spacing:.12em;text-transform:uppercase;padding-top:10px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+  <!-- frame 1 -->
+  <div id="f1" class="f"><div class="paper"></div>
+    <div class="a kick" style="left:80px;top:180px;color:#D7261E">Belgium · 1990</div>
+    <div class="a lg" style="left:74px;top:240px;font-size:150px;color:#1B1A17">His contract<br>ended.</div>
+    <div class="doc" style="left:110px;top:620px;width:860px;transform:rotate(-2deg)"><div class="h">Player contract</div>
+      <div class="r"><b>Club</b><span>RFC Liège</span></div><div class="r"><b>Player</b><span>BOSMAN, J.-M.</span></div><div class="r"><b>Expires</b><span>1990</span></div></div>
+    <div class="stamp" style="left:420px;top:1010px;font-size:120px;transform:rotate(-8deg)">Expired</div>
+    <div class="a lg" style="left:74px;top:1330px;font-size:118px;color:#1B1A17">His club still<br>wouldn't let<br><span style="color:#D7261E">him leave.</span></div>
+  </div>
+  <!-- frame 2 -->
+  <div id="f2" class="f">
+    <div class="a kick" style="left:80px;top:220px;color:#FFE600">15 December 1995</div>
+    <div class="a lg" style="left:74px;top:290px;font-size:190px">He sued.<br>He won.</div>
+    <div class="a" style="left:80px;top:720px;width:920px;display:flex;flex-direction:column;gap:26px">
+      <div class="lg" style="font-size:86px;background:#F5F5F0;color:#0A0A0A;padding:16px 30px 6px;align-self:flex-start">Free transfers</div>
+      <div class="lg" style="font-size:86px;background:#F5F5F0;color:#0A0A0A;padding:16px 30px 6px;align-self:flex-start">Wages exploded</div>
+      <div class="lg" style="font-size:86px;background:#F5F5F0;color:#0A0A0A;padding:16px 30px 6px;align-self:flex-start">Agents took over</div>
+    </div>
+    <div class="a lg" style="left:74px;top:1320px;font-size:170px;color:#FFE600">And Bosman<br>went broke.</div>
+  </div>
+  <!-- frame 3 -->
+  <div id="f3" class="f">
+    <div class="a kick" style="left:80px;top:250px;color:#D7261E">New documentary · 11 min</div>
+    <div class="a lg" style="left:74px;top:320px;font-size:140px">The man who<br>accidentally<br>broke football</div>
+    <div class="a" style="left:60px;top:830px;width:960px;height:540px;border:8px solid #FFE600;background:url(assets/thumb.jpg) center/cover;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.6)"></div>
+    <div class="a lg" style="left:80px;top:1480px;font-size:84px;background:#D7261E;color:#fff;padding:18px 34px 8px">Watch on YouTube</div>
+    <div class="a" style="left:80px;top:1640px;font-size:46px;font-weight:700;color:rgba(245,245,240,.85)">Link in bio 👆  @offsi.des</div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: 3 }, 0);
+tl.set("#f1", { opacity: 1 }, 0); tl.set("#f1", { opacity: 0 }, 1); tl.set("#f2", { opacity: 1 }, 1); tl.set("#f2", { opacity: 0 }, 2); tl.set("#f3", { opacity: 1 }, 2);
+window.__timelines["main"] = tl;
+</script></body></html>

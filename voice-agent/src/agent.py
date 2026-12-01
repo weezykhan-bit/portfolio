@@ -121,7 +121,8 @@ class SalesCaller(Agent):
         self.record = record
         super().__init__(
             instructions=instructions(
-                caller_name=os.getenv("CALLER_NAME", "Priya"),
+                caller_name=os.getenv("CALLER_NAME", "Rajesh"),
+                caller_gender=os.getenv("CALLER_GENDER", "male"),
                 lead_name=record.lead_name,
                 lead_role=record.lead_role,
             ),

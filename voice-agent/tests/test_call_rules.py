@@ -165,3 +165,24 @@ async def test_opt_out_is_recorded_immediately():
     assert agent.on_do_not_call_list("+91 98765 43210")
     saved = json.loads(agent.record_path(caller.record).read_text())["result"]
     assert saved["do_not_call"] is True
+
+
+# --- caller gender -----------------------------------------------------------
+
+
+def test_male_caller_uses_masculine_hindi():
+    from script import instructions
+
+    text = instructions("Rajesh", "Rohit Sharma", "Producer", "male")
+    assert "मैं Rajesh बोल रहा हूँ" in text
+    assert "समझ गया" in text
+    assert "बोल रही" not in text and "समझ गई" not in text
+
+
+def test_female_caller_uses_feminine_hindi():
+    from script import instructions
+
+    text = instructions("Priya", "Rohit Sharma", "Producer", "female")
+    assert "मैं Priya बोल रही हूँ" in text
+    assert "समझ गई" in text
+    assert "बोल रहा हूँ" not in text

@@ -213,6 +213,7 @@ for n, (text, t0, t1) in enumerate(caps):
 
 comp = f'''<template>
   <style>
+    @font-face{{font-family:'Courier Prime';font-weight:700;src:url(fonts/courier-700-normal.ttf) format('truetype')}}
     #root{{position:absolute;inset:0;overflow:hidden;background:#151312}}
     #root *{{box-sizing:border-box;margin:0}}
     #cam{{position:absolute;left:0;top:0;width:1080px;height:1920px}}

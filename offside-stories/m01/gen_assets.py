@@ -71,5 +71,8 @@ s = nc.newsprint(1000, 520, columns=5, size=10, headline=0, picture=False, ad=Fa
 s.tear('rb', depth=14, rim=9); export(s, 'news1')
 s = nc.newsprint(760, 900, columns=4, size=10, headline=0, picture=False, ad=False, folio=False)
 s.tear('lb', depth=14, rim=9); export(s, 'news2')
+label('n_nobig', 'NO.', 330, 'poster', 'knock', PAPER, block=RED, pad=(0.24, 0.12))
+label('l_same', 'SAME STORY.', 130, 'poster', INK, YEL, pad=(0.34, 0.2))
+paper('q', 900, 380, [('WHICH CLUB HAD', 450, 165, 128, 'poster', 'ms'), ('THE STRANGER START?', 450, 320, 118, 'poster', 'ms')], colour=YEL)
 json.dump(M, open('assets/manifest.json', 'w'), indent=1)
 print(len(M), 'assets')

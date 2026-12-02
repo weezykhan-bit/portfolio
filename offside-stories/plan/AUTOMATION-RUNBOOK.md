@@ -165,3 +165,10 @@ Posting-time test until the 14 Dec review: each queue row's notes start with `SL
 - **Slot run, 13:12 and 20:12 IST:** if today's row is in this slot, post FULL to every platform still missing it
   (Facebook included), add first comment / playlist where missing, log trending vs original score. Otherwise stop.
 - After 14 Dec: keep the slot with the better median reach and 3-second hold, and post every day in it.
+
+## 3n. 3 Dec research decisions (overrides §3j length; full text analytics/2026-12-03-format-topic-research.md)
+- Reels only. No carousels or static image posts on any platform. Stories: re-share each new Reel only.
+- Length 25-45 s; origin/story Reels may run to 60 s.
+- Ending built for sends: "Send this to a [club] fan" on screen or in the caption. Weekly report tracks shares ÷ reach.
+- Facebook: native upload, no watermark, AI voice labelled.
+- YouTube: Partner Program entry rises to 8,000 watch hours or 20M Shorts views on 1 Feb 2027; don't promise ad revenue.

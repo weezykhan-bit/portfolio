@@ -109,7 +109,7 @@ Pacing rule (retention research, 1 Dec): change the visual, not just the text, e
 - **YouTube film:** "How/Why + search phrase" under 60 chars, optional hook after `|`; chapters; sources; 12–15 tags.
 - **Instagram:** first caption line = the claim with the club/player name; 3–5 hashtags (1 club, 1 player/topic, 1–2 niche; never bare #football); last line "Send this to a [club] fan"; first comment = a two-sided question.
 - **Facebook:** same file and text as Instagram, direct YouTube link, club/player in the title.
-- **Audio:** §3c stands. Match-day and news Reels: send the owner the NOMUSIC file + 3 trending-sound suggestions; the evening check posts the FULL version if the owner hasn't. Cut-down and Explained Shorts: post the FULL version directly.
+- **Audio:** §3c stands, and from 3 Dec it covers **every** Reel/Short (see §3l), not only match-day and news.
 - **Length:** every Reel/Short 20–25 s (hard cap 30); second visual by second 2; no carousels.
 - **Keyword line (from 2 Dec, owner asked for it):** every Instagram and Facebook caption ends with one keyword line, after the hashtags and a line containing only "·". It sits below the "more" fold, so viewers don't see it unless they expand the caption. 6–8 phrases, lower case, separated by " · ": 3–4 from the core bank + 3–4 specific to the post (club, player, competition, the search phrase). Real phrases people search for, relevant to that Reel only; never unrelated trending terms. Core bank: football finance explained · football business · how football transfers work · football transfers explained · football agents · premier league money · football history · football documentary · football explained · soccer business. On YouTube the same phrases go in the tags, not the description.
 - **No invisible text inside the video.** Keywords in the picture are the visible ones: the kicker line, the headline and the burned-in captions, and they are spoken in the voice-over.
@@ -144,3 +144,14 @@ Channel home has a "Start here" section with the documentaries, money and club-o
 match-day origin Reels → Why Your Club Exists; Explained / money Shorts → Football Money Explained; films → Football
 Documentaries; underdog stories → Underdogs and Comebacks. Create a "Sold Too Soon" playlist with the first episode.
 Facebook has no playlist API: the owner manages Facebook playlists in the app.
+
+## 3l. Trending audio on every Reel/Short (owner request 2 Dec; overrides §3h "post the FULL version directly")
+The owner adds a trending track inside the Instagram and YouTube apps, at about 10% under the voice. The APIs cannot do this.
+- Every Reel/Short due: render FULL and NOMUSIC (voice + SFX). NOMUSIC comes in two cuts: `-ig-nomusic.mp4` (no outro, §3j) and
+  `-yt-nomusic.mp4` (with `outro_s2.mp4`).
+- Post FULL to Facebook straight away. Do **not** post to Instagram or YouTube. Send the owner both NOMUSIC files, the cover,
+  the caption, first comment, YouTube title/description/tags, the playlist it belongs in (§3k) and 3 trending-sound suggestions (§3c).
+- The 21:23 IST check posts FULL to whichever of Instagram / YouTube is still missing, then adds the first comment and playlist.
+  If the owner posted, the check still adds the first comment (Instagram) and the playlist (YouTube) if they are missing.
+- Log in the queue notes whether each post went out with trending audio or the original score; compare the two at the 14 Dec review.
+- Never mix a commercial track into a file. Long-form stays FULL only.

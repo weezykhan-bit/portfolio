@@ -116,3 +116,16 @@ Pacing rule (retention research, 1 Dec): change the visual, not just the text, e
 - **YouTube API quota** runs out after about 2 uploads + edits in a day and resets at 08:00 UTC: do uploads first, metadata edits last.
 
 - **Run times (from 2 Dec):** daily run 17:17 IST, evening check 21:23 IST (older text in this file that says 15:12 and 19:23 means these).
+
+## 3j. 2 Dec audit rules (override anything above that conflicts)
+Source: `analytics/2026-12-02-audit.md`. Apply to every Short/Reel from 3 Dec.
+- **Line 1 is the claim.** A named club or player plus a money, rule or origin fact, spoken by 0.5 s, the whole claim on screen by 1.5 s. No set-up, no tease ("same reason…", "from a factory floor…"). Our best: derby origin (43% skip), Man Utd sackings (49%), Bosman "his club still owned him" (1,225 YouTube views).
+- **Length 20–32 s of content.** Our 60–101 s Shorts underperform (except Istanbul).
+- **A visual change at least every 2 s**, including 0–3 s.
+- **Instagram and Facebook: no brand outro.** End on the question card so the Reel loops to its first frame. YouTube keeps `outro_s2.mp4`.
+- **Every ending:** a one-word or score question on screen and spoken; caption adds "Send this to a [club] fan 👀"; the same question as the first comment.
+- **Series:** "Sold Too Soon #N" (a player a club sold cheaply who became a star) is the identity series; put the series name in the caption and the YouTube title.
+- **One Reel per day at most.** Posting-time test until the 14 Dec review: alternate 12:30–13:30 IST and 19:30–21:00 IST, log which slot each post used.
+- **No carousels** until Instagram passes 500 followers (they reached 12–13 people).
+- **Long-form:** payoff in the first 10 s, no logo sting before 1:00, 8 minutes max until average viewed passes 30%.
+- **Crests:** current club crests allowed, small, for identification, with "Not affiliated with [club]" in the caption (owner decision 2 Dec).

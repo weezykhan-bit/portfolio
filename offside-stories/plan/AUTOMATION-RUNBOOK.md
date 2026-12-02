@@ -155,3 +155,13 @@ The owner adds a trending track inside the Instagram and YouTube apps, at about 
   If the owner posted, the check still adds the first comment (Instagram) and the playlist (YouTube) if they are missing.
 - Log in the queue notes whether each post went out with trending audio or the original score; compare the two at the 14 Dec review.
 - Never mix a commercial track into a file. Long-form stays FULL only.
+
+## 3m. Post inside the peak slot (owner request 2 Dec; overrides the run times in §3c, §3h and §3l)
+Posting-time test until the 14 Dec review: each queue row's notes start with `SLOT: LUNCH` (12:30–13:30 IST) or
+`SLOT: EVENING` (19:30–21:00 IST). Nothing is posted outside its slot.
+- **17:17 IST run = production only, one day ahead.** It makes TOMORROW's row (produce_date = the day before publish_date),
+  sends the owner the NOMUSIC files + post pack + 3 trending sounds + the slot, and posts nothing.
+- **Owner:** posts with trending audio at the start of the slot (by 13:00 or by 20:00 IST).
+- **Slot run, 13:12 and 20:12 IST:** if today's row is in this slot, post FULL to every platform still missing it
+  (Facebook included), add first comment / playlist where missing, log trending vs original score. Otherwise stop.
+- After 14 Dec: keep the slot with the better median reach and 3-second hold, and post every day in it.

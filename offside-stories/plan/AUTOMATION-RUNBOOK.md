@@ -129,3 +129,18 @@ Source: `analytics/2026-12-02-audit.md`. Apply to every Short/Reel from 3 Dec.
 - **No carousels** until Instagram passes 500 followers (they reached 12–13 people).
 - **Long-form:** payoff in the first 10 s, no logo sting before 1:00, 8 minutes max until average viewed passes 30%.
 - **Crests:** current club crests allowed, small, for identification, with "Not affiliated with [club]" in the caption (owner decision 2 Dec).
+
+## 3k. YouTube playlists (created 2 Dec 2026, owner request)
+| Playlist | ID |
+|---|---|
+| Football Documentaries \| Offside Stories | PLdsgx_hzluuc |
+| The Bosman Ruling: How the Free Transfer Was Born | PLRkYLj2YkQ00 |
+| Football Money Explained | PLfBYyG4GxvGU |
+| Why Your Club Exists: Football Club Origins | PLAQOgKY7NhUs |
+| Football's Greatest Underdogs and Comebacks | PLe5z_BuEldt0 |
+
+Channel home has a "Start here" section with the documentaries, money and club-origins playlists.
+**Rule:** every new YouTube upload goes into its matching playlist right after upload (YOUTUBE_ADD_VIDEO_TO_PLAYLIST):
+match-day origin Reels → Why Your Club Exists; Explained / money Shorts → Football Money Explained; films → Football
+Documentaries; underdog stories → Underdogs and Comebacks. Create a "Sold Too Soon" playlist with the first episode.
+Facebook has no playlist API: the owner manages Facebook playlists in the app.

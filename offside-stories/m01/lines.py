@@ -9,5 +9,5 @@ L = [
 ("lfc",  "1892. Everton walk out of Anfield over the rent.", "Eighteen ninety-two. Everton walk out of Anfield, over the rent.", 0.15),
 ("lfc",  "The owner has a ground and no team. So he starts Liverpool.", None, 0.25),
 ("meet", "On Saturday, they meet.", None, 0.2),
-("cta",  "Which club had the stranger start?", None, 0.0),
+("cta",  "Chelsea or Liverpool on Saturday? Comment your score.", None, 0.0),
 ]

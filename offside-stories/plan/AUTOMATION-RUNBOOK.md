@@ -194,3 +194,4 @@ slapped on the beat when the club is named, and again whenever the story returns
 - **Claim at 1.2-1.6 s.** The claim sticker (e.g. FREE stamp) lands at ~1.35 s whatever the VO pace, on a light or dark area, never red-on-red.
 - **Captions (cs01 kit)** are now 64 px, word-by-word (each word lands across the first 80% of the caption), with numbers, £/$/% and FREE/AGAIN highlighted yellow automatically. Keep any sticker clear of y 1390-1600 (caption band).
 - **Camera**: punch in to ~1.08 over the first 1.6 s, then ease back, so frames 0.5 s and 2 s never look the same.
+- **Covers are caption-free.** With word-by-word captions a mid-caption frame shows half a sentence. Make the cover by snapshotting with `#root .cap{display:none!important}` added to compositions/collage.html (restore the file after), at the moment the hero, the claim sticker and the year are all on screen (S-01: 4.2 s). Example: social/s01/s01-cover-clean.jpg.

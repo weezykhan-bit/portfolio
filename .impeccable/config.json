@@ -29,6 +29,12 @@
         ],
         "createdAt": "2026-11-27T15:57:23.091Z",
         "reason": "Claude triage: dead rule in the tasteskill kit's backgrounds.css; the page sets no ground class, so no halo renders on this light, flat page."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "26px)/1 system-ui, -apple-system, \"segoe ui\", sans-serif",
+        "createdAt": "2026-12-03T15:06:04.355Z",
+        "reason": "Claude triage: the tasteskill kit's system.css default --font-display/--font-text stack; index.html's :root overrides both with Instrument Sans (the documented face), so this stack never renders."
       }
     ]
   }

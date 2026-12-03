@@ -211,7 +211,7 @@ One statement of 12 to 40 words in its own section, resting at half ink and turn
 - **Do** keep every section at least one screen tall from 640px up (content height on phones), with its h2 first and top-aligned.
 - **Do** credit the promo stills to their rights holders in the one footer line.
 - **Do** change the page in `index.html` only; the kit's files in `assets/` stay as shipped.
-- **Do** record any check you judge false in `.taste-skill/waivers.json` with its reason (five are there now: three sections without a picture, the film hero's phone gap, the kit menu button's 1px overflow at 320px).
+- **Do** record any check you judge false in `.taste-skill/waivers.json` with its reason (eleven are there now: three sections without a picture, the film hero's phone gap, the kit menu button's 1px overflow at 320px, and six from the relaxed section height: heights, gaps and the status table's middle column).
 
 ### Don't:
 - **Don't** put a caption, label or description under any picture.

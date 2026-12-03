@@ -104,7 +104,7 @@ J('tl.fromTo("#cam",{x:-14},{x:0,duration:0.3,ease:"elastic.out(1,0.3)",immediat
 J('tl.fromTo("#cam",{scale:1.07},{scale:1,duration:1.3,ease:"power2.out"},0);')
 X('impact-bass-2.mp3', 0.0, 2.5, 0.45); X('pop.mp3', 0.08, 0.7, 0.5); X('impact-bass-1.mp3', 1.3, 2.1, 0.5)
 # move badge+crest to the corner, stamp away
-J(f'tl.to("#badge",{{x:-250,y:-330,scale:0.42,rotation:0,duration:0.5,ease:"power3.inOut"}},{s[1]:.2f});')
+J(f'tl.to("#badge",{{x:-260,y:-250,scale:0.36,rotation:0,duration:0.5,ease:"power3.inOut"}},{s[1]:.2f});')
 J(f'tl.to("#crest",{{x:150,y:-372,scale:0.62,rotation:0,duration:0.5,ease:"power3.inOut"}},{s[1]+0.05:.2f});')
 J(f'tl.to("#odds5k",{{x:520,rotation:20,opacity:0,duration:0.35,ease:"power2.in"}},{s[1]:.2f});')
 J(f'tl.fromTo("#boardbg",{{opacity:0.25}},{{opacity:1,duration:0.4,immediateRender:false}},{s[1]:.2f});tl.set("#boardbg",{{opacity:0.25}},0);')
@@ -167,10 +167,10 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 #ball{{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid #111;box-shadow:0 4px 0 rgba(0,0,0,.4);z-index:5}}
 #lab442{{position:absolute;left:130px;top:1305px;font:800 60px 'JetBrains Mono',monospace;color:#F2C200}}
 .stamp{{position:absolute;text-align:center;font:900 170px/1 'Inter',sans-serif;letter-spacing:-5px;border-radius:26px;padding:10px 26px;z-index:8}}
-#odds5k{{left:110px;top:900px;color:#ff3b30;border:14px solid #ff3b30;background:rgba(8,20,14,.7);transform:rotate(-8deg)}}
+#odds5k{{left:110px;top:1060px;color:#ff3b30;border:14px solid #ff3b30;background:rgba(8,20,14,.7);transform:rotate(-8deg)}}
 #champ{{left:90px;top:880px;color:#111;background:#F2C200;border:12px solid #fff;font-size:132px;transform:rotate(-8deg)}}
 #goal{{position:absolute;left:330px;top:560px;font:900 96px 'Inter',sans-serif;color:#F2C200;text-shadow:0 8px 0 rgba(0,0,0,.4);z-index:8}}
-#badge{{position:absolute;left:250px;top:660px;width:580px;height:580px;z-index:7;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35))}}
+#badge{{position:absolute;left:190px;top:560px;width:700px;height:700px;z-index:7;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35))}}
 #crest{{position:absolute;left:700px;top:1030px;height:250px;z-index:7;filter:drop-shadow(5px 0 0 #fbf8f1) drop-shadow(-5px 0 0 #fbf8f1) drop-shadow(0 5px 0 #fbf8f1) drop-shadow(0 -5px 0 #fbf8f1) drop-shadow(0 10px 0 rgba(0,0,0,.35))}}
 #tag{{position:absolute;left:250px;top:1215px;width:580px;text-align:center;font:800 40px 'JetBrains Mono',monospace;color:#fff;z-index:7}}
 #dark{{position:absolute;inset:0;background:#0b0b0b;z-index:9}}

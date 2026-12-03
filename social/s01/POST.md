@@ -48,6 +48,8 @@ Sold Too Soon #1. Manchester United let Paul Pogba leave for Juventus on a free 
 
 Worth it? Yes or no 👇
 
+Why free transfers exist at all: How the Bosman Ruling Changed Football https://youtu.be/EXy0j8lvZfc
+
 Sources: BBC Sport; ESPN; Al Jazeera (9 Aug 2016); Sports Illustrated (11 Jul 2022); Transfermarkt. Not affiliated with Manchester United or Juventus. Narration uses a synthetic voice.
 Photo: dom fellowes, "Paul Pogba, Hull City v Man Utd 20160827", Wikimedia Commons, CC BY 2.0 (creativecommons.org/licenses/by/2.0), cut out with halftone added. Other graphics are original.
 

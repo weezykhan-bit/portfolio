@@ -8,3 +8,4 @@
   skysports.com/football/news/11095/10270352
 Photo: Ronnie Macdonald, "Claudio Ranieri appeals for a decision", Wikimedia Commons, CC BY 2.0 (cropped, background replaced).
 Crest: Leicester City FC (trademark of the club), luukhopman/football-logos. Not affiliated with Leicester City.
+Trophy photo: "England Premier League Champion'sTrophy.JPG" by Mclarensenna, Wikimedia Commons, public domain (background removed).

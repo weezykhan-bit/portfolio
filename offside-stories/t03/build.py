@@ -1,7 +1,6 @@
 # T-03 Ranieri's Leicester 4-4-2. Avatar + photo badge + crest + moving tactics board.
 import json, re, numpy as np, soundfile as sf
 exec(open('rig.py').read())
-POSES['lines'] = (95, 0, -95, 0)
 S = json.load(open('vo/script.json')); s = [x['start'] for x in S]; e = [x['start'] + x['dur'] for x in S]
 END = round(e[-1] + 1.6, 2)
 sr = 24000; vo = np.zeros(int(END * sr))
@@ -88,6 +87,9 @@ J(f'tl.fromTo("#champ",{{opacity:0,scale:2.8,rotation:-4}},{{opacity:1,scale:1,r
 J(f'tl.fromTo("#cam",{{x:-16}},{{x:0,duration:0.35,ease:"elastic.out(1,0.3)",immediateRender:false}},{s[6]+0.16:.2f});')
 J(f'tl.set("#odds,#oddsL",{{opacity:0}},{s[6]+0.1:.2f});tl.set("#oddsC",{{opacity:1}},{s[6]+0.1:.2f});tl.set("#oddsC",{{opacity:0}},0);')
 X('impact-bass-1.mp3', s[6], 2.1, 0.5); X('sparkle.mp3', s[6] + 0.15, 1.5, 0.4)
+J(f'tl.fromTo("#trophy",{{opacity:0,scale:0.2,rotation:-25,y:220}},{{opacity:1,scale:1,rotation:6,y:0,duration:0.45,ease:"back.out(1.8)",immediateRender:false}},{s[6]-0.08:.2f});tl.set("#trophy",{{opacity:0}},0);')
+J(f'tl.to("#trophy",{{rotation:-3,y:-14,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:1}},{s[6]+0.4:.2f});')
+J(f'tl.to("#trophy",{{opacity:0,duration:0.2}},{s[7]-0.15:.2f});')
 # L7/L8: dark end card
 J(f'tl.fromTo("#dark",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{s[7]-0.15:.2f});tl.set("#dark",{{opacity:0}},0);')
 J(f'tl.to("#champ",{{opacity:0,duration:0.2}},{s[7]-0.15:.2f});')
@@ -113,13 +115,13 @@ X('whoosh.mp3', s[1], 0.57, 0.4)
 # ---------------- avatar poses, head and brows
 J('tl.fromTo("#av",{y:760},{y:0,duration:0.38,ease:"back.out(1.6)"},0.0);')
 J(f'tl.fromTo("#avbody,#armL,#armR",{{y:0}},{{y:-6,duration:0.5,ease:"sine.inOut",repeat:{int(END/0.5)-1},yoyo:true}},0.4);')
-P = [(0.15,'point'),(s[1],'up'),(s[2],'shrug'),(s[3],'lines'),(s[4],'point'),(s[5],'up'),(s[5]+0.75,'point'),(s[6],'both'),(s[7],'shrug'),(s[8],'wave')]
+P = [(0.15,'point'),(s[1],'up'),(s[2],'shrug'),(s[3],'lines'),(s[4],'point'),(s[5],'up'),(s[5]+0.75,'point'),(s[6],'both'),(s[7],'point'),(s[8],'wave')]
 for t, n in P: J(pose(n, t))
-J('tl.set("#armL",{rotation:12},0);tl.set("#armR",{rotation:-12},0);tl.set("#foreL,#foreR",{rotation:0},0);')
+J('tl.set("#armL",{rotation:8},0);tl.set("#armR",{rotation:-8},0);tl.set("#foreL,#foreR",{rotation:0},0);')
 # gesture wiggles while pointing / waving
-for t, arm, n in [(0.5,'foreL',3),(s[4]+0.25,'foreL',3),(s[8]+0.25,'foreR',4)]:
-    J(f'tl.to("#{arm}",{{rotation:"+=18",duration:0.16,yoyo:true,repeat:{n},ease:"sine.inOut"}},{t:.2f});')
-J(f'tl.to("#armL,#armR",{{rotation:"+=10",duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[6]+0.25:.2f});')
+for t, arm, v, n in [(0.6,'foreL',4,3),(s[4]+0.45,'foreL',4,3),(s[8]+0.45,'foreR',-4,3)]:
+    J(f'tl.to("#{arm}",{{rotation:{v},duration:0.22,yoyo:true,repeat:{n},ease:"sine.inOut"}},{t:.2f});')
+J(f'tl.to("#armL",{{rotation:152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[6]+0.42:.2f});tl.to("#armR",{{rotation:-152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[6]+0.42:.2f});')
 for t in [1.32, s[3] + 1.3, s[6]]:
     J(f'tl.to("#brows",{{y:-14,duration:0.12,yoyo:true,repeat:1,repeatDelay:0.45}},{t:.2f});')
 for t, r in [(s[1], -6), (s[2], 6), (s[4], -5), (s[7], 4), (s[8], -6)]:
@@ -169,6 +171,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 .stamp{{position:absolute;text-align:center;font:900 170px/1 'Inter',sans-serif;letter-spacing:-5px;border-radius:26px;padding:10px 26px;z-index:8}}
 #odds5k{{left:110px;top:1060px;color:#ff3b30;border:14px solid #ff3b30;background:rgba(8,20,14,.7);transform:rotate(-8deg)}}
 #champ{{left:90px;top:880px;color:#111;background:#F2C200;border:12px solid #fff;font-size:132px;transform:rotate(-8deg)}}
+#trophy{{position:absolute;left:400px;top:380px;height:560px;z-index:7;filter:drop-shadow(0 0 30px rgba(242,194,0,.75)) drop-shadow(0 12px 0 rgba(0,0,0,.35))}}
 #goal{{position:absolute;left:330px;top:560px;font:900 96px 'Inter',sans-serif;color:#F2C200;text-shadow:0 8px 0 rgba(0,0,0,.4);z-index:8}}
 #badge{{position:absolute;left:190px;top:560px;width:700px;height:700px;z-index:7;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35))}}
 #crest{{position:absolute;left:700px;top:1030px;height:250px;z-index:7;filter:drop-shadow(5px 0 0 #fbf8f1) drop-shadow(-5px 0 0 #fbf8f1) drop-shadow(0 5px 0 #fbf8f1) drop-shadow(0 -5px 0 #fbf8f1) drop-shadow(0 10px 0 rgba(0,0,0,.35))}}
@@ -201,6 +204,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <img id="crest" src="assets/img/leicester.png"/>
 <div class="stamp" id="odds5k">5000–1</div>
 <div id="goal">GOAL</div>
+<img id="trophy" src="assets/img/trophy_pl.png"/>
 <div class="stamp" id="champ">CHAMPIONS</div>
 </div>
 <div id="dark"></div>

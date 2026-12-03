@@ -1,20 +1,21 @@
 # Avatar rig: body SVG + two jointed arms (HTML divs, CSS rotation at shoulder and elbow).
 def arm_html(side):
-    # local coords: shoulder at (45,0), arm hangs down (+y). Hand ends pointing down.
-    up = ('<svg width="90" height="175" viewBox="0 0 90 175" style="overflow:visible">'
-          '<path d="M8 0 C8 -14 82 -14 82 0 L78 160 C78 172 12 172 12 160 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/>'
-          '<path d="M24 40 C30 80 30 120 26 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg>')
-    fo = ('<svg width="90" height="230" viewBox="0 0 90 230" style="overflow:visible">'
-          '<path d="M13 0 L77 0 L72 92 L18 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/>'
-          '<path d="M16 78 L74 78" stroke="#2a1d17" stroke-width="4"/>'
-          '<rect x="26" y="88" width="38" height="22" rx="8" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/>'
-          '<rect x="16" y="104" width="58" height="58" rx="22" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/>'
-          f'<rect x="{38 if side=="L" else 34}" y="150" width="18" height="62" rx="9" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/>'
-          f'<ellipse cx="{16 if side=="L" else 74}" cy="128" rx="11" ry="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/>'
-          '<path d="M24 150 C34 156 58 156 68 150" fill="none" stroke="#c98f70" stroke-width="4"/></svg>')
-    x = 110 if side == 'L' else 400
-    return (f'<div class="arm" id="arm{side}" style="position:absolute;left:{x}px;top:612px;width:90px;height:175px;transform-origin:45px 0;transform:rotate({12 if side=="L" else -12}deg)">'
-            f'{up}<div class="fore" id="fore{side}" style="position:absolute;left:0;top:150px;width:90px;height:230px;transform-origin:45px 0">{fo}</div></div>')
+    # slim arm, 66px wide, shoulder pivot at (33,0); hangs down (+y)
+    up = ('<svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible">'
+          '<path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/>'
+          '<path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg>')
+    th = 10 if side == 'L' else 56
+    fo = ('<svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible">'
+          '<path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/>'
+          '<path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/>'
+          '<rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/>'
+          '<rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/>'
+          '<rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/>'
+          f'<ellipse cx="{th}" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/>'
+          '<path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg>')
+    x = 172 if side == 'L' else 362
+    return (f'<div class="arm" id="arm{side}" style="position:absolute;left:{x}px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate({8 if side=="L" else -8}deg)">'
+            f'{up}<div class="fore" id="fore{side}" style="position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0">{fo}</div></div>')
 
 def avatar_html(svg):
     for i in ['faceclip','faceP','lens','skin','beard','side','hair','shirt']:
@@ -24,21 +25,29 @@ def avatar_html(svg):
     # head group so the head can tilt/nod separately from the body
     svg = svg.replace(' <!-- ears -->', ' <g id="head" style="transform-origin:300px 520px">\n <!-- ears -->')
     svg = svg.replace('</g>\n</svg>', '</g>\n</g>\n</svg>')
+    # average build: narrower shirt, neck and face
+    svg = svg.replace('M62 760 C72 650 135 596 228 576 L372 576 C465 596 528 650 538 760 Z','M120 760 C128 664 172 604 240 580 L360 580 C428 604 472 664 480 760 Z')
+    svg = svg.replace('M150 650 C168 690 172 725 170 760 M450 650 C432 690 428 725 430 760','M188 664 C198 700 202 730 200 760 M412 664 C402 700 398 730 400 760')
+    svg = svg.replace('M246 488 L246 588 C276 606 324 606 354 588 L354 488 Z','M262 488 L262 588 C284 604 316 604 338 588 L338 488 Z')
+    svg = svg.replace('M246 520 C280 548 320 548 354 520 L354 488 L246 488 Z','M262 520 C286 544 314 544 338 520 L338 488 L262 488 Z')
+    svg = svg.replace('<g id="head" style="transform-origin:300px 520px">','<g id="head" style="transform-origin:300px 520px"><g transform="translate(36 0) scale(0.88 1)">')
+    svg = svg.replace('</g>\n</g>\n</svg>','</g>\n</g></g>\n</svg>')
     return f'<div id="av"><div id="avbody">{svg}</div>{arm_html("L")}{arm_html("R")}</div>'
 
 # poses: (upperL, foreL, upperR, foreR) in degrees; L positive = swing out/up to viewer's left
 POSES = {
- 'rest':  (12, 0, -12, 0),
- 'point': (138, -28, -14, 4),     # left arm up-left at the board
- 'up':    (10, 0, -168, 14),      # right index finger up ("one thing")
- 'wave':  (8, 0, -140, -30),
- 'shrug': (70, -95, -70, 95),
- 'both':  (128, -20, -128, 20),   # both arms up (celebrate)
- 'count': (30, 140, -12, 0),      # left forearm up across body, finger up
+ 'rest':  (8, 0, -8, 0),
+ 'point': (122, -4, -8, 0),
+ 'up':    (8, 0, -165, 0),
+ 'wave':  (8, 0, -148, -12),
+ 'shrug': (42, -48, -42, 48),
+ 'both':  (142, 0, -142, 0),
+ 'lines': (92, 0, -92, 0),
+ 'count': (25, 0, -8, 0),
 }
-def pose(name, t, d=0.22):
+def pose(name, t, d=0.38):
     a, b, c, e = POSES[name]
-    return (f'tl.to("#armL",{{rotation:{a},duration:{d},ease:"back.out(1.7)"}},{t:.3f});'
-            f'tl.to("#foreL",{{rotation:{b},duration:{d},ease:"back.out(1.7)"}},{t:.3f});'
-            f'tl.to("#armR",{{rotation:{c},duration:{d},ease:"back.out(1.7)"}},{t:.3f});'
-            f'tl.to("#foreR",{{rotation:{e},duration:{d},ease:"back.out(1.7)"}},{t:.3f});')
+    return (f'tl.to("#armL",{{rotation:{a},duration:{d},ease:"power3.out"}},{t:.3f});'
+            f'tl.to("#foreL",{{rotation:{b},duration:{d},ease:"power3.out"}},{t:.3f});'
+            f'tl.to("#armR",{{rotation:{c},duration:{d},ease:"power3.out"}},{t:.3f});'
+            f'tl.to("#foreR",{{rotation:{e},duration:{d},ease:"power3.out"}},{t:.3f});')

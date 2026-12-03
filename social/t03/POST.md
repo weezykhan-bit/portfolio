@@ -9,7 +9,7 @@ Two flat lines of four, let teams come, win it, go long, run. 2015-16 champions.
 
 Which manager's formation should we break down next? 👇
 
-Photo: "Claudio Ranieri appeals for a decision" by Ronnie Macdonald, CC BY 2.0 (cropped, background replaced). Not affiliated with Leicester City.
+Photo: "Claudio Ranieri appeals for a decision" by Ronnie Macdonald, CC BY 2.0 (cropped, background replaced). Trophy photo: Mclarensenna, public domain. Not affiliated with Leicester City.
 #leicestercity #premierleague #footballtactics #ranieri #footballexplained
 
 Alt text: Cartoon presenter explains Leicester City's 2015-16 4-4-2 on an animated tactics board, from 5000-1 outsiders to champions.

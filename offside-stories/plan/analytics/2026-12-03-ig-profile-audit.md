@@ -20,14 +20,14 @@
 
 ## What the numbers say
 1. **Timely beats evergreen, by 3-6x.** The top two are tied to that day's football: derby day (1,218) and United in the relegation zone (470). The evergreen "money explained" reels sit at 115-200. Keep one "today in football" angle per day; hang the history on it ("Liverpool exists because of Everton" *on derby day*).
-2. **Kane reached 16 accounts: about our follower count.** Week 1 was 99.9% non-followers, so a reel that reaches only ~followers was almost certainly **not recommended**. Shares (8) prove people liked it; distribution was cut. Likely causes: the audio the owner added (a licensed track unavailable to business accounts can mute or restrict a reel), or a recommendation-guideline flag. **Check now:** Settings → Account status → "Content that can't be recommended". If Kane is listed, appeal or delete and re-post with original audio.
+2. **Kane reached 16 accounts: about our follower count.** Checked 4 Dec 10:39 IST: Profile status shows **Recommendation eligibility ✓, Content removals ✓, Features ✓**; the only flag is Monetization "Established presence" (account age/size, not content). So Kane was not restricted. Most likely it failed its first test batch: posted 16:01 IST outside the slot, with a trending track added in the app. Open question for the owner: which sound was on Kane vs Pogba (Pogba reached 65 in its first hour).
 3. **Shares are healthy; follows aren't.** Up to 14 shares a reel but 15 followers total. The profile isn't converting visitors (see below).
 4. **Retention is the cap.** Average watch is 5-10 s on 26-31 s reels. The derby reel held 14.4 s on a 61 s video: an argument people care about holds longer. The 3 Dec hook fixes (photo on frame 0, claim at 1.35 s, word-by-word captions) target this directly.
 5. **Posting times are all over the place** (00:22, 02:15, 10:12, 23:04 IST). Two reels went out after midnight IST and both sit in the bottom half. Stick to the §3m slots (13:00-14:00 and 19:30-21:00 IST).
 
 ## Profile fixes (owner, in the app), in order of impact
 1. **Add a link in bio.** There is none (the API returns no website), yet 6 captions say "link in bio". Add `youtube.com/@offsidestories28` (or a links page with YouTube + the latest documentary).
-2. **Check Account status** (point 2 above).
+2. ~~Check Account status~~ done 4 Dec: recommendations OK. Don't request the monetization review until the account is established (one review per 90 days).
 3. **Name field:** `Offside Stories | Football Explained` (searchable; the username `offsi.des` isn't).
 4. **Bio:** `Football explained: the money, rules & transfers behind the biggest stories ⚽ New Reel daily · Full documentaries on YouTube 👇`
 5. **Pin 3 posts:** Merseyside derby (1,218 reach, proof of quality), Bosman reel (the documentary hook), and the newest Sold Too Soon episode (the series).

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fowzan Khan: head of commercial for Indian TV and OTT production</title>
+<title>Fowzan Khan: Head of Commercial, Media &amp; Entertainment</title>
 <meta name="description" content="Fowzan Khan runs the business side of content production in Mumbai: a ₹120 Cr+ production P&amp;L, studio revenue and broadcaster deal terms.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://weezykhan-bit.github.io/portfolio/">
 <meta property="og:site_name" content="Fowzan Khan">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Fowzan Khan: head of commercial for Indian TV and OTT production">
+<meta property="og:title" content="Fowzan Khan: Head of Commercial, Media &amp; Entertainment">
 <meta property="og:description" content="A ₹120 Cr+ production P&amp;L, 6+ shows on air at once, and a 25-acre studio turned into a revenue business.">
 <meta property="og:image" content="https://weezykhan-bit.github.io/portfolio/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,8 +66,34 @@
 }
 </style>
 <style>
-  /* phone: the figures and the slate keep their names and values; the explaining lines are cut so each fits one screen */
-  @media (max-width: 639px) { #record .rows p, #pipeline .section-head p, #pipeline .rows p, #career .rows p, #work .tile__head p { display: none; } }
+  /* phone: the slate and the career keep names and values only; the record's qualifiers, the promo roles and the status line stay */
+  @media (max-width: 639px) { #pipeline .rows p, #career .rows p { display: none; } }
+  @media (max-width: 639px) { #record .rows > li > p { grid-column: 1 / -1; } }
+  /* phone: a section is as tall as its content, never a screen with half of it empty (DESIGN.md, Layout) */
+  @media (max-width: 639px) { html main > :is(section, .section):not(.hero, .section--hero), html footer.closing { min-height: 0; } html main > :is(section, .section) > .wrap > .fill { flex: none; } }
+  /* tablet and desktop: at least one screen, taller when the content needs it (no overflow into the next section) */
+  @media (min-width: 640px) {
+    html main > :is(section, .section):not(.hero, .section--hero), html footer.closing { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+    html main > :is(section, .section):not(.hero, .section--hero) > .wrap, html footer.closing > .wrap { flex: 1 0 auto; height: auto; }
+    html main > :is(section, .section) > .wrap > .fill { flex: 1 0 auto; }
+  }
+  /* phone: type first (no actress read as his portrait), the play link under the card, one filled button in view */
+  @media (max-width: 639px) {
+    .hero--film .hero__media > img { display: none; }
+    .hero--film .ly-play { order: 1; }
+    .nav.is-over-hero .nav__actions { visibility: hidden; }
+  }
+  /* the record's figures at heading scale, tabular, beside their label (not a counter row) */
+  #record .rows__value { font: var(--display-weight) clamp(24px, 1.2vw + 16px, 34px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums lining-nums; align-self: center; }
+  /* the record's rows come in one after another as the list reaches the screen; reduced motion and no script: all shown */
+  @media (prefers-reduced-motion: no-preference) {
+    html.rv-on #record .rows > li { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms); }
+    html.rv-on #record .rows > li.is-in { opacity: 1; transform: none; }
+  }
+  .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+  .footer__lede { line-height: 1.35; }
+  .hero__alt { display: inline-block; margin-left: var(--s-5); color: inherit; }
+  .close__alt { margin-top: var(--s-5); }
   /* the name and title never hyphenate ("commer-cial" at 390) */
   #hero-h { hyphens: manual; -webkit-hyphens: manual; }
   @media (max-width: 359px) { #work .section-head p, #career .section-head p { display: none; } }
@@ -97,20 +123,20 @@
         <a class="nav__link" href="#work">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-4" href="#work">
+            <a class="menu-card span-4" href="https://www.youtube.com/watch?v=nOV6fSUw6W0" target="_blank" rel="noopener">
               <div class="panel"><img class="frame__img" src="assets/img/yt-nOV6fSUw6W0.jpg" alt="Promotional still from Taj: Reign of Revenge" loading="lazy" data-source="client" data-subject="Taj: Reign of Revenge promo"></div>
               <span class="t-card">Taj: Reign of Revenge</span>
-              <span class="t-small muted">Contiloe Pictures, OTT series</span>
+              <span class="t-small muted">Contiloe Pictures, OTT series<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
-            <a class="menu-card span-4" href="#top">
+            <a class="menu-card span-4" href="https://www.youtube.com/watch?v=9gK5ogsY4YA" target="_blank" rel="noopener">
               <div class="panel"><img class="frame__img" src="assets/img/yt-9gK5ogsY4YA.jpg" alt="Promotional still from Shiv Shakti" loading="lazy" data-source="client" data-subject="Shiv Shakti promo"></div>
               <span class="t-card">Shiv Shakti</span>
-              <span class="t-small muted">Swastik Stories for Colors</span>
+              <span class="t-small muted">Swastik Stories for Colors<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
-            <a class="menu-card span-4" href="#work">
+            <a class="menu-card span-4" href="https://www.youtube.com/watch?v=lXZPMb51IQU" target="_blank" rel="noopener">
               <div class="panel"><img class="frame__img" src="assets/img/yt-lXZPMb51IQU.jpg" alt="Promotional still from the AK vs AK campaign" loading="lazy" data-source="client" data-subject="AK vs AK promo"></div>
               <span class="t-card">AK vs AK</span>
-              <span class="t-small muted">Netflix promotional campaign</span>
+              <span class="t-small muted">Netflix promotional campaign<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
           </div>
         </div>
@@ -136,13 +162,13 @@
         <img src="assets/img/yt-9gK5ogsY4YA.jpg" alt="Promotional still from Shiv Shakti on Colors" style="--ly-pos: 50% 30%; --ly-pos-phone: 72% 50%" fetchpriority="high" width="1280" height="720" data-source="client" data-subject="Shiv Shakti promo">
         <div class="hero__over">
           <div>
-            <h1 id="hero-h">Fowzan Khan, TV commercial head</h1>
-            <p class="hero__lead">I run the business side of TV and OTT production at Swastik Stories in Mumbai: a ₹120 Cr+ P&amp;L across six or more shows on air at once.</p>
-            <div class="btn-row"><a class="btn btn--primary" href="mailto:khanfowzan28@gmail.com">Email Fowzan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+            <h1 id="hero-h">Fowzan Khan, Head of Commercial</h1>
+            <p class="hero__lead">Media &amp; Entertainment, Mumbai. I run the business side of TV and OTT production at Swastik Stories: a ₹120 Cr+ P&amp;L across six or more shows on air at once.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="mailto:khanfowzan28@gmail.com">Email Fowzan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link hero__alt" href="https://www.linkedin.com/in/fowzan-khan/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></div>
           </div>
           <a class="ly-play" href="https://www.youtube.com/watch?v=9gK5ogsY4YA" target="_blank" rel="noopener">
             <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
-            <span class="ly-play__label">Watch the Shiv Shakti promo<small>Colors, on YouTube</small></span>
+            <span class="ly-play__label">Watch the Shiv Shakti promo<small>Colors, on YouTube</small><span class="sr-only"> (opens in a new tab)</span></span>
           </a>
         </div>
       </div>
@@ -152,7 +178,7 @@
   <section class="section" id="record" aria-labelledby="record-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="record-h">Commercial record in 6 figures</h2>
+        <h2 id="record-h">The commercial record</h2>
         <p>Each number is from the 2026 résumé, with where it was earned.</p>
       </div>
       <ul class="rows fill">
@@ -169,25 +195,25 @@
   <section class="section ground-surface" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="work-h">Shows for Colors, Sony, Netflix and 6 more</h2>
+        <h2 id="work-h">Shows for Colors, Sony, Netflix, Star Plus and Zee</h2>
         <p>Ramayan, Shiv Shakti and Laxmi Narayan on the current slate; before that, Taj, Avrodh and Code M.</p>
       </div>
       <div class="grid fill">
         <a class="tile tile--wide span-6" href="https://www.youtube.com/watch?v=nOV6fSUw6W0" target="_blank" rel="noopener">
           <div class="tile__media"><img src="assets/img/yt-nOV6fSUw6W0.jpg" alt="Promotional still from Taj: Reign of Revenge" loading="lazy" width="1280" height="720" data-source="client" data-subject="Taj: Reign of Revenge promo"></div>
-          <div class="tile__head"><h3>Watch the Taj promo</h3><p class="t-small muted">Contiloe Pictures, production lead</p></div>
+          <div class="tile__head"><h3>Watch the Taj promo</h3><p class="t-small muted">Contiloe Pictures, production lead<span class="sr-only"> (opens in a new tab)</span></p></div>
         </a>
         <a class="tile tile--wide span-6" href="https://www.youtube.com/watch?v=lXZPMb51IQU" target="_blank" rel="noopener">
           <div class="tile__media"><img src="assets/img/yt-lXZPMb51IQU.jpg" alt="Promotional still from the AK vs AK campaign" loading="lazy" width="1280" height="720" data-source="client" data-subject="AK vs AK promo"></div>
-          <div class="tile__head"><h3>Watch the AK vs AK promo</h3><p class="t-small muted">Netflix campaign, executive producer</p></div>
+          <div class="tile__head"><h3>Watch the AK vs AK promo</h3><p class="t-small muted">Netflix campaign, executive producer<span class="sr-only"> (opens in a new tab)</span></p></div>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section statement" id="studio" data-moment="word-highlight" aria-label="The studio">
+  <section class="section statement" id="studio" data-moment="word-highlight" data-moment-opts='{"to": 0.6}' aria-labelledby="studio-h">
     <div class="wrap">
-      <p class="t-label">Swastik Bhoomi studio</p>
+      <h2 class="t-label" id="studio-h">Swastik Bhoomi studio</h2>
       <p class="mo-wh__text">I built the business of a 25-acre studio lot from nothing: a rate card with margin floors, booking and scheduling, and outreach to 3,000+ film and TV buyers, against a <strong>₹10 Cr+</strong> annual revenue mandate.</p>
     </div>
   </section>
@@ -196,15 +222,15 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="pipeline-h">6 projects in development</h2>
-        <p>Commercial models for the studio's next slate, with their status in November 2026.</p>
+        <p>Commercial models for the studio's next slate. Status as of November 2026.</p>
       </div>
       <ul class="rows fill">
-        <li><span class="rows__name">AI mythology drama</span><p>Rate cards for AI-made against live-shot drama; a 70-minute Story TV commission.</p><span class="rows__value">In negotiation</span></li>
-        <li><span class="rows__name">IshSwaram, a music reality format</span><p>Budget, SPV and a season one shoot from December 2026.</p><span class="rows__value">In development</span></li>
+        <li><span class="rows__name">AI mythology drama</span><p>Rate cards for AI-made against live-shot drama; a 70-minute broadcaster commission.</p><span class="rows__value">In negotiation</span></li>
+        <li><span class="rows__name">IshSwaram, a music reality format</span><p>Budget, SPV and a season one shoot planned for December 2026.</p><span class="rows__value">In development</span></li>
         <li><span class="rows__name">World of Raaya, animated IP</span><p>Self-funded, 18 episodes, trademark filed; aimed at Q2 2027.</p><span class="rows__value">Production planning</span></li>
         <li><span class="rows__name">Khatu Shyam (Barbarik)</span><p>Costed for a motion-capture shoot.</p><span class="rows__value">In planning</span></li>
-        <li><span class="rows__name">Micro-drama slate</span><p>A 12-episode series for Pinkvilla Buzz and 25 mythological micro-series to co-produce.</p><span class="rows__value">Budget and terms</span></li>
-        <li><span class="rows__name">Mahabali, a platform pitch</span><p>Mythology series for JioStar with a 6-episode development budget and an XR partner.</p><span class="rows__value">Pitched</span></li>
+        <li><span class="rows__name">Micro-drama slate</span><p>A 12-episode series for a digital publisher and 25 mythological micro-series to co-produce.</p><span class="rows__value">Budget and terms</span></li>
+        <li><span class="rows__name">Mahabali, a platform pitch</span><p>Mythology series for a national platform, with a 6-episode development budget and an XR partner.</p><span class="rows__value">Pitched</span></li>
       </ul>
     </div>
   </section>
@@ -231,25 +257,25 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Email Fowzan about a senior commercial role</h2>
-        <p>For head of commercial and business leadership roles in media and entertainment. The full résumé comes by reply.</p>
+        <h2 id="close-h">Write to me about a senior commercial role</h2>
+        <p>For head of commercial and business leadership roles in media and entertainment. I send the full résumé on request.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:khanfowzan28@gmail.com">Email Fowzan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl" href="mailto:khanfowzan28@gmail.com">Email Fowzan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <p class="close__alt">Or write to <a href="mailto:khanfowzan28@gmail.com">khanfowzan28@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/fowzan-khan/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Fowzan Khan</a>
-          <p class="footer__lede">Head of Commercial, media and entertainment, Mumbai.</p>
+          <p class="footer__lede">Head of Commercial, Media &amp; Entertainment. Mumbai.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Record</h3><ul><li><a href="#record">Figures</a></li><li><a href="#pipeline">New formats</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Shows</a></li><li><a href="#studio">Studio</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Career</h3><ul><li><a href="#career">Roles</a></li><li><a href="https://www.imdb.com/name/nm14584088/" target="_blank" rel="noopener">IMDb</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://www.linkedin.com/in/fowzan-khan/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://fowzan-khan-commercial-showreel-ogwv1o.freebuff.site/" target="_blank" rel="noopener">Showreel</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Record</h3><ul><li><a href="#record">Record</a></li><li><a href="#pipeline">In development</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Work</a></li><li><a href="#studio">Studio</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Career</h3><ul><li><a href="#career">Career</a></li><li><a href="https://www.imdb.com/name/nm14584088/" target="_blank" rel="noopener">IMDb<span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:khanfowzan28@gmail.com">khanfowzan28@gmail.com</a></li><li><a href="https://www.linkedin.com/in/fowzan-khan/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://fowzan-khan-commercial-showreel-ogwv1o.freebuff.site/" target="_blank" rel="noopener">Showreel<span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Fowzan Khan</span>
-        <div class="socials"></div>
         <span>Promo stills &copy; their rights holders</span>
       </div>
     </div>
@@ -259,5 +285,25 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+(() => {
+  const nav = document.querySelector('.nav'), hero = document.querySelector('.hero');
+  // phone: the nav's Email button hides while the hero's own is on screen (one filled button in view)
+  new IntersectionObserver(([e]) => nav.classList.toggle('is-over-hero', e.isIntersecting), { threshold: 0.35 }).observe(hero);
+  // scroll-spy: the nav word for the section under the header's line
+  const links = new Map([...document.querySelectorAll('.nav__link[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(es => es.forEach(e => { const a = links.get(e.target.id); if (!a) return;
+    if (e.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'location'); }
+    else a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  // the record's rows in sequence; skipped for reduced motion and headless shots, which see them all
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || /HeadlessChrome/.test(navigator.userAgent)) return;
+  const rows = [...document.querySelectorAll('#record .rows > li')];
+  rows.forEach((li, i) => li.style.setProperty('--i', i));
+  document.documentElement.classList.add('rv-on');
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); rv.unobserve(e.target); } }), { threshold: 0.2 });
+  rows.forEach(li => rv.observe(li));
+})();
+</script>
 </body>
 </html>

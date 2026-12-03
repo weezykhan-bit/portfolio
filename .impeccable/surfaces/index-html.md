@@ -11,14 +11,14 @@ Mode: Experience (personal portfolio), professional register. Audience: hiring l
 
 ## Direction contract
 
-THESIS: The site is Fowzan's career published as an annual report: a commercial leader's record presented the way boards read performance, figures first, every number sourced. Refuses both the playful print-ephemera world it replaces and the dark executive template of hero, stat counters and card grid.
+THESIS: The site is a screening room: one official promo still, large, in a dark rounded cinema frame, then the lights come up on plain rows of the record, the slate and the career. Refuses the playful print-ephemera world and the dark executive template of hero, stat counters and card grid. (Replaces the annual-report direction, which was not shipped.)
 
-OWN-WORLD: Report stock white, deep ink-navy cover boards, one vermilion accent used like a highlighter in financial statements. Hairline rules, ruled tables with tabular figures, note references, section tabs. Schibsted Grotesk for headings and figures, Source Serif 4 for narrative text. Duotone halftone (navy + vermilion) for the only photograph.
+OWN-WORLD: Warm stone ground, booth-dark name box and footer, one go-light green for actions and one word. Instrument Sans at 400 (500 for labels and buttons). Hairline rows with tabular figures. Promo stills are the only colour. DESIGN.md holds the tokens and rules.
 
-STORY: The visitor sees the scale on the cover, reads the summary, scans key figures with notes, then the operating review, the studio build, the pipeline by stage, the career timeline, the promos, and emails.
+STORY: Name and title over the Shiv Shakti still, the commercial record in six sourced figures, the shows with two promos, the studio statement, the slate in development with honest statuses, the career from the floor to the P&L, then email or LinkedIn.
 
-FIRST VIEWPORT: Navy cover board: report masthead, name set large, one-line title, the Shiv Shakti still printed live as a navy/vermilion duotone with a loupe, and a ruled figures strip whose numbers roll in like a mechanical counter. Email and LinkedIn in the masthead and under the name.
+FIRST VIEWPORT: Desktop: the promo still in the cinema frame, the name box lower left with Email Fowzan and LinkedIn, the play link to the real promo. Phone: type first (no still), the play link under the name box, one filled button in view.
 
-FORM: Annual report, picked by the owner from three offered directions; no concept roll was run for this round. seed: none (no roll run). Signature: odometer figures on the cover and the duotone press; scroll motion is charts drawing themselves (career timeline bars, 25-acre grid); pipeline status is carried by the status column. Charts render complete without JavaScript.
+FORM: Kit sections, at least one screen tall from 640px and content height on phones (relaxed after the Dec 2026 critique). Motion: the hero enters once, the record's rows come in on reach, the studio statement turns to ink word by word (finishing at 60% of the screen). Everything renders complete without script and under reduced motion.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FINISH: a change ends with the detector, a screenshot at 1440 and 390, and DESIGN.md kept in step.

@@ -91,7 +91,7 @@ components:
 
 The work is shown the way a screening room shows it: one picture, large, in a dark rounded frame, and everything around it kept quiet so the picture carries. The first screen is a cinema frame holding an official promo still, with the name and title set in a solid booth-dark box at its lower left and a play control that goes to the real promo. After that the lights come up: the record, the slate and the career are plain rows on a warm stone ground, read like the papers handed round after a screening.
 
-Density is low and even: every section is exactly one screen tall at 1440x900 and 390x844, with one idea and one heading per screen. Colour comes from the promos, not the interface; the interface stays about 95% neutral, with one green used only where the visitor can act or where one figure must land. Motion is small and earned: the hero enters once on load, linked tiles lift 2px and their stills zoom 3% inside the frame, and one statement turns to ink word by word as it crosses the screen.
+Density is low and even: every section is at least one screen tall at 1440x900 and grows with its content rather than overflow; on phones a section is as tall as its content. One idea and one heading per section. Colour comes from the promos, not the interface; the interface stays about 95% neutral, with one green used only where the visitor can act or where one figure must land. Motion is small and earned: the hero enters once on load, linked tiles lift 2px and their stills zoom 3% inside the frame, the record's rows come in one after another as the list reaches the screen, and one statement turns to ink word by word as it crosses the screen.
 
 The system is built on the tasteskill 2.5.1 kit (`assets/`). It replaced, in November 2026, an "annual report" world of navy cover boards, a vermilion highlighter and Schibsted Grotesk with Source Serif; do not bring those back piecemeal.
 
@@ -108,7 +108,8 @@ The kit dealt these parts at random so pages don't repeat; a later edit keeps th
 | Rhythm | surface-pairs | `#work` and `#pipeline` sit on the stone surface |
 | Buttons | solid | |
 | Mark | stack | Also `favicon.svg` |
-| Moment | word-highlight | The Swastik Bhoomi statement in `#studio` |
+| Moment | word-highlight | The Swastik Bhoomi statement in `#studio` (finishes at 60% of the screen, `"to": 0.6`) |
+| Motion | record reveal | `#record` rows rise 14px and fade in, 80ms apart, once; off under reduced motion and without script |
 
 **Key Characteristics:**
 - One picture leads: an official promo still in a dark rounded cinema frame; no captions under any picture.
@@ -158,9 +159,9 @@ A warm, almost colourless room with one green signal; the promo stills bring all
 
 ## Layout
 
-One section per screen: every `main > section` and the closing footer is exactly 1 or 2 screen heights (`100svh`; `100lvh` on phones), with 120px above the h2 and 72px below the content at 1440 (96 and 48 on phones). The fixed nav is 72px (56 on phones). Content sits on one 1280px wrap with 80px gutters (24px on phones), 12 columns with a 24px gap (12 on phones). Text always starts on the left line; nothing is centred wider than half the wrap, nothing staggers, nothing bleeds to one side only.
+One section per idea: every `main > section` and the closing footer is at least one screen tall (`min-height: 100svh`) from 640px up and grows with its content; under 640px it is as tall as its content (owner decision after the Dec 2026 critique: the one-screen rule left phone screens 30–50% empty), with 120px above the h2 and 72px below the content at 1440 (96 and 48 on phones). The fixed nav is 72px (56 on phones). Content sits on one 1280px wrap with 80px gutters (24px on phones), 12 columns with a 24px gap (12 on phones). Text always starts on the left line; nothing is centred wider than half the wrap, nothing staggers, nothing bleeds to one side only.
 
-Breakpoints: under 640px (phone: one column, full-width buttons, menu sheet), 640–1023px (tablet: splits stack text first), 1024px and up (desktop). On phones the explanatory lines under the figures, projects and roles are hidden so each section stays one screen; names, values, statuses and years always remain.
+Breakpoints: under 640px (phone: one column, full-width buttons, menu sheet), 640–1023px (tablet: splits stack text first), 1024px and up (desktop). On phones the explanatory lines under the projects and roles are hidden; the record's qualifiers, the promo roles and the slate's status date stay. The hero drops its still on phones (type first, so the promo's actress never reads as his portrait), the play link sits under the name box, and the nav's Email button hides while the hero's own is on screen.
 
 Spacing follows the 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px scale; heading to content is 48px (32 on phones), tiles sit 24px apart.
 
@@ -201,13 +202,13 @@ Gently rounded throughout on the kit's soft scheme: controls and buttons 8px, th
 The hero: one rounded frame on the wrap's lines from 16px under the nav to 16px above the fold, holding an official promo still with `object-fit: cover`. The play control (a 64px white disc and a booth-dark label pill) sits at the frame's lower right and opens the real promo on YouTube; it is never a dead button.
 
 ### Word-highlight statement (signature)
-One statement of 12 to 40 words in its own one-screen section, resting at half ink and turning to full ink word by word as it crosses the middle of the screen, its one strong word in green. Under reduced motion it rests in full ink.
+One statement of 12 to 40 words in its own section, resting at half ink and turning to full ink word by word as it crosses the middle of the screen, its one strong word in green. Under reduced motion it rests in full ink.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep the main action worded "Email Fowzan" in the nav, the hero and the close, and nowhere else as a filled button.
-- **Do** keep every section exactly one or two screens tall, with its h2 first and top-aligned.
+- **Do** keep every section at least one screen tall from 640px up (content height on phones), with its h2 first and top-aligned.
 - **Do** credit the promo stills to their rights holders in the one footer line.
 - **Do** change the page in `index.html` only; the kit's files in `assets/` stay as shipped.
 - **Do** record any check you judge false in `.taste-skill/waivers.json` with its reason (five are there now: three sections without a picture, the film hero's phone gap, the kit menu button's 1px overflow at 320px).

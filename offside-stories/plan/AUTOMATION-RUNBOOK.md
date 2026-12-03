@@ -144,6 +144,8 @@ Channel home has a "Start here" section with the documentaries, money and club-o
 match-day origin Reels → Why Your Club Exists; Explained / money Shorts → Football Money Explained; films → Football
 Documentaries; underdog stories → Underdogs and Comebacks. Create a "Sold Too Soon" playlist with the first episode.
 Facebook has no playlist API: the owner manages Facebook playlists in the app.
+Added 3 Dec: **Sold Too Soon** PLMhkiX27dLD0 (every Sold Too Soon episode) and **Football News Explained** PLDXAn6wv0U2g
+(news Shorts, sackings, takeovers, spending rules). Player career stories (e.g. Kane) → Underdogs and Comebacks.
 
 ## 3l. Trending audio on every Reel/Short (owner request 2 Dec; overrides §3h "post the FULL version directly")
 The owner adds a trending track inside the Instagram and YouTube apps, at about 10% under the voice. The APIs cannot do this.

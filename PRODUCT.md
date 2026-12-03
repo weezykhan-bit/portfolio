@@ -29,7 +29,7 @@ Visitors judge against other senior candidates' LinkedIn profiles and CVs. The r
 ## Capabilities and Constraints
 
 - Contact: email and LinkedIn only. Phone number must NOT be published.
-- Email: resume says Khanfowzan28@gmail.com; the owner's older showreel site uses weezykhan@gmail.com. Using the resume address; open decision to confirm.
+- Email: khanfowzan28@gmail.com (matches the resume; confirmed by the owner Dec 2026). The older showreel site still lists weezykhan@gmail.com and needs updating outside this repo.
 - Links: LinkedIn linkedin.com/in/fowzan-khan, IMDb nm14584088, showreel site https://fowzan-khan-commercial-showreel-ogwv1o.freebuff.site/ (moved from the older chatgpt.site address).
 
 ## Brand Commitments

@@ -184,3 +184,13 @@ slapped on the beat when the club is named, and again whenever the story returns
   names the licence); use the club's current crest. Never use a crest image that is CC BY-SA.
 - Caption keeps "Not affiliated with [club]". No crests on the brand outro, the cover title text or the channel art.
 - Reference build: S-01 Pogba (`offside-stories/s01/`); mix with `mix.sh <id>`.
+
+## 3p. Player photos, frame-0 hero and word-by-word captions (owner request 3 Dec 2026; full text analytics/2026-12-03-creative-seo-audit.md)
+- **Player photo on every player Reel, as the frame-0 hero.** A die-cut photo cut-out of the player, about 55-62% of frame height, slapped in at 0.0 s with the club crest arriving by 0.1 s. It replaces drawn shirts as the hero.
+- **Licence: CC BY or CC0/public domain only.** Check `LicenseShortName` through the Commons API before downloading. Never CC BY-SA (§2 rule), never Getty/agency/club photos, never AI faces. Good sources: Flickr-to-Commons CC BY 2.0 uploads, kremlin.ru (CC BY 4.0, World Cup 2018). Commons rate-limits hard: download from upload.wikimedia.org at a standard thumb width (1280px works; 1920/2560 often 429), one file at a time, 5-10 s apart.
+- **Credit in every caption and description**: `Photo: <author>, "<file title>", Wikimedia Commons, CC BY x.x (licence URL), cut out with halftone added.` YouTube descriptions say "Other graphics are original", never "All graphics are original".
+- **Pipeline**: rembg `isnet-general-use` on a crop of the player (upscaled 3x) → `offside-stories/players/prep.py in.png out.png` (keeps the largest shape so other players' limbs drop out, adds contrast + newsprint halftone) → `crest('p_<name>', '../players/<name>.png', 1180, border=14)` in gen_assets.py.
+- **No licence-clean photo?** Fall back to the drawn shirt (`shirt()`); never an AI likeness. Editorial use only: never in an ad, sponsor frame or anything that implies endorsement.
+- **Claim at 1.2-1.6 s.** The claim sticker (e.g. FREE stamp) lands at ~1.35 s whatever the VO pace, on a light or dark area, never red-on-red.
+- **Captions (cs01 kit)** are now 64 px, word-by-word (each word lands across the first 80% of the caption), with numbers, £/$/% and FREE/AGAIN highlighted yellow automatically. Keep any sticker clear of y 1390-1600 (caption band).
+- **Camera**: punch in to ~1.08 over the first 1.6 s, then ease back, so frames 0.5 s and 2 s never look the same.

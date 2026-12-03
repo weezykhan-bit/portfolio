@@ -207,9 +207,19 @@ cap('More on the channel.', 21.1, TOTAL)
 
 # ================================================================= write
 cap_html, cap_js = [], []
+import re as _re
 for n, (text, t0, t1) in enumerate(caps):
-    cap_html.append(f'<div class="cap" id="c{n}"><span>{text}</span></div>')
+    # word-by-word: each word lands in time across the first 80% of the caption, weighted by length (runbook §3p)
+    ws = text.split(); L = [len(x) + 2 for x in ws]; tot = sum(L); acc = 0; spans = []
+    span = min(t1 - t0, max(0.4, (t1 - t0) * 0.8))
+    for k, wd_ in enumerate(ws):
+        tk = t0 + span * acc / tot; acc += L[k]
+        hot = ' hot' if _re.search(r'[0-9£$%]|^free|^again', wd_, _re.I) else ''
+        spans.append(f'<b class="cw{hot}" id="c{n}w{k}">{wd_}</b>')
+        if k: cap_js.append(f'tl.fromTo("#c{n}w{k}",{{opacity:0,scale:1.35}},{{opacity:1,scale:1,duration:0.08,ease:"steps(2)",immediateRender:false}},{tk:.3f});')
+    cap_html.append(f'<div class="cap" id="c{n}"><span>{" ".join(spans)}</span></div>')
     cap_js.append(f'tl.set("#c{n}",{{opacity:1}},{t0:.3f});tl.set("#c{n}",{{opacity:0}},{t1:.3f});')
+    cap_js.append(f'tl.set("#c{n} .cw:not(:first-child)",{{opacity:0}},0);')
 
 comp = f'''<template>
   <style>
@@ -224,7 +234,9 @@ comp = f'''<template>
     #root .p img{{display:block}}
     #vg{{position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,0,0,.6) 100%);pointer-events:none;z-index:20}}
     #root .cap{{position:absolute;left:0;width:1080px;top:1420px;text-align:center;opacity:0;z-index:30}}
-    #root .cap span{{display:inline-block;background:#F1ECE0;color:#1f1c1a;font-family:'Courier Prime',monospace;font-weight:700;font-size:46px;line-height:1.1;padding:16px 26px 10px;transform:rotate(-1.2deg);box-shadow:6px 9px 0 rgba(0,0,0,.45)}}
+    #root .cap span{{display:inline-block;max-width:980px;background:#F1ECE0;color:#1f1c1a;font-family:'Courier Prime',monospace;font-weight:700;font-size:64px;line-height:1.12;padding:18px 30px 12px;transform:rotate(-1.2deg);box-shadow:6px 9px 0 rgba(0,0,0,.45)}}
+    #root .cap .cw{{display:inline-block;font-weight:700}}
+    #root .cap .hot{{background:#F2C200;padding:0 8px;margin:0 -4px}}
   </style>
   <div id="root" data-composition-id="collage" data-width="1080" data-height="1920">
     <div id="cam"><div id="d"><div id="w"><div class="in">

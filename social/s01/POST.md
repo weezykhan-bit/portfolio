@@ -1,6 +1,7 @@
 # S-01 post pack: Sold Too Soon #1, Paul Pogba
 Publish **Fri 4 Dec 2026**, slot **EVENING 19:30-21:00 IST**: owner posts by **20:00 IST**; the 20:12 IST run posts FULL wherever it's missing.
 Facts: offside-stories/s01/FACTS.md
+Re-cut 3 Dec 16:40 IST: player photo hero on frame 0, FREE lands at 1.35 s, big word-by-word captions (runbook §3p).
 
 | File | Use |
 |---|---|
@@ -25,10 +26,14 @@ Worth it? Yes or no 👇
 Send this to a Man United fan 👀
 
 Sources: BBC Sport; ESPN; Al Jazeera; Sports Illustrated; Transfermarkt. Not affiliated with Manchester United or Juventus. Narration uses a synthetic voice.
+Photo: dom fellowes, "Paul Pogba, Hull City v Man Utd 20160827", Wikimedia Commons, CC BY 2.0 (creativecommons.org/licenses/by/2.0), cut out with halftone added.
 ·
 paul pogba · pogba transfer · sold too soon · man united transfers · juventus · world record transfer · football money · football history
 
 #PaulPogba #ManUnited #Juventus #FootballHistory
+
+## Alt text (Instagram, Advanced settings)
+Paul Pogba in a Manchester United kit, with the story of his two free transfers to Juventus and the £89m world-record fee United paid in 2016.
 
 ## First comment (Instagram)
 Pogba: worth £89m? Yes or no 👇
@@ -43,6 +48,7 @@ Sold Too Soon #1. Manchester United let Paul Pogba leave for Juventus on a free 
 
 Worth it? Yes or no 👇
 
-Sources: BBC Sport; ESPN; Al Jazeera (9 Aug 2016); Sports Illustrated (11 Jul 2022); Transfermarkt. Not affiliated with Manchester United or Juventus. Narration uses a synthetic voice. All graphics are original.
+Sources: BBC Sport; ESPN; Al Jazeera (9 Aug 2016); Sports Illustrated (11 Jul 2022); Transfermarkt. Not affiliated with Manchester United or Juventus. Narration uses a synthetic voice.
+Photo: dom fellowes, "Paul Pogba, Hull City v Man Utd 20160827", Wikimedia Commons, CC BY 2.0 (creativecommons.org/licenses/by/2.0), cut out with halftone added. Other graphics are original.
 
 #PaulPogba #SoldTooSoon #Shorts

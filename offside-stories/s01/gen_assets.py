@@ -47,5 +47,7 @@ def crest(name, src, h, border=16):
     out.save(f'{OUT}/{name}.png'); M[name] = [W, H]
 crest('c_utd', '../crests/manutd.png', 300)
 crest('c_juve', '../crests/juventus.png', 300, border=22)
+# player photo sticker (runbook §3p): Commons CC BY 2.0, dom fellowes, cut out + halftone by players/prep.py
+crest('p_pogba', '../players/pogba_utd.png', 1180, border=14)
 json.dump(M, open('assets/manifest.json', 'w'), indent=1)
 print(len(M), 'assets')

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+<defs>
+ <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa9ff"/><stop offset=".55" stop-color="#1450d8"/><stop offset="1" stop-color="#0a2a8a"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cdb2"/><stop offset="1" stop-color="#e8b596"/></linearGradient>
+</defs>
+<g stroke="#2a1d17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <!-- body -->
+ <path d="M70 760 C80 640 140 590 230 570 L370 570 C460 590 520 640 530 760 Z" fill="#f4f4ef"/>
+ <path d="M250 572 L300 660 L350 572 Z" fill="#1d2433"/>
+ <path d="M232 566 L300 664 L262 700 L210 600 Z" fill="#ffffff"/>
+ <path d="M368 566 L300 664 L338 700 L390 600 Z" fill="#ffffff"/>
+ <path d="M300 664 L300 760" fill="none" stroke-width="4"/>
+ <path d="M150 640 C170 680 175 720 172 760 M450 640 C430 680 425 720 428 760" fill="none" stroke-width="3" stroke="#c9c9c0"/>
+ <!-- neck -->
+ <path d="M250 500 L250 585 C280 600 320 600 350 585 L350 500 Z" fill="#e2ab8b"/>
+ <!-- ears -->
+ <ellipse cx="160" cy="330" rx="24" ry="38" fill="url(#skin)"/>
+ <ellipse cx="440" cy="330" rx="24" ry="38" fill="url(#skin)"/>
+ <!-- head -->
+ <path d="M165 250 C165 150 230 115 300 115 C370 115 435 150 435 250 L435 360 C435 470 375 535 300 535 C225 535 165 470 165 360 Z" fill="url(#skin)"/>
+ <!-- beard -->
+ <path d="M172 360 C180 430 205 478 238 505 C262 526 285 535 300 535 C315 535 338 526 362 505 C395 478 420 430 428 360 C418 395 405 418 392 428 C372 410 335 404 300 406 C265 404 228 410 208 428 C195 418 182 395 172 360 Z" fill="#3b2a22"/>
+ <!-- mouth -->
+ <path id="mouth" d="M268 446 C285 440 315 440 332 446 C322 466 278 466 268 446 Z" fill="#d9797a"/>
+ <!-- moustache -->
+ <path d="M252 436 C272 416 290 420 300 426 C310 420 328 416 348 436 C330 432 316 436 300 440 C284 436 270 432 252 436 Z" fill="#3b2a22"/>
+ <!-- nose -->
+ <path d="M300 340 C297 362 290 378 284 388 C293 397 309 397 318 388" fill="none" stroke="#b9826a" stroke-width="5"/>
+ <!-- hair: tall swept quiff -->
+ <path d="M162 280 C140 195 160 115 215 70 C250 40 300 18 365 20 C340 34 330 44 328 52 C385 40 440 62 462 105 C432 98 416 102 408 108 C445 140 455 200 440 280 C430 232 414 206 392 192 C366 178 330 172 300 176 C262 172 220 182 198 204 C180 224 170 252 162 280 Z" fill="#2f211b"/>
+ <path d="M230 95 C270 70 320 62 360 70 M220 130 C270 105 330 98 390 115" fill="none" stroke="#5a4033" stroke-width="4"/>
+ <!-- brows -->
+ <path id="browL" d="M200 232 C225 220 255 220 275 228" fill="none" stroke="#2f211b" stroke-width="12"/>
+ <path id="browR" d="M325 228 C345 220 375 220 400 232" fill="none" stroke="#2f211b" stroke-width="12"/>
+ <!-- sunglasses -->
+ <path d="M174 246 L292 246 L286 322 C282 336 270 340 256 340 L208 340 C192 340 184 332 182 318 Z" fill="url(#lens)" stroke="#4a2420" stroke-width="12"/>
+ <path d="M308 246 L426 246 L418 318 C416 332 408 340 392 340 L344 340 C330 340 318 336 314 322 Z" fill="url(#lens)" stroke="#4a2420" stroke-width="12"/>
+ <path d="M290 268 C296 262 304 262 310 268" fill="none" stroke="#4a2420" stroke-width="10"/>
+ <path d="M178 262 L162 272 M422 262 L438 272" stroke="#4a2420" stroke-width="10"/>
+ <path d="M196 262 L232 262 M328 262 L364 262" stroke="#bfe6ff" stroke-width="6" opacity=".8"/>
+ <circle cx="190" cy="256" r="3" fill="#d8c8a0" stroke="none"/><circle cx="410" cy="256" r="3" fill="#d8c8a0" stroke="none"/>
+</g>
+</svg>

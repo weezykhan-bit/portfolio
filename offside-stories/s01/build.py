@@ -27,6 +27,7 @@ n12 = piece('n2012', 0, 600, 1300, -6, 0.9, z=9, show=False); slap(n12, at(0, 0.
 sfx('pop.mp3', at(0, 0.82), 0.6, 0.7)
 zoom(0.3, 1.06, '50% 30%', s[1] - 0.6); drift(0.2, s[1])
 cap('Manchester United let Paul Pogba', s[0], at(0, 0.55)); cap('leave for free in 2012.', at(0, 0.55), s[1] - 0.05)
+slap(piece('c_utd', 0, 860, 820, 8, 1.5, z=10, show=False), at(0, 0.08), d=0.14, frm=1.8, dr=10, dy=0); sfx('pop.mp3', at(0, 0.08), 0.5, 0.7)
 
 # S1 Juventus + four titles
 cam(1, s[1] - 0.15); sfx('whoosh-cinematic.mp3', s[1] - 0.2, 0.4, 1.0)
@@ -38,6 +39,7 @@ slap(piece('ball', 1, 860, 1270, 0, 0.3, z=6, show=False), at(2, 0.7), d=0.14, f
 slap(piece('l_srcA', 1, 540, 1360, 1, z=6, show=False), at(1, 0.3), dy=-20)
 drift(s[1], s[3])
 cap('He joined Juventus.', s[1], s[2] - 0.05); cap('And won four Serie A titles.', s[2], s[3] - 0.05)
+slap(piece('c_juve', 1, 880, 620, 7, 1.3, z=9, show=False), at(1, 0.65), d=0.14, frm=1.8, dr=10, dy=0)
 
 # S2 2016: United buy him back, world record
 cam(2, s[3] - 0.15); sfx('whoosh.mp3', s[3] - 0.2, 0.35, 0.57)
@@ -51,6 +53,7 @@ zoom(s[4] - 0.1, 1.1, '50% 55%', 0.4)
 drift(s[3], s[5])
 cap('Four years later,', s[3], at(3, 0.45)); cap('United wanted him back.', at(3, 0.45), s[4] - 0.05)
 cap('They paid a world-record £89 million.', s[4], s[5] - 0.05)
+slap(piece('c_utd', 2, 245, 720, -8, 1.0, z=8, show=False), at(3, 0.6), d=0.14, frm=1.8, dr=-10, dy=0)
 
 # S3 2022: contract out, free again
 cam(3, s[5] - 0.15); sfx('whoosh-cinematic.mp3', s[5] - 0.2, 0.4, 1.0)
@@ -62,15 +65,17 @@ ag = piece('l_again', 3, 560, 1230, -8, 1.0, z=11, show=False); slap(ag, at(6, 0
 sfx('impact-bass-2.mp3', at(6, 0.72), 0.5, 2.5); shake(at(6, 0.76))
 drift(s[5], s[7])
 cap('In 2022, his contract ran out.', s[5], s[6] - 0.05); cap('And he left for free. Again.', s[6], s[7] - 0.05)
+slap(piece('c_utd', 3, 890, 400, 8, 1.0, z=8, show=False), at(5, 0.3), d=0.14, frm=1.8, dr=10, dy=0)
 
 # S4 Juventus got him for free both times
 cam(4, s[7] - 0.15); sfx('whoosh.mp3', s[7] - 0.2, 0.35, 0.57)
 a = piece('t_juve12', 4, 360, 520, -6, 1.0, z=6, show=False); slap(a, s[7] + 0.05, d=0.14, frm=1.7, dy=-20); sfx('pop.mp3', s[7] + 0.05, 0.6, 0.7)
 b = piece('t_juve22', 4, 720, 800, 5, 1.0, z=7, show=False); slap(b, at(7, 0.4), d=0.14, frm=1.7, dy=-20); sfx('key-press.mp3', at(7, 0.4), 0.6, 0.5)
-bt = piece('l_both', 4, 540, 1120, -3, 1.0, z=9, show=False); slap(bt, at(7, 0.7), d=0.14, frm=2.0, dy=0)
+bt = piece('l_both', 4, 540, 1330, -3, 1.0, z=9, show=False); slap(bt, at(7, 0.7), d=0.14, frm=2.0, dy=0)
 sfx('impact-bass-1.mp3', at(7, 0.7), 0.45, 2.1); shake(at(7, 0.74))
 drift(s[7], s[8])
 cap('Juventus got him for free both times.', s[7], s[8] - 0.05)
+cj = piece('c_juve', 4, 300, 1020, -6, 1.3, z=8, show=False); slap(cj, at(7, 0.55), d=0.16, frm=2.0, dr=8, dy=0)
 
 # S5 question; ends here so the Reel loops
 cam(5, s[8] - 0.15); sfx('whoosh.mp3', s[8] - 0.2, 0.35, 0.57)

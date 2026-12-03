@@ -174,3 +174,13 @@ Posting-time test until the 14 Dec review: each queue row's notes start with `SL
 - Ending built for sends: "Send this to a [club] fan" on screen or in the caption. Weekly report tracks shares ÷ reach.
 - Facebook: native upload, no watermark, AI voice labelled.
 - YouTube: Partner Program entry rises to 8,000 watch hours or 20M Shorts views on 1 Feb 2027; don't promise ad revenue.
+
+## 3o. Club crests on every Reel (owner rule 3 Dec 2026: "always remember this"; overrides "small" in §3j)
+Every Reel/Short shows the crest of each club in the story, as a die-cut paper sticker (white border) in the collage,
+slapped on the beat when the club is named, and again whenever the story returns to that club. Make it big enough to recognise
+(about 300-500 px wide on the 1080 frame), never covering a caption, the claim or a number.
+- Crest files live in `offside-stories/crests/` (SVG). Rasterise with Playwright/Chromium to a transparent PNG, then use the
+  `crest()` helper in `offside-stories/s01/gen_assets.py`. Fetch a missing crest from upload.wikimedia.org (the file page
+  names the licence); use the club's current crest. Never use a crest image that is CC BY-SA.
+- Caption keeps "Not affiliated with [club]". No crests on the brand outro, the cover title text or the channel art.
+- Reference build: S-01 Pogba (`offside-stories/s01/`); mix with `mix.sh <id>`.

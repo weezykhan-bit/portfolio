@@ -35,5 +35,17 @@ s = nc.newsprint(1000, 520, columns=5, size=10, headline=0, picture=False, ad=Fa
 s.tear('rb', depth=14, rim=9); export(s, 'news1')
 s = nc.newsprint(760, 900, columns=4, size=10, headline=0, picture=False, ad=False, folio=False)
 s.tear('lb', depth=14, rim=9); export(s, 'news2')
+
+from PIL import ImageFilter
+def crest(name, src, h, border=16):
+    im = Image.open(src).convert('RGBA'); im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+    W, H = im.width + 4 * border, im.height + 4 * border
+    a = Image.new('L', (W, H), 0); a.paste(im.split()[3], (2 * border, 2 * border))
+    a = a.point(lambda v: 255 if v > 20 else 0).filter(ImageFilter.MaxFilter(2 * border + 1)).filter(ImageFilter.GaussianBlur(1.2))
+    out = Image.new('RGBA', (W, H), (246, 242, 230, 0)); out.putalpha(a)
+    out.alpha_composite(im, (2 * border, 2 * border))
+    out.save(f'{OUT}/{name}.png'); M[name] = [W, H]
+crest('c_utd', '../crests/manutd.png', 300)
+crest('c_juve', '../crests/juventus.png', 300, border=22)
 json.dump(M, open('assets/manifest.json', 'w'), indent=1)
 print(len(M), 'assets')

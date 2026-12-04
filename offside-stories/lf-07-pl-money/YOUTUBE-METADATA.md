@@ -2,11 +2,14 @@
 
 Channel: Offsidestories28 (UCbvyLTr4LrLwn1Pwufrq0DA) only. Owner uploads manually (owner-session).
 
-**Title (pick one):**
-1. £6.8bn In, £948m Lost: Is Premier League Money Breaking Football?
-2. Is the Premier League's Money Breaking Football?
+**Title (use 1; triple hook: context, lean, snapback):**
+1. The Premier League Earned £6.8bn. It Still Lost £948m.
+2. Premier League Clubs Earned a Record £6.8bn. So Why Did They Lose £948m?
+3. Is the Premier League's Money Breaking Football?
 
 **Description:**
+Premier League clubs earned a record £6.8 billion last season, and still lost £948 million between them. Here's where the money goes, who it leaves behind, and whether it's breaking football.
+
 In 1992 the Big Five broke away and the Premier League sold its first TV deal for about £304m. Today the UK deal alone is £6.7bn, and the rest of the world pays even more. Clubs earned a record £6.8bn last season and still lost £948m. One division down, the Championship lost £355m chasing them, Bury were expelled in 2019, and in July 2025 Parliament created an Independent Football Regulator.
 
 So is the money breaking football? Our verdict: not at the top. Underneath, yes.
@@ -43,4 +46,12 @@ Other graphics and the music are original. No match footage.
 **Tags:** premier league money, big five breakaway 1992, brian deane first premier league goal, premier league tv deal, football finance, deloitte football finance 2026, championship finances, parachute payments, bury fc, football governance act, independent football regulator, everton points deduction, offside stories
 **Category:** Sports (17) · **Altered/synthetic content:** Yes while the AI scratch voice is used; No once your own voice replaces it.
 **End screen:** Bosman long-form (LF-01) as 'watch next' over the final card, plus subscribe.
+**Facebook caption (native upload):**
+The Premier League earned a record £6.8bn last season. It still lost £948m. 💸
+
+From the 1992 breakaway to Bury's expulsion and the new Independent Football Regulator: is the money breaking football? Our verdict is at the end.
+
+Should the Premier League share more with the clubs below? YES or NO 👇
+Follow Offside Stories for the next story.
+#PremierLeague #FootballFinance
 **Pinned comment:** Should the Premier League share more of its money with the EFL? YES or NO 👇

@@ -141,6 +141,7 @@ Source: `analytics/2026-12-02-audit.md`. Apply to every Short/Reel from 3 Dec.
 | Football News Explained: Money, Rules and Decisions | PLDXAn6wv0U2g |
 | Sold Too Soon: Players Clubs Sold Cheap Who Became Stars | PLMhkiX27dLD0 |
 | Football Tactics Explained: The Systems That Won Titles | PLe9PGyEglnt0 |
+| Women's Football: The Money and the Stories | PLIto3hxZB7r8 |
 
 Channel home has a "Start here" section with the documentaries, money and club-origins playlists.
 **Rule:** every new YouTube upload goes into its matching playlist right after upload (YOUTUBE_ADD_VIDEO_TO_PLAYLIST):
@@ -149,6 +150,10 @@ Documentaries; underdog stories → Underdogs and Comebacks; news Shorts (N-) �
 Sold Too Soon; Tactics (T-) → Football Tactics Explained (an underdog title team such as Leicester also goes in Underdogs);
 match-day MONEY Reels (e.g. M-01b squad cost) → Football Money Explained. Playlist IDs above checked 4 Dec 2026.
 Facebook has no playlist API: the owner manages Facebook playlists in the app.
+Added 4 Dec: **Women's Football** PLIto3hxZB7r8. Every WF- Short goes in TWO playlists: Women's Football AND the existing
+playlist named in its row's notes (money → Football Money Explained, origins/history → Why Your Club Exists, comebacks →
+Underdogs and Comebacks). WF- rows are Shorts/Reels only, never long-form (owner decision 4 Dec). Evening WF rows are exempt
+from a REVIEW-0 evening drop. REVIEW-1 (31 Jan) judges WF on views per post against the same-week men's Reels.
 Added 3 Dec: **Sold Too Soon** PLMhkiX27dLD0 (every Sold Too Soon episode) and **Football News Explained** PLDXAn6wv0U2g
 (news Shorts, sackings, takeovers, spending rules). Player career stories (e.g. Kane) → Underdogs and Comebacks.
 

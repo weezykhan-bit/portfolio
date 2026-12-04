@@ -10,7 +10,7 @@ Channel: Offsidestories28 (UCbvyLTr4LrLwn1Pwufrq0DA) only. Owner uploads manuall
 **Description:**
 Premier League clubs earned a record £6.8 billion last season, and still lost £948 million between them. Here's where the money goes, who it leaves behind, and whether it's breaking football.
 
-In 1992 the Big Five broke away and the Premier League sold its first TV deal for about £304m. Today the UK deal alone is £6.7bn, and the rest of the world pays even more. Clubs earned a record £6.8bn last season and still lost £948m. One division down, the Championship lost £355m chasing them, Bury were expelled in 2019, and in July 2025 Parliament created an Independent Football Regulator.
+In 1992 the Big Five broke away and the Premier League sold its first TV deal for about £304m. Today the UK deal alone is £6.7bn, and the rest of the world pays even more. One division down, the Championship lost £355m chasing them, Bury were expelled in 2019, and in July 2025 Parliament created an Independent Football Regulator.
 
 So is the money breaking football? Our verdict: not at the top. Underneath, yes.
 

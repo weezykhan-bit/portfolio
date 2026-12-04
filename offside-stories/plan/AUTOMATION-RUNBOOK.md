@@ -195,3 +195,10 @@ slapped on the beat when the club is named, and again whenever the story returns
 - **Captions (cs01 kit)** are now 64 px, word-by-word (each word lands across the first 80% of the caption), with numbers, £/$/% and FREE/AGAIN highlighted yellow automatically. Keep any sticker clear of y 1390-1600 (caption band).
 - **Camera**: punch in to ~1.08 over the first 1.6 s, then ease back, so frames 0.5 s and 2 s never look the same.
 - **Covers are caption-free.** With word-by-word captions a mid-caption frame shows half a sentence. Make the cover by snapshotting with `#root .cap{display:none!important}` added to compositions/collage.html (restore the file after), at the moment the hero, the claim sticker and the year are all on screen (S-01: 4.2 s). Example: social/s01/s01-cover-clean.jpg.
+
+## 3q. Two Reels a day (owner request 4 Dec 2026; overrides "one row per day" anywhere above)
+- From 5 Dec every day has two rows: one `SLOT: LUNCH` (12:30-13:30 IST) and one `SLOT: EVENING` (19:30-21:00 IST). The 13:12 run posts only the LUNCH row, the 20:12 run only the EVENING row. A row with no SLOT note counts as LUNCH.
+- Mix: one timely or series Reel (match-day, news, Sold Too Soon, Napoli week) and one evergreen pillar Reel (T Tactics, O Why Your Club Exists, E Money explained, D Rules, H History).
+- The 17:17 production run makes both rows for tomorrow. Facts rule unchanged: if a row can't be sourced twice, cut it and say so. Never pad it. One good Reel beats two weak ones.
+- Never post both Reels in the same slot. Never post the same topic twice in one day.
+- REVIEW-0 (14 Dec) also judges the second slot: if the second-slot Reels average under half the first-slot reach, go back to one a day.

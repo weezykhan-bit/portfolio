@@ -219,3 +219,10 @@ Status values: Planned, Ready, Posted, Partly posted, Owner session, Skipped.
 - Skipped or moved rows: G = Skipped, reason in M; a moved row gets its new date in A.
 - New queue rows (topic picked on the day, new IDs): append a row in the same format.
 - The CSV queue stays the source of truth for the automation; the sheet mirrors it. If a sheet write fails, say so in the report; do not retry more than once.
+
+## 3s. Weekly long-form every Sunday (owner request 4 Dec 2026; overrides the fortnightly LF cadence)
+From 13 Dec there is one long-form (`LF-`) row every Sunday. They stay `owner-session`: the automation never renders or publishes them.
+- **Wednesday before (17:17 run):** in addition to the day's Reels, send the owner (SendUserFile, proactive) a script draft for Sunday's LF: 8 min max, payoff in the first 10 s, every number with 2 sources listed under it, unsourced claims cut. Commit it to `offside-stories/<lf id>/script.md`. This counts as the §top-box reminder.
+- **Friday:** if the owner has not recorded/approved, report "LF-xx at risk". If nothing by Saturday, mark the row Skipped in the queue and the sheet (§3r). Never fill the slot with a Reel.
+- **No extra cut-down Shorts by default.** Existing Reels on the same subject act as teasers (noted in each row). Cut-downs replace an Evening Reel only if the owner asks.
+- The long-form does not use a Reel slot; Lunch and Evening Reels still run on Sunday.

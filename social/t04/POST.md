@@ -7,7 +7,7 @@ Chelsea conceded 15 goals in a whole Premier League season. Mourinho's first yea
 
 A diamond first, then 4-3-3, with Makélélé screening the back four. 25 clean sheets, 95 points, champions. Both still Premier League records.
 
-Best defence the league has ever seen? Yes or no 👇
+Best defence the league has ever seen? Yes or no 👇 Send this to a Chelsea fan.
 
 Photo: José Mourinho by Tsutomu Takasu, CC BY 2.0 (cropped). Trophy photo: Mclarensenna, public domain. Tactics board is an illustration of the system, not a specific match. Not affiliated with Chelsea FC or the Premier League.
 #chelsea #premierleague #footballtactics #mourinho #footballexplained

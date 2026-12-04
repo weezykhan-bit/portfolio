@@ -14,7 +14,15 @@ So is the money breaking football? Our verdict: not at the top. Underneath, yes.
 Should the Premier League share more with the clubs below? Tell us in the comments.
 
 CHAPTERS
-(paste from chapters.txt)
+0:00 Cold open: £304m to £6.7bn
+0:48 1 · The breakaway (1992)
+2:06 Overseas rights overtake the UK
+2:26 £6.8bn in, £948m lost
+2:52 2 · The cliff: the Championship
+3:30 Parachute payments
+3:54 Bury, 2019
+4:25 3 · Rules and the regulator
+5:04 Our verdict
 
 SOURCES
 - Deloitte Annual Review of Football Finance 2026 (Premier League clubs; Football League clubs)
@@ -28,7 +36,6 @@ SOURCES
 
 IMAGES
 Club crests and the Premier League and EFL logos are shown for identification only. Not affiliated with the Premier League, the EFL, Manchester United, Liverpool, Arsenal, Everton, Tottenham Hotspur, Nottingham Forest, Bury or Sheffield United.
-Photo: vesselinho, "Brian Deane Jarmo Kekäläinen", Wikimedia Commons, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cropped. [Delete this line if the final cut uses the Sheffield United crest instead of the photo.]
 Other graphics and the music are original. No match footage.
 
 #PremierLeague #FootballFinance #FootballRegulator

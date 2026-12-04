@@ -149,7 +149,7 @@ for gi, (n, v) in enumerate(groups):
         X("whoosh-cinematic", t0, 0.35); X("pop", t0 + 0.45, 0.4); punch(t0 + 0.28, 1.05, 12)
         mu = word_t(n, "Manchester", 2)
         if mu:
-            body.append(f'<img class="stk ab" id="{g}m" src="assets/img/manutd.png" style="height:150px;left:40px;top:560px"/>')
+            body.append(f'<img class="stk ab" id="{g}m" src="assets/img/manutd.png" style="height:150px;left:{40 if HAVE_PHOTO else 110}px;top:{560 if HAVE_PHOTO else 110}px"/>')
             slam(f"#{g}m", mu, -8, 2.0); X("pop", mu, 0.35)
     elif kind in ("pyramid", "split"):
         nt, hi, note = (4, [], "THE OLD WAY · MONEY SHARED") if kind == "split" else v[1:]

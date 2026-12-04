@@ -3,7 +3,9 @@ Score: 100 BPM, D minor. Layered kick/snare/hats, sidechained sub bass and pads,
 risers into chapter cards, stop-time drops before every big hit, VO ducking. Usage: audio2.py <act> (from the work dir)."""
 import json, re, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
-act = int(sys.argv[1]); tm = json.load(open(f"act{act}/timing.json")); S = json.load(open(f"vo/act{act}.json"))
+import os
+act = int(sys.argv[1]); VERT = os.environ.get("VERT") == "1"; D = f"act{act}v" if VERT else f"act{act}"; VO = "vov" if VERT else "vo"
+tm = json.load(open(f"{D}/timing.json")); S = json.load(open(f"{VO}/act{act}.json"))
 TOTAL = tm["total"]; B = tm["B"]
 SR = 48000; N = int((TOTAL + 0.5) * SR); rng = np.random.default_rng(act * 31 + 5)
 def lp(x, f, o=4): return sosfilt(butter(o, f, "low", fs=SR, output="sos"), x)
@@ -122,7 +124,7 @@ st = np.stack([mus + 0.08 * np.roll(norm(pads), 400) * pump, mus + 0.08 * np.rol
 # VO
 vo = np.zeros(N)
 for p in S:
-    x, sr = sf.read(f"vo/p{p['i']:03d}.wav"); x = x if x.ndim == 1 else x.mean(1)
+    x, sr = sf.read(f"{VO}/p{p['i']:03d}.wav"); x = x if x.ndim == 1 else x.mean(1)
     add(vo, resample_poly(x, 2, 1) if sr == 24000 else x, p["start"])
 def ma(x, w):
     c = np.cumsum(np.concatenate([[0.0], x])); y = (c[w:] - c[:-w]) / w
@@ -137,4 +139,4 @@ for name, at, vol in tm["sfx"]:
     if 0 <= s0 < N: fx[s0:e] += vol * x[:e - s0]
 mix = st + fx * 0.75 + np.stack([vo, vo], 1) * 0.95
 mix /= max(1.0, np.abs(mix).max() / 0.97)
-sf.write(f"act{act}/mix.wav", mix[:int(TOTAL * SR)], SR, subtype="PCM_16"); print("act", act, TOTAL)
+sf.write(f"{D}/mix.wav", mix[:int(TOTAL * SR)], SR, subtype="PCM_16"); print("act", act, TOTAL)

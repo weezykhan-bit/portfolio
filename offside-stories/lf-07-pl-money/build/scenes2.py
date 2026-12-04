@@ -5,13 +5,20 @@ Writes act<N>/index.html + act<N>/timing.json (total, beats, sfx for audio.py)."
 import json, os, re, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, "lines.py")).read())
-act = int(sys.argv[1]); D = f"act{act}"
-S = json.load(open(f"vo/act{act}.json"))
+act = int(sys.argv[1]); VERT = os.environ.get("VERT") == "1"
+D = f"act{act}v" if VERT else f"act{act}"; VO = "vov" if VERT else "vo"
+S = json.load(open(f"{VO}/act{act}.json"))
 s = [p["start"] for p in S]; e = [p["start"] + p["dur"] for p in S]
 TOTAL = round(e[-1] + S[-1]["gap"] + 0.5, 2)
 rows = [r for r in L if r[0] == act]
 assert len(rows) == len(S)
-W, H = 1920, 1080
+W, H = (1080, 1920) if VERT else (1920, 1080)
+# Instagram part cuts: parts 2-4 open on a triple-hook line instead of the chapter card
+HOOKV = {1: "In *1992*, five clubs split English football in two. Today that split is worth *billions*.",
+         2: "The Championship earns a *seventh* of the Premier League's money. Its clubs still lost *£355 million* chasing it.",
+         3: "The Premier League took *12 points* off two clubs in one season. Then the government stepped in *anyway*."}
+if VERT and act in HOOKV:
+    r0 = rows[0]; rows[0] = (r0[0], r0[1], HOOKV[act], None, r0[4], ("chapter", str(act + 1), HOOKV[act].replace("*", "")))
 Y, RED = "#F2C200", "#D7261E"
 
 # ---------- project scaffold
@@ -51,6 +58,7 @@ def headline(n):
     txt = S[n]["hot"]; ws = re.findall(r"\*[^*]+\*\S*|\S+", txt)
     L_ = len(S[n]["show"])
     fs = 66 if L_ < 95 else 58 if L_ < 135 else 52
+    if VERT: fs = 74 if L_ < 95 else 64 if L_ < 135 else 56
     spans = []
     for k, w in enumerate(ws):
         w2 = re.sub(r"^\*([^*]+)\*", r'<b class="hot">\1</b>', w) if w.startswith("*") else w
@@ -222,7 +230,7 @@ for gi, (n, v) in enumerate(groups):
         num, title = v[1:]
         ws = title.split()
         spans = " ".join(f'<span class="w" id="{g}w{k}">{w}</span>' for k, w in enumerate(ws))
-        body.append(f'<div class="chap"><div class="cnum" id="{g}n">{num}</div><div class="ckick" id="{g}k">{"CHAPTER " + num if num else "OFFSIDE STORIES"}</div><div class="ctit">{spans}<div class="cbar" id="{g}u"></div></div></div>')
+        body.append(f'<div class="chap"><div class="cnum" id="{g}n">{num}</div><div class="ckick" id="{g}k">{(f"PART {num} OF 4" if VERT else "CHAPTER " + num) if num else "OFFSIDE STORIES"}</div><div class="ctit">{spans}<div class="cbar" id="{g}u"></div></div></div>')
         J(f'tl.fromTo("#{g}n",{{opacity:0,x:200}},{{opacity:1,x:0,duration:0.6,ease:"expo.out",immediateRender:false}},{t0+0.1:.3f});tl.set("#{g}n",{{opacity:0}},0);')
         popin(f"#{g}k", t0 + 0.15, 0.3, 10)
         span = max(0.6, min(1.6, e[n] - s[n] - 0.3))
@@ -256,6 +264,29 @@ if act == 1 and HAVE_PHOTO:
     gi = [i for i, (n, v) in enumerate(groups) if v[0] == "photo"][0]
     J(f'tl.set("#cred",{{opacity:0}},0);tl.set("#cred",{{opacity:1}},{s[groups[gi][0]]:.3f});tl.set("#cred",{{opacity:0}},{s[groups[gi+1][0]]-0.05:.3f});')
 
+PITCH = '<svg id="pitch" viewBox="0 0 1920 1080"><g fill="none" stroke="#fff" stroke-width="4"><rect x="60" y="40" width="1800" height="1000"/><line x1="960" y1="40" x2="960" y2="1040"/><circle cx="960" cy="540" r="150"/><rect x="60" y="290" width="240" height="500"/><rect x="1620" y="290" width="240" height="500"/></g></svg>'
+PILL = ENDB = VCSS = ""
+if VERT:
+    PITCH = '<svg id="pitch" viewBox="0 0 1080 1920"><g fill="none" stroke="#fff" stroke-width="4"><rect x="40" y="40" width="1000" height="1840"/><line x1="40" y1="960" x2="1040" y2="960"/><circle cx="540" cy="960" r="150"/><rect x="290" y="40" width="500" height="240"/><rect x="290" y="1640" width="500" height="240"/></g></svg>'
+    PILL = f'<div class="ppill">PART {act + 1}/4</div>'
+    if act < 3:
+        ENDB = f'<div class="endb" id="endb">PART {act + 2} NEXT &rarr; ON OUR PAGE</div>'
+        J(f'tl.fromTo("#endb",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{TOTAL-3.2:.3f});tl.set("#endb",{{opacity:0}},0);')
+        X("pop", TOTAL - 3.2, 0.35)
+    VCSS = """
+#glow{left:-60px;top:560px;width:1200px;height:1100px}
+.strip{top:70px;left:80px;right:80px;font-size:24px}
+.ppill{position:absolute;left:80px;top:140px;background:#F2C200;color:#111;font:900 34px 'Inter',sans-serif;padding:8px 22px;border-radius:12px;z-index:6;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.ln{left:80px;top:270px;width:920px}
+.stage{left:110px;top:820px;transform:scale(1.12);transform-origin:50% 0}
+.stage.full{transform:none}
+.cnum{right:60px;top:1080px;font-size:600px;letter-spacing:-20px}
+.ckick{left:80px;top:400px}
+.ctit{left:80px;top:470px;width:920px;font-size:90px;letter-spacing:-3px}
+.nextc{left:90px;top:640px;width:900px}
+.src{left:80px;right:80px;bottom:36px;font-size:17px}
+.endb{position:absolute;left:80px;right:80px;top:1770px;text-align:center;background:#F2C200;color:#111;font:900 40px 'Inter',sans-serif;padding:14px 0;border-radius:14px;z-index:20;box-shadow:0 8px 0 rgba(0,0,0,.4);opacity:0}
+"""
 page = f'''<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
@@ -310,18 +341,19 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#08142a}}
 .nt{{margin-top:20px;font:900 96px/1 'Inter';color:#fff;letter-spacing:-3px}}
 .np{{position:absolute;right:50px;bottom:40px;font:900 110px 'Inter';color:{Y}}}
 .src{{position:absolute;left:110px;bottom:40px;font:600 20px 'JetBrains Mono',monospace;color:rgba(255,255,255,.45);z-index:5}}
-.cred{{position:absolute;right:110px;bottom:40px;font:600 18px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6);z-index:7}}
+.cred{{position:absolute;right:110px;bottom:40px;font:600 18px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6);z-index:7}}{VCSS}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="glow"></div>
-<svg id="pitch" viewBox="0 0 1920 1080"><g fill="none" stroke="#fff" stroke-width="4"><rect x="60" y="40" width="1800" height="1000"/><line x1="960" y1="40" x2="960" y2="1040"/><circle cx="960" cy="540" r="150"/><rect x="60" y="290" width="240" height="500"/><rect x="1620" y="290" width="240" height="500"/></g></svg>
-<div id="cam">
+{PITCH}
+<div id="cam">{PILL}
 <div class="strip"><span>// {KICK[act]}</span><span>PREMIER LEAGUE <b>MONEY</b></span></div>
 {"".join(html)}
 <div id="hl">{"".join(hl)}</div>
 <div class="src">{SRC[act]}</div>
 {CRED}
 </div>
+{ENDB}
 <script>
 window.__timelines=window.__timelines||{{}};
 const tl=gsap.timeline({{paused:true}});

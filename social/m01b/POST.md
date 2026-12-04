@@ -1,11 +1,11 @@
 # M-01b Match day money: Chelsea v Liverpool squad cost (format M). LUNCH slot, 5 Dec (before the 18:00 IST kick-off). Owner review first.
 
-Files: m01b-ig.mp4 (IG/FB), m01b-yt.mp4 (+ outro, YouTube Shorts), -nomusic variants, m01b-cover.jpg.
+Files: m01b-ig.mp4 (25.1 s, IG/FB), m01b-yt.mp4 (+ outro, YouTube Shorts), -nomusic variants, m01b-cover.jpg.
 
 ## Caption (IG / FB)
 Liverpool's squad cost more to build than Chelsea's: £980m to £918m.
 
-But Chelsea have also paid £257m for players they've loaned out. Count them and it's £1.175bn.
+But Chelsea have also paid £257m for players they've loaned out. Liverpool's loaned-out players? Just £9m. Count Chelsea's and it's £1.175bn.
 
 Chelsea v Liverpool, today at Stamford Bridge, 12:30 UK / 18:00 IST. Does money win? Yes or no 👇 Send this to a Chelsea fan.
 

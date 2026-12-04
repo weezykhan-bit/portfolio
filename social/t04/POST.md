@@ -1,11 +1,11 @@
 # T-04 Mourinho's Chelsea 2004-05 (format T, tactics + avatar). EVENING slot, 5 Dec. Owner review first.
 
-Files: t04-ig.mp4 (IG/FB), t04-yt.mp4 (+ outro, YouTube Shorts), -nomusic variants, t04-cover.jpg.
+Files: t04-ig.mp4 (25.5 s, IG/FB), t04-yt.mp4 (+ outro, YouTube Shorts), -nomusic variants, t04-cover.jpg.
 
 ## Caption (IG / FB)
 Chelsea conceded 15 goals in a whole Premier League season. Mourinho's first year, 2004-05.
 
-A diamond first, then 4-3-3, with Makélélé screening the back four. 25 clean sheets, 95 points, champions. Both still Premier League records.
+A diamond first, then 4-3-3, with Makélélé screening the back four. 25 clean sheets, 95 points, champions. 15 conceded and 25 clean sheets are still Premier League records. Even Arsenal's Invincibles let in 26.
 
 Best defence the league has ever seen? Yes or no 👇 Send this to a Chelsea fan.
 

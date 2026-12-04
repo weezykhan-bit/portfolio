@@ -77,13 +77,20 @@ J(f'tl.to("#trophy",{{rotation:-3,y:-14,duration:0.6,ease:"sine.inOut",yoyo:true
 J(f'tl.fromTo("#champ",{{opacity:0,scale:2.8,rotation:-4}},{{opacity:1,scale:1,rotation:-8,duration:0.16,ease:"power4.in",immediateRender:false}},{s[5]+0.6:.2f});tl.set("#champ",{{opacity:0}},0);')
 J(f'tl.fromTo("#cam",{{x:-16}},{{x:0,duration:0.35,ease:"elastic.out(1,0.3)",immediateRender:false}},{s[5]+0.76:.2f});')
 X('impact-bass-1.mp3', s[5] + 0.6, 2.1, 0.5); X('sparkle.mp3', s[5] + 0.1, 1.5, 0.4)
-# L6 end card
-J(f'tl.fromTo("#dark",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{s[6]-0.15:.2f});tl.set("#dark",{{opacity:0}},0);')
+# L6 Invincibles comparison
+J(f'tl.fromTo("#cmp15",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:0.15,ease:"power4.in",immediateRender:false}},{s[6]+0.05:.2f});tl.set("#cmp15",{{opacity:0}},0);')
+J(f'tl.fromTo("#inv",{{opacity:0,scale:2.6,rotation:12}},{{opacity:1,scale:1,rotation:6,duration:0.15,ease:"power4.in",immediateRender:false}},{s[6]+1.6:.2f});tl.set("#inv",{{opacity:0}},0);')
+J(f'tl.fromTo("#cam",{{x:-14}},{{x:0,duration:0.3,ease:"elastic.out(1,0.3)",immediateRender:false}},{s[6]+1.75:.2f});')
+J(f'tl.set("#c_lab",{{textContent:"CONCEDED"}},{s[6]:.2f});')
+J(f'tl.fromTo(CN,{{v:95}},{{v:15,duration:0.5,ease:"power2.out",immediateRender:false,onUpdate:function(){{document.querySelector("#cnt b").textContent=Math.round(this.targets()[0].v)}}}},{s[6]:.2f});')
+X('impact-bass-1.mp3', s[6] + 0.05, 1.5, 0.4); X('impact-bass-2.mp3', s[6] + 1.6, 2.0, 0.45)
+# L7 end card
+J(f'tl.fromTo("#dark",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{s[7]-0.15:.2f});tl.set("#dark",{{opacity:0}},0);')
 J(f'tl.to("#champ,#trophy",{{opacity:0,duration:0.2}},{s[6]-0.15:.2f});')
-J(f'tl.to(".strip,#lab433",{{opacity:0,duration:0.2}},{s[6]-0.2:.2f});')
-J(f'tl.to("#av",{{x:-235,scale:1.05,duration:0.5,ease:"power3.inOut"}},{s[6]-0.1:.2f});')
-J(f'tl.fromTo("#endbadge",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{s[6]:.2f});tl.set("#endbadge",{{opacity:0}},0);')
-X('whoosh.mp3', s[6] - 0.15, 0.57, 0.35)
+J(f'tl.to(".strip,#lab433,#cmp15,#inv",{{opacity:0,duration:0.2}},{s[7]-0.2:.2f});')
+J(f'tl.to("#av",{{x:-235,scale:1.05,duration:0.5,ease:"power3.inOut"}},{s[7]-0.1:.2f});')
+J(f'tl.fromTo("#endbadge",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{s[7]:.2f});tl.set("#endbadge",{{opacity:0}},0);')
+X('whoosh.mp3', s[7] - 0.15, 0.57, 0.35)
 
 # ---------------- hook: badge + crest + 15
 J('tl.fromTo("#badge",{scale:2.2,opacity:0,rotation:-12},{scale:1,opacity:1,rotation:-4,duration:0.18,ease:"power4.in"},0.0);')
@@ -102,7 +109,7 @@ X('whoosh.mp3', s[1], 0.57, 0.4)
 # ---------------- avatar
 J('tl.fromTo("#av",{y:760},{y:0,duration:0.38,ease:"back.out(1.6)"},0.0);')
 J(f'tl.fromTo("#avbody,#armL,#armR",{{y:0}},{{y:-6,duration:0.5,ease:"sine.inOut",repeat:{int(END/0.5)-1},yoyo:true}},0.4);')
-P = [(0.15,'point'),(s[1],'up'),(s[2],'lines'),(s[3],'point'),(s[4],'up'),(s[5],'both'),(s[6],'point')]
+P = [(0.15,'point'),(s[1],'up'),(s[2],'lines'),(s[3],'point'),(s[4],'up'),(s[5],'both'),(s[6],'lines'),(s[7],'point')]
 for t, n in P: J(pose(n, t))
 J('tl.set("#armL",{rotation:8},0);tl.set("#armR",{rotation:-8},0);tl.set("#foreL,#foreR",{rotation:0},0);')
 for t, arm, v, n in [(0.6,'foreL',4,3),(s[3]+0.45,'foreL',4,3)]:
@@ -110,14 +117,14 @@ for t, arm, v, n in [(0.6,'foreL',4,3),(s[3]+0.45,'foreL',4,3)]:
 J(f'tl.to("#armL",{{rotation:152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[5]+0.42:.2f});tl.to("#armR",{{rotation:-152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[5]+0.42:.2f});')
 for t in [1.22, s[3] + 0.3, s[5] + 0.6]:
     J(f'tl.to("#brows",{{y:-14,duration:0.12,yoyo:true,repeat:1,repeatDelay:0.45}},{t:.2f});')
-for t, r in [(s[1], -6), (s[2], 5), (s[3], -5), (s[6], 4)]:
+for t, r in [(s[1], -6), (s[2], 5), (s[3], -5), (s[7], 4)]:
     J(f'tl.to("#head",{{rotation:{r},duration:0.3,ease:"sine.inOut"}},{t:.2f});')
 J('tl.set("#head",{rotation:0},0);')
 
 # ---------------- text
 lines = [x['show'] for x in S]
-slots = {0: 0, 1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
-clear_before = {2, 3, 4, 5, 6}
+slots = {0: 0, 1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+clear_before = {2, 3, 4, 5, 6, 7}
 txt = []
 for n, ln in enumerate(lines):
     ws = re.findall(r'\*[^*]+\*|\S+', ln); spans = []
@@ -126,7 +133,7 @@ for n, ln in enumerate(lines):
         spans.append(f'<span class="w" id="l{n}w{k}">{w2}</span>')
         tk = s[n] + (e[n] - s[n]) * 0.85 * k / len(ws)
         J(f'tl.fromTo("#l{n}w{k}",{{opacity:0,y:22,scale:1.25}},{{opacity:1,y:0,scale:1,duration:0.12,ease:"power2.out",immediateRender:false}},{tk:.3f});tl.set("#l{n}w{k}",{{opacity:0}},0);')
-    cls = 'ln end' if n == 6 else 'ln'
+    cls = 'ln end' if n == 7 else 'ln'
     txt.append(f'<div class="{cls}" id="ln{n}" data-slot="{slots[n]}">{" ".join(spans)}</div>')
     if n in clear_before:
         J(f'tl.to("' + ','.join(f'#ln{m}' for m in range(n)) + f'",{{opacity:0,duration:0.12}},{s[n]-0.12:.3f});')
@@ -163,6 +170,9 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 #trophy{{position:absolute;left:400px;top:380px;height:560px;z-index:7;filter:drop-shadow(0 0 30px rgba(242,194,0,.75)) drop-shadow(0 12px 0 rgba(0,0,0,.35))}}
 #badge{{position:absolute;left:190px;top:560px;width:700px;height:700px;z-index:7;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35))}}
 #crest{{position:absolute;left:700px;top:1030px;height:250px;z-index:7;filter:drop-shadow(5px 0 0 #fbf8f1) drop-shadow(-5px 0 0 #fbf8f1) drop-shadow(0 5px 0 #fbf8f1) drop-shadow(0 -5px 0 #fbf8f1) drop-shadow(0 10px 0 rgba(0,0,0,.35))}}
+#cmp15{{left:110px;top:900px;color:#fff;background:#034694;border:12px solid #fff;font-size:120px;line-height:.95;transform:rotate(-6deg)}}
+#cmp15 small,#inv small{{display:block;font-size:34px;letter-spacing:0;font-family:'JetBrains Mono',monospace}}
+#inv{{left:560px;top:960px;color:#fff;background:#b3121f;border:12px solid #fff;font-size:120px;line-height:.95}}
 #dark{{position:absolute;inset:0;background:#0b0b0b;z-index:9}}
 #endtxt{{position:absolute;inset:0;z-index:10}}
 #endbadge{{position:absolute;left:330px;top:780px;width:420px;height:420px;z-index:10}}
@@ -192,7 +202,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <div id="stop">STOPPED</div>
 <div id="blk">BLOCKED</div>
 <img id="trophy" src="assets/img/trophy_pl.png"/>
-<div class="stamp" id="champ">CHAMPIONS</div>
+<div class="stamp" id="champ">CHAMPIONS</div>\n<div class="stamp" id="cmp15"><small>CHELSEA 04–05</small>15</div>\n<div class="stamp" id="inv"><small>ARSENAL 03–04</small>26</div>
 </div>
 <div id="dark"></div>
 <div id="endtxt">{"".join(t for t in txt if 'ln end' in t)}<img id="endbadge" src="assets/img/b_mourinho.png"/></div>
@@ -203,7 +213,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 window.__timelines=window.__timelines||{{}};
 const tl=gsap.timeline({{paused:true}});const CN={{v:15}};
 tl.set("#mouth",{{opacity:0}},0);tl.set("#mClosed",{{opacity:1}},0);
-tl.set("#ring,#labmak,#stop,#blk,#lab433,#labdia,#trophy,#champ,#big15",{{opacity:0}},0);
+tl.set("#ring,#labmak,#stop,#blk,#lab433,#labdia,#trophy,#champ,#big15,#cmp15,#inv",{{opacity:0}},0);
 {chr(10).join(js)}
 window.__timelines["main"]=tl;
 </script>

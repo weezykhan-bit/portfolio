@@ -7,3 +7,4 @@
 Photo: Jose Mourinho by Tsutomu Takasu (2009), Wikimedia Commons, CC BY 2.0, cropped. Trophy: Mclarensenna, public domain.
 Not affiliated with Chelsea FC or the Premier League.
 Cut: wingers tracking back (no 2 sources); "best defence ever" stays a question, not a claim.
+- Added 4 Dec: Arsenal 2003-04 (Invincibles) conceded 26 league goals. Sources: Wikipedia 2003-04 Arsenal season; SI ("Chelsea conceded just 15 ... meanest defence in PL history"); multiple comparison posts (Arsenal 73 scored, 26 conceded).

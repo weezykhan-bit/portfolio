@@ -59,42 +59,50 @@ J(f'tl.fromTo("#loan",{{scaleY:0}},{{scaleY:1,duration:0.6,ease:"back.out(1.5)",
 J(f'tl.to("#crc",{{y:-{LH},duration:0.6,ease:"back.out(1.5)"}},{s[2]+1.2:.2f});')
 J(f'tl.fromTo("#loanlab",{{opacity:0,x:40}},{{opacity:1,x:0,duration:0.25,immediateRender:false}},{s[2]+1.6:.2f});tl.set("#loanlab",{{opacity:0}},0);')
 X('whoosh.mp3',s[2]+1.15,0.57,0.45); X('pop.mp3',s[2]+1.6,0.7,0.5)
-# L3 total
-num('VC',918,1175,s[3]+0.2,0.9,'var v=Math.round(this.targets()[0].v);document.getElementById("valc").textContent=v>=1000?"£"+(v/1000).toFixed(3)+"bn":"£"+v+"m"')
-J(f'tl.to("#barl,#crl",{{opacity:0.35,duration:0.4}},{s[3]+0.2:.2f});')
-J(f'tl.fromTo("#total",{{opacity:0,scale:2.8,rotation:2}},{{opacity:1,scale:1,rotation:-7,duration:0.16,ease:"power4.in",immediateRender:false}},{s[3]+1.0:.2f});tl.set("#total",{{opacity:0}},0);tl.to("#total",{{opacity:0,duration:0.2}},{s[4]-0.05:.2f});')
-J(f'tl.fromTo("#cam",{{x:-16}},{{x:0,duration:0.35,ease:"elastic.out(1,0.3)",immediateRender:false}},{s[3]+1.16:.2f});')
-X('impact-bass-1.mp3',s[3]+1.0,2.1,0.5)
+# L3 Liverpool's loans: a thin sliver
+LL=12
+html.append(f'<div class="bar loan" id="loanl" style="left:130px;top:{BASE-round(980*K)-LL}px;height:{LL}px;border-width:4px"></div>')
+html.append(f'<div id="loanllab" style="left:110px;top:{BASE-round(980*K)-LL-210}px">+£9m</div>')
+J(f'tl.fromTo("#loanl",{{scaleY:0}},{{scaleY:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{s[3]+1.3:.2f});tl.set("#loanl",{{scaleY:0}},0);')
+J(f'tl.to("#crl",{{y:-{LL},duration:0.3}},{s[3]+1.3:.2f});')
+J(f'tl.fromTo("#loanllab",{{opacity:0,scale:2.2}},{{opacity:1,scale:1,duration:0.15,ease:"power4.in",immediateRender:false}},{s[3]+1.35:.2f});tl.set("#loanllab",{{opacity:0}},0);tl.to("#loanllab",{{opacity:0,duration:0.2}},{s[4]-0.05:.2f});')
+X('pop.mp3',s[3]+1.35,0.7,0.5); X('click-soft.mp3',s[3]+1.3,0.3,0.4)
+# L4 total
+num('VC',918,1175,s[4]+0.2,0.9,'var v=Math.round(this.targets()[0].v);document.getElementById("valc").textContent=v>=1000?"£"+(v/1000).toFixed(3)+"bn":"£"+v+"m"')
+J(f'tl.to("#barl,#crl",{{opacity:0.35,duration:0.4}},{s[4]+0.2:.2f});')
+J(f'tl.fromTo("#total",{{opacity:0,scale:2.8,rotation:2}},{{opacity:1,scale:1,rotation:-7,duration:0.16,ease:"power4.in",immediateRender:false}},{s[4]+1.0:.2f});tl.set("#total",{{opacity:0}},0);tl.to("#total",{{opacity:0,duration:0.2}},{s[5]-0.05:.2f});')
+J(f'tl.fromTo("#cam",{{x:-16}},{{x:0,duration:0.35,ease:"elastic.out(1,0.3)",immediateRender:false}},{s[4]+1.16:.2f});')
+X('impact-bass-1.mp3',s[4]+1.0,2.1,0.5)
 # L4 today chip
-J(f'tl.to("#barl,#crl",{{opacity:1,duration:0.3}},{s[4]:.2f});tl.to("#src",{{opacity:0,duration:0.15}},{s[4]+0.05:.2f});')
-J(f'tl.fromTo("#today",{{opacity:0,scale:2.2,rotation:-10}},{{opacity:1,scale:1,rotation:-4,duration:0.16,ease:"power4.in",immediateRender:false}},{s[4]+0.2:.2f});tl.set("#today",{{opacity:0}},0);')
-X('impact-bass-2.mp3',s[4]+0.2,2.0,0.4)
+J(f'tl.to("#barl,#crl",{{opacity:1,duration:0.3}},{s[5]:.2f});tl.to("#src",{{opacity:0,duration:0.15}},{s[5]+0.05:.2f});')
+J(f'tl.fromTo("#today",{{opacity:0,scale:2.2,rotation:-10}},{{opacity:1,scale:1,rotation:-4,duration:0.16,ease:"power4.in",immediateRender:false}},{s[5]+0.2:.2f});tl.set("#today",{{opacity:0}},0);')
+X('impact-bass-2.mp3',s[5]+0.2,2.0,0.4)
 # L5 end card
-J(f'tl.fromTo("#dark",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{s[5]-0.15:.2f});tl.set("#dark",{{opacity:0}},0);')
-J(f'tl.to(".strip,#today,#loanlab,#src,#gap,#base",{{opacity:0,duration:0.2}},{s[5]-0.2:.2f});')
-J(f'tl.to("#av",{{x:-235,scale:1.05,duration:0.5,ease:"power3.inOut"}},{s[5]-0.1:.2f});')
-J(f'tl.fromTo("#endcr",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{s[5]:.2f});tl.set("#endcr",{{opacity:0}},0);')
-X('whoosh.mp3',s[5]-0.15,0.57,0.35)
+J(f'tl.fromTo("#dark",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{s[6]-0.15:.2f});tl.set("#dark",{{opacity:0}},0);')
+J(f'tl.to(".strip,#today,#loanlab,#src,#gap,#base,.bar,.bc",{{opacity:0,duration:0.2}},{s[6]-0.2:.2f});')
+J(f'tl.to("#av",{{x:-235,scale:1.05,duration:0.5,ease:"power3.inOut"}},{s[6]-0.1:.2f});')
+J(f'tl.fromTo("#endcr",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{s[6]:.2f});tl.set("#endcr",{{opacity:0}},0);')
+X('whoosh.mp3',s[6]-0.15,0.57,0.35)
 
 # ---------------- avatar
 J('tl.fromTo("#av",{y:760},{y:0,duration:0.38,ease:"back.out(1.6)"},0.0);')
 J(f'tl.fromTo("#avbody,#armL,#armR",{{y:0}},{{y:-6,duration:0.5,ease:"sine.inOut",repeat:{int(END/0.5)-1},yoyo:true}},0.4);')
-P = [(0.15,'point'),(s[1],'count'),(s[2],'point'),(s[3],'both'),(s[4],'up'),(s[5],'point')]
+P = [(0.15,'point'),(s[1],'count'),(s[2],'point'),(s[3],'lines'),(s[4],'both'),(s[5],'up'),(s[6],'point')]
 for t, n in P: J(pose(n, t))
 J('tl.set("#armL",{rotation:8},0);tl.set("#armR",{rotation:-8},0);tl.set("#foreL,#foreR",{rotation:0},0);')
 for t, arm, v, n in [(0.6,'foreL',4,3),(s[2]+0.45,'foreL',4,3)]:
     J(f'tl.to("#{arm}",{{rotation:{v},duration:0.22,yoyo:true,repeat:{n},ease:"sine.inOut"}},{t:.2f});')
-J(f'tl.to("#armL",{{rotation:152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[3]+0.42:.2f});tl.to("#armR",{{rotation:-152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[3]+0.42:.2f});')
-for t in [1.0, s[2] + 1.2, s[3] + 1.0]:
+J(f'tl.to("#armL",{{rotation:152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[4]+0.42:.2f});tl.to("#armR",{{rotation:-152,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},{s[4]+0.42:.2f});')
+for t in [1.0, s[2] + 1.2, s[4] + 1.0]:
     J(f'tl.to("#brows",{{y:-14,duration:0.12,yoyo:true,repeat:1,repeatDelay:0.45}},{t:.2f});')
-for t, r in [(s[1], -6), (s[2], 5), (s[3], -5), (s[5], 4)]:
+for t, r in [(s[1], -6), (s[2], 5), (s[4], -5), (s[6], 4)]:
     J(f'tl.to("#head",{{rotation:{r},duration:0.3,ease:"sine.inOut"}},{t:.2f});')
 J('tl.set("#head",{rotation:0},0);')
 
 # ---------------- text
 lines = [x['show'] for x in S]
-slots = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
-clear_before = {1, 2, 3, 4, 5}
+slots = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
+clear_before = {1, 2, 3, 4, 5, 6}
 txt = []
 for n, ln in enumerate(lines):
     ws = re.findall(r'\*[^*]+\*|\S+', ln); spans = []
@@ -103,7 +111,7 @@ for n, ln in enumerate(lines):
         spans.append(f'<span class="w" id="l{n}w{k}">{w2}</span>')
         tk = s[n] + (e[n] - s[n]) * 0.85 * k / len(ws)
         J(f'tl.fromTo("#l{n}w{k}",{{opacity:0,y:22,scale:1.25}},{{opacity:1,y:0,scale:1,duration:0.12,ease:"power2.out",immediateRender:false}},{tk:.3f});tl.set("#l{n}w{k}",{{opacity:0}},0);')
-    cls = 'ln end' if n == 5 else 'ln'
+    cls = 'ln end' if n == 6 else 'ln'
     txt.append(f'<div class="{cls}" id="ln{n}" data-slot="{slots[n]}">{" ".join(spans)}</div>')
     if n in clear_before:
         J(f'tl.to("' + ','.join(f'#ln{m}' for m in range(n)) + f'",{{opacity:0,duration:0.12}},{s[n]-0.12:.3f});')
@@ -140,6 +148,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0b1d33}}
 #loanlab{{position:absolute;left:690px;font:800 44px/1.05 'JetBrains Mono',monospace;color:#F2C200;z-index:6}}
 #src{{position:absolute;left:90px;top:1275px;width:440px;font:600 24px/1.35 'JetBrains Mono',monospace;color:rgba(255,255,255,.7);z-index:4}}
 #vs{{position:absolute;left:420px;top:1050px;font:900 150px 'Inter',sans-serif;color:#F2C200;text-shadow:0 8px 0 rgba(0,0,0,.45);z-index:9}}
+#loanllab{{position:absolute;font:900 64px Inter,sans-serif;color:#111;background:#F2C200;border:8px solid #fff;border-radius:14px;padding:0 14px;z-index:8}}
 #gap{{position:absolute;left:700px;top:720px;font:800 46px/1.05 'JetBrains Mono',monospace;color:#fff;transform-origin:0 50%;z-index:6}}
 #more{{left:95px;top:880px;color:#111;background:#F2C200;border:12px solid #fff;font-size:110px;transform:rotate(-8deg)}}
 #total{{left:380px;top:860px;color:#fff;background:#034694;border:12px solid #fff;font-size:110px}}
@@ -176,7 +185,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0b1d33}}
 window.__timelines=window.__timelines||{{}};
 const tl=gsap.timeline({{paused:true}});const VL={{v:0}},VC={{v:0}};
 tl.set("#mouth",{{opacity:0}},0);tl.set("#mClosed",{{opacity:1}},0);
-tl.set("#vs,#more,#total,#today,#loanlab,#gap,#src",{{opacity:0}},0);
+tl.set("#vs,#more,#total,#today,#loanlab,#gap,#src,#loanllab",{{opacity:0}},0);
 {chr(10).join(js)}
 window.__timelines["main"]=tl;
 </script>

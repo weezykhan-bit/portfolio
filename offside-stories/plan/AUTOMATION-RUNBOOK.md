@@ -207,3 +207,15 @@ slapped on the beat when the club is named, and again whenever the story returns
 - The 17:17 production run makes both rows for tomorrow. Facts rule unchanged: if a row can't be sourced twice, cut it and say so. Never pad it. One good Reel beats two weak ones.
 - Never post both Reels in the same slot. Never post the same topic twice in one day.
 - REVIEW-0 (14 Dec) also judges the second slot: if the second-slot Reels average under half the first-slot reach, go back to one a day.
+
+## 3r. Google Sheet tracker (owner request 4 Dec 2026: "keep updating it once you post it")
+Sheet: "Offside Stories – Content Calendar", spreadsheet ID `184p3OZzddMR-U6XeNKgRGhPschfLo7AJapqVTvoZh4c`, tab `Calendar`
+(https://docs.google.com/spreadsheets/d/184p3OZzddMR-U6XeNKgRGhPschfLo7AJapqVTvoZh4c/edit). Write with the Google Sheets connector.
+Columns: A Publish date · B Day · C Slot (IST) · D ID · E Series · F Topic · G Status · H Produce date · I Instagram · J YouTube · K Facebook · L YT playlist · M Notes · N Posted at (IST).
+Status values: Planned, Ready, Posted, Partly posted, Owner session, Skipped.
+- Find the row by ID **and** publish date (IDs are not unique: E-03 appears twice). Read it first; never overwrite a link that is already there.
+- **Production run (17:17):** after rendering, set G = Ready, H = today, M = "Files: social/<id>/ (<length> s)".
+- **Slot run (13:12 / 20:12):** after the posts, put each URL in I/J/K (Facebook: post URL or "FB post <id>"), N = actual post time (IST, `YYYY-MM-DD HH:MM`). G = Posted when all three platforms have it, otherwise Partly posted with the missing platform in M. Owner-posted items count: record their links too and add "(owner)" in M.
+- Skipped or moved rows: G = Skipped, reason in M; a moved row gets its new date in A.
+- New queue rows (topic picked on the day, new IDs): append a row in the same format.
+- The CSV queue stays the source of truth for the automation; the sheet mirrors it. If a sheet write fails, say so in the report; do not retry more than once.

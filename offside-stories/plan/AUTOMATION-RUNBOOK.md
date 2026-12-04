@@ -48,7 +48,7 @@ Files in `offside-stories/brand-kit/` (pre-rendered MP4s with sound; source HTML
 - **Shorts / Reels (from 29 Nov, based on our Instagram data: viewers leave at ~12 s):** total length **25–35 s** including outro. Structure: payoff/shock number on screen within the first 3 s; new visual every 1.5–2 s; 3 story beats max; final line = one-word question. NO logo intro. End with **`outro_s2.mp4`** (2.5 s: logo + FOLLOW + "Follow Offside Stories"). `outro_short.mp4` (5.6 s) is retired for Shorts. Cut the episode at the start of its brand scene, re-encode both to 1080×1920 30 fps AAC 48 kHz stereo, concat.
 - **Long-form:** cold open first, then **`intro_long.mp4`** (2.6 s logo sting) before Chapter 1; end with **`outro_long.mp4`** (10 s; leaves space on the right for YouTube end-screen elements — set the end screen to cover its last 8 s).
 - **Music bed** on every video: original procedural score (see `md01/music.py` for Shorts, `lf01/mix.py` for long-form), ducked ~11 dB under the voice, dropping out for 1 s before the final question. Never commercial music.
-- **Hooks:** pick the opening line from `plan/HOOKS.md`; the first frame must already show the hook text.
+- **Hooks:** pick the opening line from `plan/HOOKS.md` and pass its **triple hook** check (context in the first three words, lean, a TRUE snapback); the first frame must already show the hook text. Where a queue row has a `HOOK (triple)` draft, use it only if every fact in it is verified that day; otherwise rewrite.
 
 ## 3c. Audio and trending sounds (from 29 Nov)
 The APIs cannot attach Instagram/YouTube library or trending music, and baking a commercial song into the file triggers muting/Content ID claims. So every Short/Reel is delivered in **two versions**:

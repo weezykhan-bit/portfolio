@@ -13,10 +13,13 @@
 | 9 | Non-parachute Championship clubs get a solidarity payment worth a fraction (about £5m) | SCR Guide (~£5.5m); Wikipedia (same article) |
 | 10 | Bury expelled from the EFL 27 Aug 2019; first club to lose league status in 27 years (since Maidstone 1992); member for over a century (joined 1894) | BBC Sport 49509774; Farrer & Co; Wikipedia "Bury F.C. financial crisis"; FT |
 | 11 | 2023/24: Everton deducted points twice, 8 in total; Nottingham Forest deducted 4 | premierleague.com (Forest statement); The Athletic (18 Mar 2024); Sports Illustrated; FellowPress |
+| 12a | 1992 breakaway led by the "Big Five": Arsenal, Everton, Liverpool, Manchester United, Tottenham Hotspur (their reps met LWT's Greg Dyke in Oct 1990 to plan it) | Wikipedia "Foundation of the Premier League"; football-ecology.org "Premier League born on 15 August 1992 as Big Five broke away"; Wikipedia "Big Six (Premier League)" history section |
+| 12b | Brian Deane scored the first Premier League goal, 15 Aug 1992, Sheffield United v Manchester United | Sky Sports "Brian Deane: the story of the first Premier League goal"; premierleague.com news/59518; BBC 5 Live |
 | 12 | Football Governance Act 2025: Royal Assent 21 July 2025; creates the Independent Football Regulator covering the top five tiers; aims include financial sustainability and heritage | legislation.gov.uk/ukpga/2025/21; footballregulator.org.uk |
 
 Cut for failing the 2-source rule: the "£109m to the bottom club" figure; "only two Championship clubs made a profit"; Man City charges (left out entirely).
 
 Legal wording: Everton and Forest were "deducted points for breaching" the rules (both were findings by independent commissions). The film calls no one a cheat. The verdict is clearly framed as "our verdict" (opinion).
 
-Visuals: original type and shapes only. No photos, no club crests, no broadcaster logos (names as plain text), no match footage, no AI faces. Music is the original procedural score.
+Visuals (v2, 4 Dec, Shorts template, no avatar): club crests and the Premier League / EFL logos are shown for identification only, as die-cut stickers when the club or league is named. Files are the English Wikipedia non-free logo files (upload.wikimedia.org/wikipedia/en/...), none CC BY-SA: Premier_League_Logo.svg, English_Football_League_Logo.svg, Manchester_United_FC_crest.svg, Liverpool_FC.svg, Arsenal_FC.svg, Everton_FC_logo.svg, Tottenham_Hotspur.svg, Nottingham_Forest_F.C._logo.svg, Bury_FC_crest.svg, Sheffield_United_FC_logo.svg. Not affiliated with any of these clubs or leagues.
+Player photo: Brian Deane, "Brian Deane Jarmo Kekäläinen.png" by vesselinho, Wikimedia Commons, CC BY 3.0 (checked 4 Dec). Used only if the download succeeds; otherwise the Sheffield United crest stands in. No broadcaster logos (names as plain text), no match footage, no AI faces. Music is an original procedural score (audio2.py, no samples).

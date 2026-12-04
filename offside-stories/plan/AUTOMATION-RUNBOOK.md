@@ -213,7 +213,7 @@ Sheet: "Offside Stories – Content Calendar", spreadsheet ID `184p3OZzddMR-U6Xe
 (https://docs.google.com/spreadsheets/d/184p3OZzddMR-U6XeNKgRGhPschfLo7AJapqVTvoZh4c/edit). Write with the Google Sheets connector.
 Columns: A Publish date · B Day · C Slot (IST) · D ID · E Series · F Topic · G Status · H Produce date · I Instagram · J YouTube · K Facebook · L YT playlist · M Notes · N Posted at (IST).
 Status values: Planned, Ready, Posted, Partly posted, Owner session, Skipped.
-- Find the row by ID **and** publish date (IDs are not unique: E-03 appears twice). Read it first; never overwrite a link that is already there.
+- Find the row by ID **and** publish date (IDs should be unique, but check the date anyway; the January E-03 was renamed E-11 on 4 Dec). Read it first; never overwrite a link that is already there.
 - **Production run (17:17):** after rendering, set G = Ready, H = today, M = "Files: social/<id>/ (<length> s)".
 - **Slot run (13:12 / 20:12):** after the posts, put each URL in I/J/K (Facebook: post URL or "FB post <id>"), N = actual post time (IST, `YYYY-MM-DD HH:MM`). G = Posted when all three platforms have it, otherwise Partly posted with the missing platform in M. Owner-posted items count: record their links too and add "(owner)" in M.
 - Skipped or moved rows: G = Skipped, reason in M; a moved row gets its new date in A.

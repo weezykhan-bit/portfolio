@@ -142,6 +142,8 @@ Source: `analytics/2026-12-02-audit.md`. Apply to every Short/Reel from 3 Dec.
 | Sold Too Soon: Players Clubs Sold Cheap Who Became Stars | PLMhkiX27dLD0 |
 | Football Tactics Explained: The Systems That Won Titles | PLe9PGyEglnt0 |
 | Women's Football: The Money and the Stories | PLIto3hxZB7r8 |
+| Head to Head: Football's Biggest Rivalries in Numbers (H2H-) | PLTyTrJiTH9Ho |
+| Match Explained: How It Happened, VAR and the Numbers (PM-) | PLIpWkVnS6i2g |
 
 Channel home has a "Start here" section with the documentaries, money and club-origins playlists.
 **Rule:** every new YouTube upload goes into its matching playlist right after upload (YOUTUBE_ADD_VIDEO_TO_PLAYLIST):
@@ -250,7 +252,7 @@ From 13 Dec there is one long-form (`LF-`) row every Sunday. They stay `owner-se
   - **Never after kick-off. Neutral. No odds.** CTA: "Who wins today? Comment <CLUB A> or <CLUB B>".
   - **YouTube playlist: Head to Head (PLTyTrJiTH9Ho)**, created 5 Dec.
 - **PM- rows (post-match, LUNCH 13:12 IST the day after):** "Match Explained": result, how it happened drawn on a tactics board (no footage, no broadcast stills, no broadcast audio), the 2–3 numbers that decided it, and any VAR call explained with the IFAB Law and the official explanation (Premier League Match Centre / PGMOL). Legal wording: "VAR ruled", "the referee awarded"; never "robbed", "cheated", "bottled". Controversy only as a question.
-  - **YouTube playlist: Match Explained: How It Happened, VAR and the Numbers.** Not created yet: the YouTube API quota ran out on 5 Dec. Create it in the next run (YOUTUBE_CREATE_PLAYLIST on youtube_gradin-dreamt only), then write its ID here.
+  - **YouTube playlist: Match Explained: How It Happened, VAR and the Numbers (PLIpWkVnS6i2g)**, created 5 Dec 14:02 IST. Every PM- Short goes in it right after upload.
 - **No live posting and no instant full-time result cards.** Our scheduled runs can't be inside the 15-minute window that the big accounts own, and we use no footage. Our edge is the checked numbers and the explanation, so post-match goes out the next morning.
 - **Spacing still applies** (§3t): never two of our Reels within 3 h on one platform.
 - **Judged at REVIEW-ST (21 Dec)** with the same metrics as the story slot. H2H/PM stay only if their median follows per 1k views beats the lunch median.

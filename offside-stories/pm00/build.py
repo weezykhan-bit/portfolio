@@ -79,7 +79,7 @@ for n, (x, y, lab, t) in enumerate([(330, 575, 'KERKEZ · HANDBALL?', s[4] + 0.2
     J(f'tl.set("#vt{n} b",{{textContent:"NO PENALTY ✓"}},{t+1.0:.2f});tl.set("#vt{n} b",{{textContent:"VAR CHECK"}},0);')
     J(f'tl.to("#ring{n}",{{scale:1.15,duration:0.25,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+0.25:.2f});')
     X('click-soft.mp3', t, 0.3, 0.4); X('tick_wood.wav', t + 1.0, 0.5, 0.45)
-pop_in('#pVar', s[4] + 1.1, 'opacity:0,x:-40', 'opacity:1,x:0', 0.2)
+pop_in('#pVar', s[4] + 2.95, 'opacity:0,x:-40', 'opacity:1,x:0', 0.2)
 out('#ring0,#ring1,#vt0,#vt1', s[5] - 0.1); out('#pVar', s[5] + 0.85)
 # L5 card 1: Barcola (r9) kicks the ball away
 J(f'tl.set("#ball",{{x:{660-BH[0]+30},y:{900-BH[1]-10}}},{s[5]-0.05:.3f});')
@@ -123,40 +123,114 @@ pop_in('#goalfx', s[8] + 2.3, 'opacity:0,scale:0.3', 'opacity:1,scale:1', 0.2, '
 pop_in('#g87', s[8] + 2.32, 'opacity:0,scale:2.6,rotation:-12', 'opacity:1,scale:1,rotation:-4', 0.16, 'power4.in')
 J(f'tl.set("#sc",{{textContent:"3–0"}},{s[8]+2.3:.2f});'); punch(s[8] + 2.4, 18); X('impact-bass-2.mp3', s[8] + 2.3, 1.8, 0.5)
 out('#g82,#g87,#a_run,#a_shot2', s[9] - 0.1)
-# L9-L10 numbers: stats panel over a dimmed board, crests back big
-J(f'tl.to("#boardbg",{{opacity:0.18,duration:0.3}},{s[9]-0.1:.2f});')
-pop_in('#stats', s[9] - 0.05, 'opacity:0,y:60', 'opacity:1,y:0', 0.25, 'back.out(1.6)')
-J(f'tl.fromTo("#stats .sc",{{scale:2.2,rotation:-14}},{{scale:1,rotation:-4,duration:0.18,ease:"power4.in",immediateRender:false}},{s[9]:.2f});')
-J(f'tl.fromTo("#stats .sl",{{scale:2.2,rotation:14}},{{scale:1,rotation:5,duration:0.18,ease:"power4.in",immediateRender:false}},{s[9]+0.1:.2f});')
-count('#nC', 0, 10, s[9] + 0.2, 0.9); count('#nL', 0, 2, s[9] + 0.2, 0.6)
-X('pop.mp3', s[9], 0.7, 0.5); X('pop.mp3', s[9] + 0.1, 0.7, 0.45); X('riser.mp3', s[9] + 0.2, 1.0, 0.25)
-J(f'tl.set("#sLab",{{textContent:"EXPECTED GOALS (xG)"}},{s[10]:.2f});tl.set("#sLab",{{textContent:"SHOTS ON TARGET"}},0);')
-count('#nC', 0, 2.73, s[10] + 0.2, 1.2, 2, False); count('#nL', 0, 0.65, s[10] + 0.2, 0.9, 2, False)
-J(f'tl.set("#nC",{{textContent:"0.00"}},{s[10]:.2f});tl.set("#nL",{{textContent:"0.00"}},{s[10]:.2f});')
-J(f'tl.fromTo("#barC",{{scaleX:0}},{{scaleX:1,duration:1.2,ease:"power2.out",immediateRender:false}},{s[10]+0.2:.2f});tl.set("#barC,#barL",{{scaleX:0}},0);')
-J(f'tl.fromTo("#barL",{{scaleX:0}},{{scaleX:0.238,duration:0.9,ease:"power2.out",immediateRender:false}},{s[10]+0.2:.2f});')
-J(f'tl.fromTo("#stats .sc",{{y:0}},{{y:-10,duration:0.3,yoyo:true,repeat:1}},{s[10]:.2f});'); punch(s[10], 10)
-X('whoosh.mp3', s[10] - 0.05, 0.57, 0.35); X('impact-bass-1.mp3', s[10] + 1.4, 1.5, 0.4)
-out('#stats', s[11] - 0.1)
-# L11 table
-pop_in('#tbl', s[11] - 0.05, 'opacity:0,x:-80', 'opacity:1,x:0', 0.25, 'back.out(1.6)')
-J(f'tl.fromTo("#tC",{{y:120}},{{y:0,duration:0.5,ease:"back.out(1.8)",immediateRender:false}},{s[11]+0.15:.2f});')
-J(f'tl.fromTo("#arr",{{y:30,opacity:0}},{{y:-10,opacity:1,duration:0.3,repeat:3,yoyo:true,immediateRender:false}},{s[11]+0.25:.2f});tl.set("#arr",{{opacity:0}},0);')
-X('whoosh.mp3', s[11], 0.57, 0.35); X('sparkle.mp3', s[11] + 0.3, 1.2, 0.3)
-out('#tbl', s[12] - 0.1)
-# L12 quote
-pop_in('#quote', s[12] - 0.2, 'opacity:0,scale:0.6,rotation:6', 'opacity:1,scale:1,rotation:-2', 0.25, 'back.out(1.8)')
-pop_in('#qcrest', s[12] + 0.15, 'opacity:0,scale:2.4,rotation:-20', 'opacity:1,scale:1,rotation:8', 0.16, 'power4.in')
-J(f'tl.to("#quote",{{y:-8,duration:0.5,yoyo:true,repeat:2,ease:"sine.inOut"}},{s[12]+0.3:.2f});')
-X('pop.mp3', s[12] + 0.15, 0.7, 0.45)
-out('#quote,#qcrest', s[13] - 0.02, 0.08)
-# L13 end question (held to the loop point)
-pop_in('#endq', s[13] - 0.05, 'opacity:0,scale:2,rotation:-6', 'opacity:1,scale:1,rotation:-2', 0.18, 'power4.in')
-pop_in('#yes', s[13] + 1.0, 'opacity:0,scale:2.2,x:-60', 'opacity:1,scale:1,x:0', 0.16, 'power4.in')
-pop_in('#no', s[13] + 1.35, 'opacity:0,scale:2.2,x:60', 'opacity:1,scale:1,x:0', 0.16, 'power4.in')
-J(f'tl.to("#yes,#no",{{scale:1.06,duration:0.35,yoyo:true,repeat:{int((END-s[13]-1.6)/0.35)},ease:"sine.inOut",stagger:0.17}},{s[13]+1.6:.2f});')
-J(f'tl.to("#endq",{{rotation:1,duration:0.6,yoyo:true,repeat:3,ease:"sine.inOut"}},{s[13]+0.3:.2f});')
-X('slam_title.wav', s[13], 1.2, 0.45); X('pop.mp3', s[13] + 1.0, 0.7, 0.5); X('pop.mp3', s[13] + 1.35, 0.7, 0.5)
+# ---------------- STATS DEEP-DIVE (L9-L15): broadcast panel, crests on top, twin bars from the middle, max 3 rows
+I_H1, I_H2, I_SH, I_XG, I_AL, I_CA, I_FO, I_TB, I_END = range(9, 18)
+ROWS = {  # id: (label, chelsea, liverpool, decimals, slot)
+ 'rH1': ('1ST HALF · SHOTS', 13, 6, 0, 0), 'rH2': ('2ND HALF · SHOTS', 10, 3, 0, 1),
+ 'rSH': ('SHOTS', 23, 9, 0, 0), 'rOT': ('ON TARGET', 10, 2, 0, 1),
+ 'rXG': ('EXPECTED GOALS (xG)', 2.73, 0.65, 2, 0), 'rBC': ('BIG CHANCES', 2, 1, 0, 1),
+ 'rFO': ('FOULS', 13, 13, 0, 0), 'rRC': ('RED CARDS', 0, 1, 0, 1)}
+rows_html = []
+for rid, (lab, c, l, dec, slot) in ROWS.items():
+    lc = ' lead' if c > l else ''; ll = ' lead' if l > c else ''
+    rows_html.append(f'<div class="srow" id="{rid}" style="top:{190+slot*200}px"><div class="slab">{lab}</div>'
+                     f'<div class="sn sl{lc}" id="{rid}c">{0:.{dec}f}</div><div class="sn sr{ll}" id="{rid}l">{0:.{dec}f}</div>'
+                     f'<div class="bar bl" id="{rid}bc"></div><div class="bar br" id="{rid}bl"></div></div>')
+def row_in(rid, t, d=0.9):
+    lab, c, l, dec, slot = ROWS[rid]; m = max(c, l) or 1
+    pop_in(f'#{rid}', t, 'opacity:0,x:-60', 'opacity:1,x:0', 0.22, 'back.out(1.6)')
+    count(f'#{rid}c', 0, c, t + 0.1, d, dec); count(f'#{rid}l', 0, l, t + 0.1, d, dec)
+    for side, v in (('bc', c), ('bl', l)):
+        J(f'tl.fromTo("#{rid}{side}",{{scaleX:0}},{{scaleX:{v/m:.3f},duration:{d},ease:"power2.out",immediateRender:false}},{t+0.1:.2f});tl.set("#{rid}{side}",{{scaleX:0}},0);')
+    J(f'tl.fromTo("#{rid} .lead",{{scale:1.25}},{{scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{t+d+0.1:.2f});')
+    X('pop.mp3', t, 0.5, 0.45); X('tick_wood.wav', t + d + 0.1, 0.3, 0.35)
+def title(txt, t): J(f'tl.set("#spT",{{textContent:"{txt}"}},{t:.2f});')
+J(f'tl.to("#boardbg",{{opacity:0.15,duration:0.3}},{s[I_H1]-0.1:.2f});')
+pop_in('#sp', s[I_H1] - 0.1, 'opacity:0,y:80', 'opacity:1,y:0', 0.28, 'back.out(1.5)')
+J(f'tl.fromTo("#sp .spc",{{scale:2.2,rotation:-14}},{{scale:1,rotation:-5,duration:0.18,ease:"power4.in",immediateRender:false}},{s[I_H1]:.2f});')
+J(f'tl.fromTo("#sp .spl",{{scale:2.2,rotation:14}},{{scale:1,rotation:6,duration:0.18,ease:"power4.in",immediateRender:false}},{s[I_H1]+0.1:.2f});')
+J('tl.set("#spT",{textContent:"SHOTS BY HALF"},0);')
+X('whoosh.mp3', s[I_H1] - 0.1, 0.57, 0.4); X('slam_title.wav', s[I_H1], 1.0, 0.35)
+row_in('rH1', s[I_H1] + 0.35)
+row_in('rH2', s[I_H2] + 0.15)
+pop_in('#redmk', s[I_H2] + 1.4, 'opacity:0,scale:2,rotation:-10', 'opacity:1,scale:1,rotation:-4', 0.16, 'power4.in')
+out('#rH1,#rH2,#redmk', s[I_SH] - 0.12, 0.12)
+title('FULL MATCH', s[I_SH] - 0.1); row_in('rSH', s[I_SH] + 0.05); row_in('rOT', s[I_SH] + 1.45)
+out('#rSH,#rOT', s[I_XG] - 0.12, 0.12)
+title('QUALITY OF CHANCES', s[I_XG] - 0.1); row_in('rXG', s[I_XG] + 0.1, 1.2); row_in('rBC', s[I_XG] + 2.6)
+J(f'tl.fromTo("#cam",{{scale:1.03}},{{scale:1,duration:0.5,ease:"power2.out",immediateRender:false}},{s[I_XG]+1.4:.2f});')
+out('#sp,#rXG,#rBC', s[I_AL] - 0.12, 0.15)
+# player cards (Alisson saves, Caicedo) come from the person sticker system below
+pop_in('#stA', s[I_AL] + 0.45, 'opacity:0,scale:1.8,x:60', 'opacity:1,scale:1,x:0', 0.18, 'power4.in')
+count('#stAn', 0, 7, s[I_AL] + 0.5, 0.9)
+out('#stA', s[I_CA] - 0.1)
+pop_in('#stC1', s[I_CA] + 0.5, 'opacity:0,x:-60', 'opacity:1,x:0', 0.2, 'back.out(1.6)')
+pop_in('#stC2', s[I_CA] + 1.3, 'opacity:0,x:-60', 'opacity:1,x:0', 0.2, 'back.out(1.6)')
+X('pop.mp3', s[I_CA] + 0.5, 0.5, 0.45); X('pop.mp3', s[I_CA] + 1.3, 0.5, 0.45)
+out('#stC1,#stC2', s[I_FO] - 0.12)
+J(f'tl.fromTo("#sp",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.25,ease:"back.out(1.5)",immediateRender:false}},{s[I_FO]-0.1:.2f});')
+title('DISCIPLINE', s[I_FO] - 0.1); row_in('rFO', s[I_FO] + 0.1, 0.7); row_in('rRC', s[I_FO] + 1.5, 0.4)
+out('#sp,#rFO,#rRC', s[I_TB] - 0.1)
+# table
+pop_in('#tbl', s[I_TB] - 0.05, 'opacity:0,x:-80', 'opacity:1,x:0', 0.25, 'back.out(1.6)')
+J(f'tl.fromTo("#tC",{{y:120}},{{y:0,duration:0.5,ease:"back.out(1.8)",immediateRender:false}},{s[I_TB]+0.15:.2f});')
+J(f'tl.fromTo("#arr",{{y:30,opacity:0}},{{y:-10,opacity:1,duration:0.3,repeat:3,yoyo:true,immediateRender:false}},{s[I_TB]+0.25:.2f});tl.set("#arr",{{opacity:0}},0);')
+X('whoosh.mp3', s[I_TB], 0.57, 0.35); X('sparkle.mp3', s[I_TB] + 0.3, 1.2, 0.3)
+out('#tbl', s[I_END] - 0.1)
+# end question (held to the loop point)
+pop_in('#endq', s[I_END] - 0.05, 'opacity:0,scale:2,rotation:-6', 'opacity:1,scale:1,rotation:-2', 0.18, 'power4.in')
+pop_in('#yes', s[I_END] + 1.0, 'opacity:0,scale:2.2,x:-60', 'opacity:1,scale:1,x:0', 0.16, 'power4.in')
+pop_in('#no', s[I_END] + 1.35, 'opacity:0,scale:2.2,x:60', 'opacity:1,scale:1,x:0', 0.16, 'power4.in')
+J(f'tl.to("#yes,#no",{{scale:1.06,duration:0.35,yoyo:true,repeat:{int((END-s[I_END]-1.6)/0.35)},ease:"sine.inOut",stagger:0.17}},{s[I_END]+1.6:.2f});')
+J(f'tl.to("#endq",{{rotation:1,duration:0.6,yoyo:true,repeat:3,ease:"sine.inOut"}},{s[I_END]+0.3:.2f});')
+X('slam_title.wav', s[I_END], 1.2, 0.45); X('pop.mp3', s[I_END] + 1.0, 0.7, 0.5); X('pop.mp3', s[I_END] + 1.35, 0.7, 0.5)
+
+
+# ---------------- PEOPLE (runbook §3p): CC0 photo stickers on the beat the name is spoken; name cards where no licence-clean photo
+# photos: ../players/<id>.png = Commons file -> rembg isnet-general-use -> players/prep.py; die-cut here with the s01 crest() pattern
+from PIL import Image, ImageFilter
+def sticker(name, src, h, border=14):
+    im = Image.open(src).convert('RGBA'); im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+    W, H = im.width + 4 * border, im.height + 4 * border
+    a = Image.new('L', (W, H), 0); a.paste(im.split()[3], (2 * border, 2 * border))
+    a = a.point(lambda v: 255 if v > 20 else 0).filter(ImageFilter.MaxFilter(2 * border + 1)).filter(ImageFilter.GaussianBlur(1.2))
+    o = Image.new('RGBA', (W, H), (246, 242, 230, 0)); o.putalpha(a); o.alpha_composite(im, (2 * border, 2 * border))
+    o.save(f'assets/img/p_{name}.png'); return W, H
+def wt(n, word):  # caption time of a word (same formula as the captions below)
+    ws = re.findall(r'\*[^*]+\*\S*|\S+', S[n]['show']); k = next(i for i, w in enumerate(ws) if word in w)
+    return s[n] + (e[n] - s[n]) * 0.8 * k / len(ws)
+CRS = {'C': 'chelsea', 'L': 'liverpool'}
+people = []
+def photo(pid, src, club, label, t, t_out, x, y, h, rot=-3):
+    W, H = sticker(src, f'../players/{src}.png', h)
+    people.append(f'<div class="pp" id="{pid}" style="left:{x}px;top:{y}px;width:{W}px"><img class="ph" src="assets/img/p_{src}.png"/>'
+                  f'<img class="pcr" src="assets/img/{CRS[club]}.svg"/><div class="plab">{label}</div></div>')
+    pop_in(f'#{pid}', t, f'opacity:0,scale:0.35,rotation:{rot*4}', f'opacity:1,scale:1,rotation:{rot}', 0.2, 'back.out(1.8)')
+    out(f'#{pid}', t_out); X('pop.mp3', t, 0.6, 0.45)
+def card(pid, name, sub, club, t, t_out, x, y, w=420, fs=92, rot=-3, extra=''):
+    people.append(f'<div class="nc" id="{pid}" style="left:{x}px;top:{y}px;width:{w}px"><small>{sub}</small><b style="font-size:{fs}px">{name}</b>{extra}'
+                  f'<img class="pcr" src="assets/img/{CRS[club]}.svg"/></div>')
+    pop_in(f'#{pid}', t, f'opacity:0,scale:0.35,rotation:{rot*4}', f'opacity:1,scale:1,rotation:{rot}', 0.2, 'back.out(1.8)')
+    out(f'#{pid}', t_out); X('pop.mp3', t, 0.6, 0.45)
+BLx, BLy = 30, 1185   # bottom-left slot (left of the avatar, below the board)
+# hook: Alonso (no licence-clean photo) -> big name card, slaps in on "Xabi Alonso"
+card('ncAlo', 'XABI<br>ALONSO', 'CHELSEA MANAGER', 'C', 0.18, s[1] - 0.15, BLx, 1170, 440, 112, -4,
+     '<div class="ncx" id="aloX">Liverpool player 2004–09</div>')
+pop_in('#aloX', 1.35, 'opacity:0,scale:2,rotation:-8', 'opacity:1,scale:1,rotation:-2', 0.16, 'power4.in')
+# L3 goal 1
+photo('ppCa1', 'caicedo', 'C', 'MOISÉS CAICEDO', wt(3, 'Caicedo'), s[4] - 0.1, BLx, BLy - 15, 470)
+# L4 VAR tags name Kerkez, then Van Dijk
+photo('ppKe', 'kerkez', 'L', 'MILOŠ KERKEZ', s[4] + 0.2, s[4] + 1.5, BLx, BLy, 470, 3)
+photo('ppVd', 'vandijk', 'L', 'VIRGIL VAN DIJK', s[4] + 1.6, s[4] + 2.9, BLx + 40, BLy - 20, 540)
+# L5/L6 cards: board's left half is empty during these beats
+card('ncBa', 'BARCOLA', 'LIVERPOOL', 'L', wt(5, 'Barcola'), s[7] - 0.1, 95, 480, 450, 82, -3)
+card('ncCh', 'CHAVARRÍA', 'CHELSEA', 'C', wt(6, 'Chavarr'), s[7] - 0.1, 95, 740, 480, 72, 3)
+# L8 goals
+card('ncEm', 'EMEGHA', "CHELSEA · 82'", 'C', wt(8, 'Emegha'), wt(8, 'Est') - 0.05, BLx, BLy + 10, 420, 96, -3)
+card('ncEs', 'ESTÊVÃO', "CHELSEA · 87'", 'C', wt(8, 'Est'), s[9] - 0.12, BLx, BLy + 10, 430, 92, 3)
+# stats: player stickers on the right, stat card on the left
+photo('ppAl', 'alisson', 'L', 'ALISSON', wt(13, 'Alisson'), s[14] - 0.1, 600, 470, 540, 3)
+photo('ppCa2', 'caicedo', 'C', 'MOISÉS CAICEDO', wt(14, 'Caicedo'), s[15] - 0.12, 540, 490, 500, 3)
 
 # ---------------- hook: crests + 3-0 on frame 0, already moving; claim lands word by word by ~1.3 s
 J('tl.fromTo("#hC",{scale:1.35,rotation:-14},{scale:1,rotation:-6,duration:0.22,ease:"power4.in"},0.0);')
@@ -164,13 +238,12 @@ J('tl.fromTo("#hL",{scale:1.35,rotation:16},{scale:1,rotation:7,duration:0.22,ea
 J('tl.fromTo("#h30",{scale:1.7,rotation:-16},{scale:1,rotation:-5,duration:0.24,ease:"power4.in"},0.0);')
 J('tl.fromTo("#hC",{y:0},{y:-16,duration:2.6,ease:"none",immediateRender:false},0.2);tl.fromTo("#hL",{y:0},{y:14,duration:2.6,ease:"none",immediateRender:false},0.2);')
 J('tl.fromTo("#h30",{x:0},{x:12,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false},0.2);')
-pop_in('#alo', 1.35, 'opacity:0,scale:2,rotation:-10', 'opacity:1,scale:1,rotation:-4', 0.16, 'power4.in')
 J('tl.fromTo("#cam",{scale:1.08},{scale:1,duration:1.6,ease:"power2.out"},0);'); punch(1.35, 14)
 X('impact-bass-2.mp3', 0.0, 2.4, 0.45); X('pop.mp3', 0.0, 0.7, 0.5); X('slam_title.wav', 0.05, 1.2, 0.4); X('pop.mp3', 1.35, 0.7, 0.45)
 # crests fly to the score strip; strip shows the running score
 J(f'tl.to("#hC",{{x:{40-90},y:{30-470},scale:0.27,rotation:0,duration:0.45,ease:"power3.inOut"}},{s[1]-0.15:.2f});')
 J(f'tl.to("#hL",{{x:{968-640},y:{26-450},scale:0.24,rotation:0,duration:0.45,ease:"power3.inOut"}},{s[1]-0.12:.2f});')
-J(f'tl.to("#h30,#alo",{{y:300,rotation:15,opacity:0,duration:0.35,ease:"power2.in"}},{s[1]-0.15:.2f});')
+J(f'tl.to("#h30",{{y:300,rotation:15,opacity:0,duration:0.35,ease:"power2.in"}},{s[1]-0.15:.2f});')
 J(f'tl.fromTo(".strip",{{opacity:0,y:-30}},{{opacity:1,y:0,duration:0.3,immediateRender:false}},{s[1]+0.2:.2f});tl.set(".strip",{{opacity:0}},0);')
 J(f'tl.set("#sc",{{textContent:"0–0"}},{s[1]:.2f});tl.set("#sc",{{textContent:"3–0"}},0);')
 X('whoosh.mp3', s[1] - 0.15, 0.57, 0.4)
@@ -180,13 +253,16 @@ J('tl.fromTo("#av",{y:90},{y:0,duration:0.35,ease:"back.out(1.6)"},0.0);')
 J(f'tl.fromTo("#avbody,#armL,#armR",{{y:0}},{{y:-6,duration:0.5,ease:"sine.inOut",repeat:{int(END/0.5)-1},yoyo:true}},0.4);')
 J('tl.set("#armL",{rotation:8},0);tl.set("#armR",{rotation:-148},0);tl.set("#foreL",{rotation:0},0);tl.set("#foreR",{rotation:-12},0);')
 J('tl.fromTo("#foreR",{rotation:-30},{rotation:10,duration:0.18,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},0.0);')
-P = [(1.5,'point'),(s[1],'both'),(s[2],'shrug'),(s[3],'point'),(s[4],'up'),(s[5],'point'),(s[6]+0.8,'both'),(s[7],'count'),
-     (s[8],'point'),(s[9],'lines'),(s[11],'up'),(s[12],'rest'),(s[13],'shrug'),(s[13]+1.0,'point')]
+P = [(1.5,'up'),(s[1],'both'),(s[2],'shrug'),(s[3],'point'),(s[4],'up'),(s[5],'point'),(s[6]+0.8,'both'),(s[7],'count'),
+     (s[8],'point'),(s[9]+0.35,'point'),(s[9]+1.4,'lines'),(s[10]+0.15,'point'),(s[11]+0.05,'point'),(s[11]+1.0,'lines'),(s[11]+1.45,'point'),
+     (s[12]+0.1,'point'),(s[12]+1.4,'up'),(s[12]+2.6,'point'),(s[13],'shrug'),(s[14],'up'),(s[15]+0.1,'point'),(s[15]+1.5,'point'),
+     (s[16],'up'),(s[17],'shrug'),(s[17]+1.0,'point')]
+P = sorted(P)
 for t, n in P: J(pose(n, t))
 for t in [s[7] + 0.4]: J(f'tl.to("#foreL",{{rotation:-30,duration:0.2,yoyo:true,repeat:3,ease:"sine.inOut"}},{t:.2f});')
-for t in [s[3] + 1.25, s[6] + 0.9, s[8] + 2.3, s[13]]:
+for t in [s[3] + 1.25, s[6] + 0.9, s[8] + 2.3, s[10] + 1.4, s[13] + 0.5, s[17]]:
     J(f'tl.to("#brows",{{y:-14,duration:0.12,yoyo:true,repeat:1,repeatDelay:0.45}},{t:.2f});')
-for t, r in [(s[1], -6), (s[3], 5), (s[5], -5), (s[7], 4), (s[9], -4), (s[12], 6), (s[13], -3)]:
+for t, r in [(s[1], -6), (s[3], 5), (s[5], -5), (s[7], 4), (s[9], -4), (s[11], 5), (s[13], -5), (s[15], 4), (s[17], -3)]:
     J(f'tl.to("#head",{{rotation:{r},duration:0.3,ease:"sine.inOut"}},{t:.2f});')
 J('tl.set("#head",{rotation:0},0);')
 
@@ -249,6 +325,19 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 #stats img{{position:absolute;top:120px;height:260px;{CUT}}}
 #stats .num{{position:absolute;top:400px;width:400px;text-align:center;font:900 150px/1 'Inter',sans-serif;color:#fff}}
 .bar{{position:absolute;left:60px;height:44px;width:780px;border-radius:10px;transform-origin:0 50%}}
+#sp{{position:absolute;left:60px;top:440px;width:960px;height:760px;background:linear-gradient(180deg,rgba(8,26,16,.94),rgba(4,14,9,.94));border:6px solid #F2C200;border-radius:28px;z-index:8;overflow:visible}}
+#sp .spc,#sp .spl{{position:absolute;top:-40px;height:150px;{CUT}}} #sp .spc{{left:30px}} #sp .spl{{right:40px}}
+#spT{{position:absolute;left:200px;right:200px;top:40px;text-align:center;font:800 40px 'JetBrains Mono',monospace;color:#F2C200;letter-spacing:1px}}
+.srow{{position:absolute;left:30px;width:900px;height:180px;opacity:0}}
+.slab{{position:absolute;left:0;right:0;top:0;text-align:center;font:800 34px 'JetBrains Mono',monospace;color:#fff;letter-spacing:1px}}
+.sn{{position:absolute;top:40px;width:230px;font:900 104px/1 'Inter',sans-serif;color:#fff;border-radius:16px;padding:4px 0;text-align:center}}
+.sn.sl{{left:0}} .sn.sr{{right:0}} .sn.lead{{background:#F2C200;color:#111}}
+.srow .bar{{position:absolute;top:70px;height:40px;width:200px;border-radius:8px}}
+.bar.bl{{left:250px;background:#3a7bd5;transform-origin:100% 50%}} .bar.br{{left:450px;background:#e0463f;transform-origin:0 50%}}
+#redmk{{position:absolute;left:330px;top:600px;z-index:9;font:800 34px 'JetBrains Mono',monospace;color:#fff;background:#e01b24;padding:6px 16px;border-radius:8px;border:4px solid #fff}}
+.stc{{position:absolute;left:40px;width:520px;font:900 60px/1.05 'Inter',sans-serif;color:#fff;background:rgba(0,0,0,.72);border:6px solid #F2C200;border-radius:22px;padding:22px 26px;z-index:9}}
+.stc small{{display:block;font:800 30px 'JetBrains Mono',monospace;color:#F2C200;margin-bottom:6px}}
+.stc b{{color:#F2C200;font-size:120px}}
 #tbl{{position:absolute;left:90px;top:560px;width:830px;z-index:8}}
 .row{{display:flex;align-items:center;gap:24px;font:900 76px 'Inter',sans-serif;color:#fff;background:rgba(0,0,0,.6);border-radius:18px;padding:18px 28px;margin-bottom:24px;border:5px solid transparent}}
 .row img{{height:110px}} .row b{{font-family:'JetBrains Mono',monospace;color:#F2C200;width:130px}}
@@ -265,9 +354,18 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 #law small{{color:#F2C200;margin-bottom:16px;font-size:40px}}
 #goalfx{{position:absolute;left:340px;top:330px;width:400px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(242,194,0,.6) 40%,rgba(242,194,0,0) 70%);z-index:6}}
 #hit{{position:absolute;left:640px;top:930px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(242,194,0,.8) 45%,rgba(242,194,0,0) 72%);z-index:6}}
+.pp{{position:absolute;z-index:10;opacity:0;transform-origin:50% 60%}}
+.pp .ph{{display:block;width:100%;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35))}}
+.pp .pcr{{position:absolute;right:-26px;top:-30px;height:120px;{CUT}}}
+.nc .pcr{{position:absolute;right:-30px;top:-78px;height:118px;{CUT}}}
+.plab{{position:relative;margin:-34px auto 0;width:max-content;font:900 40px 'Inter',sans-serif;color:#111;background:#F2C200;padding:6px 18px;border-radius:10px;border:5px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.35)}}
+.nc{{position:absolute;padding-right:40px !important;z-index:10;opacity:0;background:#fbf8f1;color:#111;border-radius:24px;padding:26px 30px 30px;box-shadow:0 0 0 8px #fff,0 16px 0 8px rgba(0,0,0,.35)}}
+.nc small{{display:block;font:800 30px 'JetBrains Mono',monospace;color:#034694;margin-bottom:6px}}
+.nc b{{display:block;margin-top:14px;font-family:'Inter',sans-serif;font-weight:900;line-height:1.02;letter-spacing:-3px}}
+.ncx{{margin-top:14px;font:800 34px 'Inter',sans-serif;color:#fff;background:#d6332b;padding:6px 14px;border-radius:10px;display:inline-block;opacity:0}}
 #av{{position:absolute;left:470px;top:1150px;width:600px;height:760px;z-index:11}}
 #av svg{{overflow:visible}}
-#ring0,#ring1,#vt0,#vt1,#flag,#goalfx,#hit,#chav,#y1,#y2,#red2,#qm,#g17,#g82,#g87,#law,#stats,#tbl,#quote,#qcrest,#endq,#yes,#no,#pRed,#pMen,#pVar,#pY1,#pY2,#alo,#mouth,.ln .w{{opacity:0}}
+#ring0,#ring1,#vt0,#vt1,#flag,#goalfx,#hit,#chav,#y1,#y2,#red2,#qm,#g17,#g82,#g87,#law,#sp,#stA,#stC1,#stC2,#redmk,#tbl,#endq,#yes,#no,#pRed,#pMen,#pVar,#pY1,#pY2,#mouth,.ln .w,.ps{{opacity:0}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
 <div id="cam">
@@ -294,19 +392,16 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <div class="strip"><i>MATCH EXPLAINED</i><span id="sc">3–0</span><i>PREMIER LEAGUE</i></div>
 <img id="hC" src="assets/img/chelsea.svg"/><img id="hL" src="assets/img/liverpool.svg"/>
 <div class="stamp" id="h30">3–0</div>
-<div class="pan" id="alo" style="top:1250px"><small>XABI ALONSO · CHELSEA MANAGER</small>Liverpool player 2004–09</div>
 <div class="stamp" id="g17" style="left:120px;top:760px;background:#034694">17'<small>CAICEDO · HEADER</small></div>
 <div class="stamp" id="g82" style="left:110px;top:780px;background:#034694">82'<small>EMEGHA</small></div>
 <div class="stamp" id="g87" style="left:560px;top:780px;background:#034694">87'<small>ESTÊVÃO</small></div>
 <div class="stamp" id="law"><small>IFAB · LAW 12</small>2nd YELLOW = RED</div>
-<div id="stats"><div id="sLab">SHOTS ON TARGET</div>
- <img class="sc" src="assets/img/chelsea.svg" style="left:110px"/><img class="sl" src="assets/img/liverpool.svg" style="left:620px"/>
- <div class="num" id="nC" style="left:20px">0</div><div class="num" id="nL" style="left:470px">0</div>
- <div class="bar" id="barC" style="top:590px;background:#3a7bd5"></div><div class="bar" id="barL" style="top:645px;background:#e0463f"></div></div>
+<div id="sp"><img class="spc" src="assets/img/chelsea.svg"/><img class="spl" src="assets/img/liverpool.svg"/><div id="spT">SHOTS BY HALF</div>{"".join(rows_html)}<div id="redmk">60' RED · 10 MEN</div></div>
+<div class="stc" id="stA" style="top:760px"><small>ALISSON · LIVERPOOL</small><b id="stAn">0</b> SAVES</div>
+<div class="stc" id="stC1" style="top:640px"><small>CAICEDO · 17'</small>Headed goal</div>
+<div class="stc" id="stC2" style="top:880px"><small>CAICEDO · THE THIRD GOAL</small>Won the ball back → Estêvão scores</div>
 <div id="tbl"><div class="row" id="tL"><b>3rd</b><img src="assets/img/liverpool.svg"/>LIVERPOOL</div>
  <div class="row" id="tC"><b>6th</b><img src="assets/img/chelsea.svg"/>CHELSEA<span id="arr">▲</span></div></div>
-<div id="quote">“They were better than us.”<small>IRAOLA · LFC BOSS</small></div>
-<img id="qcrest" src="assets/img/liverpool.svg"/>
 <div class="stamp" id="endq"><small>BARCOLA · KICKING THE BALL AWAY</small>FIRST YELLOW: RIGHT CALL?</div>
 <div class="btn" id="yes">YES</div><div class="btn" id="no">NO</div>
 <div class="pan" id="pRed" style="top:1250px;width:170px;height:220px;padding:0;background:#e01b24;border-color:#fff"></div>
@@ -314,6 +409,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <div class="pan" id="pVar" style="top:1250px"><small>PL MATCH CENTRE</small>Referee's call checked and confirmed by VAR</div>
 <div class="pan" id="pY1" style="top:1250px"><small>YELLOW 1 · BARCOLA</small>Kicked the ball away</div>
 <div class="pan" id="pY2" style="top:1490px"><small>YELLOW 2 · 60'</small>Foul on Chavarría</div>
+{"".join(people)}
 {"".join(txt)}
 </div>
 {svg_av}
@@ -324,7 +420,7 @@ window.__timelines=window.__timelines||{{}};
 {init_js}
 const tl=gsap.timeline({{paused:true}});
 tl.set("#mouth",{{opacity:0}},0);tl.set("#mClosed",{{opacity:1}},0);
-tl.set("#ring0,#ring1,#vt0,#vt1,#flag,#goalfx,#hit,#chav,#y1,#y2,#red2,#qm,#g17,#g82,#g87,#law,#stats,#tbl,#quote,#qcrest,#endq,#yes,#no,#pRed,#pMen,#pVar,#pY1,#pY2,#alo",{{opacity:0}},0);
+tl.set("#ring0,#ring1,#vt0,#vt1,#flag,#goalfx,#hit,#chav,#y1,#y2,#red2,#qm,#g17,#g82,#g87,#law,#sp,#stA,#stC1,#stC2,#redmk,#tbl,#endq,#yes,#no,#pRed,#pMen,#pVar,#pY1,#pY2",{{opacity:0}},0);
 {chr(10).join(js)}
 tl.to({{}},{{duration:0.01}},{END-0.01:.2f});
 window.__timelines["main"]=tl;

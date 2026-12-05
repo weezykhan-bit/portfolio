@@ -54,33 +54,57 @@
   "dur": 3.449
  },
  {
-  "ch": "sot",
-  "show": "Shots on target: *10* to *2*.",
+  "ch": "half1",
+  "show": "First half: *13* shots to *6*.",
   "start": 26.55,
-  "dur": 1.831
+  "dur": 2.986
+ },
+ {
+  "ch": "half2",
+  "show": "Second half: *10* to *3*.",
+  "start": 29.656,
+  "dur": 3.022
+ },
+ {
+  "ch": "shots",
+  "show": "*23* shots to *9*. *10* on target to *2*.",
+  "start": 32.828,
+  "dur": 3.03
  },
  {
   "ch": "xg",
-  "show": "Expected goals: *2.73* to *0.65*.",
-  "start": 28.581,
-  "dur": 3.495
+  "show": "xG *2.73* to *0.65*. *4x* the quality.",
+  "start": 36.008,
+  "dur": 4.809
+ },
+ {
+  "ch": "alisson",
+  "show": "Alisson made *7* saves.",
+  "start": 40.937,
+  "dur": 2.596
+ },
+ {
+  "ch": "caicedo",
+  "show": "Caicedo: the goal, then the tackle for the third.",
+  "start": 43.653,
+  "dur": 2.628
+ },
+ {
+  "ch": "fouls",
+  "show": "Fouls *13* each. Red cards *0* to *1*.",
+  "start": 46.401,
+  "dur": 2.868
  },
  {
   "ch": "table",
   "show": "Chelsea move up to *6th*.",
-  "start": 32.226,
+  "start": 49.419,
   "dur": 1.496
- },
- {
-  "ch": "quote",
-  "show": "Iraola: “They were better than us.”",
-  "start": 33.922,
-  "dur": 1.674
  },
  {
   "ch": "end",
   "show": "First yellow: right call? *YES* or *NO*?",
-  "start": 35.946,
+  "start": 51.115,
   "dur": 2.362
  }
 ]

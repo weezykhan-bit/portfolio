@@ -12,7 +12,7 @@ roots = [55.0, 43.65, 65.41, 49.0]  # A1 F1 C2 G1, 2 bars each
 chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]]
 t = np.arange(N) / SR
 bass = np.zeros(N); pad = np.zeros(N)
-drop = (s[13] - 0.1, s[13] + 1.0)  # thin out under the end question
+drop = (s[-1] - 0.1, s[-1] + 1.0)  # thin out under the end question
 for b in range(int(END / beat) + 1):
     tb = b * beat
     if drop[0] <= tb < drop[1]: continue

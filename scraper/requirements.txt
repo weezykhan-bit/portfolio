@@ -1,0 +1,3 @@
+# Scrapling, installed from GitHub with the browser fetchers.
+# After `pip install -r scraper/requirements.txt`, run `scrapling install` once to download its browser.
+scrapling[fetchers] @ git+https://github.com/D4Vinci/Scrapling.git@v0.5.2

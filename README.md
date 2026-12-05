@@ -11,3 +11,12 @@ Settings → Pages → Source: "Deploy from a branch" → pick the branch and `/
 ## Editing
 
 All copy lives in `index.html`. Figures, show names and statuses come from the 2026 resume. The promo stills link to the official promos on YouTube. Don't edit files under `assets/`: they belong to the kit.
+
+## Scraper tooling
+
+`scraper/requirements.txt` pins [Scrapling](https://github.com/D4Vinci/Scrapling) v0.5.2 for scraping work. The site doesn't use it.
+
+```bash
+pip install -r scraper/requirements.txt
+scrapling install
+```

@@ -1,4 +1,4 @@
-"""LF-07 v2 per-act audio: original procedural score (no samples, nothing licensed) + scratch VO + SFX.
+"""LF-15 per-act audio (copied from LF-07 audio2.py): original procedural score (no samples, nothing licensed) + scratch VO + SFX.
 Score: 100 BPM, D minor. Layered kick/snare/hats, sidechained sub bass and pads, a recurring 4-note motif,
 risers into chapter cards, stop-time drops before every big hit, VO ducking. Usage: audio2.py <act> (from the work dir)."""
 import json, re, sys, numpy as np, soundfile as sf
@@ -58,10 +58,11 @@ def boom(g=0.8):
     t = tt(1.6); f = 30 + 70 * np.exp(-t * 6); return g * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2)
 # ---- arrangement
 BPM = 100; beat = 60 / BPM; bar = 4 * beat
-MOOD = dict(c_hook="drive", c_book="tense", c_down="tense", c_title="swell",
-            a1card="hit", a1split="build", a1sky="lift", a1deane="warm", a1grow="drive", a1world="lift", a1spend="tense", a1hook="sparse",
-            a2card="hit", a2rev="drive", a2why="tense", a2para="build", a2bury="sparse", a2hook="tense",
-            a3card="hit", a3rules="drive", a3law="build", a3verdict="swell", a3cta="warm")
+MOOD = dict(c_hook="drive", c_loop="tense", c_title="swell",
+            a1card="hit", a1wool="sparse", a1move="build", a1obj="tense", a1hook="tense",
+            a2card="hit", a2war="sparse", a2exp="build", a2vote="drive", a2why="tense", a2back="lift", a2hook="tense",
+            a3card="hit", a3war="sparse", a3_71="lift", a3_91="drive", a3_01="tense", a3_04="lift", a3_17="drive", a3_now="build",
+            a3num="drive", a3verdict="swell", a3cta="warm", p_tail="warm")
 PROG = {"drive": ["Dm", "Bb", "F", "C"], "tense": ["Dm", "Dm", "Bb", "Am"], "build": ["Gm", "Bb", "F", "C"], "lift": ["Bb", "F", "C", "Dm"],
         "warm": ["F", "C", "Dm", "Bb"], "sparse": ["Dm", "Am", "Bb", "Am"], "swell": ["Bb", "C", "Dm", "Dm"], "hit": ["Dm", "Dm", "Dm", "Dm"]}
 MOTIF = ["D4", "F4", "A4", "G4", "F4", "E4", "D4", "A3"]

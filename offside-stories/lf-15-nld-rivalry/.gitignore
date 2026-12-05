@@ -1,0 +1,5 @@
+*.mp4
+*.wav
+*.mov
+renders/
+build/__pycache__/

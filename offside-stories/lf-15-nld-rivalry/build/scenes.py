@@ -1,6 +1,7 @@
-"""LF-07 v2 visuals in the Shorts template look (navy board, mono kicker, word-by-word Inter headline,
-yellow number pills, die-cut crest stickers, club-colour bars, stamps, camera punch). No avatar.
-Usage (from the work dir /home/user/offside-stories/lf07): python3 scenes2.py <act>
+"""LF-15 visuals: LF-07 v2 Shorts-template look (navy board, mono kicker, word-by-word Inter headline,
+yellow number pills, die-cut crest stickers, bars, stamps, camera punch) + the owner's avatar presenting
+(avatar.svg v4 + t03 rig, bottom-right, mouth flap on VO peaks, pose change on every new visual).
+Usage (from the work dir /home/user/offside-stories/lf15): python3 scenes.py <act>   (VERT=1 for the 9:16 part cuts)
 Writes act<N>/index.html + act<N>/timing.json (total, beats, sfx for audio.py)."""
 import json, os, re, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,22 +11,26 @@ D = f"act{act}v" if VERT else f"act{act}"; VO = "vov" if VERT else "vo"
 S = json.load(open(f"{VO}/act{act}.json"))
 s = [p["start"] for p in S]; e = [p["start"] + p["dur"] for p in S]
 TOTAL = round(e[-1] + S[-1]["gap"] + 0.5, 2)
-rows = [r for r in L if r[0] == act]
-assert len(rows) == len(S)
+# rows come from the VO timing file, so a part cut (vov/) can swap the first line and add a tail line
+def row_for(p):
+    if p["i"] < len(L): return L[p["i"]]
+    return (act, p["beat"], p["hot"], None, p["gap"], tuple(p["vis"]) if p.get("vis") else None)
 W, H = (1080, 1920) if VERT else (1920, 1080)
 # Instagram part cuts: parts 2-4 open on a triple-hook line instead of the chapter card
-HOOKV = {1: "In *1992*, five clubs split English football in two. Today that split is worth *billions*.",
-         2: "The Championship earns a *seventh* of the Premier League's money. Its clubs still lost *£355 million* chasing it.",
-         3: "The Premier League took *12 points* off two clubs in one season. Then the government stepped in *anyway*."}
-if VERT and act in HOOKV:
-    r0 = rows[0]; rows[0] = (r0[0], r0[1], HOOKV[act], None, r0[4], ("chapter", str(act + 1), HOOKV[act].replace("*", "")))
+rows = []
+for p in S:
+    r = row_for(p)
+    if 900 <= p["i"] < 950:   # part-cut hook line (vert_vo.py): crests on frame 0
+        r = (act, p["beat"], p["hot"], None, p["gap"], ("vs", f"PART {act + 1} OF 4"))
+    rows.append(r)
+assert len(rows) == len(S)
 Y, RED = "#F2C200", "#D7261E"
 
 # ---------- project scaffold
 os.makedirs(f"{D}/assets/img", exist_ok=True)
 for f in ("hyperframes.json", "package.json"):
     shutil.copy(f"/home/user/offside-stories/lf01col/{f}", f"{D}/{f}")
-json.dump({"id": f"lf07v2-act{act}", "name": f"lf07v2-act{act}", "createdAt": "2026-12-04T00:00:00Z"}, open(f"{D}/meta.json", "w"))
+json.dump({"id": f"lf15-act{act}{'v' if VERT else ''}", "name": f"lf15-act{act}", "createdAt": "2026-12-04T00:00:00Z"}, open(f"{D}/meta.json", "w"))
 if os.path.isdir(f"{D}/compositions"): shutil.rmtree(f"{D}/compositions")
 for f in os.listdir("crests"):
     if f.startswith("s_"): shutil.copy(f"crests/{f}", f"{D}/assets/img/{f[2:]}")
@@ -63,7 +68,9 @@ def headline(n):
     for k, w in enumerate(ws):
         w2 = re.sub(r"^\*([^*]+)\*", r'<b class="hot">\1</b>', w) if w.startswith("*") else w
         spans.append(f'<span class="w" id="l{n}w{k}">{w2}</span>')
-        tk = s[n] + (e[n] - s[n]) * 0.85 * k / len(ws)
+        span_ = (e[n] - s[n]) * 0.85
+        if n == 0 and s[n] < 0.6: span_ = min(span_, 1.0)
+        tk = s[n] + span_ * k / len(ws)
         J(f'tl.fromTo("#l{n}w{k}",{{opacity:0,y:22,scale:1.25}},{{opacity:1,y:0,scale:1,duration:0.12,ease:"power2.out",immediateRender:false}},{tk:.3f});tl.set("#l{n}w{k}",{{opacity:0}},0);')
     html.append(f'<div class="ln" id="ln{n}" style="font-size:{fs}px">{" ".join(spans)}</div>')
     nxt = s[n + 1] - 0.12 if n + 1 < len(S) else TOTAL - 0.3
@@ -88,7 +95,8 @@ def jsfmt(fmt):
 
 TIERS4 = ["DIVISION ONE", "DIVISION TWO", "DIVISION THREE", "DIVISION FOUR"]
 TIERS5 = ["PREMIER LEAGUE", "CHAMPIONSHIP", "LEAGUE ONE", "LEAGUE TWO", "NATIONAL LEAGUE"]
-NAMEW = {"manutd": "Manchester", "liverpool": "Liverpool", "arsenal": "Arsenal", "everton": "Everton", "spurs": "Tottenham"}
+NAMEW = {"arsenal": "Arsenal", "spurs": "Tottenham"}
+CRCOL = {"arsenal": "#D7261E", "spurs": "#E8EAF0"}
 
 # ---------- groups (stage visuals)
 groups = []  # (n, vis)
@@ -98,6 +106,8 @@ for gi, (n, v) in enumerate(groups):
     t0 = s[n] - 0.05 if n else 0.0
     t1 = (s[groups[gi + 1][0]] - 0.05) if gi + 1 < len(groups) else TOTAL
     g = f"g{gi}"; kind = v[0]; body = []
+    if kind == "vote":
+        v = ("bars", [(c, k_, CRCOL.get(cr or "", "#8a8f99"), cr, str(k_)) for c, k_, cr in v[1]], "VOTES · FOOTBALL LEAGUE · MARCH 1919"); kind = "bars"
     full = kind in ("chapter", "next")
     if kind == "logo":
         body.append(f'<div class="c" id="{g}a">{sticker(v[1], 400 if v[1] != "pl" else 300)}</div>')
@@ -187,6 +197,83 @@ for gi, (n, v) in enumerate(groups):
             tm = word_t(n, "only") or ts + 1
             body.append(f'<div class="bv" id="{g}o" style="left:520px;top:-40px;width:340px;font-size:64px">£ £ £</div>'); popin(f"#{g}o", tm, 0.3, 20)
             X("whoosh-cinematic", ts - 0.1, 0.4); X("impact-bass-1", ts + 0.2, 0.4); punch(ts + 0.2, 1.04, 16)
+    elif kind == "vs":
+        sub = v[1]
+        body.append(f'<div class="ab" id="{g}a" style="left:0px;top:150px;width:360px;height:420px;display:flex;align-items:center;justify-content:center"><img class="stk" src="assets/img/arsenal.png" style="max-height:400px;max-width:340px"/></div>')
+        body.append(f'<div class="ab" id="{g}b" style="left:500px;top:150px;width:360px;height:420px;display:flex;align-items:center;justify-content:center"><img class="stk" src="assets/img/spurs.png" style="max-height:400px;max-width:300px"/></div>')
+        body.append(f'<div class="vsx" id="{g}x">VS</div><div class="chip vsub" id="{g}s">{sub}</div>')
+        if t0 < 0.05:  # frame 0: already on screen and moving
+            J(f'tl.fromTo("#{g}a",{{scale:1.22,rotation:-14,x:-60}},{{scale:1,rotation:-5,x:0,duration:0.7,ease:"back.out(1.6)"}},0);')
+            J(f'tl.fromTo("#{g}b",{{scale:1.22,rotation:14,x:60}},{{scale:1,rotation:5,x:0,duration:0.7,ease:"back.out(1.6)"}},0.04);')
+            J(f'tl.fromTo("#{g}x",{{scale:2.2,rotation:-10}},{{scale:1,rotation:-6,duration:0.3,ease:"power4.in"}},0);')
+            X("impact-bass-2", 0.0, 0.45); X("pop", 0.06, 0.4); punch(0.3, 1.05, 14)
+        else:
+            slam(f"#{g}a", t0 + 0.1, -5, 1.8); slam(f"#{g}b", t0 + 0.3, 5, 1.8); slam(f"#{g}x", t0 + 0.45, -6, 2.2)
+            X("pop", t0 + 0.1, 0.4); X("pop", t0 + 0.3, 0.4); X("impact-bass-1", t0 + 0.45, 0.35); punch(t0 + 0.6, 1.04, 10)
+        popin(f"#{g}s", t0 + (0.5 if t0 < 0.05 else 0.7), 0.3, 20)
+        float_(f"#{g}a img", t0 + 0.6, t1 - t0 - 0.7); float_(f"#{g}b img", t0 + 0.9, t1 - t0 - 1.0)
+    elif kind == "map":
+        step = v[1]
+        notes = {"woolwich": "SOUTH-EAST LONDON · SOUTH OF THE THAMES", "move": "1913 · WOOLWICH → HIGHBURY", "dist": "HIGHBURY ↔ WHITE HART LANE · ABOUT 4 MILES"}
+        body.append('<svg class="ab" style="left:0;top:0" width="860" height="780" viewBox="0 0 860 780">'
+                    '<path d="M0 470 C140 430 220 560 360 520 C470 490 520 420 640 470 C720 505 780 560 860 540" fill="none" stroke="#3d7cc9" stroke-width="46" stroke-linecap="round" opacity=".9"/>'
+                    '<text x="60" y="420" fill="#9cc3f0" font-family="JetBrains Mono" font-weight="700" font-size="26" letter-spacing="3">RIVER THAMES</text>'
+                    f'<path id="{g}ar" d="M690 640 C700 520 560 420 380 300" fill="none" stroke="#F2C200" stroke-width="10" stroke-dasharray="600" stroke-linecap="round" opacity="0"/>'
+                    f'<line id="{g}ru" x1="380" y1="300" x2="470" y2="105" stroke="#fff" stroke-width="8" stroke-dasharray="300" stroke-linecap="round" opacity="0"/></svg>')
+        body.append(f'<div class="pin" id="{g}pw" style="left:690px;top:640px"><i></i><span>WOOLWICH</span></div>')
+        body.append(f'<div class="pin" id="{g}ph" style="left:380px;top:300px"><i></i><span>HIGHBURY</span></div>')
+        body.append(f'<div class="pin" id="{g}pt" style="left:470px;top:105px"><i></i><span>WHITE HART LANE</span></div>')
+        body.append(f'<div class="note" id="{g}t" style="top:auto;bottom:-6px">{notes[step]}</div>')
+        body.append(f'<div class="ab dist" id="{g}d" style="left:470px;top:190px">≈ 4 MILES</div>')
+        body.append(f'<img class="stk ab" id="{g}ca" src="assets/img/arsenal.png" style="height:150px;left:190px;top:240px"/>')
+        body.append(f'<img class="stk ab" id="{g}cs" src="assets/img/spurs.png" style="height:150px;left:620px;top:20px"/>')
+        body.append('<div class="ab small" style="right:10px;bottom:60px">MAP NOT TO SCALE</div>')
+        hide = {"woolwich": ["pt", "ph", "d", "cs", "ca"], "move": ["pt", "d", "cs", "ca", "ph"], "dist": ["pw", "d"]}[step]
+        for k in hide: J(f'tl.set("#{g}{k}",{{opacity:0}},0);')
+        popin(f"#{g}t", t0 + 0.15, 0.3, 10)
+        if step == "woolwich":
+            slam(f"#{g}pw", t0 + 0.2, 0, 1.8); X("pop", t0 + 0.2, 0.4)
+            J(f'tl.fromTo("#{g}pw i",{{scale:1}},{{scale:1.35,duration:0.5,yoyo:true,repeat:{max(1,int((t1-t0)/0.5))},ease:"sine.inOut"}},{t0+0.5:.3f});')
+        elif step == "move":
+            J(f'tl.set("#{g}ar",{{opacity:1}},{t0+0.3:.3f});tl.fromTo("#{g}ar",{{strokeDashoffset:600}},{{strokeDashoffset:0,duration:1.2,ease:"power2.inOut",immediateRender:false}},{t0+0.3:.3f});')
+            J(f'tl.set("#{g}ph",{{opacity:1}},{t0+1.4:.3f});tl.set("#{g}ca",{{opacity:1}},{t0+1.6:.3f});')
+            J(f'tl.fromTo("#{g}ph",{{scale:1.8}},{{scale:1,duration:0.16,ease:"power4.in",immediateRender:false}},{t0+1.4:.3f});tl.fromTo("#{g}ca",{{scale:1.8,rotation:-12}},{{scale:1,rotation:-6,duration:0.16,ease:"power4.in",immediateRender:false}},{t0+1.6:.3f});')
+            X("whoosh", t0 + 0.3, 0.35); X("pop", t0 + 1.4, 0.4); X("pop", t0 + 1.6, 0.4)
+            J(f'tl.to("#{g}pw",{{opacity:0.35,duration:0.4}},{t0+1.5:.3f});')
+        else:
+            slam(f"#{g}ph", t0 + 0.1, 0, 1.6); slam(f"#{g}ca", t0 + 0.25, -6, 1.8)
+            slam(f"#{g}pt", t0 + 0.55, 0, 1.6); slam(f"#{g}cs", t0 + 0.7, 6, 1.8)
+            J(f'tl.set("#{g}ru",{{opacity:1}},{t0+0.9:.3f});tl.fromTo("#{g}ru",{{strokeDashoffset:300}},{{strokeDashoffset:0,duration:0.6,immediateRender:false}},{t0+0.9:.3f});')
+            tm = max(t0 + 1.3, word_t(n, "miles", 1) or 0); J(f'tl.set("#{g}d",{{opacity:1}},{tm:.3f});'); J(f'tl.fromTo("#{g}d",{{scale:2}},{{scale:1,duration:0.2,ease:"power4.in",immediateRender:false}},{tm:.3f});')
+            X("pop", t0 + 0.1, 0.35); X("pop", t0 + 0.55, 0.35); X("impact-bass-1", tm, 0.35); punch(tm + 0.1, 1.04, 10)
+        float_(f"#{g}ca", t0 + 1.8, t1 - t0 - 2); float_(f"#{g}cs", t0 + 1.9, t1 - t0 - 2.1)
+    elif kind == "table":
+        title, trs = v[1], v[2]
+        body.append(f'<div class="note" id="{g}t">{title}</div>')
+        for k, (pos, name, hi) in enumerate(trs):
+            cls = " lit" if hi == 1 else " red" if hi == 2 else ""
+            y = 90 + k * 130
+            body.append(f'<div class="trow{cls}" id="{g}r{k}" style="top:{y}px"><b>{pos}</b>{name}</div>')
+            tk = t0 + 0.2 + k * 0.25
+            J(f'tl.fromTo("#{g}r{k}",{{opacity:0,x:120}},{{opacity:1,x:0,duration:0.35,ease:"back.out(1.6)",immediateRender:false}},{tk:.3f});tl.set("#{g}r{k}",{{opacity:0}},0);')
+            X("click-soft", tk, 0.35)
+            if hi:
+                th = tk + 0.6
+                J(f'tl.fromTo("#{g}r{k}",{{scale:1}},{{scale:1.08,duration:0.18,yoyo:true,repeat:1,immediateRender:false}},{th:.3f});'); X("impact-bass-1", th, 0.3)
+        popin(f"#{g}t", t0 + 0.1, 0.3, 10)
+    elif kind == "score":
+        hn, hs, an, as_, date, note = v[1:]
+        ck = lambda nm: "spurs" if nm == "TOTTENHAM" else "arsenal"
+        body.append(f'<div class="note" id="{g}t">{date}</div>')
+        body.append(f'<div class="scard" id="{g}c"><div class="sc"><img class="stk" src="assets/img/{ck(hn)}.png"/><span>{hn}</span></div>'
+                    f'<div class="sn"><b id="{g}h">{hs}</b><i>–</i><b id="{g}w">{as_}</b></div>'
+                    f'<div class="sc"><img class="stk" src="assets/img/{ck(an)}.png"/><span>{an}</span></div></div>')
+        body.append(f'<div class="chip snote" id="{g}n">{note}</div>')
+        popin(f"#{g}t", t0 + 0.1, 0.3, 10); slam(f"#{g}c", t0 + 0.2, -2, 1.5)
+        J(f'tl.fromTo("#{g}h,#{g}w",{{scale:2.4,opacity:0}},{{scale:1,opacity:1,duration:0.18,ease:"power4.in",stagger:0.25,immediateRender:false}},{t0+0.6:.3f});tl.set("#{g}h,#{g}w",{{opacity:0}},0);')
+        popin(f"#{g}n", t0 + 1.2, 0.3, 20)
+        X("whoosh", t0 + 0.15, 0.35); X("impact-bass-2", t0 + 0.6, 0.4); X("pop", t0 + 1.2, 0.35); punch(t0 + 0.8, 1.05, 14)
+        float_(f"#{g}c", t0 + 1.4, t1 - t0 - 1.5)
     elif kind == "quote":
         q, who = v[1:]
         body.append(f'<div class="c"><div class="quote" id="{g}q"><i>“</i>{q}<div class="who">{who}</div></div></div>')
@@ -218,14 +305,11 @@ for gi, (n, v) in enumerate(groups):
             X("riser", t0, 0.3); X("sparkle", tr, 0.45); X("impact-bass-1", tr, 0.5); punch(tr, 1.06, 18)
     elif kind == "verdict":
         yn, col, lab = v[1:]
-        body.append(f'<div class="c col"><div class="chip" id="{g}l">{lab}</div><div class="stamp" id="{g}s" style="font-size:240px;background:{col};color:#fff;margin-top:30px">{yn}</div></div>')
+        body.append(f'<div class="c col"><div class="chip" id="{g}l">{lab}</div><div class="stamp" id="{g}s" style="font-size:{240 if VERT else 165}px;background:{col};color:#fff;margin-top:30px">{yn}</div></div>')
         popin(f"#{g}l", t0 + 0.15, 0.3, 20); tt = word_t(n, yn.lower()) or t0 + 0.6; slam(f"#{g}s", tt, -6)
         punch(tt + 0.16, 1.06, 20); X("impact-bass-2", tt, 0.5)
-        if yn == "YES":
-            tb = word_t(n, "Bury") or tt + 2
-            body.append(f'<img class="stk ab" id="{g}b" src="assets/img/bury.png" style="height:190px;left:660px;top:580px"/>'); slam(f"#{g}b", tb, 8, 2); X("pop", tb, 0.4)
-        else:
-            body.append(f'<img class="stk ab" id="{g}b" src="assets/img/pl.png" style="height:120px;left:560px;top:620px"/>'); slam(f"#{g}b", tt + 0.5, 6, 2); X("pop", tt + 0.5, 0.35)
+        body.append(f'<img class="stk ab" id="{g}b" src="assets/img/arsenal.png" style="height:150px;left:90px;top:560px"/><img class="stk ab" id="{g}c" src="assets/img/spurs.png" style="height:150px;left:680px;top:560px"/>')
+        slam(f"#{g}b", tt + 0.4, -6, 2); slam(f"#{g}c", tt + 0.55, 6, 2); X("pop", tt + 0.4, 0.35); X("pop", tt + 0.55, 0.35)
     elif kind == "chapter":
         num, title = v[1:]
         ws = title.split()
@@ -240,7 +324,7 @@ for gi, (n, v) in enumerate(groups):
         J(f'tl.fromTo("#{g}u",{{scaleX:0}},{{scaleX:1,duration:0.5,ease:"power3.out",immediateRender:false}},{t0+0.3+span:.3f});tl.set("#{g}u",{{scaleX:0}},0);')
         X("whoosh-cinematic", t0, 0.45); X("impact-bass-1", t0 + 0.3 + span, 0.45); punch(t0 + 0.3 + span, 1.04, 10)
     elif kind == "next":
-        body.append(f'<div class="chap"><div class="ckick" id="{g}k">WATCH NEXT</div><div class="nextc" id="{g}c"><div class="nk">LONG-FORM · RULES</div><div class="nt">{v[1]}</div><div class="np">▶</div></div></div>')
+        body.append(f'<div class="chap"><div class="ckick" id="{g}k">WATCH NEXT</div><div class="nextc" id="{g}c"><div class="nk">LONG-FORM · THE RULE BEHIND FREE TRANSFERS</div><div class="nt">{v[1]}</div><div class="np">▶</div></div></div>')
         popin(f"#{g}k", t0 + 0.1, 0.3, 10); slam(f"#{g}c", t0 + 0.3, -2, 1.4); X("whoosh", t0, 0.35); X("pop", t0 + 0.3, 0.4)
     cls = "stage full" if full else "stage"
     html.append(f'<div class="{cls}" id="{g}">{"".join(body)}</div>')
@@ -256,14 +340,53 @@ for n, r in enumerate(rows):
 # slow drifting light so no two frames match
 J(f'tl.fromTo("#glow",{{x:-260,y:40}},{{x:260,y:-40,duration:{TOTAL},ease:"none"}},0);')
 
-SRC = {0: "Sources: premierleague.com · BBC · Deloitte Annual Review of Football Finance 2026", 1: "Sources: premierleague.com · BBC · Sky Sports · Deloitte ARFF 2026",
-       2: "Sources: Deloitte ARFF 2026 · BBC · EFL", 3: "Sources: premierleague.com · legislation.gov.uk · footballregulator.org.uk"}
+SRC = {0: "Sources: Wikipedia · arsenal.com · Sky Sports · ESPN · full list in the description",
+       1: "Sources: Wikipedia · arsenal.com · AISA · Sky Sports · woolwicharsenal.co.uk",
+       2: "Sources: arsenal.com · Sky Sports · Wikipedia · rsssf.org",
+       3: "Sources: Wikipedia · arsenal.com · FourFourTwo · ESPN · Sky Sports · goal.com"}
 CRED = ""
-if act == 1 and HAVE_PHOTO:
+if False:
     CRED = '<div class="cred" id="cred">Photo: vesselinho, "Brian Deane Jarmo Kekäläinen", Wikimedia Commons, CC BY 3.0, cut out</div>'
     gi = [i for i, (n, v) in enumerate(groups) if v[0] == "photo"][0]
     J(f'tl.set("#cred",{{opacity:0}},0);tl.set("#cred",{{opacity:1}},{s[groups[gi][0]]:.3f});tl.set("#cred",{{opacity:0}},{s[groups[gi+1][0]]-0.05:.3f});')
 
+exec(open(os.path.join(HERE, "rig.py")).read())
+import numpy as _np, soundfile as _sf
+_sr = 24000; _vo = _np.zeros(int((TOTAL + 1) * _sr))
+for p_ in S:
+    a_, _ = _sf.read(f"{VO}/p{p_['i']:03d}.wav"); a_ = a_ if a_.ndim == 1 else a_.mean(1); k_ = int(p_["start"] * _sr); _vo[k_:k_ + len(a_)] += a_[:len(_vo) - k_]
+_hop = _sr // 15; _rms = [float(_np.sqrt(_np.mean(_vo[k:k + _hop] ** 2) + 1e-12)) for k in range(0, len(_vo), _hop)]
+_thr = max(_rms) * 0.12; _prev = None
+for k, r_ in enumerate(_rms):
+    st_ = r_ > _thr
+    if st_ != _prev:
+        J(f'tl.set("#mouth",{{opacity:{int(st_)}}},{k/15:.3f});tl.set("#mClosed",{{opacity:{int(not st_)}}},{k/15:.3f});'); _prev = st_
+POSEK = {"vs": "count", "map": "point", "table": "point", "score": "up", "bars": "point", "count": "count", "big": "count", "stamp": "point",
+         "chips": "shrug", "quote": "rest", "verdict": "both", "chapter": "up", "next": "point", "logo": "up"}
+J(pose("wave", 0.0, 0.01))
+J(f'tl.fromTo("#foreR",{{rotation:-30}},{{rotation:10,duration:0.28,yoyo:true,repeat:5,ease:"sine.inOut"}},0);')
+J(f'tl.fromTo("#avbody,#armL,#armR",{{y:0}},{{y:-6,duration:0.5,ease:"sine.inOut",repeat:{int(TOTAL/0.5)-1},yoyo:true}},0);')
+J(f'tl.fromTo("#av",{{rotation:-1.2}},{{rotation:1.2,duration:1.9,ease:"sine.inOut",repeat:{int(TOTAL/1.9)},yoyo:true}},0);')
+for gi_, (n_, v_) in enumerate(groups):
+    tp = max(1.8, s[n_] - 0.05) if n_ else None
+    if tp is None: continue
+    kk = v_[0]
+    pn = POSEK.get("bars" if kk == "vote" else kk, "point")
+    if gi_ % 4 == 3 and pn == "point": pn = "count"
+    J(pose(pn, tp))
+    if pn in ("point", "count"): J(f'tl.to("#foreL",{{rotation:6,duration:0.22,yoyo:true,repeat:3,ease:"sine.inOut"}},{tp+0.45:.3f});')
+    if kk in ("stamp", "verdict", "big"): J(f'tl.to("#brows",{{y:-14,duration:0.12,yoyo:true,repeat:1,repeatDelay:0.45}},{tp+0.2:.3f});')
+for n_ in range(len(S)):
+    J(f'tl.to("#head",{{rotation:{[-5, 4, -3, 6, -2, 3][n_ % 6]},duration:0.35,ease:"sine.inOut"}},{s[n_]:.3f});')
+J('tl.set("#head",{rotation:0},0);tl.set("#mouth",{opacity:0},0);tl.set("#mClosed",{opacity:1},0);')
+AV = avatar_html(open("/home/user/portfolio/offside-stories/avatar/avatar.svg").read())
+SENDV = {0: "SEND THIS TO A SPURS FAN 👀", 1: "SEND THIS TO AN ARSENAL FAN 👀", 2: "SEND THIS TO A SPURS FAN 👀", 3: "SEND THIS TO AN ARSENAL FAN 👀"}
+SEND = ""
+if VERT:
+    SEND = f'<div class="send" id="send">{SENDV[act]}</div>'
+    ts_ = s[-1] - 0.05
+    J(f'tl.fromTo("#send",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:0.25,ease:"back.out(2)",immediateRender:false}},{ts_:.3f});tl.set("#send",{{opacity:0}},0);')
+    X("pop", ts_, 0.35)
 PITCH = '<svg id="pitch" viewBox="0 0 1920 1080"><g fill="none" stroke="#fff" stroke-width="4"><rect x="60" y="40" width="1800" height="1000"/><line x1="960" y1="40" x2="960" y2="1040"/><circle cx="960" cy="540" r="150"/><rect x="60" y="290" width="240" height="500"/><rect x="1620" y="290" width="240" height="500"/></g></svg>'
 PILL = ENDB = VCSS = ""
 if VERT:
@@ -271,21 +394,24 @@ if VERT:
     PILL = f'<div class="ppill">PART {act + 1}/4</div>'
     if act < 3:
         ENDB = f'<div class="endb" id="endb">PART {act + 2} NEXT &rarr; ON OUR PAGE</div>'
-        J(f'tl.fromTo("#endb",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{TOTAL-3.2:.3f});tl.set("#endb",{{opacity:0}},0);')
-        X("pop", TOTAL - 3.2, 0.35)
+        tb_ = min(TOTAL - 3.2, s[-1] + 0.6)
+        J(f'tl.fromTo("#endb",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.4,ease:"back.out(1.8)",immediateRender:false}},{tb_:.3f});tl.set("#endb",{{opacity:0}},0);')
+        X("pop", tb_, 0.35)
     VCSS = """
 #glow{left:-60px;top:560px;width:1200px;height:1100px}
 .strip{top:70px;left:80px;right:80px;font-size:24px}
 .ppill{position:absolute;left:80px;top:140px;background:#F2C200;color:#111;font:900 34px 'Inter',sans-serif;padding:8px 22px;border-radius:12px;z-index:6;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-.ln{left:80px;top:270px;width:920px}
-.stage{left:110px;top:820px;transform:scale(1.12);transform-origin:50% 0}
+.ln{left:80px;top:250px;width:920px}
+.stage{left:110px;top:560px;transform:scale(.95);transform-origin:50% 0}
 .stage.full{transform:none}
-.cnum{right:60px;top:1080px;font-size:600px;letter-spacing:-20px}
+.cnum{right:60px;top:820px;font-size:420px;letter-spacing:-14px}
+#avw{left:540px;top:1250px;transform:scale(.88)}
+.send{position:absolute;left:40px;width:520px;top:1330px;background:#fff;color:#111;font:900 40px/1.15 'Inter',sans-serif;padding:18px 20px;border-radius:14px;z-index:20;box-shadow:0 8px 0 rgba(0,0,0,.4);transform:rotate(-2deg)}
 .ckick{left:80px;top:400px}
 .ctit{left:80px;top:470px;width:920px;font-size:90px;letter-spacing:-3px}
 .nextc{left:90px;top:640px;width:900px}
-.src{left:80px;right:80px;bottom:36px;font-size:17px}
-.endb{position:absolute;left:80px;right:80px;top:1770px;text-align:center;background:#F2C200;color:#111;font:900 40px 'Inter',sans-serif;padding:14px 0;border-radius:14px;z-index:20;box-shadow:0 8px 0 rgba(0,0,0,.4);opacity:0}
+.src{left:40px;right:560px;bottom:36px;font-size:16px}
+.endb{position:absolute;left:40px;width:520px;top:1560px;text-align:center;background:#F2C200;color:#111;font:900 40px 'Inter',sans-serif;padding:14px 0;border-radius:14px;z-index:20;box-shadow:0 8px 0 rgba(0,0,0,.4);opacity:0}
 """
 page = f'''<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -341,19 +467,48 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#08142a}}
 .nt{{margin-top:20px;font:900 96px/1 'Inter';color:#fff;letter-spacing:-3px}}
 .np{{position:absolute;right:50px;bottom:40px;font:900 110px 'Inter';color:{Y}}}
 .src{{position:absolute;left:110px;bottom:40px;font:600 20px 'JetBrains Mono',monospace;color:rgba(255,255,255,.45);z-index:5}}
-.cred{{position:absolute;right:110px;bottom:40px;font:600 18px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6);z-index:7}}{VCSS}
+.cred{{position:absolute;right:110px;bottom:40px;font:600 18px 'JetBrains Mono',monospace;color:rgba(255,255,255,.6);z-index:7}}
+.stage{{left:850px;top:140px;transform:scale(.9);transform-origin:0 0}}
+.bc{{position:absolute}}
+.stage.full{{transform:none}}
+.ln{{width:740px}}
+.cnum{{right:470px;top:60px;font-size:560px;letter-spacing:-20px}}
+.chip.big{{font-size:48px}}
+#avw{{position:absolute;left:1560px;top:668px;width:600px;height:760px;transform:scale(.54);transform-origin:0 0;z-index:12}}
+#av{{position:relative;width:600px;height:760px;transform-origin:50% 100%}}
+#av svg{{overflow:visible}}
+.vsx{{position:absolute;left:372px;top:310px;font:900 100px/1 'Inter';color:{Y};text-shadow:0 10px 0 rgba(0,0,0,.5);z-index:3}}
+.vsub{{position:absolute;left:0;right:0;margin:auto;width:max-content;top:620px;font-size:44px}}
+.pin{{position:absolute;width:0;height:0;z-index:2}}
+.pin i{{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:{Y};border:7px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.4)}}
+.pin span{{position:absolute;left:34px;top:-24px;font:800 34px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.6)}}
+.dist{{font:900 64px 'Inter';color:#111;background:{Y};padding:6px 18px;border-radius:12px;border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.35);white-space:nowrap;z-index:3}}
+.small{{font:600 18px 'JetBrains Mono',monospace;color:rgba(255,255,255,.45)}}
+.trow{{position:absolute;left:60px;width:740px;height:104px;border:5px solid #fff;border-radius:14px;background:#1f4f82;color:#fff;font:800 50px/94px 'Inter',sans-serif;padding-left:30px;box-shadow:0 8px 0 rgba(0,0,0,.3);white-space:nowrap}}
+.trow b{{display:inline-block;width:110px;font-family:'JetBrains Mono',monospace;color:{Y}}}
+.trow.lit{{background:{Y};color:#111}} .trow.lit b{{color:#111}}
+.trow.red{{background:{RED}}} .trow.red b{{color:#fff}}
+.scard{{position:absolute;left:20px;top:110px;width:820px;height:430px;background:#0a0a0a;border:10px solid #fff;border-radius:26px;box-shadow:0 16px 0 rgba(0,0,0,.4);display:flex;align-items:center;justify-content:space-around}}
+.sc{{display:flex;flex-direction:column;align-items:center;width:230px}}
+.sc img{{height:200px;max-width:200px;object-fit:contain}}
+.sc span{{margin-top:16px;font:800 30px 'JetBrains Mono',monospace;color:#fff}}
+.sn{{font:900 170px/1 'Inter';color:{Y};letter-spacing:-6px;white-space:nowrap}}
+.sn b{{display:inline-block}} .sn i{{font-style:normal;margin:0 14px;color:#fff}}
+.snote{{position:absolute;left:0;right:0;margin:auto;width:max-content;top:590px;font-size:40px}}{VCSS}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="glow"></div>
 {PITCH}
 <div id="cam">{PILL}
-<div class="strip"><span>// {KICK[act]}</span><span>PREMIER LEAGUE <b>MONEY</b></span></div>
+<div class="strip"><span>// {KICK[act]}</span><span>ARSENAL v TOTTENHAM · <b>RIVALRY</b></span></div>
 {"".join(html)}
 <div id="hl">{"".join(hl)}</div>
 <div class="src">{SRC[act]}</div>
 {CRED}
 </div>
 {ENDB}
+{SEND}
+<div id="avw">{AV}</div>
 <script>
 window.__timelines=window.__timelines||{{}};
 const tl=gsap.timeline({{paused:true}});

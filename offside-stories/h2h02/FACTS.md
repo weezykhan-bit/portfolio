@@ -1,31 +1,42 @@
-# H2H-01 facts (checked 5 Dec 2026, ~10:50-11:00 IST)
-Every fact on screen, with two sources. Fetched via Keenable (Composio) on 5 Dec 2026.
+# H2H-02 facts (checked 5 Dec 2026, ~13:30-14:00 IST)
+Every fact on screen, with two sources read this run (Keenable via Composio, 5 Dec 2026).
 
 ## Used
-1. **All competitions, 202 meetings: Liverpool 84, Chelsea 67, draws 51 (shoot-outs counted as draws).** Lead = 17.
-   - https://www.11v11.com/teams/chelsea/tab/opposingTeams/opposition/Liverpool/ — 202 played: Chelsea 67, drawn 47, Liverpool 88 (counts shoot-out wins as wins).
-   - https://en.wikipedia.org/wiki/Chelsea_F.C.%E2%80%93Liverpool_F.C._rivalry — to 9 May 2026: 201 played, Chelsea 67, draws 50, Liverpool 84.
-   - Reconcile: Liverpool shoot-out wins counted as wins by 11v11 = 2007 CL semi, 2019 Super Cup, 2022 League Cup final, 2022 FA Cup final (4): 88-4 = 84, 47+4 = 51. Adding the 28 Oct 2026 League Cup 1-1 (shoot-out) as a draw to Wikipedia's 201 gives 202 / 84 / 51 / 67. On screen: "All competitions · shoot-outs counted as draws".
-2. **Champions League: 10 meetings, Chelsea 3 wins, 5 draws, Liverpool 2.** Four knockout ties in five seasons: 2005 SF (Liverpool 1-0 agg), 2007 SF (Liverpool on penalties), 2008 SF (Chelsea 4-3 agg), 2009 QF (Chelsea 7-5 agg).
-   - Wikipedia rivalry page (H2H table: UEFA Champions League 10 / 3 / 5 / 2).
-   - Main-session brief (11v11 + Wikipedia reconciled). lfcstats.co.uk/chelseashead.html (older snapshot) shows Europe C3 D5 L2.
-3. **English cup finals (FA Cup + League Cup) between them: 5, Liverpool won 3.** Excluded: the 2019 UEFA Super Cup (Istanbul, 2-2, Liverpool won 5-4 on pens) — a one-off UEFA match, not an English cup final; it is why the on-screen line says "English cup finals" and the chip says "FA CUP & LEAGUE CUP FINALS". (2006 Community Shield, Liverpool 2-1, also excluded: a curtain-raiser, not a cup final.) 2005 League Cup Chelsea 3-2 aet; 2012 FA Cup Chelsea 2-1; 2022 League Cup 0-0 Liverpool on pens; 2022 FA Cup 0-0 Liverpool on pens; 2024 League Cup Liverpool 1-0 aet.
-   - Wikipedia rivalry page (finals list, fetched today; matches all five).
-   - Main-session brief (verified, 2 sources).
-4. **Last 5 meetings (newest first)** — all five confirmed with winner and venue:
-   - 28 Oct 2026, League Cup R16, Anfield: Liverpool 1-1 Chelsea, Liverpool won 6-5 on pens. Sources: https://theguardian.com/football/2026/oct/28/liverpool-chelsea-carabao-cup-fourth-round-match-report ; https://premierleague.com/en/match/2687775/liverpool-vs-chelsea (also 11v11 lists Liverpool home 1-1).
-   - 9 May 2026, PL, Anfield: Liverpool 1-1 Chelsea. Sources: 11v11 (Liverpool home, 1-1); Wikipedia rivalry page (Anfield, draw); englishfootballleaguetables.co.uk/v/m-chelseavliverpool.html (Anfield, Draw).
-   - 4 Oct 2025, PL, Stamford Bridge: Chelsea 2-1 Liverpool. Sources: 11v11 (Chelsea home 2-1); Wikipedia rivalry page; englishfootballleaguetables.co.uk (Stamford Bridge, Che).
-   - 4 May 2025, PL, Stamford Bridge: Chelsea 3-1 Liverpool. Sources: 11v11 (Chelsea home 3-1); Wikipedia rivalry page (Stamford Bridge, Chelsea).
-   - 20 Oct 2024, PL, Anfield: Liverpool 2-1 Chelsea. Sources: 11v11 Liverpool page (https://www.11v11.com/teams/liverpool/tab/opposingTeams/opposition/Chelsea/, Liverpool home 2-1); Wikipedia rivalry page (Anfield, Liverpool).
-   - Note: the Wikipedia extract also returned a "9 May 2025, Anfield 2-1" row that no other source has; treated as an extraction error and not used.
-5. **Major honours (league titles / FA Cups / League Cups / European Cups): Chelsea 6 / 8 / 5 / 2; Liverpool 20 / 8 / 10 / 6.**
-   - Chelsea: https://en.wikipedia.org/wiki/Chelsea_F.C. (Honours) and https://footballhistory.org/club/chelsea.html (6 / 8 / 5 / 2); also Sporting News list (6 / 8 / 5 / 2). chelseafc.com honours page 404'd.
-   - Liverpool: https://en.wikipedia.org/wiki/Liverpool_F.C. (Honours) and https://www.liverpoolfc.com/history/honours (20 / 8 / 10 / 6).
-6. **Fixture:** Chelsea v Liverpool, Stamford Bridge, Sat 5 Dec 2026, 12:30 UK = 18:00 IST. Sources: 11v11 fixture list (05 Dec 2026, Chelsea home); Yahoo/playmakerstats preview ("Stamford Bridge this Saturday ... 12:30").
-
-## Verified but not shown (time)
-- League only: 167 meetings, Chelsea 53, draws 41, Liverpool 73 (Wikipedia rivalry page; englishfootballleaguetables.co.uk). FA Cup 12: C7 D1 L4 (Wikipedia only — not second-sourced, not used).
+1. **199 competitive meetings since 1909, all competitions: Arsenal 86, Spurs 61, draws 52.** Lead = 25. Sunday is the 200th.
+   - https://en.wikipedia.org/wiki/North_London_derby — H2H table "as of 22 February 2026 (count starting 1909)": League 178 (A75 D48 T55), FA Cup 6 (4/0/2), League Cup 14 (7/3/4), Community Shield 1 (0/1/0); total 199: Arsenal 86, draws 52, Spurs 61.
+   - https://www.espn.com/football/story/_/id/50663565/arsenal-tottenham-hotspur-north-london-derby (4 Dec 2026) — 199 competitive meetings since 1909: Arsenal 86, Tottenham 61, draws 52; Sunday is the 200th (192nd "north London" derby, as the first 8 came before Arsenal moved from Plumstead in 1913).
+   - 200th also in: https://www.skysports.com/football/news/13620012/... ("the 200th north London derby across all major competitions") and https://espn.com.au/football/story/_/id/50682896/... ("The 200th North London derby").
+   - No meeting since 22 Feb 2026 (11v11 list ends there), so the 199 is current.
+   - Shoot-outs: none found in either source (the League Cup draws are individual legs of two-legged ties); no shoot-out convention needed on screen. On screen: "Competitive meetings since 1909 · all competitions".
+2. **Three FA Cup semi-finals: 1991 Spurs 3-1 (Wembley), 1993 Arsenal 1-0 (Wembley), 2001 Arsenal 2-1 (Old Trafford).**
+   - Wikipedia North London derby page (semi-finals list).
+   - https://www.sportsmole.co.uk/football/arsenal/fa-cup/news/arsenal-vs-spurs-previous-fa-cup-meetings_128170.html (1991 SF Wembley 3-1 Tottenham; 1993 SF Wembley 1-0 Arsenal; 2001 SF Old Trafford 2-1 Arsenal).
+3. **They have never met in a (major) cup final.** On screen: "0 cup finals between them. Ever."
+   - Wikipedia North London derby page ("never met in a major cup final").
+   - https://www.washingtonpost.com/news/fancy-stats/wp/2016/03/04/this-north-london-derby-is-the-biggest-match-arsenal-and-spurs-have-ever-played ("have never played a cup final"); also footiecentral.com ("never met in a senior Cup final") and HuffPost ("never met in a major soccer cup final"). No final since 2016 in the Wikipedia meeting list.
+4. **Last 5 meetings (newest first), all Arsenal wins, all Premier League:**
+   - 22 Feb 2026, Tottenham 1-4 Arsenal (Tottenham Hotspur Stadium). 11v11; https://www.arsenal.com/fixture/arsenal/2026-Feb-22/tottenham-hotspur-1-4-arsenal-match-report ; Wikipedia.
+   - 23 Nov 2025, Arsenal 4-1 Tottenham (Emirates). 11v11; https://www.arsenal.com/fixture/arsenal/2025-Nov-23/arsenal-4-1-tottenham-hotspur-match-report ; https://espn.co.uk/football/report/_/gameId/740714 ; Wikipedia.
+   - 15 Jan 2025, Arsenal 2-1 Tottenham (Emirates). 11v11; https://www.arsenal.com/fixture/arsenal/2025-Jan-15/arsenal-2-1-tottenham-hotspur-match-report ; https://theguardian.com/football/live/2025/jan/15/arsenal-v-tottenham-premier-league-live ("Hytner was at the Emirates").
+   - 15 Sep 2024, Tottenham 0-1 Arsenal (Tottenham). 11v11; https://www.arsenal.com/fixture/arsenal/2024-Sep-15/tottenham-hotspur-0-1-arsenal-match-report ; https://theguardian.com/football/live/2024/sep/15/tottenham-v-arsenal-north-london-derby-premier-league-live
+   - 28 Apr 2024, Tottenham 2-3 Arsenal (Tottenham). 11v11; https://www.arsenal.com/fixture/arsenal/2024-Apr-28/tottenham-hotspur-2-3-arsenal-match-report ; https://theguardian.com/football/live/2024/apr/28/tottenham-v-arsenal-premier-league-live
+   - 11v11 source: https://www.11v11.com/teams/tottenham-hotspur/tab/opposingTeams/opposition/Arsenal/
+   - Trend cross-check: Sky Sports (4 Dec 2026) says Arsenal are going for a sixth successive win over Spurs; rotowire (4 Dec 2026) "Arsenal have won five consecutive Premier League North London derbies".
+5. **Spurs' last derby win: 3-0, May 2022 (12 May 2022, home).** 11v11 list; Sky Sports De Zerbi piece ("That 3-0 win at the Tottenham Hotspur Stadium in May 2022"); rotowire.
+6. **Major honours (league / FA Cup / League Cup / European): Spurs 2 / 8 / 4 / 4; Arsenal 14 / 14 / 2 / 2.**
+   - Spurs: https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C. (league 1951, 1961; 8 FA Cups; 4 League Cups 1971, 1973, 1999, 2008; Cup Winners' Cup 1963; UEFA Cup 1972, 1984; Europa League 2025) and https://www.espn.co.uk/football/story/_/id/42640514/how-many-trophies-tottenham-hotspur-fc-won (same list, all years match).
+   - Arsenal: https://en.wikipedia.org/wiki/Arsenal_F.C. (14 league titles, latest 2025-26; 14 FA Cups; 2 League Cups; Cup Winners' Cup 1994, Inter-Cities Fairs Cup 1970) and https://readarsenal.com/arsenal-trophy-history-guide (14 / 14 / 2 / CWC 1 + Fairs Cup 1). 14th title / reigning champions also: https://www.arsenal.com/news/arsenal-crowned-202526-premier-league-champions ; https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League ("Arsenal, 4th Premier League title, 14th English title"); DAZN year list; Sky Sports ("champions Arsenal").
+   - "European trophies" for Arsenal counts the Inter-Cities Fairs Cup (UEFA does not organise it); both sources above count it. footballhistory.org gives Arsenal 13 titles / 1 European trophy, but it is stale (latest title 2003-04) and leaves out the Fairs Cup, so it was not used.
+7. **Fixture:** Tottenham v Arsenal, Tottenham Hotspur Stadium, Sun 6 Dec 2026, 16:30 UK = 22:00 IST.
+   - https://www.tottenhamhotspur.com/news/1179123/fixture-changes-december ("Arsenal (h) – now Sunday 6 December, kick-off 4.30pm")
+   - https://www.arsenal.com/news/how-to-watch-tottenham-hotspur-v-arsenal-live-on-tv-aiVYc2y55qpn (Sunday 6 December, Tottenham Hotspur Stadium, 4.30pm UK)
+   - https://espn.com.au/football/story/_/id/50682896/... (India IST: Sunday, Dec. 6, 10 p.m.)
 
 ## Cut
-- Nothing required was cut. No betting odds, no prediction.
+- **11v11 all-time 213 played / Arsenal 91 / Spurs 67 / 55 draws** (the brief's starting figure): 11v11 confirms these numbers, but Wikipedia and ESPN both give 199 competitive meetings (86/52/61). The 14-game gap is not explained on either page (11v11 most likely includes wartime or other non-competitive fixtures). Could not be reconciled with a second source, so it was cut and 199 was used.
+- **League Cup semi-finals (1987, 2007, 2008):** the brief lists three; a ghanaguardian.com piece says four (adds 1968). Not reconciled with two sources, so the League Cup semis were cut. Only the three FA Cup semis are shown.
+- **Origin hook (Woolwich to Highbury in 1913, 4 miles from White Hart Lane; 1919 First Division election):** confirmed by Wikipedia; ESPN confirms the 1913 move but not the distance or the election. Left out for time, not because it failed.
+- Nothing else cut. No betting odds, no prediction (preview pages carrying predictions were used only for kick-off time and the win streak).
+
+## Crests
+- `assets/img/crest_thfc.png`, `crest_afc.png`: rasterised from `/home/user/offside-stories/lf07/crests/spurs.png` and `arsenal.png` (current crests, already in the repo), with a white die-cut border added. These are the clubs' logos (non-free trademarks, not CC BY-SA), used for identification only; the caption carries the not-affiliated line.

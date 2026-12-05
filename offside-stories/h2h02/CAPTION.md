@@ -1,31 +1,31 @@
-# H2H-01 captions
+# H2H-02 captions
 
 ## Instagram
-202 games. Liverpool lead by just 17. 🔵🔴
+199 derbies. Arsenal lead by 25. Today is number 200. ⚪🔴
 
-Liverpool 84 wins, Chelsea 67, 51 draws (all competitions, shoot-outs counted as draws).
-Champions League: Chelsea 3 wins, Liverpool 2, 5 draws. Four knockout ties in five seasons.
-Liverpool won 3 of the 5 English cup finals (FA Cup and League Cup).
-Last five meetings: 2 Chelsea wins, 1 Liverpool, 2 draws.
+Arsenal 86 wins, Spurs 61, 52 draws (competitive meetings since 1909, all competitions).
+Three FA Cup semi-finals: Spurs won 1991, Arsenal won 1993 and 2001. A cup final between them? Never.
+Last five derbies: five Arsenal wins. Spurs' last derby win was 3-0 in May 2022.
+League titles: Arsenal 14, Spurs 2. European trophies: Spurs 4, Arsenal 2.
 
-Today, Stamford Bridge, 12:30 UK / 18:00 IST.
-Who wins today? Comment CHELSEA or LIVERPOOL 👇
+Today, Tottenham Hotspur Stadium, 16:30 UK / 22:00 IST.
+Who wins today? Comment SPURS or ARSENAL 👇
 
 Offside Stories. Beyond the 90 minutes.
-Sources: Wikipedia, 11v11
-Crests shown for identification only. Not affiliated with Chelsea FC or Liverpool FC.
+Sources: Wikipedia, ESPN, 11v11, Sky Sports, arsenal.com, tottenhamhotspur.com
+Crests shown for identification only. Not affiliated with Tottenham Hotspur FC or Arsenal FC.
 
-#ChelseaLiverpool #HeadToHead #CHELIV #PremierLeague #FootballStats
+#NorthLondonDerby #HeadToHead #TOTARS #PremierLeague #FootballStats
 
 ## YouTube Shorts
-**Title (55 chars):** Chelsea v Liverpool: 202 games, and it's this close
+**Title (50 chars):** Spurs v Arsenal: 199 derbies, and number 200 today
 
 **Description:**
-202 meetings in all competitions: Liverpool 84 wins, Chelsea 67, 51 draws (shoot-outs counted as draws). Chelsea lead the Champions League meetings 3-2, Liverpool won 3 of the 5 English cup finals (FA Cup and League Cup), and the last five meetings went 2 Chelsea wins, 1 Liverpool, 2 draws.
+199 competitive meetings since 1909: Arsenal 86 wins, Spurs 61, 52 draws. Three FA Cup semi-finals (Spurs won 1991, Arsenal 1993 and 2001) but never a cup final. Arsenal won the last five derbies; Spurs' last win was 3-0 in May 2022. League titles: Arsenal 14, Spurs 2. European trophies: Spurs 4, Arsenal 2.
 
-Chelsea v Liverpool, today at Stamford Bridge, 12:30 UK / 18:00 IST. Who wins? Comment CHELSEA or LIVERPOOL.
+Tottenham v Arsenal, today at Tottenham Hotspur Stadium, 16:30 UK / 22:00 IST. Derby number 200. Who wins? Comment SPURS or ARSENAL.
 
 Offside Stories. Beyond the 90 minutes.
-Sources: Wikipedia, 11v11
-Crests shown for identification only. Not affiliated with Chelsea FC or Liverpool FC.
-#ChelseaLiverpool #HeadToHead #Shorts
+Sources: Wikipedia, ESPN, 11v11, Sky Sports, arsenal.com, tottenhamhotspur.com
+Crests shown for identification only. Not affiliated with Tottenham Hotspur FC or Arsenal FC.
+#NorthLondonDerby #HeadToHead #Shorts

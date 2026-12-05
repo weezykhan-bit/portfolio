@@ -1,0 +1,86 @@
+[
+ {
+  "ch": "hook",
+  "show": "Xabi Alonso just beat his old club *3-0*.",
+  "start": 0.08,
+  "dur": 2.778
+ },
+ {
+  "ch": "stakes",
+  "show": "Liverpool finished with *10* men.",
+  "start": 2.978,
+  "dur": 1.916
+ },
+ {
+  "ch": "loop",
+  "show": "And it started with a ball kicked away.",
+  "start": 4.994,
+  "dur": 2.18
+ },
+ {
+  "ch": "goal1",
+  "show": "*17'* Caicedo heads in a corner.",
+  "start": 7.354,
+  "dur": 2.699
+ },
+ {
+  "ch": "var",
+  "show": "VAR checked *2* Chelsea penalty shouts. Both: *NO* penalty.",
+  "start": 10.203,
+  "dur": 3.915
+ },
+ {
+  "ch": "card1",
+  "show": "Barcola is booked for kicking the ball away.",
+  "start": 14.268,
+  "dur": 2.223
+ },
+ {
+  "ch": "card2",
+  "show": "*60'* A foul on Chavarría. Second yellow.",
+  "start": 16.691,
+  "dur": 3.148
+ },
+ {
+  "ch": "law",
+  "show": "Law *12*: two cautions in one game = *RED*.",
+  "start": 20.039,
+  "dur": 2.732
+ },
+ {
+  "ch": "goals",
+  "show": "Against *10* men: Emegha *82'*, Estêvão *87'*.",
+  "start": 22.951,
+  "dur": 3.449
+ },
+ {
+  "ch": "sot",
+  "show": "Shots on target: *10* to *2*.",
+  "start": 26.55,
+  "dur": 1.831
+ },
+ {
+  "ch": "xg",
+  "show": "Expected goals: *2.73* to *0.65*.",
+  "start": 28.581,
+  "dur": 3.495
+ },
+ {
+  "ch": "table",
+  "show": "Chelsea move up to *6th*.",
+  "start": 32.226,
+  "dur": 1.496
+ },
+ {
+  "ch": "quote",
+  "show": "Iraola: “They were better than us.”",
+  "start": 33.922,
+  "dur": 1.674
+ },
+ {
+  "ch": "end",
+  "show": "First yellow: right call? *YES* or *NO*?",
+  "start": 35.946,
+  "dur": 2.362
+ }
+]

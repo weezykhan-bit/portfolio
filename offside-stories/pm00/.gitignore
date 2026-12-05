@@ -2,11 +2,10 @@
 *.wav
 *.jpg
 *.png
-vo/
+assets/
+cover/
 mus/
-review/
-compositions/
-fonts/
-index.html
-node_modules/
+vo/
+renders/
 .hyperframes/
+index.html

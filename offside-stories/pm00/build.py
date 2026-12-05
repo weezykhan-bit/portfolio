@@ -38,7 +38,7 @@ def mv(i, p, t, d=0.5, ease='power2.inOut'):
     hx, hy = home[i]; J(f'tl.to("#{i}",{{x:{p[0]-hx},y:{p[1]-hy},duration:{d},ease:"{ease}"}},{t:.3f});')
 BH = (540, 930)
 def bto(p, t, d=0.4, ease='power1.inOut'): J(f'tl.to("#ball",{{x:{p[0]-BH[0]},y:{p[1]-BH[1]},duration:{d},ease:"{ease}"}},{t:.3f});')
-def arrow(i, t, d=0.35): J(f'tl.fromTo("#{i}",{{strokeDashoffset:900,opacity:1}},{{strokeDashoffset:0,duration:{d},ease:"power2.out",immediateRender:false}},{t:.3f});tl.set("#{i}",{{opacity:0}},0);')
+def arrow(i, t, d=0.35): J(f'tl.fromTo("#{i}",{{strokeDashoffset:900,opacity:1}},{{strokeDashoffset:0,opacity:1,duration:{d},ease:"power2.out",immediateRender:false}},{t:.3f});tl.set("#{i}",{{opacity:0}},0);')
 ARROWS = {'a_corner': 'M975 440 Q760 380 500 625', 'a_kick': 'M660 900 Q760 840 1000 880', 'a_foul': 'M660 900 Q690 950 705 1000',
           'a_post': 'M420 800 L492 445', 'a_reb': 'M492 445 L560 560', 'a_run': 'M860 690 Q760 650 640 560', 'a_shot2': 'M640 560 L575 432'}
 
@@ -79,8 +79,8 @@ for n, (x, y, lab, t) in enumerate([(330, 575, 'KERKEZ · HANDBALL?', s[4] + 0.2
     J(f'tl.set("#vt{n} b",{{textContent:"NO PENALTY ✓"}},{t+1.0:.2f});tl.set("#vt{n} b",{{textContent:"VAR CHECK"}},0);')
     J(f'tl.to("#ring{n}",{{scale:1.15,duration:0.25,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+0.25:.2f});')
     X('click-soft.mp3', t, 0.3, 0.4); X('tick_wood.wav', t + 1.0, 0.5, 0.45)
-pop_in('#pVar', s[4] + 2.7, 'opacity:0,x:-40', 'opacity:1,x:0', 0.2)
-out('#ring0,#ring1,#vt0,#vt1,#pVar', s[5] - 0.1)
+pop_in('#pVar', s[4] + 1.1, 'opacity:0,x:-40', 'opacity:1,x:0', 0.2)
+out('#ring0,#ring1,#vt0,#vt1', s[5] - 0.1); out('#pVar', s[5] + 0.85)
 # L5 card 1: Barcola (r9) kicks the ball away
 J(f'tl.set("#ball",{{x:{660-BH[0]+30},y:{900-BH[1]-10}}},{s[5]-0.05:.3f});')
 J(f'tl.fromTo("#r9 .dot",{{boxShadow:"0 0 0 0 rgba(242,194,0,0)"}},{{boxShadow:"0 0 0 14px rgba(242,194,0,.85)",duration:0.25,yoyo:true,repeat:3,immediateRender:false}},{s[5]:.2f});')
@@ -103,9 +103,10 @@ X('slam_title.wav', s[6] + 2.3, 1.2, 0.5); X('pop.mp3', s[6] + 1.5, 0.7, 0.45)
 out('#a_foul,#chav,#y1,#y2,#pY1,#pY2', s[7] - 0.1)
 # L7 law card
 pop_in('#law', s[7] + 0.05, 'opacity:0,scale:2.2,rotation:-8', 'opacity:1,scale:1,rotation:-3', 0.18, 'power4.in')
+out('#red2', s[7] - 0.05)
 J(f'tl.to("#law",{{y:-12,duration:0.7,ease:"sine.inOut",yoyo:true,repeat:2}},{s[7]+0.3:.2f});')
 X('impact-bass-1.mp3', s[7] + 0.05, 1.6, 0.4)
-out('#law,#red2', s[8] - 0.1)
+out('#law', s[8] - 0.1)
 # L8 goals vs 10: post + rebound (Emegha b1), then run + shot (Estevao b2)
 J(f'tl.set("#ball",{{x:{420-BH[0]},y:{800-BH[1]}}},{s[8]:.3f});')
 mv('b4', (420, 800), s[8], 0.3); mv('b1', (560, 575), s[8] + 0.1, 0.4)
@@ -144,11 +145,11 @@ J(f'tl.fromTo("#arr",{{y:30,opacity:0}},{{y:-10,opacity:1,duration:0.3,repeat:3,
 X('whoosh.mp3', s[11], 0.57, 0.35); X('sparkle.mp3', s[11] + 0.3, 1.2, 0.3)
 out('#tbl', s[12] - 0.1)
 # L12 quote
-pop_in('#quote', s[12] - 0.05, 'opacity:0,scale:0.6,rotation:6', 'opacity:1,scale:1,rotation:-2', 0.25, 'back.out(1.8)')
+pop_in('#quote', s[12] - 0.2, 'opacity:0,scale:0.6,rotation:6', 'opacity:1,scale:1,rotation:-2', 0.25, 'back.out(1.8)')
 pop_in('#qcrest', s[12] + 0.15, 'opacity:0,scale:2.4,rotation:-20', 'opacity:1,scale:1,rotation:8', 0.16, 'power4.in')
 J(f'tl.to("#quote",{{y:-8,duration:0.5,yoyo:true,repeat:2,ease:"sine.inOut"}},{s[12]+0.3:.2f});')
 X('pop.mp3', s[12] + 0.15, 0.7, 0.45)
-out('#quote,#qcrest', s[13] - 0.1)
+out('#quote,#qcrest', s[13] - 0.02, 0.08)
 # L13 end question (held to the loop point)
 pop_in('#endq', s[13] - 0.05, 'opacity:0,scale:2,rotation:-6', 'opacity:1,scale:1,rotation:-2', 0.18, 'power4.in')
 pop_in('#yes', s[13] + 1.0, 'opacity:0,scale:2.2,x:-60', 'opacity:1,scale:1,x:0', 0.16, 'power4.in')
@@ -158,9 +159,9 @@ J(f'tl.to("#endq",{{rotation:1,duration:0.6,yoyo:true,repeat:3,ease:"sine.inOut"
 X('slam_title.wav', s[13], 1.2, 0.45); X('pop.mp3', s[13] + 1.0, 0.7, 0.5); X('pop.mp3', s[13] + 1.35, 0.7, 0.5)
 
 # ---------------- hook: crests + 3-0 on frame 0, already moving; claim lands word by word by ~1.3 s
-J('tl.fromTo("#hC",{scale:2.4,rotation:-18},{scale:1,rotation:-6,duration:0.2,ease:"power4.in"},0.0);')
-J('tl.fromTo("#hL",{scale:2.4,rotation:18},{scale:1,rotation:7,duration:0.2,ease:"power4.in"},0.0);')
-J('tl.fromTo("#h30",{scale:3.2,rotation:-20},{scale:1,rotation:-5,duration:0.2,ease:"power4.in"},0.0);')
+J('tl.fromTo("#hC",{scale:1.35,rotation:-14},{scale:1,rotation:-6,duration:0.22,ease:"power4.in"},0.0);')
+J('tl.fromTo("#hL",{scale:1.35,rotation:16},{scale:1,rotation:7,duration:0.22,ease:"power4.in"},0.0);')
+J('tl.fromTo("#h30",{scale:1.7,rotation:-16},{scale:1,rotation:-5,duration:0.24,ease:"power4.in"},0.0);')
 J('tl.fromTo("#hC",{y:0},{y:-16,duration:2.6,ease:"none",immediateRender:false},0.2);tl.fromTo("#hL",{y:0},{y:14,duration:2.6,ease:"none",immediateRender:false},0.2);')
 J('tl.fromTo("#h30",{x:0},{x:12,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false},0.2);')
 pop_in('#alo', 1.35, 'opacity:0,scale:2,rotation:-10', 'opacity:1,scale:1,rotation:-4', 0.16, 'power4.in')
@@ -179,7 +180,7 @@ J('tl.fromTo("#av",{y:90},{y:0,duration:0.35,ease:"back.out(1.6)"},0.0);')
 J(f'tl.fromTo("#avbody,#armL,#armR",{{y:0}},{{y:-6,duration:0.5,ease:"sine.inOut",repeat:{int(END/0.5)-1},yoyo:true}},0.4);')
 J('tl.set("#armL",{rotation:8},0);tl.set("#armR",{rotation:-148},0);tl.set("#foreL",{rotation:0},0);tl.set("#foreR",{rotation:-12},0);')
 J('tl.fromTo("#foreR",{rotation:-30},{rotation:10,duration:0.18,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},0.0);')
-P = [(1.4,'point'),(s[1],'both'),(s[2],'shrug'),(s[3],'point'),(s[4],'up'),(s[5],'point'),(s[6]+0.8,'both'),(s[7],'count'),
+P = [(1.5,'point'),(s[1],'both'),(s[2],'shrug'),(s[3],'point'),(s[4],'up'),(s[5],'point'),(s[6]+0.8,'both'),(s[7],'count'),
      (s[8],'point'),(s[9],'lines'),(s[11],'up'),(s[12],'rest'),(s[13],'shrug'),(s[13]+1.0,'point')]
 for t, n in P: J(pose(n, t))
 for t in [s[7] + 0.4]: J(f'tl.to("#foreL",{{rotation:-30,duration:0.2,yoyo:true,repeat:3,ease:"sine.inOut"}},{t:.2f});')
@@ -193,9 +194,9 @@ J('tl.set("#head",{rotation:0},0);')
 NUM = re.compile(r"[0-9£$%]|^(YES|NO|RED)\b")
 txt = []
 for n, x in enumerate(S):
-    ws = re.findall(r'\*[^*]+\*|\S+', x['show']); spans = []
+    ws = re.findall(r'\*[^*]+\*\S*|\S+', x['show']); spans = []
     for k, w in enumerate(ws):
-        hot = w.startswith('*') or bool(NUM.search(w)); w = w.strip('*')
+        hot = w.startswith('*') or bool(NUM.search(w)); w = w.replace('*', '')
         w2 = f'<b class="hot">{w}</b>' if hot else w
         spans.append(f'<span class="w" id="l{n}w{k}">{w2}</span>')
         tk = 0.1 + 1.12 * k / len(ws) if n == 0 else s[n] + (e[n] - s[n]) * 0.8 * k / len(ws)
@@ -203,10 +204,16 @@ for n, x in enumerate(S):
     txt.append(f'<div class="ln cap" id="ln{n}">{" ".join(spans)}</div>')
     if n: J(f'tl.to("#ln{n-1}",{{opacity:0,duration:0.1}},{s[n]-0.1:.3f});')
 
+import subprocess
+def alen(n): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'assets/sfx/{n}'],capture_output=True,text=True).stdout)
+sfx = [(nm, t, round(min(d, alen(nm)), 3), v) for nm, t, d, v in sfx]
 sfx_html = ''.join(f'<audio id="x{i}" class="clip" src="assets/sfx/{nm}" data-start="{t:.3f}" data-duration="{d}" data-track-index="{20+i%4}" data-volume="{v}"></audio>' for i, (nm, t, d, v) in enumerate(sfx))
 arrows = ''.join(f'<path id="{k}" d="{v}" stroke="#F2C200" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="900" stroke-dashoffset="900" style="opacity:0"/>' for k, v in ARROWS.items())
 svg = open('../avatar/avatar.svg').read()
 CUT = "filter:drop-shadow(7px 0 0 #fbf8f1) drop-shadow(-7px 0 0 #fbf8f1) drop-shadow(0 7px 0 #fbf8f1) drop-shadow(0 -7px 0 #fbf8f1) drop-shadow(0 12px 0 rgba(0,0,0,.35))"
+INIT = [m for j in js for m in re.findall(r'tl\.set\(([^;]*?),0\);', j)]
+init_js = ''.join(f'gsap.set({m});' for m in INIT)
+svg_av = avatar_html(svg).replace('stroke-width="6" style="opacity:0"/><g id="mouth">', 'stroke-width="6" style="opacity:1"/><g id="mouth">')
 html_out = f'''<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
@@ -214,13 +221,13 @@ html_out = f'''<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta
 html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#17603f 0%,#0d3b28 60%,#072216 100%);font-family:'Inter',sans-serif}}
 #cam{{position:absolute;inset:0;transform-origin:50% 40%}}
-.strip{{position:absolute;top:40px;left:170px;right:170px;height:96px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.35);border-radius:18px}}
-.strip i{{font-style:normal;font-size:26px;color:#F2C200;letter-spacing:1px}}
+.strip{{opacity:0;position:absolute;top:40px;left:170px;right:170px;height:96px;display:flex;align-items:center;justify-content:center;gap:24px;font:800 44px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.35);border-radius:18px}}
+.strip i{{font-style:normal;font-size:28px;color:#F2C200;letter-spacing:1px}}
 #sc{{font:900 64px 'Inter',sans-serif;background:#fff;color:#111;padding:0 18px;border-radius:12px}}
-.ln{{position:absolute;left:60px;top:168px;width:960px;font:800 64px/1.1 'Inter',sans-serif;color:#fff;letter-spacing:-1.2px;text-shadow:0 5px 0 rgba(0,0,0,.45)}}
+.ln{{position:absolute;left:60px;top:212px;width:960px;font:800 64px/1.1 'Inter',sans-serif;color:#fff;letter-spacing:-1.2px;text-shadow:0 5px 0 rgba(0,0,0,.45)}}
 .w{{display:inline-block}}
 .hot{{background:#F2C200;color:#111;padding:0 10px;border-radius:6px;text-shadow:none}}
-#boardbg{{position:absolute;inset:0}}
+#boardbg{{position:absolute;inset:0;opacity:.22;transform:translateY(46px)}}
 .dw{{position:absolute;width:52px;height:52px}}
 .dot{{width:52px;height:52px;border-radius:50%;border:6px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}}
 .blue{{background:#034694}} .red{{background:#d6332b;border-color:#ffe2df}} .gk2{{background:#222;border-color:#ffe2df}}
@@ -235,14 +242,14 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 .pan small{{display:block;font:700 28px 'JetBrains Mono',monospace;color:#F2C200;margin-bottom:8px}}
 #hC{{position:absolute;left:90px;top:470px;width:400px;height:400px;transform-origin:0 0;z-index:7;{CUT}}}
 #hL{{position:absolute;left:640px;top:450px;height:460px;transform-origin:0 0;z-index:7;{CUT}}}
-#h30{{left:250px;top:930px;background:#034694;font-size:250px;padding:6px 40px}}
-#alo{{position:absolute;left:600px;top:390px;z-index:9;font-size:30px}}
-#stats{{position:absolute;left:60px;top:440px;width:960px;height:700px;background:rgba(5,20,12,.85);border:6px solid #F2C200;border-radius:28px;z-index:8}}
+#h30{{left:190px;top:930px;background:#034694;font-size:250px;padding:6px 40px}}
+
+#stats{{position:absolute;left:60px;top:470px;width:900px;height:700px;background:rgba(5,20,12,.85);border:6px solid #F2C200;border-radius:28px;z-index:8}}
 #sLab{{position:absolute;left:0;right:0;top:30px;text-align:center;font:800 44px 'JetBrains Mono',monospace;color:#F2C200}}
 #stats img{{position:absolute;top:120px;height:260px;{CUT}}}
-#stats .num{{position:absolute;top:400px;width:440px;text-align:center;font:900 170px/1 'Inter',sans-serif;color:#fff}}
-.bar{{position:absolute;left:60px;height:44px;width:840px;border-radius:10px;transform-origin:0 50%}}
-#tbl{{position:absolute;left:110px;top:520px;width:860px;z-index:8}}
+#stats .num{{position:absolute;top:400px;width:400px;text-align:center;font:900 150px/1 'Inter',sans-serif;color:#fff}}
+.bar{{position:absolute;left:60px;height:44px;width:780px;border-radius:10px;transform-origin:0 50%}}
+#tbl{{position:absolute;left:90px;top:560px;width:830px;z-index:8}}
 .row{{display:flex;align-items:center;gap:24px;font:900 76px 'Inter',sans-serif;color:#fff;background:rgba(0,0,0,.6);border-radius:18px;padding:18px 28px;margin-bottom:24px;border:5px solid transparent}}
 .row img{{height:110px}} .row b{{font-family:'JetBrains Mono',monospace;color:#F2C200;width:130px}}
 #tC{{border-color:#F2C200;background:#034694}}
@@ -250,16 +257,17 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 #quote{{position:absolute;left:80px;top:500px;width:920px;padding:50px 50px 40px;background:#fbf8f1;color:#111;border-radius:26px;font:900 92px/1.05 'Inter',sans-serif;letter-spacing:-2px;z-index:8;box-shadow:0 14px 0 rgba(0,0,0,.35)}}
 #quote small{{display:block;margin-top:26px;font:700 34px 'JetBrains Mono',monospace;letter-spacing:0;color:#b3121f}}
 #qcrest{{position:absolute;left:820px;top:400px;height:230px;z-index:9;{CUT}}}
-#endq{{left:70px;top:470px;width:940px;background:#F2C200;color:#111;font-size:118px;line-height:1.0}}
+#endq{{left:70px;top:500px;width:890px;background:#F2C200;color:#111;font-size:118px;line-height:1.0}}
 #endq small{{color:#111;margin-bottom:14px}}
-.btn{{position:absolute;top:900px;width:420px;text-align:center;font:900 140px/1 'Inter',sans-serif;color:#fff;border:10px solid #fff;border-radius:26px;padding:22px 0;z-index:9;box-shadow:0 12px 0 rgba(0,0,0,.35)}}
-#yes{{left:90px;background:#1c8c3c}} #no{{left:570px;background:#c0262d}}
+.btn{{position:absolute;top:950px;width:400px;text-align:center;font:900 140px/1 'Inter',sans-serif;color:#fff;border:10px solid #fff;border-radius:26px;padding:22px 0;z-index:9;box-shadow:0 12px 0 rgba(0,0,0,.35)}}
+#yes{{left:90px;background:#1c8c3c}} #no{{left:540px;background:#c0262d}}
 #law{{left:90px;top:560px;width:900px;background:#111;font-size:110px;line-height:1.02}}
 #law small{{color:#F2C200;margin-bottom:16px;font-size:40px}}
 #goalfx{{position:absolute;left:340px;top:330px;width:400px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(242,194,0,.6) 40%,rgba(242,194,0,0) 70%);z-index:6}}
 #hit{{position:absolute;left:640px;top:930px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(242,194,0,.8) 45%,rgba(242,194,0,0) 72%);z-index:6}}
 #av{{position:absolute;left:470px;top:1150px;width:600px;height:760px;z-index:11}}
 #av svg{{overflow:visible}}
+#ring0,#ring1,#vt0,#vt1,#flag,#goalfx,#hit,#chav,#y1,#y2,#red2,#qm,#g17,#g82,#g87,#law,#stats,#tbl,#quote,#qcrest,#endq,#yes,#no,#pRed,#pMen,#pVar,#pY1,#pY2,#alo,#mouth,.ln .w{{opacity:0}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
 <div id="cam">
@@ -273,7 +281,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <div id="flag" style="position:absolute;left:958px;top:388px;font:900 56px Inter;color:#F2C200;z-index:5">⚑</div>
 <div class="ring" id="ring0" style="left:270px;top:515px"></div><div class="ring" id="ring1" style="left:550px;top:560px"></div>
 <div class="tag" id="vt0" style="left:110px;top:680px">KERKEZ · HANDBALL? <b>VAR CHECK</b></div>
-<div class="tag" id="vt1" style="left:330px;top:760px">VAN DIJK on WELBECK? <b>VAR CHECK</b></div>
+<div class="tag" id="vt1" style="left:300px;top:800px">VAN DIJK on WELBECK? <b>VAR CHECK</b></div>
 {"".join(html)}
 <div id="ball"></div>
 <div id="goalfx"></div><div id="hit"></div>
@@ -286,18 +294,18 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <div class="strip"><i>MATCH EXPLAINED</i><span id="sc">3–0</span><i>PREMIER LEAGUE</i></div>
 <img id="hC" src="assets/img/chelsea.svg"/><img id="hL" src="assets/img/liverpool.svg"/>
 <div class="stamp" id="h30">3–0</div>
-<div class="tag" id="alo">ALONSO: LIVERPOOL PLAYER 2004–09</div>
+<div class="pan" id="alo" style="top:1250px"><small>XABI ALONSO · CHELSEA MANAGER</small>Liverpool player 2004–09</div>
 <div class="stamp" id="g17" style="left:120px;top:760px;background:#034694">17'<small>CAICEDO · HEADER</small></div>
 <div class="stamp" id="g82" style="left:110px;top:780px;background:#034694">82'<small>EMEGHA</small></div>
 <div class="stamp" id="g87" style="left:560px;top:780px;background:#034694">87'<small>ESTÊVÃO</small></div>
-<div class="stamp" id="law"><small>IFAB LAWS OF THE GAME · LAW 12</small>2nd CAUTION = SENDING-OFF</div>
+<div class="stamp" id="law"><small>IFAB · LAW 12</small>2nd YELLOW = RED</div>
 <div id="stats"><div id="sLab">SHOTS ON TARGET</div>
- <img class="sc" src="assets/img/chelsea.svg" style="left:110px"/><img class="sl" src="assets/img/liverpool.svg" style="left:665px"/>
- <div class="num" id="nC" style="left:20px">0</div><div class="num" id="nL" style="left:500px">0</div>
+ <img class="sc" src="assets/img/chelsea.svg" style="left:110px"/><img class="sl" src="assets/img/liverpool.svg" style="left:620px"/>
+ <div class="num" id="nC" style="left:20px">0</div><div class="num" id="nL" style="left:470px">0</div>
  <div class="bar" id="barC" style="top:590px;background:#3a7bd5"></div><div class="bar" id="barL" style="top:645px;background:#e0463f"></div></div>
 <div id="tbl"><div class="row" id="tL"><b>3rd</b><img src="assets/img/liverpool.svg"/>LIVERPOOL</div>
  <div class="row" id="tC"><b>6th</b><img src="assets/img/chelsea.svg"/>CHELSEA<span id="arr">▲</span></div></div>
-<div id="quote">“They were better than us.”<small>ANDONI IRAOLA · LIVERPOOL MANAGER</small></div>
+<div id="quote">“They were better than us.”<small>IRAOLA · LFC BOSS</small></div>
 <img id="qcrest" src="assets/img/liverpool.svg"/>
 <div class="stamp" id="endq"><small>BARCOLA · KICKING THE BALL AWAY</small>FIRST YELLOW: RIGHT CALL?</div>
 <div class="btn" id="yes">YES</div><div class="btn" id="no">NO</div>
@@ -308,11 +316,12 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#0d3b28}}
 <div class="pan" id="pY2" style="top:1490px"><small>YELLOW 2 · 60'</small>Foul on Chavarría</div>
 {"".join(txt)}
 </div>
-{avatar_html(svg)}
+{svg_av}
 <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="{END}" data-track-index="10" data-volume="1"></audio>
 {sfx_html}
 <script>
 window.__timelines=window.__timelines||{{}};
+{init_js}
 const tl=gsap.timeline({{paused:true}});
 tl.set("#mouth",{{opacity:0}},0);tl.set("#mClosed",{{opacity:1}},0);
 tl.set("#ring0,#ring1,#vt0,#vt1,#flag,#goalfx,#hit,#chav,#y1,#y2,#red2,#qm,#g17,#g82,#g87,#law,#stats,#tbl,#quote,#qcrest,#endq,#yes,#no,#pRed,#pMen,#pVar,#pY1,#pY2,#alo",{{opacity:0}},0);

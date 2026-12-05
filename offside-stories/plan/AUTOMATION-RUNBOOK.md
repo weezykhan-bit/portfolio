@@ -243,3 +243,14 @@ From 13 Dec there is one long-form (`LF-`) row every Sunday. They stay `owner-se
 - **Spacing:** never post two of our Reels less than 3 hours apart on one platform (the four LF-07 parts went out within 15 minutes; don't repeat that).
 - **Follower target:** see GROWTH-TARGET.md (checkpoints 12 Dec, 21 Dec, 4 Jan, 3 Feb). Every Monday report adds the leading indicators table from that file.
 - **REVIEW-ST (21 Dec, new):** compare ST Reels (7-20 Dec) with LUNCH Reels on reach, shares per 1k views, profile visits and follows. If stories win on follows, keep the slot to 5 Jan and plan the next 30 the same way; if they lose, un-park rows in date order.
+
+## 3u. Head-to-head before, Match Explained after (owner request 5 Dec 2026; replaces the M-02..M-04 test rows in §0b)
+- **H2H- rows (pre-match, LUNCH 13:12 IST, or by 2 h before kick-off when the match is that afternoon):** the day's biggest fixture in any top league (Premier League, Champions League, LaLiga, Serie A, Bundesliga), chosen from 2+ fixture sources. 25–35 s, animated numbers only: counters racing to the all-time wins/draws, a Champions League/European strip, the cup finals between them, the last 5 meetings, a trophy cabinet. Frame 0 already moving; the biggest number by 1.5 s.
+  - **Numbers:** all competitions, penalty shoot-outs counted as draws (say so on screen). Every number from 2 sources read that run (the Wikipedia rivalry page + 11v11.com team-v-team page, or the club's honours page). Sources disagree → reconcile or cut. Trophy counts dated "as of <month year>".
+  - **Never after kick-off. Neutral. No odds.** CTA: "Who wins today? Comment <CLUB A> or <CLUB B>".
+  - **YouTube playlist: Head to Head (PLTyTrJiTH9Ho)**, created 5 Dec.
+- **PM- rows (post-match, LUNCH 13:12 IST the day after):** "Match Explained": result, how it happened drawn on a tactics board (no footage, no broadcast stills, no broadcast audio), the 2–3 numbers that decided it, and any VAR call explained with the IFAB Law and the official explanation (Premier League Match Centre / PGMOL). Legal wording: "VAR ruled", "the referee awarded"; never "robbed", "cheated", "bottled". Controversy only as a question.
+  - **YouTube playlist: Match Explained: How It Happened, VAR and the Numbers.** Not created yet: the YouTube API quota ran out on 5 Dec. Create it in the next run (YOUTUBE_CREATE_PLAYLIST on youtube_gradin-dreamt only), then write its ID here.
+- **No live posting and no instant full-time result cards.** Our scheduled runs can't be inside the 15-minute window that the big accounts own, and we use no footage. Our edge is the checked numbers and the explanation, so post-match goes out the next morning.
+- **Spacing still applies** (§3t): never two of our Reels within 3 h on one platform.
+- **Judged at REVIEW-ST (21 Dec)** with the same metrics as the story slot. H2H/PM stay only if their median follows per 1k views beats the lunch median.

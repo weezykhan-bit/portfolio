@@ -1,12 +1,11 @@
-# H2H-01 match-day head-to-head Reel, Chelsea v Liverpool, Sat 5 Dec 2026 (12:30 UK). Facts: FACTS.md (11v11 + Wikipedia, cross-checked).
+# H2H-02 match-day head-to-head Reel, Tottenham v Arsenal, Sun 6 Dec 2026 (16:30 UK / 22:00 IST). Facts: FACTS.md (2 sources each, checked 5 Dec 2026).
 L = [
-("hook","*202* games. Liverpool lead by just *17*.","Two hundred and two games. Liverpool lead by just seventeen.",0.25),
-("draws","*51* of them ended level.","Fifty one of them ended level.",0.3),
-("cl","Champions League? Chelsea lead, *3* wins to *2*.","In the Champions League, Chelsea lead. Three wins to two.",0.15),
-("ties","*4* knockout ties in *5* seasons.","Four knockout ties, in five seasons.",0.3),
-("finals","*5* English cup finals. Liverpool won *3*.","Five English cup finals. Liverpool won three.",0.3),
-("last5","Last five: *2* Chelsea wins, *1* Liverpool, *2* draws.","The last five meetings? Two Chelsea wins, one Liverpool win, two draws.",0.3),
-("cabinet","League titles: *20* to *6*. FA Cups: *8* each.","League titles, twenty to six. FA Cups? Eight each.",0.3),
-("today","Today. Stamford Bridge. 12:30 UK.","Today, Stamford Bridge, twelve thirty U.K. time.",0.25),
-("cta","Who wins today? Comment CHELSEA or LIVERPOOL.","Who wins today? Comment Chelsea, or Liverpool.",0.0),
+("hook","*199* derbies. Arsenal lead by *25*.","One hundred and ninety nine derbies. Arsenal lead by twenty five.",0.25),
+("draws","*52* of them ended level.","Fifty two of them ended level.",0.3),
+("semis","*3* FA Cup semi-finals. Arsenal won *2*.","Three F.A. Cup semi-finals. Arsenal won two.",0.15),
+("final","But a cup final? Never. Not once.","But a cup final? Never. Not once.",0.3),
+("last5","Last five derbies: *5* Arsenal wins.","The last five derbies? Five Arsenal wins.",0.3),
+("cabinet","League titles: *14* to *2*. Europe? Spurs lead, *4* to *2*.","League titles, fourteen to two. But in Europe? Spurs lead, four to two.",0.3),
+("today","Today: derby number *200*.","Today, it's derby number two hundred. Tottenham Hotspur Stadium, four thirty U.K. time.",0.25),
+("cta","Who wins today? Comment SPURS or ARSENAL.","Who wins today? Comment Spurs, or Arsenal.",0.0),
 ]

@@ -264,3 +264,9 @@ From 13 Dec there is one long-form (`LF-`) row every Sunday. They stay `owner-se
 - **Voice:** bm_george with mouth flap, as T-03/T-04 shipped. If the owner records or approves a clone of their own voice, switch to it; never clone any other person.
 - **Captions:** say "Narration uses a synthetic voice" as before; the avatar is the owner's own likeness, so no "AI face of a real person" rule is broken, and no other real person is ever drawn as an avatar.
 - **Why:** on 5 Dec (Instagram lifetime) the two avatar Reels were T-03 Leicester 854 reach and T-04 Mourinho 328 reach with 35 shares (the most shares of any post), against a median of about 170 for the other Shorts. Two posts, and both are also tactics boards, so the avatar and the board can't be separated yet: REVIEW-0 (14 Dec) compares avatar vs non-avatar explainers on reach, shares per 1k views and follows.
+
+
+## 3w. After the Whistle (WN-, added 6 Dec, owner idea)
+Where a 2010s/2020s star is now, told through the money/business/second-career angle. Public roles only (club jobs, ownership, companies, media deals, political office); never health, family, divorce or personal finances. Every fact 2 sources or cut. Format: frame 0 'then' (trophy year + crest + big number, moving), 'now' claim at 1.2-1.6 s, one money/business fact, end 'Better career: on the pitch or after? 👇'. 25-30 s.
+Slot: SLOT: AFTERNOON 16:42 IST, Wednesdays only (third weekly post). The 13:12 and 20:12 runs must NOT post AFTERNOON rows. Posting needs a Wednesday 16:42 IST run (not yet set up: creating that scheduled task needs owner approval); until then the owner posts it or asks the main session to.
+YouTube playlist: After the Whistle (new; owner approved 6 Dec). Create it on the brand channel at the first WN- post if missing and record its ID here.

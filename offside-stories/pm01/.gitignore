@@ -1,0 +1,11 @@
+*.mp4
+*.wav
+*.jpg
+*.png
+assets/
+cover/
+mus/
+vo/
+renders/
+.hyperframes/
+index.html

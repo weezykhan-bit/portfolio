@@ -1,0 +1,21 @@
+# PM-00 Match Explained: Chelsea 3-0 Liverpool, PL, Sat 5 Dec 2026. Facts: FACTS.md. (chapter, on-screen *highlight*, spoken, gap after)
+L = [
+("hook","Xabi Alonso just beat his old club *3-0*.","Xabi Alonso just beat his old club three nil.",0.12),
+("stakes","Liverpool finished with *10* men.","Liverpool finished with ten men.",0.1),
+("loop","And it started with a ball kicked away.",None,0.18),
+("goal1","*17'* Caicedo heads in a corner.","Minute seventeen. Caicedo heads in a corner.",0.15),
+("var","VAR checked *2* Chelsea penalty shouts. Both: *NO* penalty.","VAR checked two Chelsea penalty shouts. Both: no penalty.",0.15),
+("card1","Barcola is booked for kicking the ball away.",None,0.2),
+("card2","*60'* A foul on Chavarría. Second yellow.","Sixty minutes. A foul on Chavarria. Second yellow.",0.2),
+("law","Law *12*: two cautions in one game = *RED*.","Law twelve: two cautions in one game means red.",0.18),
+("goals","Against *10* men: Emegha *82'*, Estêvão *87'*.","Against ten men: Emegha, eighty two. Estevao, eighty seven.",0.15),
+("half1","First half: *13* shots to *6*.","First half: thirteen shots to six. One way traffic.",0.12),
+("half2","Second half: *10* to *3*.","Second half: ten to three. Ten men barely got out.",0.15),
+("shots","*23* shots to *9*. *10* on target to *2*.","Twenty three shots to nine. Ten on target to two.",0.15),
+("xg","xG *2.73* to *0.65*. *4x* the quality.","Expected goals: two point seven three to point six five. Four times the quality.",0.12),
+("alisson","Alisson made *7* saves.","Alisson made seven saves. It could have been more.",0.12),
+("caicedo","Caicedo: the goal, then the tackle for the third.",None,0.12),
+("fouls","Fouls *13* each. Red cards *0* to *1*.","Fouls: thirteen each. Red cards: none to one.",0.15),
+("table","Chelsea move up to *6th*.","Chelsea move up to sixth.",0.2),
+("end","First yellow: right call? *YES* or *NO*?","First yellow. Right call? Yes, or no?",0.0),
+]

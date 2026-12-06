@@ -21,7 +21,7 @@ Added 6 Dec 2026 at the owner's request. Runbook rule: §3z. Queue rows: `MON-`,
 ## YouTube Partner Program review risk (fix before applying)
 YouTube rejects channels that look mass-produced ("inauthentic / repetitive content"). Our collage template plus a TTS voice is the profile reviewers flag. Before applying:
 1. Owner's avatar on screen in explainers (§3v, already the rule).
-2. The owner's real voice on at least the Sunday long-forms, if possible.
+2. **Voice: owner decision 6 Dec: keep the same AI voice (Kokoro bm_george) everywhere.** Do not suggest switching again. To make up for it, lean harder on points 1, 3 and 4: the avatar in every long-form, a clear on-screen stance and sources, and a script written for each video (never re-used narration lines across videos).
 3. Visible original research: on-screen sources, our own verdict or stance.
 4. Varied formats across the channel (long-form, stories, head-to-heads, explainers), not one template repeated.
 5. Altered/synthetic content box ticked in Studio wherever AI voice or the avatar is used.
@@ -42,6 +42,8 @@ They go out on a **Wednesday** so they never clash with the Sunday long-form. Ow
 | CMP-03 | Wed 10 Feb | Know Your Club: O-03, O-04, O-01, O-02, O-06, O-09..O-14 | ~6 min |
 
 **Player Wages** has only 5 Shorts (~2 min) by 18 Jan, which is too short for a compilation. Revisit once there are 12+.
+
+**Voice:** the compilations keep the original AI voice from each Short; the new cold open and bridges use the same voice (bm_george).
 
 **Weak points to check at REVIEW-1 (31 Jan):** if CMP-01 averages under 25% viewed, or its watch hours are under 10% of a Sunday long-form's, stop compilations and put the effort into long-form.
 

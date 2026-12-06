@@ -283,3 +283,9 @@ Source: a creator tip (make content from your audience's questions and misconcep
 - Weekly Short (20-30 s) in the Monday LUNCH slot from 21 Dec (PW-01..PW-05); takes the generic Monday news rows N-04..N-08, which are parked. Revives the parked wage rows E-06, E-08, E-10.
 - Each opens on a question fans search (§3x). YouTube playlist: Football Money Explained (series label in title/description); a separate playlist only if the owner asks.
 - **Wages are estimates.** Clubs don't publish individual pay, so every figure says "reported" on screen and in the caption, needs 2 sources (Capology, Spotrac, The Athletic, BBC, club accounts) and is cut if they disagree without being shown as a range. Never state a reported wage as fact. No betting.
+
+## 3z. Monetisation (owner request 6 Dec 2026; full plan in MONETISATION-PLAN.md)
+- Priority: YouTube Partner Program via long-form watch hours, then Facebook payouts, then brand deals and affiliates. X/LinkedIn are reach only.
+- **CMP- compilations** (monthly, Wednesday): built from posted Shorts with a new avatar cold open, bridges, chapters and a 16:9 layout; original score only; CC credits kept. Owner-session: the slot runs never render or publish them. Playlist: the series' own playlist (stories → Football Documentaries; Know Your Club → PLAvZNywC66nY).
+- **MON- rows** are report-only checks, except MON-01, which only the owner can do (needs their own account and tax details). Never sign up for, connect or apply to any monetisation programme on the owner's behalf.
+- **Never:** betting or real-money fantasy sponsors, replica-kit affiliate links, or undisclosed paid posts.

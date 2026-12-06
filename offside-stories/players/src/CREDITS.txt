@@ -1,0 +1,3 @@
+ronaldo_bdo.jpg: "Cristiano Ronaldo - Ballon d'Or (cropped).jpg", Anish Morarji from St Albans, England, CC BY 2.0,
+https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_-_Ballon_d%27Or_(cropped).jpg
+ronaldo_bdo_crop.png / ronaldo_bdo_cut.png: crop and background removal of it (used for ../ronaldo_bdo.png).

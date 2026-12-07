@@ -120,6 +120,7 @@ Pacing rule (retention research, 1 Dec): change the visual, not just the text, e
 ## 3j. 2 Dec audit rules (override anything above that conflicts)
 Source: `analytics/2026-12-02-audit.md`. Apply to every Short/Reel from 3 Dec.
 - **Line 1 is the claim.** A named club or player plus a money, rule or origin fact, spoken by 0.5 s, the whole claim on screen by 1.5 s. No set-up, no tease ("same reason…", "from a factory floor…"). Our best: derby origin (43% skip), Man Utd sackings (49%), Bosman "his club still owned him" (1,225 YouTube views).
+- **Contrast or stake in line 1 (owner 7 Dec, from the 7 Dec report):** line 1 must contain a contrast number ("Chelsea conceded 15 goals in a whole season") or a live-match stake (derby day, last night's result). A plain fact is not a hook. All 6 breakouts of 30 Nov-7 Dec (855-1,284 reach) had one; the Reels stuck at ~120 reach opened on a plain fact.
 - **Length 20–32 s of content.** Our 60–101 s Shorts underperform (except Istanbul).
 - **A visual change at least every 2 s**, including 0–3 s.
 - **Instagram and Facebook: no brand outro.** End on the question card so the Reel loops to its first frame. YouTube keeps `outro_s2.mp4`.
@@ -243,6 +244,7 @@ From 13 Dec there is one long-form (`LF-`) row every Sunday. They stay `owner-se
 - **Facts:** every `VERIFY:` item needs 2 reliable sources on the production day or the line is cut; if the core premise fails, cut the row and say so in the report. Never invent a match, result, quote or score. Known false premises (do not use): "Ronaldo rejected by Sporting for being too skinny", "Haaland gained 30M followers in a month", any "Derby 250" before it has been played.
 - **Angles:** controversy as a question ("Was he robbed?"), never as an accusation; legal wording unchanged. No betting, no AI faces, CC BY/CC0 photos credited.
 - **Spacing:** never post two of our Reels less than 3 hours apart on one platform (the four LF-07 parts went out within 15 minutes; don't repeat that).
+- **No batching (owner 7 Dec):** no more than 2 Reels within any 3 hours on one platform, **including owner-posted batches and series parts**; space the parts of a series at least 3 h apart. Reason: on 4 Dec (4 Reels in 14 min) and 6 Dec (6 in 36 min) only 1-2 per batch broke out. Re-check at the next weekly report.
 - **Follower target:** see GROWTH-TARGET.md (checkpoints 12 Dec, 21 Dec, 4 Jan, 3 Feb). Every Monday report adds the leading indicators table from that file.
 - **REVIEW-ST (21 Dec, new):** compare ST Reels (7-20 Dec) with LUNCH Reels on reach, shares per 1k views, profile visits and follows. If stories win on follows, keep the slot to 5 Jan and plan the next 30 the same way; if they lose, un-park rows in date order.
 

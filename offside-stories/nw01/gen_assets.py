@@ -7,27 +7,10 @@ exec(_c[_c.index('def paper('):_c.index("paper('cabinet'")])
 _s = open('../cs01/gen_assets.py').read(); exec(_s[_s.index('def stamp('):_s.index("stamp('stamp_free'")])
 LFC = '#C8102E'; GREEN = '#cfe0c4'
 SP = [(PAPER, LFC, 'knock', ''), (PAPER, None, LFC, ''), (NEWS, None, INK, 'text'), (PAPER, BLACK, 'knock', '')]
-ransom2('w_liverpool', 'LIVERPOOL', 150, 81, SP)
-ransom('w_holdings', 'HOLDINGS', 140, 83)
-ransom('w_offside', 'OFFSIDE', 190, 31)
-ransom('w_stories', 'STORIES', 190, 33)
-
-# --- hook: 2010 £300m -> now £2bn for 38%
-label('n2010', '2010', 200, 'poster', INK, YEL, pad=(0.2, 0.13))
-label('n_300m', '£300m', 210, 'poster', INK, PAPER, pad=(0.22, 0.14))
-label('n_2bn', '£2bn', 300, 'poster', 'knock', PAPER, block=LFC, pad=(0.22, 0.14))
-label('l_now38', 'NOW: 38% OF THE CLUB', 64, 'poster', 'knock', PAPER, block=BLACK, pad=(0.3, 0.2))
-label('l_rep', 'REPORTED', 44, 'typewriter_bold')
-label('l_whole', 'THE WHOLE CLUB', 44, 'typewriter_bold')
-tag('t_fsg', 'FSG', '2010', PAPER, 'TAKEOVER')
-stamp('stamp_sold', 'SOLD', 150, 400, 190, LFC)
-
 def arrow(name, w=300, h=170, colour=YEL):
     s = Sheet(w, h, colour, nc._seed(), N.PAPER_CORE)
     s.cut([(6, h * 0.33), (w * 0.58, h * 0.33), (w * 0.58, 6), (w - 6, h / 2), (w * 0.58, h - 6), (w * 0.58, h * 0.67), (6, h * 0.67)])
     return export(s, name)
-arrow('arrow')
-
 def wedge(name, a0, a1, colour, txt, tcol, D=640, tsize=150):
     """pie slice on a DxD canvas (same canvas for every slice, so they share a centre). angles: deg clockwise from 12 o'clock"""
     knock = tcol == 'knock'
@@ -40,14 +23,6 @@ def wedge(name, a0, a1, colour, txt, tcol, D=640, tsize=150):
     else: s.ink(m, tcol, 0.95)
     s.cut(pts)
     return export(s, name)
-A38 = 0.38 * 360
-wedge('pie38', 0, A38, LFC, '38%', 'knock')
-wedge('pie62', A38, 360, PAPER, '62%', INK)
-wedge('pie62y', A38, 360, YEL, '62%', INK)
-label('l_fsgkeeps', 'FSG KEEPS 62%', 52, 'typewriter_bold')
-label('l_to1892', '38% TO 1892 HOLDINGS', 52, 'typewriter_bold')
-
-# --- money bundles
 def bundle(name, w=440, h=220):
     s = Sheet(w, h, GREEN, nc._seed(), N.PAPER_CORE)
     xs = np.linspace(16, w - 16, 140)
@@ -61,43 +36,61 @@ def bundle(name, w=440, h=220):
     s.text('£', w / 2, h / 2 + 46, 130, 'poster', INK, 'ms')
     s.cut_rect(1.2, 2.0)
     return export(s, name)
+
+SKY = '#8FC3EA'
+ransom2('w_liverpool', 'LIVERPOOL', 150, 81, SP)
+ransom('w_bezos', 'BEZOS', 230, 85)
+ransom('w_offside', 'OFFSIDE', 190, 31)
+ransom('w_stories', 'STORIES', 190, 33)
+arrow('arrow')
+def cross(name, w=260, colour=LFC, t=0.2):
+    s = Sheet(w, w, colour, nc._seed(), N.PAPER_CORE); a, b = w * t, w * (1 - t); c = w / 2; k = w * 0.5 - w * t
+    s.cut([(8, a), (a, 8), (c, c - k + a - 8), (b, 8), (w - 8, a), (c + k - a + 8, c), (w - 8, b), (b, w - 8), (c, c + k - a + 8), (a, w - 8), (8, b), (c - k + a - 8, c)])
+    return export(s, name)
+cross('cross')
 for k in range(3): bundle(f'cash{k}')
+A38 = 0.38 * 360
+wedge('pie38', 0, A38, LFC, '38%', 'knock')
+wedge('pie62', A38, 360, PAPER, '62%', INK)
 
-# --- buyer
-label('n1892', '1892', 300, 'poster', INK, YEL, pad=(0.2, 0.13))
-label('l_founded', 'THE YEAR LIVERPOOL WERE FOUNDED', 40, 'typewriter_bold')
-label('l_buyer', 'THE BUYER', 84, 'poster', 'knock', PAPER, block=LFC, pad=(0.4, 0.26))
-
-# --- who (name cards: typography only, no faces)
-paper('card_bhatia', 640, 300, [('LEADS THE CONSORTIUM', 32, 62, 32, 'typewriter_bold', 'ls'), ('AMIT BHATIA', 320, 190, 104, 'poster', 'ms'), ('FORMER QPR CO-OWNER', 320, 256, 32, 'typewriter_bold', 'ms')], colour=PAPER)
-paper('card_bezos', 560, 270, [('INVESTOR', 30, 58, 30, 'typewriter_bold', 'ls'), ('JEFF BEZOS', 280, 170, 96, 'poster', 'ms'), ('VIA HIS K5 FUND', 280, 232, 30, 'typewriter_bold', 'ms')], colour=YEL)
-paper('card_saverin', 640, 270, [('INVESTOR', 30, 58, 30, 'typewriter_bold', 'ls'), ('EDUARDO SAVERIN', 320, 170, 90, 'poster', 'ms'), ('FACEBOOK CO-FOUNDER · FAMILY OFFICE', 320, 232, 26, 'typewriter_bold', 'ms')], colour=NEWS)
-
-# --- approved
-label('l_ifr', 'INDEPENDENT FOOTBALL REGULATOR', 58, 'poster', INK, PAPER, pad=(0.3, 0.22))
-label('l_pl', 'PREMIER LEAGUE', 80, 'poster', INK, PAPER, pad=(0.3, 0.22))
-label('l_wsl', 'WSL FOOTBALL', 80, 'poster', INK, PAPER, pad=(0.3, 0.22))
-stamp('stamp_ok', 'APPROVED', 120, 560, 190, LFC)
-label('l_date', 'CONFIRMED 7 DEC 2026', 46, 'typewriter_bold')
-
-# --- option + valuation
-label('l_option', 'OPTION ON THE OTHER 62%', 64, 'poster', 'knock', PAPER, block=BLACK, pad=(0.3, 0.2))
-label('l_12m', 'IN 12 MONTHS · REPORTEDLY', 44, 'typewriter_bold')
-label('n_53bn', '£5.3bn', 260, 'poster', 'knock', PAPER, block=LFC, pad=(0.22, 0.14))
-label('n_300s', '£300m', 130, 'poster', INK, PAPER, pad=(0.22, 0.14))
-label('l_v2010', '2010', 44, 'typewriter_bold')
-label('l_vnow', 'WHOLE-CLUB VALUE, REPORTED', 40, 'typewriter_bold')
-
-# --- cta
-paper('q', 960, 340, [('FSG OUT', 480, 160, 140, 'poster', 'ms'), ('WITHIN A YEAR?', 480, 290, 110, 'poster', 'ms')], colour=YEL)
+# S0 hook
+label('n_2bn', '£2bn', 280, 'poster', 'knock', PAPER, block=LFC, pad=(0.22, 0.14))
+label('n_q', '?', 360, 'poster', INK, YEL, pad=(0.3, 0.1))
+label('l_mancity', 'MAN CITY MONEY?', 100, 'poster', INK, SKY, pad=(0.3, 0.2))
+label('l_rep', 'REPORTED', 44, 'typewriter_bold')
+label('l_k5', "VIA HIS K5 FUND, IN A 38% STAKE", 36, 'typewriter_bold')
+# S1 where the money went
+label('l_notquite', 'NOT QUITE.', 120, 'poster', 'knock', PAPER, block=BLACK, pad=(0.3, 0.2))
+label('l_fsg', 'FSG', 200, 'poster', INK, PAPER, pad=(0.3, 0.14))
+label('l_fsgfull', 'FENWAY SPORTS GROUP', 34, 'typewriter_bold')
+label('l_budget', 'TRANSFER BUDGET', 92, 'poster', INK, PAPER, pad=(0.3, 0.2))
+label('l_shares', "FOR 38% OF FSG'S SHARES", 48, 'typewriter_bold')
+# S2 none announced
+paper('memo', 900, 470, [('NEW TRANSFER MONEY:', 450, 110, 64, 'poster', 'ms'), ('NONE', 450, 300, 190, 'poster', 'ms'), ('ANNOUNCED', 450, 410, 80, 'poster', 'ms')], colour=PAPER)
+label('l_asof', 'AS OF 8 DEC 2026', 52, 'typewriter_bold')
+# S3 who owns it
+label('l_pfsg', 'FSG: 62% · MAJORITY', 60, 'poster', INK, PAPER, pad=(0.3, 0.2))
+label('l_p1892', '1892 HOLDINGS: 38%', 60, 'poster', 'knock', PAPER, block=LFC, pad=(0.3, 0.2))
+label('l_run', 'FSG STILL RUN THE CLUB', 70, 'poster', INK, YEL, pad=(0.3, 0.2))
+label('l_who', 'LED BY AMIT BHATIA · BEZOS K5 FUND · SAVERIN FAMILY OFFICE', 22, 'typewriter_bold')
+# S4 the twist
+label('l_twist', 'THE TWIST', 110, 'poster', 'knock', PAPER, block=LFC, pad=(0.34, 0.22))
+paper('optcard', 860, 430, [('1892 HOLDINGS HAS AN', 430, 80, 40, 'typewriter_bold', 'ms'), ('OPTION', 430, 250, 190, 'poster', 'ms'), ('TO TAKE CONTROL WITHIN 12 MONTHS', 430, 360, 38, 'typewriter_bold', 'ms')], colour=YEL)
+stamp('stamp_if', 'ONLY IF FSG SELL', 100, 760, 170, LFC)
+label('l_notcommit', 'AN OPTION, NOT A COMMITMENT', 64, 'poster', 'knock', PAPER, block=BLACK, pad=(0.3, 0.2))
+# S5 value
+label('l_v2010', 'FSG PAID, 2010', 44, 'typewriter_bold')
+label('n_300s', '£300m', 150, 'poster', INK, PAPER, pad=(0.22, 0.14))
+label('n_5bn', '£5bn+', 280, 'poster', 'knock', PAPER, block=LFC, pad=(0.22, 0.14))
+label('l_vnow', 'CLUB VALUE NOW, REPORTED', 44, 'typewriter_bold')
+# S6 cta
+paper('q', 980, 360, [('WILL BEZOS MONEY', 490, 150, 120, 'poster', 'ms'), ('EVER REACH THE PITCH?', 490, 300, 100, 'poster', 'ms')], colour=YEL)
 label('l_yesno', 'YES OR NO?', 130, 'poster', 'knock', PAPER, block=LFC, pad=(0.3, 0.2))
-label('l_fsg', 'FENWAY SPORTS GROUP (FSG)', 44, 'typewriter_bold')
-
-# --- sources (kept above the IG UI band)
-label('l_srcA', 'SOURCES: LIVERPOOL ECHO · CITY AM · ESPN · THE TIMES', 22, 'typewriter_bold')
-label('l_srcB', 'SOURCES: ESPN · YAHOO / ROUNDTABLE', 24, 'typewriter_bold')
-label('l_srcC', 'SOURCES: ESPN · SPORTS BUSINESS JOURNAL', 24, 'typewriter_bold')
-label('l_srcD', 'SOURCES: THE TIMES · YAHOO / ROUNDTABLE', 24, 'typewriter_bold')
+# sources (kept above the IG UI band)
+label('l_srcA', 'SOURCES: THE TIMES · ESPN · SPORTS ILLUSTRATED', 24, 'typewriter_bold')
+label('l_srcB', 'SOURCES: LIVERPOOL FC · BBC SPORT · THE GUARDIAN', 24, 'typewriter_bold')
+label('l_srcC', 'SOURCES: BBC SPORT · THE GUARDIAN · SKY SPORTS', 24, 'typewriter_bold')
+label('l_srcD', 'SOURCES: LIVERPOOL ECHO · CITY AM · BBC SPORT · THE TIMES', 22, 'typewriter_bold')
 s = nc.newsprint(1000, 520, columns=5, size=10, headline=0, picture=False, ad=False, folio=False)
 s.tear('rb', depth=14, rim=9); export(s, 'news1')
 s = nc.newsprint(760, 900, columns=4, size=10, headline=0, picture=False, ad=False, folio=False)

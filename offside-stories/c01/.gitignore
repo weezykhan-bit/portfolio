@@ -1,0 +1,14 @@
+*.mp4
+*.jpg
+*.png
+*.wav
+assets/
+cover/
+mus/
+review/
+vo/
+index.html
+hyperframes.json
+compositions/
+fonts/
+crests/

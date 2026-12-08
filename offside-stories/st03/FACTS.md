@@ -1,0 +1,38 @@
+# ST-03 facts (checked 8 Dec 2026; every source below was read in this run with Firecrawl). Rule: 2 independent sources per fact or cut.
+
+| On screen / VO | Source 1 | Source 2 |
+|---|---|---|
+| Keane was first fined £5,000 (and banned 3 games) after the 2001 sending-off ("fined £5,000 for a tackle") | ESPN, "Keane takes revenge on Haaland" (6 Dec 2012): http://en.espn.co.uk/football/sport/story/182508.html ("initially received a three-game suspension and a £5,000 fine") | Goal, "Mythbuster: Did Roy Keane end Alf-Inge Haaland's career?" (Apr 2020): https://www.goal.com/en-us/news/mythbuster-did-roy-keane-end-alf-inge-haalands-career/fmtobupz9vw21v73ve7ruztcn ("fined £5,000 … and suspended for three games for his dismissal"); also talkSPORT (1 Oct 2022): https://talksport.com/football/843884/roy-keane-tackle-alf-inge-haaland-erling-haaland-man-city-man-utd/ |
+| Alf-Inge Haaland is Erling Haaland's father ("Erling Haaland's dad", "his son Erling") | Goal (2020, as above: "Erling's father") | talkSPORT (2022, as above: "Alf-Inge Haaland has a rather famous son … Erling Haaland, Man City's … superstar") |
+| "Then he wrote about it: £150,000" / record £150,000 fine and five-match ban after the autobiography | BBC Sport, "Keane banned for five games" (Oct 2002): http://news.bbc.co.uk/sport1/hi/football/teams/m/man_utd/2326105.stm ("a five-match ban and a record £150,000 fine") | The Guardian, "Keane fined and banned" (16 Oct 2002): https://www.theguardian.com/football/2002/oct/16/newsstory.sport7 ("banned for five games and fined a record £150,000") |
+| Keane was charged by the FA with bringing the game into disrepute (VO: "charged and banned by the FA") | The Guardian, "Keane faces two disrepute charges" (5 Sep 2002): https://www.theguardian.com/football/2002/sep/05/newsstory.sport3 | BBC Sport (Oct 2002, as above: "found guilty on two charges of bringing the game into disrepute") |
+| 1997: Keane tore his own cruciate ligament trying to trip Haaland (Leeds v Man United, Elland Road) | The Guardian (5 Sep 2002: "Keane ruptured his cruciate knee ligaments at Elland Road after attempting to trip Haaland") | ESPN (2012: "trying to trip him up … tore his cruciate ligament"); Goal (2020) |
+| Haaland accused him of faking it | The Guardian (5 Sep 2002: "who accused him of feigning injury") | ESPN (2012: "accused him of faking it"); Goal |
+| 21 April 2001, Manchester derby at Old Trafford; Haaland now played for City | The Guardian (5 Sep 2002: "the Premiership derby at Old Trafford on April 21 2001") | BBC Sport, "Keane escapes legal action" (13 Feb 2003): http://news.bbc.co.uk/sport1/hi/football/teams/m/man_city/2757849.stm ("the tackle on the 21st of April 2001"); ESPN; Goal |
+| Keane caught Haaland's right knee | Goal (2020: "caught Haaland flush on the right knee") | talkSPORT (2022: "Keane targeted the right knee"); Guardian 2009 ("Keane's tackle on the right") |
+| Red card | The Guardian (5 Sep 2002: "sent off by the referee David Elleray") | ESPN (2012); Goal ("straight red card") |
+| In his 2002 autobiography Keane later wrote: "I'd waited long enough. I hit him hard." (shown in quote marks: identical clean wording in both sources; the book's expletive was left out) | The Guardian (5 Sep 2002: "I'd waited long enough. I hit him hard. The ball was there (I think).") | BBC Sport (13 Feb 2003: "I'd waited long enough. I hit him hard. The ball was there (I think). Take that.") |
+| Keane denied setting out to injure any player (paraphrase, no quote marks) | The Guardian (5 Sep 2002: Keane insisted he had "never deliberately set out to injure any player") | ESPN (2012: Keane said he had "never in my career set out to deliberately injure any player"); talkSPORT/Goal quote his 2014 book: "I had no wish to injure him" |
+| Haaland retired in 2003 | The Guardian, "Seven deadly sins" (18 May 2009): https://www.theguardian.com/football/2009/may/18/seven-deadly-sins-roy-keane-wrath ("retired in 2003") | Goal (2020: "forced to retire due to injury in 2003"); ESPN (released by City Feb 2003, retired soon after) |
+| "Whether the tackle ended his career is disputed" | ESPN (2012: "virtually ended the career") and Guardian 2009 ("he always believed it was Keane's tackle on the right that did for him"; Haaland: "Did that tackle end my career? Well, I never played a full game again, did I?") | Goal (2020: "ending Haaland's career isn't one of them"; surgery was on his left knee) and talkSPORT (2022: "did not end his career"; Haaland 2014: "I never actually said he finished my career") |
+| Erling Haaland plays for Manchester City now (Dec 2026) | BBC Sport gossip column (7 Dec 2026): https://www.bbc.com/sport/football/articles/cm8945q31ed1o ("Manchester City's Erling Haaland") | ESPN match page Brentford 1-1 Man City (5 Dec 2026): https://global.espn.com/football/match/_/gameId/401879214/manchester-city-brentford (E. Haaland, MNC forward); Yahoo Sports (Dec 2026) |
+| Follow-hook: "Tomorrow: Messi bathed baby Lamine Yamal for a 2007 charity calendar" (ST-04 is in the queue for Thu 10 Dec 2026) | Premise spot-checked: FIFA.com (15 Jul 2026), "The story behind the viral Messi and Yamal baby photo" | UNICEF USA, "Messi Meets Lamine Yamal" ("The year was 2007"); NBC News. Note: the shoot was in 2007, the calendar was the 2008 edition; ST-04's producer must do the full check and should word it "a 2007 photo shoot for a charity calendar". |
+
+## Cut / not used
+- **"The tackle ended Haaland's career"**: disputed (ESPN/Guardian 2009 lean yes; Goal and talkSPORT say no; Haaland himself said both). Not claimed; presented as "disputed".
+- **"Haaland never played a full game again"**: in Guardian 2009 and ESPN, but Goal/talkSPORT say he played 68 minutes of his next league game; wording is Haaland's own; cut for length and to avoid implying cause.
+- **"Haaland played 48 more minutes"** (ESPN) vs **"68 minutes of the next league game"** (Goal/talkSPORT): sources disagree. Cut.
+- **Minute of the tackle** (86th / "four minutes remaining" / "five minutes remaining"): sources disagree. Cut.
+- **The full book quote** with expletives, "Take that you c…", "And don't ever stand over me…": not used (taste + legal); only the two clean sentences in both BBC and Guardian.
+- **Fine "two weeks' wages", "£90,000 a week" wage, "£2m from the book"**: one source each or estimates. Cut.
+- **Ban start date 4 Nov 2002, matches missed**: BBC + Guardian agree but not needed. Not used.
+- **Man City considered legal action, dropped Feb 2003**: BBC 2003 only read. Not used.
+- **Keane's 2014 book "I wanted to hurt him"**: in Goal + talkSPORT, but not needed and inflammatory. Not used.
+- **Erling born in Leeds, July 2000**: one reliable source (talkSPORT). Not used.
+- **"Cheat", "robbed", "assault", "career-ender"**: banned wording, not used.
+
+## Photos and graphics
+- **No player photos.** Wikimedia Commons API returned HTTP 429 (rate limit) on every licence check this run, so no CC BY/CC0 licence could be confirmed; per runbook §2/§3p the hero is a drawn paper shirt (KEANE red, HAALAND sky-blue / Leeds white, ERLING sky-blue), names only, no squad numbers (not sourced). No AI faces, no match footage, no broadcast audio.
+- The book on screen is our own plain red hardback drawing ("THE AUTOBIOGRAPHY 2002"), not the real cover.
+- Crests: existing repo files `crests/manutd.png` and `crests/mancity.png` (as used in S-02), shown for identification only; "Not affiliated" in captions and on screen.
+- Music: original procedural bed (`make_bed.py`), no commercial music. SFX: the channel's existing SFX set (copied from st02/assets/sfx).

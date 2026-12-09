@@ -1,0 +1,16 @@
+"""Template overlay labels (name stickers, recreation disclaimer, panel captions) in the cs01 collage kit."""
+exec(open('../../../cs01/gen_assets.py').read().split("# ---------------------------------------------------------------- board")[0])
+_s = open('../../../cs01/gen_assets.py').read()
+UTD, SKY, NAVY = '#DA291C', '#6CABDD', '#1C2C5B'
+label('nm_keane', 'KEANE', 70, 'poster', 'knock', PAPER, block=UTD, pad=(0.32, 0.2))
+label('nm_haaland', 'HAALAND', 70, 'poster', 'knock', PAPER, block=SKY, pad=(0.32, 0.2))
+label('rec1', 'RECREATION · GENERIC FIGURES', 26, 'typewriter_bold')
+label('rec2', 'POSITIONS APPROXIMATE · NOT MATCH FOOTAGE', 26, 'typewriter_bold')
+label('knee', 'RIGHT KNEE', 54, 'poster', INK, YEL, pad=(0.3, 0.18))
+label('src', 'SOURCES: BBC SPORT · THE GUARDIAN · ESPN · GOAL · TALKSPORT', 20, 'typewriter_bold')
+label('date', '21 APRIL 2001 · OLD TRAFFORD', 34, 'typewriter_bold')
+label('p1', '1. THE RUN-UP', 30, 'typewriter_bold')
+label('p2', '2. CONTACT: RIGHT KNEE', 30, 'typewriter_bold')
+label('p3', '3. RED CARD', 30, 'typewriter_bold')
+json.dump(M, open('assets/img/manifest.json', 'w'))
+print(M)

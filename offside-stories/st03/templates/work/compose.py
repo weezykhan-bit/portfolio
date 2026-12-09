@@ -407,6 +407,59 @@ def look_H2():
     return c, dict(keane=(K['headc'][0] - 10, K['headc'][1] - 150), haaland=(H['headc'][0] + 20, H['headc'][1] - 150)), (x + 200, y + 190, x + 140, y + 130)
 
 
+
+# ------------------------------------------------------------------ D2: improved 3D toon (rebuilt scene, rev 3) + 2D kit layer
+CROP2 = (30, 70, 30 + 480, 70 + 613)
+def r2c2(x, y): return ((x - CROP2[0]) * CW / (CROP2[2] - CROP2[0]), (y - CROP2[1]) * CH / (CROP2[3] - CROP2[1]))
+
+
+def puff(canvas, cx, cy, r, seed, col='#E6DCC6'):
+    rr = random.Random(seed)
+    pts = [(cx + math.cos(t) * r * rr.uniform(0.8, 1.1), cy + math.sin(t) * r * 0.72 * rr.uniform(0.8, 1.1)) for t in np.linspace(0, 2 * math.pi, 18)[:-1]]
+    p, xy = paper_piece(pts, col, seed); shadow_paste(canvas, p, xy, off=(3, 5), blur=3, alpha=90)
+    ImageDraw.Draw(canvas).line(pts + [pts[0]], fill=INK, width=2)
+
+
+def look_D2():
+    r = Image.open(f'{RAW}/D2.png').convert('RGB').crop(CROP2).resize((CW, CH), Image.LANCZOS)
+    r = halftone(r, cell=6, mix=0.28)                       # dot screen lands in the toon shadow bands + dark stand
+    c = grain(r, 4).convert('RGBA')
+    # floodlight glows (screen-blended radial bloom)
+    g = Image.new('RGB', (CW, CH), (0, 0, 0)); gd = ImageDraw.Draw(g)
+    for x, y in (r2c2(95, 97), r2c2(255, 120)):
+        for rad, a in ((150, 40), (95, 70), (55, 120)): gd.ellipse((x - rad, y - rad * 0.8, x + rad, y + rad * 0.8), fill=(a, a - 6, a - 24))
+    c = ImageChops.screen(c.convert('RGB'), g.filter(ImageFilter.GaussianBlur(30))).convert('RGBA')
+    d = ImageDraw.Draw(c, 'RGBA')
+    # speed lines behind the red player's slide (2D, tilted with the dutch angle)
+    rr = random.Random(11)
+    for k in range(6):
+        y0 = 735 + k * 24 + rr.uniform(-5, 5); x0 = 735 + rr.uniform(0, 40) + k * 6; L = rr.uniform(80, 140)
+        for w, col in ((9, (31, 28, 26, 255)), (5, (241, 236, 224, 255))):
+            d.line((x0, y0, x0 + L, y0 + L * 0.07), fill=col, width=w)
+    # cut-paper dust burst where the slide meets the turf (not at the knee)
+    for k, (x, y, rad) in enumerate(((655, 985, 20), (700, 972, 26), (748, 978, 22), (735, 945, 16), (790, 962, 18), (690, 940, 13))):
+        puff(c, x, y, rad, 40 + k)
+    # cut-paper star burst on the contact (offset up-left so the boot-to-knee touch stays visible)
+    kx, ky = r2c2(200, 509)
+    burst(c, kx - 58, ky - 40, r=64, n=11, fill='#FFE600', seed=6)
+    burst(c, kx - 58, ky - 40, r=34, n=9, fill='#FFFFFF', outline=None, seed=7)
+    names = dict(keane=(690, 455), haaland=(225, 245))
+    return c, names, (kx - 165, ky + 175, kx, ky)
+
+
+def d_vs_d2():
+    f = ImageFont.truetype(FONT_POSTER, 58); f2 = ImageFont.truetype(FONT_TW, 28)
+    tiles = [('D', f'{OUT}/D-3d-toon.png', 'BEFORE: old 3D toon'), ('D2', f'{OUT}/D2-3d-toon.png', 'AFTER: improved 3D toon'),
+             ('raw', f'{RAW}/D2.png', 'D2 render, no overlays')]
+    W = 40 + len(tiles) * 580; sh = Image.new('RGB', (W, 1120), (21, 19, 18)); d = ImageDraw.Draw(sh)
+    for k, (L_, fn, t) in enumerate(tiles):
+        x = 40 + k * 580
+        sh.paste(Image.open(fn).convert('RGB').resize((540, 960), Image.LANCZOS), (x, 130))
+        bw = 84 if len(L_) < 2 else 130
+        d.rectangle((x, 30, x + bw, 114), fill=rgb(YEL) if L_ != 'raw' else (241, 236, 224)); d.text((x + bw / 2, 74), L_, font=f, fill=rgb(INK), anchor='mm')
+        d.text((x + bw + 18, 74), t, font=f2, fill=(241, 236, 224), anchor='lm')
+    sh.save(f'{OUT}/D-vs-D2.png')
+
 def sheets():
     """two contact sheets, every tile 540x960, labelled"""
     looks = [('A', 'A-paper', '2D paper cut-out'), ('B', 'B-3d-clean', '3D clean'), ('C', 'C-3d-papercraft', '3D papercraft'),
@@ -437,6 +490,7 @@ if __name__ == '__main__':
         elif k == 'F': clip, nm, kn = look_F(); frame(clip, f'{OUT}/F-tactics-board.png', nm, kn)
         elif k == 'G': clip, nm, kn = look_G(); frame(clip, f'{OUT}/G-newsprint-strip.png', nm, kn)
         elif k == 'I': clip, nm, kn = look_I(); frame(clip, f'{OUT}/I-pixel.png', nm, kn)
+        elif k == 'D2': clip, nm, kn = look_D2(); frame(clip, f'{OUT}/D2-3d-toon.png', nm, kn); d_vs_d2()
         elif k in R3:
             p = f'{RAW}/{k}.png'
             if not os.path.exists(p):
@@ -449,5 +503,5 @@ if __name__ == '__main__':
                 for rr_ in (62, 70): dd.ellipse((rx - rr_, ry - rr_, rx + rr_, ry + rr_), outline=(235, 35, 35), width=7)
             frame(clip, f'{OUT}/{R3[k]}.png', {kk: tuple(v) for kk, v in cfg.get('names', N3).items()}, tuple(cfg.get('knee', K3)) if cfg.get('knee', 1) else None)
         print('done', k)
-    sheets()
+    if any(k != 'D2' for k in want): sheets()
 

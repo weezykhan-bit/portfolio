@@ -10,5 +10,11 @@
     "autoProxy": true
   },
   "authoringSkill": "hyperframes",
-  "registryItems": []
+  "registryItems": [
+    {
+      "name": "number-wheel",
+      "type": "hyperframes:component",
+      "target": "compositions/components/number-wheel.html"
+    }
+  ]
 }

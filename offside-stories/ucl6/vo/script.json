@@ -17,17 +17,17 @@
  },
  {
   "beat": "tl1",
-  "show": "Real Madrid led 2-0 after four minutes. Mbappé, then Diomande.",
-  "say": "Real Madrid led two nil after four minutes. Em-bappay, then Dee-o-mahnday.",
+  "show": "Real Madrid led 2-0 after four minutes.",
+  "say": "Real Madrid led two nil, after four minutes.",
   "start": 6.278,
-  "dur": 4.725,
-  "gap": 0.12
+  "dur": 2.928,
+  "gap": 0.15
  },
  {
   "beat": "tl2",
   "show": "Six goals, all of them before half-time.",
   "say": "Six goals, all of them before half-time.",
-  "start": 11.123,
+  "start": 9.356,
   "dur": 2.408,
   "gap": 0.2
  },
@@ -35,7 +35,7 @@
   "beat": "card",
   "show": "Arsenal 2, Real Madrid 4. Madrid: six wins from six, and first club through.",
   "say": "Arsenal two, Real Madrid four. Madrid: six wins from six, and first club through.",
-  "start": 13.731,
+  "start": 11.964,
   "dur": 5.235,
   "gap": 0.2
  },
@@ -43,7 +43,7 @@
   "beat": "liv",
   "show": "Liverpool led Porto, then lost 2-1 to two late goals.",
   "say": "Liverpool led Porto, then lost two one, to two late goals.",
-  "start": 19.166,
+  "start": 17.399,
   "dur": 3.603,
   "gap": 0.2
  },
@@ -51,7 +51,7 @@
   "beat": "table",
   "show": "Liverpool are 7th. Arsenal are 9th, one place outside the top eight.",
   "say": "Liverpool are seventh. Arsenal are ninth, one place outside the top eight.",
-  "start": 22.969,
+  "start": 21.202,
   "dur": 4.445,
   "gap": 0.25
  },
@@ -59,7 +59,7 @@
   "beat": "cta",
   "show": "Do Arsenal make it? Yes or no.",
   "say": "Do Arsenal make it? Yes, or no?",
-  "start": 27.664,
+  "start": 25.897,
   "dur": 2.379,
   "gap": 0.0
  }

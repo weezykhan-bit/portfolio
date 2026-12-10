@@ -3,7 +3,7 @@
 L = [
 ("hook1", "Arsenal conceded 4 goals in 5 Champions League games.", "Arsenal conceded four goals in five Champions League games.", 0.12),
 ("hook2", "Then 4 in 45 minutes.", "Then four, in forty-five minutes.", 0.2),
-("tl1",   "Real Madrid led 2-0 after four minutes. Mbappé, then Diomande.", "Real Madrid led two nil after four minutes. Em-bappay, then Dee-o-mahnday.", 0.12),
+("tl1",   "Real Madrid led 2-0 after four minutes.", "Real Madrid led two nil, after four minutes.", 0.15),
 ("tl2",   "Six goals, all of them before half-time.", "Six goals, all of them before half-time.", 0.2),
 ("card",  "Arsenal 2, Real Madrid 4. Madrid: six wins from six, and first club through.", "Arsenal two, Real Madrid four. Madrid: six wins from six, and first club through.", 0.2),
 ("liv",   "Liverpool led Porto, then lost 2-1 to two late goals.", "Liverpool led Porto, then lost two one, to two late goals.", 0.2),

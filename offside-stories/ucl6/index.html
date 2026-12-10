@@ -9,7 +9,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0c10}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1c1a22 0%,#0d0c10 70%);font-family:'League Gothic',sans-serif;color:#F1ECE0}
 .clip{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .scene{z-index:2}.drift,.cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.scene .cam>*{position:absolute}
+.out{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.scene .out>*{position:absolute}
+#sb{z-index:3}#sbw,#sbi{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sbt{position:absolute;width:170px;height:170px}.sbn{position:absolute;width:240px;text-align:center;font-size:46px}
 #bg{z-index:1}#caps{z-index:6}
 .slash{position:absolute;width:1500px;height:230px;background:linear-gradient(90deg,rgba(242,194,0,0),rgba(242,194,0,.2) 40%,rgba(242,194,0,0));transform:rotate(-24deg)}
 .slash.s2{background:linear-gradient(90deg,rgba(215,38,30,0),rgba(215,38,30,.26) 50%,rgba(215,38,30,0))}
@@ -30,9 +33,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0c10}
 .red .lg{color:#fff;padding-top:8px}
 .bar{border-radius:6px}.bar.cr{background:#F1ECE0}.bar.yb{background:#F2C200}.bar.track{background:#2b2832}
 .tick{width:18px;height:86px;background:#151312;border:4px solid #fff;border-radius:6px}
-.flap{background:linear-gradient(180deg,#2a262f 0 49.2%,#08070a 49.2% 50.8%,#1d1a22 50.8%);color:#F1ECE0;font-family:'League Gothic',sans-serif;text-align:center;border-radius:20px;box-shadow:0 0 0 6px #F1ECE0,10px 16px 0 6px rgba(0,0,0,.5);overflow:hidden}
-.flap span{position:absolute;left:0;top:0;width:100%;text-align:center}
-.flap.fy{color:#F2C200}
+.flap{background:linear-gradient(180deg,#2a262f 0 50%,#1d1a22 50%);color:#F1ECE0;font-family:'League Gothic',sans-serif;text-align:center;border-radius:20px;box-shadow:0 0 0 6px #F1ECE0,10px 16px 0 6px rgba(0,0,0,.5);overflow:hidden}
+.flap{position:absolute}.flap .st span,.reel .st span{display:block;text-align:center}
+.flap::after{content:'';position:absolute;left:0;top:calc(50% - 3px);width:100%;height:6px;background:#08070a}
+.reel{overflow:hidden;font-family:'League Gothic',sans-serif;letter-spacing:2px}.reel.y{color:#F2C200}
+.flap.fy{color:#F2C200;border-radius:14px;box-shadow:0 0 0 5px #F1ECE0,8px 10px 0 5px rgba(0,0,0,.5)}
 .head{width:18px;height:58px;background:#fff;border-radius:6px;box-shadow:0 0 0 4px #0d0c10}
 .stem{width:6px}.stem.sy{background:#F2C200}.stem.sr{background:#D7261E}
 .pin{width:34px;height:34px;border-radius:50%;border:5px solid #0d0c10}.pin.py{background:#F2C200}.pin.pr{background:#D7261E}
@@ -42,18 +47,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0c10}
 .dash{border:4px dashed #6d6775;border-radius:6px}
 .paper{background:#F1ECE0;color:#151312}
 .lab{font-family:'Courier Prime',monospace;font-weight:700;letter-spacing:3px;padding:14px 24px 8px;white-space:nowrap;box-shadow:8px 10px 0 rgba(0,0,0,.5)}
-.strip{width:640px;height:92px;display:flex;align-items:center;background:#F1ECE0;color:#151312;box-shadow:8px 10px 0 rgba(0,0,0,.55)}
-.strip b{flex:none;width:170px;height:92px;font:400 78px/100px 'League Gothic',sans-serif;text-align:center;letter-spacing:1px}
+.strip{width:660px;height:100px;display:flex;align-items:center;background:#F1ECE0;color:#151312;box-shadow:8px 10px 0 rgba(0,0,0,.55)}
+.strip b{flex:none;width:190px;height:100px;font:400 84px/108px 'League Gothic',sans-serif;text-align:center;letter-spacing:1px}
 .strip.sm b{background:#151312;color:#F2C200}.strip.sa b{background:#D7261E;color:#fff}
-.strip span{font:700 44px/1 'Courier Prime',monospace;margin-left:22px;padding-top:6px;letter-spacing:1px}
-.strip i{font:400 72px/1 'League Gothic',sans-serif;font-style:normal;color:#D7261E;margin-left:auto;margin-right:22px;padding-top:8px}
+.strip span{font:700 48px/1 'Courier Prime',monospace;margin-left:22px;padding-top:6px;letter-spacing:1px}
+.strip i{font:400 80px/1 'League Gothic',sans-serif;font-style:normal;color:#D7261E;margin-left:auto;margin-right:22px;padding-top:8px}
 .w{width:52px;height:60px;background:#F2C200;color:#151312;font:400 52px/66px 'League Gothic',sans-serif;text-align:center;border-radius:6px}
 .stamp{font:400 84px/.96 'League Gothic',sans-serif;letter-spacing:3px;color:#151312;background:#F2C200;padding:18px 24px 8px;text-align:center;box-shadow:10px 12px 0 rgba(0,0,0,.55);white-space:nowrap}
 .stamp.sr2{background:#fff;color:#D7261E;border:8px solid #D7261E;font-size:74px;padding:12px 20px 4px}
-.step{width:296px;height:160px;border-radius:14px;background:#24212b;border:6px solid #F1ECE0;text-align:center;font:400 104px/1 'League Gothic',sans-serif;letter-spacing:2px}
+.step{width:300px;height:196px;border-radius:14px;background:#24212b;border:6px solid #F1ECE0;text-align:center;font:400 130px/1 'League Gothic',sans-serif;letter-spacing:2px}
 .step small{display:block;font:700 28px/1 'Courier Prime',monospace;letter-spacing:2px;color:#a39daa;margin:16px 0 2px}
 .step.s1{border-color:#F2C200;color:#F2C200}.step.s3{background:#00428C;border-color:#fff}.step.s3 small{color:#fff}
-.tr{width:980px;height:80px;background:#1d1a22;border-left:10px solid #F1ECE0;display:flex;align-items:center;gap:18px;font:400 58px/1 'League Gothic',sans-serif;color:#F1ECE0;letter-spacing:2px;padding:4px 22px 0 0}
+.tr{width:980px;height:88px;background:#1d1a22;border-left:10px solid #F1ECE0;display:flex;align-items:center;gap:18px;font:400 58px/1 'League Gothic',sans-serif;color:#F1ECE0;letter-spacing:2px;padding:4px 22px 0 0}
 .tr b{font-weight:400;width:74px;text-align:center;font-size:66px;color:#F2C200;flex:none}
 .tr .tile{box-shadow:none;margin-top:-4px}
 .tr .nm{width:300px;white-space:nowrap;flex:none}
@@ -61,200 +66,286 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0c10}
 .tr em{font-style:normal;font-size:68px;width:70px;text-align:right;margin-left:auto}
 .tr u{position:absolute;right:120px;top:-14px;text-decoration:none;font:700 28px/1 'Courier Prime',monospace;background:#F2C200;color:#151312;padding:7px 10px 3px;letter-spacing:2px;box-shadow:4px 5px 0 rgba(0,0,0,.5)}
 .tr.tr1{border-left-color:#F2C200}.tr.tr1 .pb{background:#F2C200}
-.tr.tra{background:#D7261E;border-left-color:#fff;height:92px}.tr.tra b{color:#fff}.tr.tra .pb{background:#fff}
+.tr.tra{border-left-color:#fff}.tr.tra b{color:#fff}.tr.tra .pb{background:#fff}
 .cutl{width:1080px;height:0;border-top:6px dashed #F2C200}
-.btn{width:440px;height:200px;border-radius:24px;font:400 170px/214px 'League Gothic',sans-serif;text-align:center;letter-spacing:4px;box-shadow:10px 14px 0 rgba(0,0,0,.5)}
+.btn{width:440px;height:220px;border-radius:24px;font:400 186px/236px 'League Gothic',sans-serif;text-align:center;letter-spacing:4px;box-shadow:10px 14px 0 rgba(0,0,0,.5)}
 .btn.by{background:#F2C200;color:#151312}.btn.bn{background:#D7261E;color:#fff}
 .cap{position:absolute;left:0;top:1462px;width:1080px;text-align:center}
 .cap span{display:inline-block;background:#F1ECE0;color:#151312;font:400 70px/1 'League Gothic',sans-serif;letter-spacing:2px;padding:20px 30px 10px;border-radius:10px;box-shadow:8px 10px 0 rgba(0,0,0,.55);white-space:nowrap}
+.pip{width:50px;height:50px;border-radius:8px;border:4px dashed #6d6775}
+.pip.on{background:#F2C200;border:0}.pip.onr{background:#D7261E;border:0}
+.slot{border-color:#a39daa;background:rgba(255,255,255,.05)}.w.wg{background:none;border:4px dashed #6d6775}
+.stamp.st7{font-size:96px;padding:14px 26px 6px}
+.hf-number-wheel{letter-spacing:0}
+
+
+  .hf-number-wheel {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--hf-wheel-gap, 0.02em);
+    color: var(--hf-wheel-color, inherit);
+    font-variant-numeric: tabular-nums;
+  }
+  .hf-number-wheel-digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .hf-number-wheel-strip {
+    display: grid;
+    transform: translateY(0em);
+    will-change: transform;
+  }
+  .hf-number-wheel-strip span {
+    height: 1em;
+    line-height: 1em;
+  }
 
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="31.29" data-width="1080" data-height="1920">
-<div id="bg" class="clip" data-start="0" data-duration="31.29" data-track-index="0" data-track-kind="graphics" data-layout-ignore aria-hidden="true"><div class="slash" id="sl1" style="left:-260px;top:420px"></div><div class="slash s2" id="sl2" style="left:480px;top:1150px"></div><div class="grid" id="grid"></div><div class="band" id="band"><div class="mq" id="mq">OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> </div><div class="eq"><span id="eq0" style="left:0px"></span><span id="eq1" style="left:36px"></span><span id="eq2" style="left:72px"></span><span id="eq3" style="left:108px"></span><span id="eq4" style="left:144px"></span><span id="eq5" style="left:180px"></span><span id="eq6" style="left:216px"></span><span id="eq7" style="left:252px"></span><span id="eq8" style="left:288px"></span><span id="eq9" style="left:324px"></span><span id="eq10" style="left:360px"></span><span id="eq11" style="left:396px"></span><span id="eq12" style="left:432px"></span><span id="eq13" style="left:468px"></span><span id="eq14" style="left:504px"></span><span id="eq15" style="left:540px"></span><span id="eq16" style="left:576px"></span><span id="eq17" style="left:612px"></span><span id="eq18" style="left:648px"></span><span id="eq19" style="left:684px"></span><span id="eq20" style="left:720px"></span><span id="eq21" style="left:756px"></span><span id="eq22" style="left:792px"></span><span id="eq23" style="left:828px"></span><span id="eq24" style="left:864px"></span><span id="eq25" style="left:900px"></span><span id="eq26" style="left:936px"></span><span id="eq27" style="left:972px"></span><span id="eq28" style="left:1008px"></span><span id="eq29" style="left:1044px"></span></div></div></div>
-<div id="s0" class="clip scene" data-start="0.000" data-duration="6.278" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s0d"><div class="cam" id="s0c"><div class="strap" id="h_strap" style="top:212px">CHAMPIONS LEAGUE · MATCHDAY 6</div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.28" data-width="1080" data-height="1920">
+<div id="bg" class="clip" data-start="0" data-duration="29.28" data-track-index="0" data-track-kind="graphics" data-layout-ignore aria-hidden="true"><div class="slash" id="sl1" style="left:-260px;top:420px"></div><div class="slash s2" id="sl2" style="left:480px;top:1150px"></div><div class="grid" id="grid"></div><div class="band" id="band"><div class="mq" id="mq">OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> </div><div class="eq"><span id="eq0" style="left:0px"></span><span id="eq1" style="left:36px"></span><span id="eq2" style="left:72px"></span><span id="eq3" style="left:108px"></span><span id="eq4" style="left:144px"></span><span id="eq5" style="left:180px"></span><span id="eq6" style="left:216px"></span><span id="eq7" style="left:252px"></span><span id="eq8" style="left:288px"></span><span id="eq9" style="left:324px"></span><span id="eq10" style="left:360px"></span><span id="eq11" style="left:396px"></span><span id="eq12" style="left:432px"></span><span id="eq13" style="left:468px"></span><span id="eq14" style="left:504px"></span><span id="eq15" style="left:540px"></span><span id="eq16" style="left:576px"></span><span id="eq17" style="left:612px"></span><span id="eq18" style="left:648px"></span><span id="eq19" style="left:684px"></span><span id="eq20" style="left:720px"></span><span id="eq21" style="left:756px"></span><span id="eq22" style="left:792px"></span><span id="eq23" style="left:828px"></span><span id="eq24" style="left:864px"></span><span id="eq25" style="left:900px"></span><span id="eq26" style="left:936px"></span><span id="eq27" style="left:972px"></span><span id="eq28" style="left:1008px"></span><span id="eq29" style="left:1044px"></span></div></div></div>
+<div id="s0" class="clip scene" data-start="0.000" data-duration="6.558" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s0d"><div class="cam" id="s0c"><div class="out" id="s0o"><div class="strap" id="h_strap" style="top:212px">CHAMPIONS LEAGUE · MATCHDAY 6</div>
 <div id='h_tile' class="tile" style="width:128px;height:128px;font-size:64px;background:#EF0107;color:#fff;border:6px solid #fff;left:56px;top:272px;z-index:3">ARS</div>
 <div class="lg" id="h_w1" style="left:206px;top:274px;font-size:130px;z-index:3">ARSENAL</div>
 <div class="lg" id="h_w2" style="left:572px;top:274px;font-size:130px;z-index:3">CONCEDED</div>
-<div class="panel" id="h_pan" style="left:50px;top:430px;width:450px;height:720px"></div>
-<div class="lg y" id="h_four" style="left:50px;top:416px;width:450px;text-align:center;font-size:980px;line-height:760px">4</div>
-<div class="lg" id="h_goals" style="left:540px;top:432px;font-size:236px">GOALS</div>
-<div class="lg y" id="h_in5" style="left:540px;top:658px;font-size:150px">IN 5 GAMES</div>
-<div class="mono" id="h_450" style="left:544px;top:818px;font-size:34px;color:#F1ECE0">= 450 MINUTES</div>
-<div class="red" id="h_then" style="left:530px;top:884px;width:500px;height:130px"><span class="lg" style="font-size:128px">THEN 4</span></div>
-<div class="red" id="h_in45" style="left:530px;top:1014px;width:500px;height:136px"><span class="lg" style="font-size:128px">IN 45 MIN</span></div>
-<div class="mono dim" id="h_lab" style="left:52px;top:1186px;font-size:30px">MINUTES IT TOOK TO CONCEDE 4</div>
-<div class="bar cr" id="h_b1" style="left:50px;top:1232px;width:980px;height:62px"></div>
-<div class="lg ink" id="h_b1n" style="left:900px;top:1232px;width:120px;text-align:right;font-size:60px;line-height:68px">450</div>
-<div class="mono ink" id="h_b1l" style="left:66px;top:1245px;font-size:32px">FIRST 5 GAMES</div>
-<div class="bar yb" id="h_b2" style="left:50px;top:1312px;width:98px;height:62px"></div>
-<div class="bar yb" id="h_b2x" style="left:50px;top:1312px;width:980px;height:62px"></div>
-<div class="lg y" id="h_b2n" style="left:164px;top:1312px;font-size:60px;line-height:68px">45</div>
-<div class="mono y" id="h_b2l" style="left:240px;top:1326px;font-size:32px">v REAL MADRID</div>
-<div class="mono ink" id="h_b2xl" style="left:500px;top:1326px;font-size:32px">45 MIN v REAL MADRID</div>
-<div class="tick" id="h_t0" style="left:109px;top:1300px"></div><div class="tick" id="h_t1" style="left:148px;top:1300px"></div><div class="tick" id="h_t2" style="left:442px;top:1300px"></div><div class="tick" id="h_t3" style="left:1010px;top:1300px"></div></div></div></div>
-<div id="s1" class="clip scene" data-start="6.278" data-duration="7.453" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s1d"><div class="cam" id="s1c"><div class="strap" style="top:212px">ARSENAL v REAL MADRID · FIRST HALF</div>
-<div id='t_ta' class="tile" style="width:170px;height:170px;font-size:85px;background:#EF0107;color:#fff;border:8px solid #fff;left:60px;top:300px">ARS</div><div id='t_tr' class="tile" style="width:170px;height:170px;font-size:85px;background:#fff;color:#1b2a5c;border:8px solid #D9B44A;left:850px;top:300px">RMA</div>
-<div class="flap" id="t_fa" style="left:268px;top:268px;width:212px;height:262px;font-size:300px;line-height:272px"><span id="t_fa_0" style="opacity:1">0</span><span id="t_fa_1" style="opacity:0">1</span><span id="t_fa_2" style="opacity:0">2</span></div><div class="lg" id="t_dash" style="left:494px;top:300px;font-size:200px;width:92px;text-align:center">–</div><div class="flap" id="t_fr" style="left:600px;top:268px;width:212px;height:262px;font-size:300px;line-height:272px"><span id="t_fr_0" style="opacity:1">0</span><span id="t_fr_1" style="opacity:0">1</span><span id="t_fr_2" style="opacity:0">2</span><span id="t_fr_3" style="opacity:0">3</span><span id="t_fr_4" style="opacity:0">4</span></div>
-<div class="lg y" id="t_clk" style="left:60px;top:590px;width:330px;text-align:right;font-size:330px;line-height:300px"><span id="t_min">0</span></div>
-<div class="lg y" id="t_ap" style="left:394px;top:590px;font-size:330px;line-height:300px">'</div>
-<div class="mono dim" id="t_ml" style="left:64px;top:878px;font-size:32px">MINUTE</div>
-<div class="lg y" id="t_gc" style="left:60px;top:590px;width:330px;text-align:center;font-size:330px;line-height:300px"><span id="t_gc_0">4</span><span id="t_gc_1">5</span><span id="t_gc_2">6</span></div>
-<div class="mono y" id="t_gl" style="left:64px;top:878px;width:330px;text-align:center;font-size:32px">GOALS</div>
-<div class="lg" id="t_h1" style="left:500px;top:606px;font-size:132px">REAL MADRID</div>
-<div class="lg y" id="t_h2" style="left:500px;top:738px;font-size:160px">2–0 UP</div>
-<div class="lg" id="t_h3" style="left:470px;top:606px;font-size:132px">ALL 6 GOALS</div>
-<div class="lg y" id="t_h4" style="left:470px;top:742px;font-size:96px">BEFORE HALF-TIME</div>
-<div class="bar track" id="t_bar" style="left:90px;top:1096px;width:900px;height:26px"></div>
-<div class="bar yb" id="t_fill" style="left:90px;top:1096px;width:900px;height:26px"></div>
-<div class="mono dim" style="left:60px;top:1090px;font-size:28px">0'</div><div class="mono dim" style="left:1002px;top:1090px;font-size:28px">HT</div>
-<div class="head" id="t_head" style="left:81px;top:1080px"></div>
-<div class="stem sy" id="t_p1s" style="left:125px;top:990px;height:106px"></div><div class="pin py" id="t_p1d" style="left:111px;top:1092px"></div><div class="chip cy" id="t_p1" style="left:125px;top:926px">MBAPPÉ 2'</div><div class="stem sy" id="t_p2s" style="left:162px;top:1068px;height:28px"></div><div class="pin py" id="t_p2d" style="left:148px;top:1092px"></div><div class="chip cy" id="t_p2" style="left:162px;top:1004px">DIOMANDE 4'</div><div class="stem sr" id="t_p3s" style="left:331px;top:1122px;height:30px"></div><div class="pin pr" id="t_p3d" style="left:317px;top:1092px"></div><div class="chip crd" id="t_p3" style="left:331px;top:1152px">ØDEGAARD 13'</div><div class="stem sy" id="t_p4s" style="left:443px;top:990px;height:106px"></div><div class="pin py" id="t_p4d" style="left:429px;top:1092px"></div><div class="chip cy" id="t_p4" style="left:443px;top:926px">MBAPPÉ 19'</div><div class="stem sy" id="t_p6s" style="left:987px;top:1068px;height:28px"></div><div class="pin py" id="t_p6d" style="left:973px;top:1092px"></div><div class="chip cy" id="t_p6" style="right:87px;top:1004px">BELLINGHAM 45+3'</div><div class="span" id="t_gs" style="left:476px;top:1200px;width:428px"></div>
-<div class="chip crd" id="t_p5" style="left:506px;top:1232px">GYÖKERES · 1ST HALF</div>
-<div class="bar yb" id="t_hb1" style="left:50px;top:1318px;width:640px;height:84px"></div>
-<div class="mono ink" id="t_hb1l" style="left:70px;top:1342px;font-size:36px">1ST HALF</div><div class="lg ink" id="t_hb1n" style="left:600px;top:1318px;width:70px;text-align:right;font-size:80px;line-height:92px">6</div>
-<div class="dash" id="t_hb2" style="left:710px;top:1318px;width:320px;height:84px"></div>
-<div class="mono dim" id="t_hb2l" style="left:728px;top:1342px;font-size:36px">2ND HALF</div><div class="lg dim" id="t_hb2n" style="left:950px;top:1318px;width:60px;text-align:right;font-size:80px;line-height:92px">0</div>
+<div class="panel" id="h_pan" style="left:50px;top:422px;width:450px;height:598px"></div>
+<div class="lg y" id="h_four" style="left:50px;top:404px;width:450px;text-align:center;font-size:820px;line-height:640px">4</div>
+<div class="lg" id="h_goals" style="left:540px;top:424px;font-size:226px">GOALS</div>
+<div class="lg y" id="h_in5" style="left:540px;top:646px;font-size:150px">IN 5 GAMES</div>
+<div class="red" id="h_then" style="left:536px;top:806px;width:494px;height:106px"><span class="lg" style="font-size:108px">THEN 4</span></div>
+<div class="red" id="h_in45" style="left:536px;top:912px;width:494px;height:108px"><span class="lg" style="font-size:108px">IN 45 MIN</span></div>
+<div class="bar track" style="left:50px;top:1046px;width:980px;height:56px"></div>
+<div class="bar cr" id="h_b1" style="left:50px;top:1046px;width:980px;height:56px"></div>
+<div class="mono ink" id="h_b1l" style="left:66px;top:1058px;font-size:30px">FIRST 5 GAMES · MINUTES</div>
+<span class="lg hf-number-wheel" id="h_b1n" data-value="450" style="left:920px;top:1047px;font-size:58px;color:#151312"></span>
+<div class="bar track" style="left:50px;top:1110px;width:980px;height:56px"></div>
+<div class="bar yb" id="h_b2" style="left:50px;top:1110px;width:98px;height:56px"></div>
+<div class="bar yb" id="h_b2x" style="left:50px;top:1110px;width:980px;height:56px"></div>
+<span class="lg hf-number-wheel" id="h_b2n" data-value="45" style="left:164px;top:1111px;font-size:58px;color:#F2C200"></span>
+<div class="mono y" id="h_b2l" style="left:240px;top:1122px;font-size:30px">MINUTES v REAL MADRID</div>
+<div class="mono ink" id="h_b2xl" style="left:480px;top:1122px;font-size:30px">45 MINUTES v REAL MADRID</div>
+<div class="tick" id="h_t0" style="left:109px;top:1098px"></div><div class="tick" id="h_t1" style="left:148px;top:1098px"></div><div class="tick" id="h_t2" style="left:442px;top:1098px"></div><div class="tick" id="h_t3" style="left:1010px;top:1098px"></div></div></div></div></div>
+<div id="s1" class="clip scene" data-start="6.278" data-duration="5.966" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s1d"><div class="cam" id="s1c"><div class="out" id="s1o"><div class="strap" id="t_strap" style="top:212px">FIRST HALF · EMIRATES STADIUM</div>
+<div class="reel y" id="t_clk" data-h="250" style="left:50px;top:566px;width:420px;height:250px;font-size:250px;line-height:262px"><div class="st"><span style="height:250px;font-size:250px">0'</span><span style="height:250px;font-size:250px">2'</span><span style="height:250px;font-size:250px">4'</span><span style="height:250px;font-size:250px">13'</span><span style="height:250px;font-size:250px">19'</span><span style="height:250px;font-size:250px">››</span><span style="height:250px;font-size:170px">45+3'</span></div></div>
+<div class="mono dim" id="t_ml" style="left:50px;top:826px;width:420px;text-align:center;font-size:30px">MATCH CLOCK</div>
+<div class="lg" id="t_h1" style="left:500px;top:584px;font-size:122px">REAL MADRID</div>
+<div class="lg y" id="t_h2" style="left:500px;top:706px;font-size:150px">2–0 UP</div>
+<div class="lg" id="t_h3" style="left:500px;top:584px;font-size:122px">ALL 6 GOALS</div>
+<div class="lg y" id="t_h4" style="left:500px;top:716px;font-size:92px">BEFORE HALF-TIME</div>
+<div class="bar track" id="t_bar" style="left:90px;top:1050px;width:900px;height:26px"></div>
+<div class="bar yb" id="t_fill" style="left:90px;top:1050px;width:900px;height:26px"></div>
+<div class="mono dim" id="t_0" style="left:46px;top:1046px;font-size:28px">0'</div><div class="mono dim" id="t_ht" style="left:1000px;top:1046px;font-size:28px">HT</div>
+<div class="head" id="t_head" style="left:81px;top:1034px"></div>
+<div class="stem sy" id="t_p1s" style="left:125px;top:942px;height:108px"></div><div class="pin py" id="t_p1d" style="left:111px;top:1046px"></div><div class="chip cy" id="t_p1" style="left:125px;top:878px">MBAPPÉ 2'</div><div class="stem sy" id="t_p2s" style="left:162px;top:1022px;height:28px"></div><div class="pin py" id="t_p2d" style="left:148px;top:1046px"></div><div class="chip cy" id="t_p2" style="left:162px;top:958px">DIOMANDE 4'</div><div class="stem sr" id="t_p3s" style="left:331px;top:1076px;height:30px"></div><div class="pin pr" id="t_p3d" style="left:317px;top:1046px"></div><div class="chip crd" id="t_p3" style="left:331px;top:1106px">ØDEGAARD 13'</div><div class="stem sy" id="t_p4s" style="left:443px;top:942px;height:108px"></div><div class="pin py" id="t_p4d" style="left:429px;top:1046px"></div><div class="chip cy" id="t_p4" style="left:443px;top:878px">MBAPPÉ 19'</div><div class="stem sy" id="t_p6s" style="left:987px;top:1022px;height:28px"></div><div class="pin py" id="t_p6d" style="left:973px;top:1046px"></div><div class="chip cy" id="t_p6" style="right:87px;top:958px">BELLINGHAM 45+3'</div><div class="span" id="t_gs" style="left:476px;top:1084px;width:428px"></div>
+<div class="chip crd" id="t_p5" style="left:650px;top:1106px">GYÖKERES</div>
+<div class="mono dim" id="t_p5l" style="left:884px;top:1126px;font-size:26px">1ST HALF</div>
+<div class="panel" id="t_hp1" style="left:50px;top:1212px;width:640px;height:208px"></div>
+<div class="mono" id="t_hl1" style="left:74px;top:1236px;font-size:34px;color:#F1ECE0">1ST HALF GOALS</div>
+<div class="pip" id="t_pip0" style="left:74px;top:1300px"></div><div class="pip on" id="t_pipf0" style="left:74px;top:1300px"></div><div class="pip" id="t_pip1" style="left:136px;top:1300px"></div><div class="pip on" id="t_pipf1" style="left:136px;top:1300px"></div><div class="pip" id="t_pip2" style="left:198px;top:1300px"></div><div class="pip onr" id="t_pipf2" style="left:198px;top:1300px"></div><div class="pip" id="t_pip3" style="left:260px;top:1300px"></div><div class="pip on" id="t_pipf3" style="left:260px;top:1300px"></div><div class="pip" id="t_pip4" style="left:322px;top:1300px"></div><div class="pip onr" id="t_pipf4" style="left:322px;top:1300px"></div><div class="pip" id="t_pip5" style="left:384px;top:1300px"></div><div class="pip on" id="t_pipf5" style="left:384px;top:1300px"></div>
+<div class="flap fy" id="t_cnt" data-h="164" style="left:488px;top:1236px;width:176px;height:164px;font-size:186px;line-height:171px"><div class="st"><span style="height:164px">0</span><span style="height:164px">1</span><span style="height:164px">2</span><span style="height:164px">3</span><span style="height:164px">4</span><span style="height:164px">5</span><span style="height:164px">6</span></div></div>
+<div class="dash" id="t_hp2" style="left:710px;top:1212px;width:320px;height:208px"></div>
+<div class="mono dim" id="t_hl2" style="left:734px;top:1236px;font-size:34px">2ND HALF</div>
+<div class="lg dim" id="t_hn2" style="left:734px;top:1272px;width:272px;text-align:center;font-size:150px">0</div></div></div></div></div>
+<div id="s2" class="clip scene" data-start="11.964" data-duration="5.715" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s2d"><div class="cam" id="s2c"><div class="out" id="s2o"><div class="paper lab" id="r_ft" style="left:238px;top:204px;font-size:40px">FULL TIME · EMIRATES STADIUM</div><div class="dash slot" id="r_g0" style="left:360px;top:560px;width:660px;height:100px"></div><div class="strip sm" id="r_s0" style="left:360px;top:560px"><b>2'</b><span>MBAPPÉ</span><i>0–1</i></div><div class="dash slot" id="r_g1" style="left:360px;top:673px;width:660px;height:100px"></div><div class="strip sm" id="r_s1" style="left:360px;top:673px"><b>4'</b><span>DIOMANDE</span><i>0–2</i></div><div class="dash slot" id="r_g2" style="left:60px;top:786px;width:660px;height:100px"></div><div class="strip sa" id="r_s2" style="left:60px;top:786px"><b>13'</b><span>ØDEGAARD</span><i>1–2</i></div><div class="dash slot" id="r_g3" style="left:360px;top:899px;width:660px;height:100px"></div><div class="strip sm" id="r_s3" style="left:360px;top:899px"><b>19'</b><span>MBAPPÉ</span><i>1–3</i></div><div class="dash slot" id="r_g4" style="left:60px;top:1012px;width:660px;height:100px"></div><div class="strip sa" id="r_s4" style="left:60px;top:1012px"><b>1H</b><span>GYÖKERES</span><i>2–3</i></div><div class="dash slot" id="r_g5" style="left:360px;top:1125px;width:660px;height:100px"></div><div class="strip sm" id="r_s5" style="left:360px;top:1125px"><b>45+3'</b><span>BELLINGHAM</span><i>2–4</i></div><div class="panel" id="r_pan" style="left:50px;top:1244px;width:980px;height:176px"></div>
+<div id='r_t2' class="tile" style="width:124px;height:124px;font-size:62px;background:#fff;color:#1b2a5c;border:6px solid #D9B44A;left:72px;top:1272px">RMA</div>
+<div class="lg" id="r_66" style="left:220px;top:1258px;font-size:80px">6 WINS FROM 6</div>
+<div class="w wg" id="r_x0" style="left:222px;top:1346px"></div><div class="w" id="r_w0" style="left:222px;top:1346px">W</div><div class="w wg" id="r_x1" style="left:284px;top:1346px"></div><div class="w" id="r_w1" style="left:284px;top:1346px">W</div><div class="w wg" id="r_x2" style="left:346px;top:1346px"></div><div class="w" id="r_w2" style="left:346px;top:1346px">W</div><div class="w wg" id="r_x3" style="left:408px;top:1346px"></div><div class="w" id="r_w3" style="left:408px;top:1346px">W</div><div class="w wg" id="r_x4" style="left:470px;top:1346px"></div><div class="w" id="r_w4" style="left:470px;top:1346px">W</div><div class="w wg" id="r_x5" style="left:532px;top:1346px"></div><div class="w" id="r_w5" style="left:532px;top:1346px">W</div>
+<div class="stamp" id="r_thr" style="left:672px;top:1250px">FIRST CLUB<br>THROUGH</div></div></div></div></div>
+<div id="s3" class="clip scene" data-start="17.399" data-duration="4.083" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s3d"><div class="cam" id="s3c"><div class="out" id="s3o"><div class="strap" id="l_strap" style="top:212px">ANFIELD · WEDNESDAY 9 DECEMBER</div>
+<div class="lg y" id="l_led" style="left:50px;top:566px;width:980px;text-align:center;font-size:206px">LIVERPOOL LED</div>
+<div class="red" id="l_lost" style="left:150px;top:574px;width:780px;height:196px"><span class="lg" style="font-size:186px">LOST 2–1</span></div>
+<div class="dash" id="l_d1" style="left:50px;top:806px;width:300px;height:196px"></div><div class="dash" id="l_d2" style="left:390px;top:806px;width:300px;height:196px"></div><div class="dash" id="l_d3" style="left:730px;top:806px;width:300px;height:196px"></div>
+<div class="step s1" id="l_s1" style="left:50px;top:806px"><small>AHEAD</small>1–0</div>
+<div class="lg dim" id="l_a1" style="left:352px;top:846px;font-size:110px">›</div>
+<div class="step s2" id="l_s2" style="left:390px;top:806px"><small>LATE GOAL</small>1–1</div>
+<div class="lg dim" id="l_a2" style="left:692px;top:846px;font-size:110px">›</div>
+<div class="step s3" id="l_s3" style="left:730px;top:806px"><small>LATE GOAL</small>1–2</div>
+<div class="mono dim" id="l_rl" style="left:52px;top:1036px;font-size:30px">LEAGUE PHASE TABLE · AFTER 6 OF 8 GAMES</div>
+<div class="tr" id="l_r6" style="left:50px;top:1088px"><b>6</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#FDE100;color:#111;border:4px solid #111;">BVB</div><span class="nm">DORTMUND</span><span class="pb" id="l_r6p" style="width:221px"></span><em><span class="lg hf-number-wheel" id="l_r6n" data-value="13" style="font-size:68px"></span></em></div><div class="tr" id="l_r7" style="left:50px;top:1198px"><b>7</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#C8102E;color:#fff;border:4px solid #fff;">LIV</div><span class="nm">LIVERPOOL</span><span class="pb" id="l_r7p" style="width:204px"></span><em><span class="lg hf-number-wheel" id="l_r7n" data-value="12" style="font-size:68px"></span></em></div><div class="tr" id="l_r8" style="left:50px;top:1308px"><b>8</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#008057;color:#fff;border:4px solid #fff;">SCP</div><span class="nm">SPORTING CP</span><span class="pb" id="l_r8p" style="width:187px"></span><em><span class="lg hf-number-wheel" id="l_r8n" data-value="11" style="font-size:68px"></span></em></div><div class="stamp st7" id="l_7" style="left:560px;top:1176px">NOW 7TH</div></div></div></div></div>
+<div id="s4" class="clip scene" data-start="21.202" data-duration="4.975" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s4d"><div class="cam" id="s4c"><div class="out" id="s4o"><div class="strap" id="b_strap" style="top:212px">LEAGUE PHASE · AFTER 6 OF 8 GAMES</div>
+<div class="lg" id="b_h" style="left:50px;top:256px;width:980px;text-align:center;font-size:150px">THE TOP 8 LINE</div><div class="tr tr1" id="b_r1" style="left:50px;top:424px"><b>1</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#fff;color:#1b2a5c;border:4px solid #D9B44A;">RMA</div><span class="nm">REAL MADRID</span><u id="b_tag">THROUGH</u><span class="pb" id="b_r1p" style="width:306px"></span><em><span class="lg hf-number-wheel" id="b_r1n" data-value="18" style="font-size:68px"></span></em></div><div class="tr" id="b_r2" style="left:50px;top:520px"><b>2</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#A50044;color:#fff;border:4px solid #004D98;">BAR</div><span class="nm">BARCELONA</span><span class="pb" id="b_r2p" style="width:255px"></span><em><span class="lg hf-number-wheel" id="b_r2n" data-value="15" style="font-size:68px"></span></em></div><div class="tr" id="b_r3" style="left:50px;top:616px"><b>3</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#004170;color:#fff;border:4px solid #DA291C;">PSG</div><span class="nm">PARIS SG</span><span class="pb" id="b_r3p" style="width:238px"></span><em><span class="lg hf-number-wheel" id="b_r3n" data-value="14" style="font-size:68px"></span></em></div><div class="tr" id="b_r4" style="left:50px;top:712px"><b>4</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#1c3f94;color:#fff;border:4px solid #fff;">COM</div><span class="nm">COMO</span><span class="pb" id="b_r4p" style="width:221px"></span><em><span class="lg hf-number-wheel" id="b_r4n" data-value="13" style="font-size:68px"></span></em></div><div class="tr" id="b_r5" style="left:50px;top:808px"><b>5</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#0BB363;color:#fff;border:4px solid #fff;">BET</div><span class="nm">REAL BETIS</span><span class="pb" id="b_r5p" style="width:221px"></span><em><span class="lg hf-number-wheel" id="b_r5n" data-value="13" style="font-size:68px"></span></em></div><div class="tr" id="b_r6" style="left:50px;top:904px"><b>6</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#FDE100;color:#111;border:4px solid #111;">BVB</div><span class="nm">DORTMUND</span><span class="pb" id="b_r6p" style="width:221px"></span><em><span class="lg hf-number-wheel" id="b_r6n" data-value="13" style="font-size:68px"></span></em></div><div class="tr" id="b_r7" style="left:50px;top:1000px"><b>7</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#C8102E;color:#fff;border:4px solid #fff;">LIV</div><span class="nm">LIVERPOOL</span><span class="pb" id="b_r7p" style="width:204px"></span><em><span class="lg hf-number-wheel" id="b_r7n" data-value="12" style="font-size:68px"></span></em></div><div class="tr" id="b_r8" style="left:50px;top:1096px"><b>8</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#008057;color:#fff;border:4px solid #fff;">SCP</div><span class="nm">SPORTING CP</span><span class="pb" id="b_r8p" style="width:187px"></span><em><span class="lg hf-number-wheel" id="b_r8n" data-value="11" style="font-size:68px"></span></em></div><div class="tr tra" id="b_r9" style="left:50px;top:1192px"><b>9</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#EF0107;color:#fff;border:4px solid #fff;">ARS</div><span class="nm">ARSENAL</span><span class="pb" id="b_r9p" style="width:187px"></span><em><span class="lg hf-number-wheel" id="b_r9n" data-value="11" style="font-size:68px"></span></em></div><div class="cutl" id="b_cut" style="left:0;top:1202px"></div>
+<div class="mono y" id="b_cl" style="left:52px;top:1210px;font-size:28px">TOP 8 LINE</div>
+<div class="stamp sr2" id="b_out" style="left:470px;top:1244px">ONE PLACE OUT</div>
+<div class="panel" id="b_pan" style="left:50px;top:1356px;width:980px;height:70px"></div>
+<div class="lg" id="b_p1" style="left:50px;top:1368px;width:980px;text-align:center;font-size:54px">8 GAMES EACH · 2 STILL TO PLAY</div>
+<div class="lg" id="b_p2" style="left:50px;top:1368px;width:980px;text-align:center;font-size:54px">ARSENAL: LEVEL ON 11 POINTS WITH 8TH</div></div></div></div></div>
+<div id="s5" class="clip scene" data-start="25.897" data-duration="3.383" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s5d"><div class="cam" id="s5c"><div class="out" id="s5o"><div class="strap" id="q_strap" style="top:212px">2 GAMES LEFT · YOUR CALL</div>
+<div id='q_t' class="tile" style="width:250px;height:250px;font-size:125px;background:#EF0107;color:#fff;border:12px solid #fff;left:415px;top:270px">ARS</div>
+<div class="lg" id="q_1" style="left:50px;top:546px;width:980px;text-align:center;font-size:230px">DO ARSENAL</div>
+<div class="lg y" id="q_2" style="left:50px;top:770px;width:980px;text-align:center;font-size:172px">MAKE THE TOP 8?</div>
+<div class="btn by" id="q_y" style="left:80px;top:968px">YES</div><div class="btn bn" id="q_n" style="left:560px;top:968px">NO</div>
+<div class="lg" id="q_c" style="left:50px;top:1216px;width:980px;text-align:center;font-size:118px">COMMENT YES OR NO</div>
+<div class="mono dim" id="q_b" style="left:50px;top:1362px;width:980px;text-align:center;font-size:30px">9TH · 11 POINTS · OFFSIDE STORIES</div></div></div></div></div>
+<div id="sb" class="clip" data-start="0" data-duration="21.482" data-track-index="3" data-track-kind="graphics"><div id="sbw"><div id="sbi">
+<div class="sbt" id="sb_a1" style="left:60px;top:300px"><div  class="tile" style="width:170px;height:170px;font-size:85px;background:#EF0107;color:#fff;border:8px solid #fff;">ARS</div></div><div class="sbt" id="sb_a2" style="left:60px;top:300px"><div  class="tile" style="width:170px;height:170px;font-size:85px;background:#C8102E;color:#fff;border:8px solid #fff;">LIV</div></div>
+<div class="sbt" id="sb_b1" style="left:850px;top:300px"><div  class="tile" style="width:170px;height:170px;font-size:85px;background:#fff;color:#1b2a5c;border:8px solid #D9B44A;">RMA</div></div><div class="sbt" id="sb_b2" style="left:850px;top:300px"><div  class="tile" style="width:170px;height:170px;font-size:85px;background:#00428C;color:#fff;border:8px solid #fff;">POR</div></div>
+<div class="lg sbn" id="sb_n1" style="left:25px;top:488px">ARSENAL</div><div class="lg sbn" id="sb_n2" style="left:25px;top:488px">LIVERPOOL</div>
+<div class="lg sbn" id="sb_m1" style="left:815px;top:488px">REAL MADRID</div><div class="lg sbn" id="sb_m2" style="left:815px;top:488px">PORTO</div>
+<div class="flap " id="sb_l" data-h="262" style="left:268px;top:268px;width:212px;height:262px;font-size:300px;line-height:272px"><div class="st"><span style="height:262px">0</span><span style="height:262px">1</span><span style="height:262px">2</span></div></div><div class="lg" id="sb_dash" style="position:absolute;left:494px;top:300px;font-size:200px;width:92px;text-align:center">–</div><div class="flap " id="sb_r" data-h="262" style="left:600px;top:268px;width:212px;height:262px;font-size:300px;line-height:272px"><div class="st"><span style="height:262px">0</span><span style="height:262px">1</span><span style="height:262px">2</span><span style="height:262px">3</span><span style="height:262px">4</span></div></div>
 </div></div></div>
-<div id="s2" class="clip scene" data-start="13.731" data-duration="5.435" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s2d"><div class="cam" id="s2c"><div class="paper lab" id="r_ft" style="left:230px;top:208px;font-size:40px">FULL TIME · EMIRATES STADIUM</div>
-<div id='r_ta' class="tile" style="width:180px;height:180px;font-size:90px;background:#EF0107;color:#fff;border:9px solid #fff;left:60px;top:300px">ARS</div><div id='r_tr' class="tile" style="width:180px;height:180px;font-size:90px;background:#fff;color:#1b2a5c;border:9px solid #D9B44A;left:840px;top:300px">RMA</div>
-<div class="flap" id="r_fa" style="left:270px;top:280px;width:220px;height:240px;font-size:290px;line-height:250px"><span>2</span></div>
-<div class="lg" id="r_dash" style="left:494px;top:300px;font-size:200px;width:92px;text-align:center">–</div>
-<div class="flap fy" id="r_fr" style="left:590px;top:280px;width:220px;height:240px;font-size:290px;line-height:250px"><span>4</span></div>
-<div class="strip sm" id="r_s0" style="left:380px;top:560px"><b>2'</b><span>MBAPPÉ</span><i>0–1</i></div><div class="strip sm" id="r_s1" style="left:380px;top:662px"><b>4'</b><span>DIOMANDE</span><i>0–2</i></div><div class="strip sa" id="r_s2" style="left:60px;top:764px"><b>13'</b><span>ØDEGAARD</span><i>1–2</i></div><div class="strip sm" id="r_s3" style="left:380px;top:866px"><b>19'</b><span>MBAPPÉ</span><i>1–3</i></div><div class="strip sa" id="r_s4" style="left:60px;top:968px"><b>1H</b><span>GYÖKERES</span><i>2–3</i></div><div class="strip sm" id="r_s5" style="left:380px;top:1070px"><b>45+3'</b><span>BELLINGHAM</span><i>2–4</i></div><div class="panel" id="r_pan" style="left:50px;top:1190px;width:980px;height:196px"></div>
-<div id='r_t2' class="tile" style="width:120px;height:120px;font-size:60px;background:#fff;color:#1b2a5c;border:6px solid #D9B44A;left:74px;top:1228px">RMA</div>
-<div class="lg" id="r_66" style="left:216px;top:1204px;font-size:84px">6 WINS · 18 PTS</div>
-<div class="w" id="r_w0" style="left:218px;top:1304px">W</div><div class="w" id="r_w1" style="left:280px;top:1304px">W</div><div class="w" id="r_w2" style="left:342px;top:1304px">W</div><div class="w" id="r_w3" style="left:404px;top:1304px">W</div><div class="w" id="r_w4" style="left:466px;top:1304px">W</div><div class="w" id="r_w5" style="left:528px;top:1304px">W</div>
-<div class="stamp" id="r_thr" style="left:672px;top:1200px">FIRST CLUB<br>THROUGH</div></div></div></div>
-<div id="s3" class="clip scene" data-start="19.166" data-duration="3.803" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s3d"><div class="cam" id="s3c"><div class="strap" style="top:212px">ANFIELD · WEDNESDAY 9 DECEMBER</div>
-<div id='l_ta' class="tile" style="width:200px;height:200px;font-size:100px;background:#C8102E;color:#fff;border:10px solid #fff;left:60px;top:300px">LIV</div><div id='l_tp' class="tile" style="width:200px;height:200px;font-size:100px;background:#00428C;color:#fff;border:10px solid #fff;left:820px;top:300px">POR</div>
-<div class="lg" id="l_na" style="left:40px;top:514px;width:240px;text-align:center;font-size:64px">LIVERPOOL</div>
-<div class="lg" id="l_np" style="left:800px;top:514px;width:240px;text-align:center;font-size:64px">PORTO</div>
-<div class="flap" id="l_fa" style="left:286px;top:286px;width:212px;height:280px;font-size:320px;line-height:291px"><span id="l_fa_0" style="opacity:1">1</span></div><div class="lg" id="l_dash" style="left:494px;top:330px;font-size:200px;width:92px;text-align:center">–</div><div class="flap" id="l_fp" style="left:582px;top:286px;width:212px;height:280px;font-size:320px;line-height:291px"><span id="l_fp_0" style="opacity:1">0</span><span id="l_fp_1" style="opacity:0">1</span><span id="l_fp_2" style="opacity:0">2</span></div>
-<div class="lg y" id="l_led" style="left:50px;top:640px;width:980px;text-align:center;font-size:190px">LIVERPOOL LED</div>
-<div class="red" id="l_lost" style="left:190px;top:646px;width:700px;height:190px"><span class="lg" style="font-size:176px">LOST 2–1</span></div>
-<div class="dash" style="left:50px;top:900px;width:296px;height:160px"></div><div class="dash" style="left:392px;top:900px;width:296px;height:160px"></div><div class="dash" style="left:734px;top:900px;width:296px;height:160px"></div>
-<div class="step s1" id="l_s1" style="left:50px;top:900px"><small>AHEAD</small>1–0</div>
-<div class="lg dim" id="l_a1" style="left:330px;top:930px;font-size:110px">›</div>
-<div class="step s2" id="l_s2" style="left:392px;top:900px"><small>LATE GOAL</small>1–1</div>
-<div class="lg dim" id="l_a2" style="left:672px;top:930px;font-size:110px">›</div>
-<div class="step s3" id="l_s3" style="left:734px;top:900px"><small>LATE GOAL</small>1–2</div>
-<div class="tr" id="l_row" style="left:50px;top:1222px"><b>7</b><div  class="tile" style="width:76px;height:76px;font-size:38px;background:#C8102E;color:#fff;border:4px solid #fff;">LIV</div><span class="nm">LIVERPOOL</span><span class="pb" id="l_pb" style="width:240px"></span><em>12</em></div>
-<div class="mono dim" id="l_rl" style="left:52px;top:1330px;font-size:32px">LEAGUE PHASE TABLE · AFTER 6 OF 8 GAMES</div>
-<div class="lg y" id="l_7" style="left:60px;top:1092px;font-size:110px">NOW 7TH</div><div class="lg" id="l_12" style="left:400px;top:1092px;font-size:110px">· 12 POINTS</div></div></div></div>
-<div id="s4" class="clip scene" data-start="22.969" data-duration="4.695" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s4d"><div class="cam" id="s4c"><div class="strap" style="top:212px">LEAGUE PHASE · AFTER 6 OF 8 GAMES</div>
-<div class="lg" id="b_h" style="left:50px;top:256px;width:980px;text-align:center;font-size:150px">THE TOP 8 LINE</div><div class="tr tr1" id="b_r1" style="left:50px;top:424px"><b>1</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#fff;color:#1b2a5c;border:4px solid #D9B44A;">RMA</div><span class="nm">REAL MADRID</span><u id="b_tag">THROUGH</u><span class="pb" id="b_p1" style="width:306px"></span><em>18</em></div><div class="tr" id="b_r2" style="left:50px;top:512px"><b>2</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#A50044;color:#fff;border:4px solid #004D98;">BAR</div><span class="nm">BARCELONA</span><span class="pb" id="b_p2" style="width:255px"></span><em>15</em></div><div class="tr" id="b_r3" style="left:50px;top:600px"><b>3</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#004170;color:#fff;border:4px solid #DA291C;">PSG</div><span class="nm">PARIS SG</span><span class="pb" id="b_p3" style="width:238px"></span><em>14</em></div><div class="tr" id="b_r4" style="left:50px;top:688px"><b>4</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#1c3f94;color:#fff;border:4px solid #fff;">COM</div><span class="nm">COMO</span><span class="pb" id="b_p4" style="width:221px"></span><em>13</em></div><div class="tr" id="b_r5" style="left:50px;top:776px"><b>5</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#0BB363;color:#fff;border:4px solid #fff;">BET</div><span class="nm">REAL BETIS</span><span class="pb" id="b_p5" style="width:221px"></span><em>13</em></div><div class="tr" id="b_r6" style="left:50px;top:864px"><b>6</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#FDE100;color:#111;border:4px solid #111;">BVB</div><span class="nm">DORTMUND</span><span class="pb" id="b_p6" style="width:221px"></span><em>13</em></div><div class="tr" id="b_r7" style="left:50px;top:952px"><b>7</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#C8102E;color:#fff;border:4px solid #fff;">LIV</div><span class="nm">LIVERPOOL</span><span class="pb" id="b_p7" style="width:204px"></span><em>12</em></div><div class="tr" id="b_r8" style="left:50px;top:1040px"><b>8</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#008057;color:#fff;border:4px solid #fff;">SCP</div><span class="nm">SPORTING CP</span><span class="pb" id="b_p8" style="width:187px"></span><em>11</em></div><div class="tr tra" id="b_r9" style="left:50px;top:1184px"><b>9</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#EF0107;color:#fff;border:4px solid #fff;">ARS</div><span class="nm">ARSENAL</span><span class="pb" id="b_p9" style="width:187px"></span><em>11</em></div><div class="cutl" id="b_cut" style="left:0;top:1136px"></div>
-<div class="mono y" id="b_cl" style="left:52px;top:1142px;font-size:30px">TOP 8 LINE</div>
-<div class="stamp sr2" id="b_out" style="left:470px;top:1172px">ONE PLACE OUT</div>
-<div class="panel" id="b_pan" style="left:50px;top:1290px;width:980px;height:100px"></div>
-<div class="lg" id="b_lv" style="left:80px;top:1306px;font-size:62px">LEVEL ON 11 POINTS WITH 8TH</div>
-<div class="lg y" id="b_2l" style="left:700px;top:1306px;font-size:62px">· 2 TO PLAY</div></div></div></div>
-<div id="s5" class="clip scene" data-start="27.664" data-duration="3.626" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s5d"><div class="cam" id="s5c"><div class="strap" style="top:212px">2 GAMES LEFT · YOUR CALL</div>
-<div id='q_t' class="tile" style="width:250px;height:250px;font-size:125px;background:#EF0107;color:#fff;border:12px solid #fff;left:415px;top:290px">ARS</div>
-<div class="lg" id="q_1" style="left:50px;top:560px;width:980px;text-align:center;font-size:220px">DO ARSENAL</div>
-<div class="lg y" id="q_2" style="left:50px;top:780px;width:980px;text-align:center;font-size:172px">MAKE THE TOP 8?</div>
-<div class="btn by" id="q_y" style="left:80px;top:990px">YES</div><div class="btn bn" id="q_n" style="left:560px;top:990px">NO</div>
-<div class="lg" id="q_c" style="left:50px;top:1236px;width:980px;text-align:center;font-size:104px">COMMENT YES OR NO</div>
-<div class="mono dim" id="q_b" style="left:50px;top:1356px;width:980px;text-align:center;font-size:30px">9TH · 11 POINTS · OFFSIDE STORIES</div></div></div></div>
-<div id="caps" class="clip" data-start="0" data-duration="31.29" data-track-index="5" data-track-kind="captions"><div class="cap" id="cp0"><span>Arsenal conceded 4 goals</span></div><div class="cap" id="cp1"><span>in 5 Champions League games.</span></div><div class="cap" id="cp2"><span>Then 4</span></div><div class="cap" id="cp3"><span>in 45 minutes.</span></div><div class="cap" id="cp4"><span>Real Madrid led 2-0</span></div><div class="cap" id="cp5"><span>after four minutes.</span></div><div class="cap" id="cp6"><span>Mbappé,</span></div><div class="cap" id="cp7"><span>then Diomande.</span></div><div class="cap" id="cp8"><span>Six goals,</span></div><div class="cap" id="cp9"><span>all of them before half-time.</span></div><div class="cap" id="cp10"><span>Arsenal 2,</span></div><div class="cap" id="cp11"><span>Real Madrid 4.</span></div><div class="cap" id="cp12"><span>Madrid: six wins from six,</span></div><div class="cap" id="cp13"><span>and first club through.</span></div><div class="cap" id="cp14"><span>Liverpool led Porto,</span></div><div class="cap" id="cp15"><span>then lost 2-1</span></div><div class="cap" id="cp16"><span>to two late goals.</span></div><div class="cap" id="cp17"><span>Liverpool are 7th.</span></div><div class="cap" id="cp18"><span>Arsenal are 9th,</span></div><div class="cap" id="cp19"><span>one place outside the top eight.</span></div><div class="cap" id="cp20"><span>Do Arsenal make it?</span></div><div class="cap" id="cp21"><span>Yes or no.</span></div></div>
-<audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="31.29" data-track-index="10" data-volume="1"></audio>
+<div id="caps" class="clip" data-start="0" data-duration="29.28" data-track-index="5" data-track-kind="captions"><div class="cap" id="cp0"><span>Arsenal conceded 4 goals</span></div><div class="cap" id="cp1"><span>in 5 Champions League games.</span></div><div class="cap" id="cp2"><span>Then 4</span></div><div class="cap" id="cp3"><span>in 45 minutes.</span></div><div class="cap" id="cp4"><span>Real Madrid led 2-0</span></div><div class="cap" id="cp5"><span>after four minutes.</span></div><div class="cap" id="cp6"><span>Six goals,</span></div><div class="cap" id="cp7"><span>all of them before half-time.</span></div><div class="cap" id="cp8"><span>Arsenal 2,</span></div><div class="cap" id="cp9"><span>Real Madrid 4.</span></div><div class="cap" id="cp10"><span>Madrid: six wins from six,</span></div><div class="cap" id="cp11"><span>and first club through.</span></div><div class="cap" id="cp12"><span>Liverpool led Porto,</span></div><div class="cap" id="cp13"><span>then lost 2-1</span></div><div class="cap" id="cp14"><span>to two late goals.</span></div><div class="cap" id="cp15"><span>Liverpool are 7th.</span></div><div class="cap" id="cp16"><span>Arsenal are 9th,</span></div><div class="cap" id="cp17"><span>one place outside the top eight.</span></div><div class="cap" id="cp18"><span>Do Arsenal make it?</span></div><div class="cap" id="cp19"><span>Yes or no.</span></div></div>
+<audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="29.28" data-track-index="10" data-volume="1"></audio>
 <audio id="x0" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="0.000" data-duration="2.500" data-track-index="20" data-volume="0.5"></audio>
 <audio id="x1" class="clip" src="assets/sfx/pop.mp3" data-start="0.220" data-duration="0.700" data-track-index="21" data-volume="0.45"></audio>
-<audio id="x2" class="clip" src="assets/sfx/pop.mp3" data-start="0.660" data-duration="0.700" data-track-index="22" data-volume="0.45"></audio>
-<audio id="x3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="1.150" data-duration="2.100" data-track-index="23" data-volume="0.5"></audio>
-<audio id="x4" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="1.400" data-duration="2.500" data-track-index="24" data-volume="0.45"></audio>
-<audio id="x5" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.820" data-duration="0.570" data-track-index="25" data-volume="0.35"></audio>
-<audio id="x6" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.020" data-duration="2.100" data-track-index="20" data-volume="0.45"></audio>
-<audio id="x7" class="clip" src="assets/sfx/key-press.mp3" data-start="4.570" data-duration="0.500" data-track-index="21" data-volume="0.55"></audio>
-<audio id="x8" class="clip" src="assets/sfx/key-press.mp3" data-start="4.930" data-duration="0.500" data-track-index="22" data-volume="0.55"></audio>
-<audio id="x9" class="clip" src="assets/sfx/key-press.mp3" data-start="5.290" data-duration="0.500" data-track-index="23" data-volume="0.55"></audio>
-<audio id="x10" class="clip" src="assets/sfx/key-press.mp3" data-start="5.650" data-duration="0.500" data-track-index="24" data-volume="0.55"></audio>
-<audio id="x11" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="6.078" data-duration="1.000" data-track-index="25" data-volume="0.4"></audio>
-<audio id="x12" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="6.892" data-duration="2.100" data-track-index="20" data-volume="0.45"></audio>
-<audio id="x13" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="7.695" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
-<audio id="x14" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="7.815" data-duration="2.500" data-track-index="22" data-volume="0.5"></audio>
-<audio id="x15" class="clip" src="assets/sfx/pop.mp3" data-start="9.302" data-duration="0.700" data-track-index="23" data-volume="0.5"></audio>
-<audio id="x16" class="clip" src="assets/sfx/pop.mp3" data-start="10.058" data-duration="0.700" data-track-index="24" data-volume="0.5"></audio>
-<audio id="x17" class="clip" src="assets/sfx/pop.mp3" data-start="11.023" data-duration="0.700" data-track-index="25" data-volume="0.6"></audio>
-<audio id="x18" class="clip" src="assets/sfx/pop.mp3" data-start="11.343" data-duration="0.700" data-track-index="20" data-volume="0.6"></audio>
-<audio id="x19" class="clip" src="assets/sfx/pop.mp3" data-start="11.743" data-duration="0.700" data-track-index="21" data-volume="0.6"></audio>
-<audio id="x20" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.173" data-duration="2.100" data-track-index="22" data-volume="0.45"></audio>
-<audio id="x21" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="12.327" data-duration="2.500" data-track-index="23" data-volume="0.5"></audio>
-<audio id="x22" class="clip" src="assets/sfx/key-press.mp3" data-start="12.873" data-duration="0.500" data-track-index="24" data-volume="0.6"></audio>
-<audio id="x23" class="clip" src="assets/sfx/whoosh.mp3" data-start="13.531" data-duration="0.570" data-track-index="25" data-volume="0.35"></audio>
-<audio id="x24" class="clip" src="assets/sfx/key-press.mp3" data-start="14.081" data-duration="0.500" data-track-index="20" data-volume="0.5"></audio>
-<audio id="x25" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="14.255" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
-<audio id="x26" class="clip" src="assets/sfx/pop.mp3" data-start="14.321" data-duration="0.500" data-track-index="22" data-volume="0.5"></audio>
-<audio id="x27" class="clip" src="assets/sfx/key-press.mp3" data-start="14.561" data-duration="0.500" data-track-index="23" data-volume="0.5"></audio>
-<audio id="x28" class="clip" src="assets/sfx/pop.mp3" data-start="14.801" data-duration="0.500" data-track-index="24" data-volume="0.5"></audio>
-<audio id="x29" class="clip" src="assets/sfx/key-press.mp3" data-start="15.041" data-duration="0.500" data-track-index="25" data-volume="0.5"></audio>
-<audio id="x30" class="clip" src="assets/sfx/pop.mp3" data-start="15.281" data-duration="0.500" data-track-index="20" data-volume="0.5"></audio>
-<audio id="x31" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="15.302" data-duration="2.500" data-track-index="21" data-volume="0.55"></audio>
-<audio id="x32" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="16.349" data-duration="2.100" data-track-index="22" data-volume="0.4"></audio>
-<audio id="x33" class="clip" src="assets/sfx/key-press.mp3" data-start="16.453" data-duration="0.500" data-track-index="23" data-volume="0.5"></audio>
-<audio id="x34" class="clip" src="assets/sfx/key-press.mp3" data-start="16.583" data-duration="0.500" data-track-index="24" data-volume="0.5"></audio>
-<audio id="x35" class="clip" src="assets/sfx/key-press.mp3" data-start="16.713" data-duration="0.500" data-track-index="25" data-volume="0.5"></audio>
-<audio id="x36" class="clip" src="assets/sfx/key-press.mp3" data-start="16.843" data-duration="0.500" data-track-index="20" data-volume="0.5"></audio>
-<audio id="x37" class="clip" src="assets/sfx/key-press.mp3" data-start="16.973" data-duration="0.500" data-track-index="21" data-volume="0.5"></audio>
-<audio id="x38" class="clip" src="assets/sfx/key-press.mp3" data-start="17.103" data-duration="0.500" data-track-index="22" data-volume="0.5"></audio>
-<audio id="x39" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="17.919" data-duration="2.500" data-track-index="23" data-volume="0.6"></audio>
-<audio id="x40" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="18.966" data-duration="1.000" data-track-index="24" data-volume="0.4"></audio>
-<audio id="x41" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="19.226" data-duration="2.100" data-track-index="25" data-volume="0.45"></audio>
-<audio id="x42" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="20.679" data-duration="2.500" data-track-index="20" data-volume="0.55"></audio>
-<audio id="x43" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.328" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
-<audio id="x44" class="clip" src="assets/sfx/pop.mp3" data-start="21.832" data-duration="0.700" data-track-index="22" data-volume="0.5"></audio>
-<audio id="x45" class="clip" src="assets/sfx/pop.mp3" data-start="22.052" data-duration="0.700" data-track-index="23" data-volume="0.5"></audio>
-<audio id="x46" class="clip" src="assets/sfx/whoosh.mp3" data-start="22.769" data-duration="0.570" data-track-index="24" data-volume="0.35"></audio>
-<audio id="x47" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="22.989" data-duration="2.100" data-track-index="25" data-volume="0.4"></audio>
-<audio id="x48" class="clip" src="assets/sfx/key-press.mp3" data-start="23.049" data-duration="0.500" data-track-index="20" data-volume="0.4"></audio>
-<audio id="x49" class="clip" src="assets/sfx/key-press.mp3" data-start="23.189" data-duration="0.500" data-track-index="21" data-volume="0.4"></audio>
-<audio id="x50" class="clip" src="assets/sfx/key-press.mp3" data-start="23.329" data-duration="0.500" data-track-index="22" data-volume="0.4"></audio>
-<audio id="x51" class="clip" src="assets/sfx/key-press.mp3" data-start="23.469" data-duration="0.500" data-track-index="23" data-volume="0.4"></audio>
-<audio id="x52" class="clip" src="assets/sfx/pop.mp3" data-start="23.591" data-duration="0.700" data-track-index="24" data-volume="0.6"></audio>
-<audio id="x53" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="24.480" data-duration="2.500" data-track-index="25" data-volume="0.6"></audio>
-<audio id="x54" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.458" data-duration="0.570" data-track-index="20" data-volume="0.3"></audio>
-<audio id="x55" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="25.903" data-duration="2.100" data-track-index="21" data-volume="0.5"></audio>
-<audio id="x56" class="clip" src="assets/sfx/whoosh.mp3" data-start="27.464" data-duration="0.570" data-track-index="22" data-volume="0.35"></audio>
-<audio id="x57" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="27.714" data-duration="2.100" data-track-index="23" data-volume="0.4"></audio>
-<audio id="x58" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="28.259" data-duration="2.500" data-track-index="24" data-volume="0.45"></audio>
-<audio id="x59" class="clip" src="assets/sfx/pop.mp3" data-start="28.735" data-duration="0.700" data-track-index="25" data-volume="0.6"></audio>
-<audio id="x60" class="clip" src="assets/sfx/pop.mp3" data-start="29.377" data-duration="0.700" data-track-index="20" data-volume="0.6"></audio>
+<audio id="x2" class="clip" src="assets/sfx/key-press.mp3" data-start="0.300" data-duration="0.500" data-track-index="22" data-volume="0.4"></audio>
+<audio id="x3" class="clip" src="assets/sfx/key-press.mp3" data-start="0.600" data-duration="0.500" data-track-index="23" data-volume="0.4"></audio>
+<audio id="x4" class="clip" src="assets/sfx/pop.mp3" data-start="0.660" data-duration="0.700" data-track-index="24" data-volume="0.45"></audio>
+<audio id="x5" class="clip" src="assets/sfx/key-press.mp3" data-start="0.900" data-duration="0.500" data-track-index="25" data-volume="0.45"></audio>
+<audio id="x6" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="1.150" data-duration="2.100" data-track-index="26" data-volume="0.5"></audio>
+<audio id="x7" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="1.400" data-duration="2.500" data-track-index="27" data-volume="0.45"></audio>
+<audio id="x8" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.820" data-duration="0.570" data-track-index="20" data-volume="0.35"></audio>
+<audio id="x9" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.020" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
+<audio id="x10" class="clip" src="assets/sfx/key-press.mp3" data-start="4.520" data-duration="0.500" data-track-index="22" data-volume="0.55"></audio>
+<audio id="x11" class="clip" src="assets/sfx/key-press.mp3" data-start="4.850" data-duration="0.500" data-track-index="23" data-volume="0.55"></audio>
+<audio id="x12" class="clip" src="assets/sfx/key-press.mp3" data-start="5.180" data-duration="0.500" data-track-index="24" data-volume="0.55"></audio>
+<audio id="x13" class="clip" src="assets/sfx/key-press.mp3" data-start="5.510" data-duration="0.500" data-track-index="25" data-volume="0.55"></audio>
+<audio id="x14" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="6.078" data-duration="1.000" data-track-index="26" data-volume="0.4"></audio>
+<audio id="x15" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="7.156" data-duration="2.100" data-track-index="27" data-volume="0.45"></audio>
+<audio id="x16" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="8.093" data-duration="2.100" data-track-index="20" data-volume="0.45"></audio>
+<audio id="x17" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="8.193" data-duration="2.500" data-track-index="21" data-volume="0.5"></audio>
+<audio id="x18" class="clip" src="assets/sfx/pop.mp3" data-start="9.306" data-duration="0.700" data-track-index="22" data-volume="0.6"></audio>
+<audio id="x19" class="clip" src="assets/sfx/pop.mp3" data-start="9.676" data-duration="0.700" data-track-index="23" data-volume="0.6"></audio>
+<audio id="x20" class="clip" src="assets/sfx/pop.mp3" data-start="10.076" data-duration="0.700" data-track-index="24" data-volume="0.6"></audio>
+<audio id="x21" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="10.506" data-duration="2.100" data-track-index="25" data-volume="0.45"></audio>
+<audio id="x22" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="10.560" data-duration="2.500" data-track-index="26" data-volume="0.5"></audio>
+<audio id="x23" class="clip" src="assets/sfx/key-press.mp3" data-start="11.106" data-duration="0.500" data-track-index="27" data-volume="0.6"></audio>
+<audio id="x24" class="clip" src="assets/sfx/whoosh.mp3" data-start="11.764" data-duration="0.570" data-track-index="20" data-volume="0.35"></audio>
+<audio id="x25" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.014" data-duration="2.100" data-track-index="21" data-volume="0.4"></audio>
+<audio id="x26" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.264" data-duration="0.900" data-track-index="22" data-volume="0.35"></audio>
+<audio id="x27" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.484" data-duration="0.900" data-track-index="23" data-volume="0.35"></audio>
+<audio id="x28" class="clip" src="assets/sfx/pop.mp3" data-start="12.704" data-duration="0.700" data-track-index="24" data-volume="0.55"></audio>
+<audio id="x29" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.924" data-duration="0.900" data-track-index="25" data-volume="0.35"></audio>
+<audio id="x30" class="clip" src="assets/sfx/pop.mp3" data-start="13.144" data-duration="0.700" data-track-index="26" data-volume="0.55"></audio>
+<audio id="x31" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="13.364" data-duration="0.900" data-track-index="27" data-volume="0.35"></audio>
+<audio id="x32" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="13.377" data-duration="2.500" data-track-index="20" data-volume="0.5"></audio>
+<audio id="x33" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="14.267" data-duration="2.100" data-track-index="21" data-volume="0.4"></audio>
+<audio id="x34" class="clip" src="assets/sfx/key-press.mp3" data-start="14.582" data-duration="0.500" data-track-index="22" data-volume="0.5"></audio>
+<audio id="x35" class="clip" src="assets/sfx/key-press.mp3" data-start="14.712" data-duration="0.500" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x36" class="clip" src="assets/sfx/key-press.mp3" data-start="14.842" data-duration="0.500" data-track-index="24" data-volume="0.5"></audio>
+<audio id="x37" class="clip" src="assets/sfx/key-press.mp3" data-start="14.972" data-duration="0.500" data-track-index="25" data-volume="0.5"></audio>
+<audio id="x38" class="clip" src="assets/sfx/key-press.mp3" data-start="15.102" data-duration="0.500" data-track-index="26" data-volume="0.5"></audio>
+<audio id="x39" class="clip" src="assets/sfx/key-press.mp3" data-start="15.232" data-duration="0.500" data-track-index="27" data-volume="0.5"></audio>
+<audio id="x40" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="16.152" data-duration="2.500" data-track-index="20" data-volume="0.6"></audio>
+<audio id="x41" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="17.199" data-duration="1.000" data-track-index="21" data-volume="0.4"></audio>
+<audio id="x42" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="17.519" data-duration="2.100" data-track-index="22" data-volume="0.45"></audio>
+<audio id="x43" class="clip" src="assets/sfx/pop.mp3" data-start="17.903" data-duration="0.700" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x44" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="18.912" data-duration="2.500" data-track-index="24" data-volume="0.55"></audio>
+<audio id="x45" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="19.561" data-duration="2.100" data-track-index="25" data-volume="0.45"></audio>
+<audio id="x46" class="clip" src="assets/sfx/pop.mp3" data-start="20.065" data-duration="0.700" data-track-index="26" data-volume="0.5"></audio>
+<audio id="x47" class="clip" src="assets/sfx/pop.mp3" data-start="20.285" data-duration="0.700" data-track-index="27" data-volume="0.5"></audio>
+<audio id="x48" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="20.385" data-duration="2.100" data-track-index="20" data-volume="0.45"></audio>
+<audio id="x49" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.002" data-duration="0.570" data-track-index="21" data-volume="0.35"></audio>
+<audio id="x50" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.252" data-duration="2.100" data-track-index="22" data-volume="0.4"></audio>
+<audio id="x51" class="clip" src="assets/sfx/key-press.mp3" data-start="21.302" data-duration="0.500" data-track-index="23" data-volume="0.4"></audio>
+<audio id="x52" class="clip" src="assets/sfx/key-press.mp3" data-start="21.422" data-duration="0.500" data-track-index="24" data-volume="0.4"></audio>
+<audio id="x53" class="clip" src="assets/sfx/key-press.mp3" data-start="21.542" data-duration="0.500" data-track-index="25" data-volume="0.4"></audio>
+<audio id="x54" class="clip" src="assets/sfx/pop.mp3" data-start="21.735" data-duration="0.700" data-track-index="26" data-volume="0.6"></audio>
+<audio id="x55" class="clip" src="assets/sfx/whoosh.mp3" data-start="22.582" data-duration="0.570" data-track-index="27" data-volume="0.3"></audio>
+<audio id="x56" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="23.002" data-duration="2.500" data-track-index="20" data-volume="0.65"></audio>
+<audio id="x57" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="24.047" data-duration="2.100" data-track-index="21" data-volume="0.5"></audio>
+<audio id="x58" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.697" data-duration="0.570" data-track-index="22" data-volume="0.35"></audio>
+<audio id="x59" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="25.997" data-duration="2.100" data-track-index="23" data-volume="0.4"></audio>
+<audio id="x60" class="clip" src="assets/sfx/pop.mp3" data-start="26.197" data-duration="0.700" data-track-index="24" data-volume="0.6"></audio>
+<audio id="x61" class="clip" src="assets/sfx/pop.mp3" data-start="26.347" data-duration="0.700" data-track-index="25" data-volume="0.6"></audio>
+<audio id="x62" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="26.420" data-duration="2.500" data-track-index="26" data-volume="0.45"></audio>
 </div>
+<script>
+  (function () {
+    const vars =
+      window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+
+    // Unrecognised overrides return to their declared defaults.
+    const spins = { single: 0, double: 1, triple: 2 };
+    const gaps = { tight: "0em", standard: "0.02em", wide: "0.14em" };
+    const tones = {
+      inherit: "inherit",
+      ink: "#18181b",
+      paper: "#fafafa",
+      accent: "var(--brand, #34d399)",
+    };
+    const pick = (table, value, fallback) =>
+      Object.prototype.hasOwnProperty.call(table, value) ? table[value] : table[fallback];
+
+    const cycles = pick(spins, vars.spin, "single");
+    const gap = pick(gaps, vars.spacing, "standard");
+    const tone = pick(tones, vars.tone, "inherit");
+
+    document.querySelectorAll(".hf-number-wheel").forEach((el) => {
+      if (el.dataset.hfNumberWheelReady === "1") return;
+      el.style.setProperty("--hf-wheel-gap", gap);
+      el.style.setProperty("--hf-wheel-color", tone);
+      const value = el.dataset.value || "0";
+      el.textContent = "";
+      for (const char of value) {
+        if (!/\d/.test(char)) {
+          el.append(document.createTextNode(char));
+          continue;
+        }
+        const stops = cycles * 10 + Number(char);
+        const frame = document.createElement("span");
+        frame.className = "hf-number-wheel-digit";
+        const strip = document.createElement("span");
+        strip.className = "hf-number-wheel-strip";
+        strip.style.setProperty("--hf-number-target-y", `${-stops}em`);
+        for (let i = 0; i <= stops; i++) {
+          const step = document.createElement("span");
+          step.textContent = String(i % 10);
+          strip.appendChild(step);
+        }
+        frame.appendChild(strip);
+        el.appendChild(frame);
+      }
+      el.dataset.hfNumberWheelReady = "1";
+    });
+  })();
+</script>
 <script>
 
 const tl = gsap.timeline({ paused: true });
+document.querySelectorAll(".hf-number-wheel,.st").forEach(e=>{e.setAttribute("data-layout-ignore","");});
 function pop(sel,t,o){ gsap.set(sel,{opacity:0,rotation:o.rot||0}); tl.set(sel,{opacity:1},t);
   tl.fromTo(sel,{scale:o.frm,rotation:(o.rot||0)+(o.dr||0),x:o.dx||0,y:o.dy||0},{scale:1,rotation:o.rot||0,x:0,y:0,duration:o.d,ease:"back.out(1.8)",immediateRender:false},t); }
 function slide(sel,t,dx,dy,d){ gsap.set(sel,{opacity:0}); tl.set(sel,{opacity:1},t); tl.fromTo(sel,{x:dx,y:dy},{x:0,y:0,duration:d,ease:"power3.out",immediateRender:false},t); }
 function grow(sel,t,d,to){ const v=document.querySelector(sel).classList.contains("stem"); gsap.set(sel, v?{scaleY:0}:{scaleX:0,transformOrigin:"0% 50%"}); tl.to(sel, v?{scaleY:1,duration:d,ease:"power2.out"}:{scaleX:to,duration:d,ease:"power3.out"},t); }
+function roll(id,idx,t,d,ease){ const el=document.getElementById(id); tl.to("#"+id+" .st",{y:-idx*Number(el.dataset.h),duration:d,ease:ease},t); }
+function spin(sel,t,d){ tl.to(sel+" .hf-number-wheel-strip",{y:(i,el)=>el.style.getPropertyValue("--hf-number-target-y"),duration:d,ease:"power3.out",stagger:0.06},t); }
 
-tl.fromTo("#s0d",{scale:1},{scale:1.045,duration:6.28,ease:"none"},0.000);
-tl.fromTo("#h_four",{scale:1.22,rotation:-4,transformOrigin:"50% 75%"},{scale:1,rotation:0,duration:0.55,ease:"back.out(1.6)"},0);
+gsap.set("#sbw",{y:906,scale:0.9,transformOrigin:"50% 268px"}); gsap.set("#sb_a2,#sb_b2,#sb_n2,#sb_m2",{opacity:0});
+tl.fromTo("#sbi",{y:70,scale:1.08,transformOrigin:"50% 400px"},{y:0,scale:1,duration:0.5,ease:"back.out(1.5)"},0);
+tl.fromTo("#sb_a1",{rotation:-16,scale:1.3},{rotation:0,scale:1,duration:0.45,ease:"back.out(2)"},0); tl.fromTo("#sb_b1",{rotation:16,scale:1.3},{rotation:0,scale:1,duration:0.45,ease:"back.out(2)"},0.06);
+roll("sb_l",2,0.000,0.7,"power2.out");
+roll("sb_r",4,0.000,0.95,"power2.out");
+tl.fromTo("#s0d",{scale:1},{scale:1.035,duration:6.28,ease:"none"},0.000);
+tl.to("#s0o",{x:0,y:-160,opacity:0,duration:0.2,ease:"power1.in"},6.178);
+tl.fromTo("#h_four",{scale:1.25,rotation:-4,transformOrigin:"50% 70%"},{scale:1,rotation:0,duration:0.5,ease:"back.out(1.6)"},0);
 tl.fromTo("#h_pan",{scaleY:0.2,transformOrigin:"50% 0%"},{scaleY:1,duration:0.4,ease:"power3.out"},0);
 tl.fromTo("#h_tile",{scale:1.4,rotation:-12},{scale:1,rotation:-4,duration:0.3,ease:"back.out(2)"},0);
-tl.fromTo("#h_w1",{x:90},{x:0,duration:0.28,ease:"power3.out"},0);
-tl.fromTo("#h_strap",{x:-60},{x:0,duration:0.4,ease:"power2.out"},0);
+tl.fromTo("#h_w1",{x:90},{x:0,duration:0.28,ease:"power3.out"},0); tl.fromTo("#h_strap",{x:-60},{x:0,duration:0.4,ease:"power2.out"},0);
+tl.fromTo("#h_goals",{x:120,scale:1.15,transformOrigin:"0% 50%"},{x:0,scale:1,duration:0.4,ease:"back.out(1.6)"},0);
+tl.fromTo("#h_b1",{scaleX:0.12,transformOrigin:"0% 50%"},{scaleX:1,duration:1.05,ease:"power2.out"},0); tl.fromTo("#h_b1l",{x:-30},{x:0,duration:0.4,ease:"power2.out"},0);
+spin("#h_b1n",0.000,1.05);
 tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},0.120);
 pop("#h_w2",0.220,{frm:1.5,rot:0,dr:0,dx:0,dy:-20,d:0.16});
-pop("#h_goals",0.420,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
 pop("#h_in5",0.660,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
-slide("#h_450",0.800,40,0,0.22);
-slide("#h_lab",0.850,0,20,0.22);
-grow("#h_b1",0.850,0.5,1);
-slide("#h_b1n",1.200,20,0,0.22);
-slide("#h_b1l",1.000,-20,0,0.22);
 pop("#h_then",1.150,{frm:2.0,rot:-3,dr:8,dx:0,dy:0,d:0.14});
 tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},1.200);
 pop("#h_in45",1.400,{frm:2.0,rot:-3,dr:-8,dx:0,dy:0,d:0.14});
 tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},1.450);
-grow("#h_b2",1.450,0.25,1);
-slide("#h_b2n",1.600,-20,0,0.22);
-slide("#h_b2l",1.700,-20,0,0.22);
+grow("#h_b2",1.200,0.25,1);
+gsap.set("#h_b2n",{opacity:0});
+tl.set("#h_b2n",{opacity:1},1.200);
+spin("#h_b2n",1.200,0.5);
+slide("#h_b2l",1.400,-20,0,0.22);
 gsap.set("#h_b2x",{opacity:0,scaleX:0.1,transformOrigin:"0% 50%"}); gsap.set("#h_b2xl",{opacity:0}); gsap.set(".tick",{opacity:0,scale:0});
 tl.to("#h_four",{rotation:3,duration:1.1,yoyo:true,repeat:1,ease:"sine.inOut"},0.7);
-tl.to("#s0c",{scale:1.027,transformOrigin:"50% 40%",duration:1.60,ease:"power1.inOut"},1.900);
 tl.to("#h_in5",{scale:1.08,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},2.076);
 tl.to("#h_b1",{scale:1.02,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},2.380);
+tl.to("#sb_l",{scale:1.06,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},1.240);
+tl.to("#sb_r",{scale:1.06,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},3.140);
+tl.to("#s0c",{scale:1.022,transformOrigin:"50% 40%",duration:1.60,ease:"power1.inOut"},1.900);
 tl.to("#s0c",{scale:1.0,transformOrigin:"50% 50%",duration:0.30,ease:"power1.inOut"},3.870);
 tl.to("#h_four",{color:"#D7261E",scale:1.12,duration:0.18,ease:"power2.out"},4.020); tl.to("#h_four",{scale:1,duration:0.3,ease:"back.out(2)"},4.200);
 tl.to("#h_then",{scale:1.1,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},4.070);
@@ -263,254 +354,325 @@ tl.to("#h_b1",{opacity:0.25,duration:0.2,ease:"none"},4.020);
 tl.to("#h_b1n",{opacity:0.3,duration:0.2,ease:"none"},4.020);
 tl.to("#h_b1l",{opacity:0.3,duration:0.2,ease:"none"},4.020);
 tl.to("#h_in5",{opacity:0.3,duration:0.2,ease:"none"},4.020);
-tl.to("#h_450",{opacity:0.3,duration:0.2,ease:"none"},4.020);
 tl.set("#h_b2x",{opacity:1},4.120); tl.to("#h_b2x",{scaleX:1,duration:0.45,ease:"power3.out"},4.120);
 tl.set("#h_b2n",{opacity:0},4.120);
 tl.set("#h_b2l",{opacity:0},4.120);
 tl.to("#h_b2xl",{opacity:1,duration:0.1,ease:"none"},4.420);
-tl.to("#h_t0",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},4.570);
-tl.to("#h_t1",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},4.930);
-tl.to("#h_t2",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},5.290);
-tl.to("#h_t3",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},5.650);
+tl.to("#h_t0",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},4.520);
+tl.to("#h_t1",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},4.850);
+tl.to("#h_t2",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},5.180);
+tl.to("#h_t3",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},5.510);
+tl.to("#sb_r .st",{color:"#F2C200",duration:0.15},4.520); tl.to("#sb_r",{scale:1.14,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},5.510);
 tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},4.070);
-tl.to("#s0c",{scale:1.032,transformOrigin:"50% 75%",duration:1.76,ease:"power1.inOut"},4.320);
-tl.fromTo("#s1d",{scale:1},{scale:1.045,duration:7.45,ease:"none"},6.278);
-pop("#t_ta",6.298,{frm:1.6,rot:0,dr:-10,dx:0,dy:0,d:0.16});
-pop("#t_tr",6.358,{frm:1.6,rot:0,dr:10,dx:0,dy:0,d:0.16});
-pop("#t_fa",6.328,{frm:1.3,rot:0,dr:0,dx:0,dy:0,d:0.16});
-pop("#t_fr",6.378,{frm:1.3,rot:0,dr:0,dx:0,dy:0,d:0.16});
-slide("#t_clk",6.378,-40,0,0.22);
-slide("#t_ap",6.378,-40,0,0.22);
-slide("#t_ml",6.428,0,20,0.22);
-grow("#t_bar",6.378,0.3,1);
-gsap.set("#t_fill",{scaleX:0,transformOrigin:"0% 50%"}); gsap.set("#t_gc,#t_gl,#t_h3,#t_h4",{opacity:0}); gsap.set("#t_gc_1,#t_gc_2",{opacity:0});
+tl.to("#sbw",{y:0,scale:1,duration:0.42,ease:"power3.inOut"},6.198);
+roll("sb_l",0,6.228,0.4,"power2.inOut");
+roll("sb_r",0,6.228,0.4,"power2.inOut");
+tl.to("#sb_r .st",{color:"#F1ECE0",duration:0.2},6.278);
+tl.fromTo("#s1d",{scale:1},{scale:1.035,duration:5.69,ease:"none"},6.278);
+tl.to("#s1o",{x:0,y:-160,opacity:0,duration:0.2,ease:"power1.in"},11.864);
+slide("#t_strap",6.328,-60,0,0.22);
+pop("#t_clk",6.428,{frm:1.3,rot:0,dr:0,dx:-40,dy:0,d:0.16});
+slide("#t_ml",6.528,0,20,0.22);
+grow("#t_bar",6.428,0.35,1);
+slide("#t_0",6.478,-10,0,0.22);
+slide("#t_ht",6.678,10,0,0.22);
+pop("#t_head",6.578,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.16});
+grow("#t_hp1",6.478,0.3,1);
+slide("#t_hl1",6.578,-20,0,0.22);
+pop("#t_cnt",6.628,{frm:1.4,rot:0,dr:0,dx:0,dy:0,d:0.16});
+pop("#t_pip0",6.578,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#t_pip1",6.628,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#t_pip2",6.678,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#t_pip3",6.728,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#t_pip4",6.778,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#t_pip5",6.828,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#t_hp2",6.678,{frm:1.15,rot:0,dr:0,dx:0,dy:0,d:0.16});
+slide("#t_hl2",6.728,20,0,0.22);
+pop("#t_hn2",6.778,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.16});
+gsap.set("#t_fill",{scaleX:0,transformOrigin:"0% 50%"}); gsap.set("#t_h3,#t_h4",{opacity:0}); gsap.set(".pip.on,.pip.onr",{opacity:0,scale:0});
 gsap.set("#t_p1s",{transformOrigin:"50% 100%"});
 gsap.set("#t_p2s",{transformOrigin:"50% 100%"});
 gsap.set("#t_p3s",{transformOrigin:"50% 0%"});
 gsap.set("#t_p4s",{transformOrigin:"50% 100%"});
 gsap.set("#t_p6s",{transformOrigin:"50% 100%"});
-tl.fromTo("#t_min",{innerText:0},{innerText:2,snap:{innerText:1},duration:0.414,ease:"none",immediateRender:false},6.478);
-tl.to("#t_fill",{scaleX:0.0417,duration:0.414,ease:"none"},6.478); tl.to("#t_head",{x:37.5,duration:0.414,ease:"none"},6.478);
-pop("#t_p1d",6.892,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
-grow("#t_p1s",6.892,0.12,1);
-pop("#t_p1",6.942,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
-tl.set("#t_fr_0",{opacity:0},6.892); tl.set("#t_fr_1",{opacity:1},6.892); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},6.892);
-tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},6.892);
-tl.fromTo("#t_min",{innerText:2},{innerText:4,snap:{innerText:1},duration:0.653,ease:"none",immediateRender:false},7.042);
-tl.to("#t_fill",{scaleX:0.0833,duration:0.653,ease:"none"},7.042); tl.to("#t_head",{x:75.0,duration:0.653,ease:"none"},7.042);
-pop("#t_p2d",7.695,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
-grow("#t_p2s",7.695,0.12,1);
-pop("#t_p2",7.745,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
-tl.set("#t_fr_1",{opacity:0},7.695); tl.set("#t_fr_2",{opacity:1},7.695); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},7.695);
-tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},7.695);
-pop("#t_h1",6.372,{frm:1.4,rot:0,dr:0,dx:40,dy:0,d:0.16});
-pop("#t_h2",7.815,{frm:1.9,rot:0,dr:6,dx:0,dy:0,d:0.16});
-tl.to("#s1c",{scale:1.032,transformOrigin:"50% 30%",duration:0.50,ease:"power1.inOut"},7.895);
-tl.to("#s1c",{scale:1.0,transformOrigin:"50% 50%",duration:0.30,ease:"power1.inOut"},8.924);
-tl.to("#t_p1",{scale:1.18,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},9.302);
-tl.to("#t_p1d",{scale:1.6,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},9.302);
-tl.to("#t_p2",{scale:1.18,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},10.058);
-tl.to("#t_p2d",{scale:1.6,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},10.058);
-tl.to("#s1c",{scale:1.036,transformOrigin:"40% 58%",duration:0.40,ease:"power1.inOut"},9.113);
-tl.to("#s1c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},10.767);
-tl.set("#t_h1",{opacity:0},10.923);
-tl.set("#t_h2",{opacity:0},10.923);
-tl.fromTo("#t_min",{innerText:4},{innerText:13,snap:{innerText:1},duration:0.300,ease:"none",immediateRender:false},10.723);
-tl.to("#t_fill",{scaleX:0.2708,duration:0.300,ease:"none"},10.723); tl.to("#t_head",{x:243.7,duration:0.300,ease:"none"},10.723);
-pop("#t_p3d",11.023,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
-grow("#t_p3s",11.023,0.12,1);
-pop("#t_p3",11.073,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
-tl.set("#t_fa_0",{opacity:0},11.023); tl.set("#t_fa_1",{opacity:1},11.023); tl.fromTo("#t_fa",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},11.023);
-tl.fromTo("#t_min",{innerText:13},{innerText:19,snap:{innerText:1},duration:0.270,ease:"none",immediateRender:false},11.073);
-tl.to("#t_fill",{scaleX:0.3958,duration:0.270,ease:"none"},11.073); tl.to("#t_head",{x:356.2,duration:0.270,ease:"none"},11.073);
-pop("#t_p4d",11.343,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
-grow("#t_p4s",11.343,0.12,1);
-pop("#t_p4",11.393,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
-tl.set("#t_fr_2",{opacity:0},11.343); tl.set("#t_fr_3",{opacity:1},11.343); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},11.343);
-tl.set("#t_clk,#t_ap,#t_ml",{opacity:0},11.443); tl.set("#t_gc,#t_gl",{opacity:1},11.443); tl.fromTo("#t_gc",{scale:1.5},{scale:1,duration:0.2,ease:"back.out(2)",immediateRender:false},11.443);
-tl.to("#t_fill",{scaleX:1,duration:0.730,ease:"none"},11.443); tl.to("#t_head",{x:900,duration:0.730,ease:"none"},11.443);
-grow("#t_gs",11.743,0.15,1);
-pop("#t_p5",11.743,{frm:1.6,rot:0,dr:0,dx:0,dy:10,d:0.14});
-tl.set("#t_fa_1",{opacity:0},11.743); tl.set("#t_fa_2",{opacity:1},11.743); tl.fromTo("#t_fa",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},11.743);
-tl.set("#t_gc_0",{opacity:0},11.743); tl.set("#t_gc_1",{opacity:1},11.743); tl.fromTo("#t_gc",{scale:1.3},{scale:1,duration:0.18,ease:"back.out(2)",immediateRender:false},11.743);
-pop("#t_p6d",12.173,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
-grow("#t_p6s",12.173,0.12,1);
-pop("#t_p6",12.223,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
-tl.set("#t_fr_3",{opacity:0},12.173); tl.set("#t_fr_4",{opacity:1},12.173); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},12.173);
-tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},12.173);
-tl.set("#t_gc_1",{opacity:0},12.173); tl.set("#t_gc_2",{opacity:1},12.173); tl.fromTo("#t_gc",{scale:1.5},{scale:1,duration:0.2,ease:"back.out(2)",immediateRender:false},12.173);
-pop("#t_h3",11.171,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
-pop("#t_h4",12.327,{frm:1.8,rot:0,dr:5,dx:0,dy:0,d:0.16});
-grow("#t_hb1",12.273,0.35,1);
-slide("#t_hb1l",12.373,-20,0,0.22);
-pop("#t_hb1n",12.573,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.16});
-pop("#t_hb2",12.673,{frm:1.2,rot:0,dr:0,dx:0,dy:0,d:0.16});
-slide("#t_hb2l",12.723,20,0,0.22);
-pop("#t_hb2n",12.873,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.16});
-tl.to("#s1c",{scale:1.027,transformOrigin:"50% 70%",duration:1.11,ease:"power1.inOut"},12.473);
-tl.fromTo("#s2d",{scale:1},{scale:1.045,duration:5.44,ease:"none"},13.731);
-pop("#r_ft",13.751,{frm:1.4,rot:-2,dr:0,dx:0,dy:-20,d:0.16});
-pop("#r_ta",13.781,{frm:1.6,rot:0,dr:-10,dx:0,dy:0,d:0.16});
-pop("#r_fa",14.255,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.14});
-slide("#r_dash",14.464,0,-20,0.22);
-pop("#r_tr",14.569,{frm:1.6,rot:0,dr:10,dx:0,dy:0,d:0.16});
-pop("#r_fr",15.302,{frm:2.2,rot:0,dr:0,dx:0,dy:0,d:0.14});
-tl.fromTo("#s2c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},15.332);
-pop("#r_s0",14.081,{frm:1.25,rot:1.0,dr:0,dx:160,dy:0,d:0.18});
-pop("#r_s1",14.321,{frm:1.25,rot:-1.2,dr:0,dx:160,dy:0,d:0.18});
-pop("#r_s2",14.561,{frm:1.25,rot:1.0,dr:0,dx:-160,dy:0,d:0.18});
-pop("#r_s3",14.801,{frm:1.25,rot:-1.2,dr:0,dx:160,dy:0,d:0.18});
-pop("#r_s4",15.041,{frm:1.25,rot:1.0,dr:0,dx:-160,dy:0,d:0.18});
-pop("#r_s5",15.281,{frm:1.25,rot:-1.2,dr:0,dx:160,dy:0,d:0.18});
-tl.to("#s2c",{scale:1.022,transformOrigin:"50% 45%",duration:1.60,ease:"power1.inOut"},14.131);
-tl.to("#s2c",{scale:1.0,transformOrigin:"50% 50%",duration:0.30,ease:"power1.inOut"},15.834);
-grow("#r_pan",15.934,0.25,1);
-pop("#r_t2",16.034,{frm:1.6,rot:0,dr:-8,dx:0,dy:0,d:0.16});
-pop("#r_66",16.349,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
-pop("#r_w0",16.453,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
-pop("#r_w1",16.583,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
-pop("#r_w2",16.713,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
-pop("#r_w3",16.843,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
-pop("#r_w4",16.973,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
-pop("#r_w5",17.103,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
-pop("#r_thr",17.919,{frm:2.6,rot:-7,dr:10,dx:0,dy:0,d:0.14});
-tl.fromTo("#s2c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},17.949);
-tl.to("#s2c",{scale:1.032,transformOrigin:"60% 68%",duration:1.05,ease:"power1.inOut"},17.919);
-tl.to("#r_thr",{rotation:-4,duration:0.95,ease:"sine.inOut"},18.119);
-tl.fromTo("#s3d",{scale:1},{scale:1.045,duration:3.80,ease:"none"},19.166);
-pop("#l_ta",19.186,{frm:1.7,rot:0,dr:-10,dx:0,dy:0,d:0.16});
-pop("#l_tp",19.266,{frm:1.7,rot:0,dr:10,dx:0,dy:0,d:0.16});
-slide("#l_na",19.316,0,-20,0.22);
-slide("#l_np",19.366,0,-20,0.22);
-pop("#l_fa",19.226,{frm:1.8,rot:0,dr:0,dx:0,dy:0,d:0.14});
-pop("#l_fp",19.286,{frm:1.8,rot:0,dr:0,dx:0,dy:0,d:0.14});
-slide("#l_dash",19.266,0,-20,0.22);
-slide("#l_row",19.616,-200,0,0.25);
-grow("#l_pb",19.766,0.6,1);
-slide("#l_rl",19.866,0,20,0.22);
-pop("#l_led",19.526,{frm:1.6,rot:0,dr:-4,dx:0,dy:0,d:0.16});
-pop("#l_s1",19.742,{frm:1.5,rot:0,dr:0,dx:0,dy:30,d:0.16});
-tl.to("#s3c",{scale:1.022,transformOrigin:"30% 35%",duration:1.00,ease:"power1.inOut"},19.466);
-tl.to("#s3c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},20.479);
-tl.set("#l_led",{opacity:0},20.679);
-pop("#l_lost",20.679,{frm:2.2,rot:-3,dr:8,dx:0,dy:0,d:0.14});
-tl.fromTo("#s3c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},20.709);
-tl.set("#l_fp_0",{opacity:0},20.699); tl.set("#l_fp_1",{opacity:1},20.699); tl.fromTo("#l_fp",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},20.699);
-slide("#l_a1",20.729,-20,0,0.22);
-pop("#l_s2",20.779,{frm:1.5,rot:0,dr:0,dx:0,dy:30,d:0.16});
-tl.set("#l_fp_1",{opacity:0},21.328); tl.set("#l_fp_2",{opacity:1},21.328); tl.fromTo("#l_fp",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},21.328);
-slide("#l_a2",21.328,-20,0,0.22);
-pop("#l_s3",21.378,{frm:1.7,rot:0,dr:0,dx:0,dy:30,d:0.16});
-tl.to("#l_fp",{color:"#F2C200",duration:0.1},21.328);
-tl.to("#l_s2",{scale:1.1,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},21.832);
-tl.to("#l_s3",{scale:1.12,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},22.052);
-pop("#l_7",21.932,{frm:1.6,rot:0,dr:0,dx:-40,dy:0,d:0.16});
-slide("#l_12",22.132,30,0,0.22);
-tl.to("#l_row",{scale:1.04,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},21.932);
-tl.to("#s3c",{scale:1.027,transformOrigin:"50% 72%",duration:0.89,ease:"power1.inOut"},21.932);
-tl.fromTo("#s4d",{scale:1},{scale:1.045,duration:4.70,ease:"none"},22.969);
-pop("#b_h",22.989,{frm:1.4,rot:0,dr:0,dx:0,dy:-20,d:0.16});
-slide("#b_r1",23.049,-240,0,0.2);
-grow("#b_p1",23.199,0.45,1);
-slide("#b_r2",23.119,240,0,0.2);
-grow("#b_p2",23.269,0.45,1);
-slide("#b_r3",23.189,-240,0,0.2);
-grow("#b_p3",23.339,0.45,1);
-slide("#b_r4",23.259,240,0,0.2);
-grow("#b_p4",23.409,0.45,1);
-slide("#b_r5",23.329,-240,0,0.2);
-grow("#b_p5",23.479,0.45,1);
-slide("#b_r6",23.399,240,0,0.2);
-grow("#b_p6",23.549,0.45,1);
-slide("#b_r7",23.469,-240,0,0.2);
-grow("#b_p7",23.619,0.45,1);
-slide("#b_r8",23.539,240,0,0.2);
-grow("#b_p8",23.689,0.45,1);
-pop("#b_tag",23.719,{frm:2,rot:0,dr:-6,dx:0,dy:0,d:0.16});
-tl.to("#b_r7",{scale:1.07,x:14,duration:0.16,ease:"power2.out"},23.591); tl.to("#b_r7",{scale:1,x:0,duration:0.3,ease:"power2.inOut"},24.303);
-tl.to("#b_r7",{backgroundColor:"#3a2f12",duration:0.16},23.591);
-tl.to("#s4c",{scale:1.027,transformOrigin:"50% 55%",duration:0.40,ease:"power1.inOut"},23.414);
-tl.to("#s4c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},24.330);
-pop("#b_r9",24.480,{frm:1.5,rot:0,dr:-4,dx:0,dy:60,d:0.16});
-grow("#b_p9",24.630,0.4,1);
-tl.fromTo("#s4c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},24.510);
-grow("#b_cut",25.458,0.4,1);
-slide("#b_cl",25.658,-20,0,0.22);
-pop("#b_out",25.903,{frm:2.6,rot:-6,dr:10,dx:0,dy:0,d:0.14});
-tl.fromTo("#s4c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},25.933);
-grow("#b_pan",24.780,0.25,1);
-slide("#b_lv",24.880,-30,0,0.22);
-slide("#b_2l",25.080,30,0,0.22);
-tl.to("#s4c",{scale:1.032,transformOrigin:"50% 78%",duration:1.56,ease:"power1.inOut"},25.903);
-tl.to("#b_r9",{x:8,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},24.780);
-tl.fromTo("#s5d",{scale:1},{scale:1.045,duration:3.63,ease:"none"},27.664);
-pop("#q_t",27.684,{frm:1.8,rot:-5,dr:-12,dx:0,dy:0,d:0.16});
-pop("#q_1",27.744,{frm:1.5,rot:0,dr:0,dx:0,dy:-20,d:0.16});
-pop("#q_2",28.259,{frm:1.7,rot:0,dr:3,dx:0,dy:0,d:0.16});
-pop("#q_y",28.735,{frm:1.9,rot:-3,dr:-8,dx:0,dy:0,d:0.14});
-pop("#q_n",29.377,{frm:1.9,rot:3,dr:8,dx:0,dy:0,d:0.14});
-slide("#q_c",29.577,0,20,0.22);
-slide("#q_b",29.727,0,20,0.22);
-tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},29.727);
-tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},30.087);
-tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},30.447);
-tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},30.807);
-tl.to("#q_t",{rotation:5,duration:0.9,yoyo:true,repeat:4,ease:"sine.inOut"},28.064);
-tl.to("#s5c",{scale:1.022,transformOrigin:"50% 45%",duration:3.28,ease:"power1.inOut"},27.964);
+tl.to("#t_fill",{scaleX:0.0417,duration:0.578,ease:"none"},6.578); tl.to("#t_head",{x:37.5,duration:0.578,ease:"none"},6.578);
+gsap.set("#t_p1d",{opacity:0}); tl.set("#t_p1d",{opacity:1},6.996); tl.fromTo("#t_p1d",{y:-260,scale:1.6},{y:0,scale:1,duration:0.16,ease:"power2.in",immediateRender:false},6.996);
+tl.fromTo("#t_p1d",{scale:1.9},{scale:1,duration:0.25,ease:"back.out(3)",immediateRender:false},7.156);
+grow("#t_p1s",7.156,0.12,1);
+pop("#t_p1",7.196,{frm:1.7,rot:0,dr:0,dx:0,dy:-14,d:0.16});
+roll("sb_r",1,7.156,0.28,"back.out(1.4)");
+roll("t_clk",1,6.906,0.3,"back.out(1.4)");
+roll("t_cnt",1,7.156,0.28,"back.out(1.4)");
+tl.to("#t_pipf0",{opacity:1,scale:1,duration:0.16,ease:"back.out(3)"},7.156);
+tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},7.156);
+tl.to("#t_fill",{scaleX:0.0833,duration:0.837,ease:"none"},7.256); tl.to("#t_head",{x:75.0,duration:0.837,ease:"none"},7.256);
+gsap.set("#t_p2d",{opacity:0}); tl.set("#t_p2d",{opacity:1},7.933); tl.fromTo("#t_p2d",{y:-260,scale:1.6},{y:0,scale:1,duration:0.16,ease:"power2.in",immediateRender:false},7.933);
+tl.fromTo("#t_p2d",{scale:1.9},{scale:1,duration:0.25,ease:"back.out(3)",immediateRender:false},8.093);
+grow("#t_p2s",8.093,0.12,1);
+pop("#t_p2",8.133,{frm:1.7,rot:0,dr:0,dx:0,dy:-14,d:0.16});
+roll("sb_r",2,8.093,0.28,"back.out(1.4)");
+roll("t_clk",2,7.843,0.3,"back.out(1.4)");
+roll("t_cnt",2,8.093,0.28,"back.out(1.4)");
+tl.to("#t_pipf1",{opacity:1,scale:1,duration:0.16,ease:"back.out(3)"},8.093);
+tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},8.093);
+pop("#t_h1",6.424,{frm:1.4,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#t_h2",8.193,{frm:1.9,rot:0,dr:6,dx:0,dy:0,d:0.16});
+tl.to("#s1c",{scale:1.027,transformOrigin:"50% 45%",duration:0.50,ease:"power1.inOut"},8.293);
+tl.to("#s1c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},9.118);
+tl.set("#t_h1",{opacity:0},9.256);
+tl.set("#t_h2",{opacity:0},9.256);
+tl.to("#t_fill",{scaleX:0.2708,duration:0.250,ease:"none"},9.056); tl.to("#t_head",{x:243.7,duration:0.250,ease:"none"},9.056);
+gsap.set("#t_p3d",{opacity:0}); tl.set("#t_p3d",{opacity:1},9.146); tl.fromTo("#t_p3d",{y:-260,scale:1.6},{y:0,scale:1,duration:0.16,ease:"power2.in",immediateRender:false},9.146);
+tl.fromTo("#t_p3d",{scale:1.9},{scale:1,duration:0.25,ease:"back.out(3)",immediateRender:false},9.306);
+grow("#t_p3s",9.306,0.12,1);
+pop("#t_p3",9.346,{frm:1.7,rot:0,dr:0,dx:0,dy:-14,d:0.16});
+roll("sb_l",1,9.306,0.28,"back.out(1.4)");
+roll("t_clk",3,9.056,0.3,"back.out(1.4)");
+roll("t_cnt",3,9.306,0.28,"back.out(1.4)");
+tl.to("#t_pipf2",{opacity:1,scale:1,duration:0.16,ease:"back.out(3)"},9.306);
+tl.to("#t_fill",{scaleX:0.3958,duration:0.320,ease:"none"},9.356); tl.to("#t_head",{x:356.2,duration:0.320,ease:"none"},9.356);
+gsap.set("#t_p4d",{opacity:0}); tl.set("#t_p4d",{opacity:1},9.516); tl.fromTo("#t_p4d",{y:-260,scale:1.6},{y:0,scale:1,duration:0.16,ease:"power2.in",immediateRender:false},9.516);
+tl.fromTo("#t_p4d",{scale:1.9},{scale:1,duration:0.25,ease:"back.out(3)",immediateRender:false},9.676);
+grow("#t_p4s",9.676,0.12,1);
+pop("#t_p4",9.716,{frm:1.7,rot:0,dr:0,dx:0,dy:-14,d:0.16});
+roll("sb_r",3,9.676,0.28,"back.out(1.4)");
+roll("t_clk",4,9.426,0.3,"back.out(1.4)");
+roll("t_cnt",4,9.676,0.28,"back.out(1.4)");
+tl.to("#t_pipf3",{opacity:1,scale:1,duration:0.16,ease:"back.out(3)"},9.676);
+roll("t_clk",5,9.796,0.2,"back.out(1.4)");
+tl.to("#t_fill",{scaleX:1.0000,duration:0.730,ease:"none"},9.776); tl.to("#t_head",{x:900.0,duration:0.730,ease:"none"},9.776);
+tl.to("#t_clk",{x:14,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut"},9.976);
+grow("#t_gs",9.976,0.15,1);
+pop("#t_p5",10.076,{frm:1.7,rot:0,dr:0,dx:0,dy:14,d:0.16});
+slide("#t_p5l",10.176,-10,0,0.22);
+roll("sb_l",2,10.076,0.28,"back.out(1.4)");
+roll("t_cnt",5,10.076,0.28,"back.out(1.4)");
+tl.to("#t_pipf4",{opacity:1,scale:1,duration:0.16,ease:"back.out(3)"},10.076);
+gsap.set("#t_p6d",{opacity:0}); tl.set("#t_p6d",{opacity:1},10.346); tl.fromTo("#t_p6d",{y:-260,scale:1.6},{y:0,scale:1,duration:0.16,ease:"power2.in",immediateRender:false},10.346);
+tl.fromTo("#t_p6d",{scale:1.9},{scale:1,duration:0.25,ease:"back.out(3)",immediateRender:false},10.506);
+grow("#t_p6s",10.506,0.12,1);
+pop("#t_p6",10.546,{frm:1.7,rot:0,dr:0,dx:0,dy:-14,d:0.16});
+roll("sb_r",4,10.506,0.28,"back.out(1.4)");
+roll("t_clk",6,10.256,0.3,"back.out(1.4)");
+roll("t_cnt",6,10.506,0.28,"back.out(1.4)");
+tl.to("#t_pipf5",{opacity:1,scale:1,duration:0.16,ease:"back.out(3)"},10.506);
+tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},10.506);
+pop("#t_h3",9.404,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#t_h4",10.560,{frm:1.8,rot:0,dr:5,dx:0,dy:0,d:0.16});
+tl.to("#t_cnt",{scale:1.18,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},10.806);
+tl.to("#t_hn2",{scale:1.25,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},11.106);
+tl.to("#s1c",{scale:1.022,transformOrigin:"50% 70%",duration:1.01,ease:"power1.inOut"},10.806);
+tl.fromTo("#s2d",{scale:1},{scale:1.035,duration:5.44,ease:"none"},11.964);
+tl.to("#s2o",{x:0,y:160,opacity:0,duration:0.2,ease:"power1.in"},17.299);
+pop("#r_ft",12.014,{frm:1.5,rot:-2,dr:0,dx:0,dy:-30,d:0.16});
+tl.to("#sb_l",{scale:1.14,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},12.383);
+tl.to("#sb_r",{scale:1.16,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},13.377);
+tl.fromTo("#s2c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},13.407);
+tl.to("#sb_r .st",{color:"#F2C200",duration:0.12},13.377);
+pop("#r_g0",12.084,{frm:1.05,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_g1",12.124,{frm:1.05,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_g2",12.164,{frm:1.05,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_g3",12.204,{frm:1.05,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_g4",12.244,{frm:1.05,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_g5",12.284,{frm:1.05,rot:0,dr:0,dx:0,dy:0,d:0.12});
+grow("#r_pan",12.164,0.3,1);
+pop("#r_t2",12.314,{frm:1.6,rot:0,dr:-8,dx:0,dy:0,d:0.16});
+pop("#r_x0",12.364,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_x1",12.404,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_x2",12.444,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_x3",12.484,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_x4",12.524,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_x5",12.564,{frm:1.6,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_s0",12.264,{frm:1.3,rot:1.0,dr:0,dx:260,dy:0,d:0.2});
+tl.set("#r_g0",{opacity:0},12.364);
+tl.fromTo("#s2c",{y:0},{y:6,duration:0.05,yoyo:true,repeat:1,ease:"none",immediateRender:false},12.384);
+pop("#r_s1",12.484,{frm:1.3,rot:-1.2,dr:0,dx:260,dy:0,d:0.2});
+tl.set("#r_g1",{opacity:0},12.584);
+tl.fromTo("#s2c",{y:0},{y:6,duration:0.05,yoyo:true,repeat:1,ease:"none",immediateRender:false},12.604);
+pop("#r_s2",12.704,{frm:1.3,rot:1.0,dr:0,dx:-260,dy:0,d:0.2});
+tl.set("#r_g2",{opacity:0},12.804);
+tl.fromTo("#s2c",{y:0},{y:6,duration:0.05,yoyo:true,repeat:1,ease:"none",immediateRender:false},12.824);
+pop("#r_s3",12.924,{frm:1.3,rot:-1.2,dr:0,dx:260,dy:0,d:0.2});
+tl.set("#r_g3",{opacity:0},13.024);
+tl.fromTo("#s2c",{y:0},{y:6,duration:0.05,yoyo:true,repeat:1,ease:"none",immediateRender:false},13.044);
+pop("#r_s4",13.144,{frm:1.3,rot:1.0,dr:0,dx:-260,dy:0,d:0.2});
+tl.set("#r_g4",{opacity:0},13.244);
+tl.fromTo("#s2c",{y:0},{y:6,duration:0.05,yoyo:true,repeat:1,ease:"none",immediateRender:false},13.264);
+pop("#r_s5",13.364,{frm:1.3,rot:-1.2,dr:0,dx:260,dy:0,d:0.2});
+tl.set("#r_g5",{opacity:0},13.464);
+tl.fromTo("#s2c",{y:0},{y:6,duration:0.05,yoyo:true,repeat:1,ease:"none",immediateRender:false},13.484);
+pop("#r_66",14.267,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#r_w0",14.582,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w1",14.712,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w2",14.842,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w3",14.972,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w4",15.102,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w5",15.232,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_thr",16.152,{frm:2.6,rot:-7,dr:10,dx:0,dy:0,d:0.14});
+tl.fromTo("#s2c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},16.182);
+tl.to("#s2c",{scale:1.022,transformOrigin:"60% 70%",duration:1.05,ease:"power1.inOut"},16.152);
+tl.to("#r_thr",{rotation:-4,duration:0.95,ease:"sine.inOut"},16.352);
+tl.to("#sb_a1",{scaleX:0,duration:0.12,ease:"power2.in"},17.349); tl.set("#sb_a1",{opacity:0},17.469); tl.set("#sb_a2",{opacity:1},17.469); tl.fromTo("#sb_a2",{scaleX:0},{scaleX:1,duration:0.2,ease:"back.out(2.5)",immediateRender:false},17.469);
+tl.to("#sb_b1",{scaleX:0,duration:0.12,ease:"power2.in"},17.349); tl.set("#sb_b1",{opacity:0},17.469); tl.set("#sb_b2",{opacity:1},17.469); tl.fromTo("#sb_b2",{scaleX:0},{scaleX:1,duration:0.2,ease:"back.out(2.5)",immediateRender:false},17.469);
+tl.set("#sb_n1,#sb_m1",{opacity:0},17.469); tl.set("#sb_n2,#sb_m2",{opacity:1},17.469);
+roll("sb_l",1,17.399,0.35,"power2.inOut");
+roll("sb_r",0,17.399,0.45,"power2.inOut");
+tl.to("#sb_r .st",{color:"#F1ECE0",duration:0.2},17.399);
+tl.fromTo("#s3d",{scale:1},{scale:1.035,duration:3.80,ease:"none"},17.399);
+slide("#l_strap",17.449,-60,0,0.22);
+pop("#l_led",17.519,{frm:1.5,rot:0,dr:-4,dx:0,dy:0,d:0.16});
+pop("#l_d1",17.609,{frm:1.1,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#l_d2",17.669,{frm:1.1,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#l_d3",17.729,{frm:1.1,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#l_s1",17.903,{frm:1.6,rot:0,dr:0,dx:0,dy:30,d:0.16});
+slide("#l_rl",17.699,0,20,0.22);
+slide("#l_r6",17.699,-240,0,0.22);
+grow("#l_r6p",17.849,0.5,1);
+spin("#l_r6n",17.849,0.6);
+slide("#l_r7",17.779,240,0,0.22);
+grow("#l_r7p",17.929,0.5,1);
+spin("#l_r7n",17.929,0.6);
+slide("#l_r8",17.859,-240,0,0.22);
+grow("#l_r8p",18.009,0.5,1);
+spin("#l_r8n",18.009,0.6);
+tl.to("#s3c",{scale:1.018,transformOrigin:"40% 45%",duration:1.00,ease:"power1.inOut"},17.699);
+tl.to("#s3c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},18.712);
+tl.set("#l_led",{opacity:0},18.912);
+pop("#l_lost",18.912,{frm:2.2,rot:-3,dr:8,dx:0,dy:0,d:0.14});
+tl.fromTo("#s3c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},18.942);
+roll("sb_r",1,18.932,0.28,"back.out(1.4)");
+slide("#l_a1",18.962,-20,0,0.22);
+pop("#l_s2",19.012,{frm:1.6,rot:0,dr:0,dx:0,dy:30,d:0.16});
+roll("sb_r",2,19.561,0.28,"back.out(1.4)");
+slide("#l_a2",19.561,-20,0,0.22);
+pop("#l_s3",19.611,{frm:1.8,rot:0,dr:0,dx:0,dy:30,d:0.16});
+tl.to("#sb_r .st",{color:"#F2C200",duration:0.1},19.561);
+tl.to("#l_s2",{scale:1.1,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},20.065);
+tl.to("#l_s3",{scale:1.12,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},20.285);
+tl.to("#l_r7",{backgroundColor:"#3a2f12",scale:1.04,duration:0.16,ease:"power2.out"},20.365); tl.to("#l_r7",{scale:1,duration:0.25},20.565);
+pop("#l_7",20.385,{frm:2.4,rot:-5,dr:10,dx:0,dy:0,d:0.14});
+tl.to("#l_strap,#l_lost,#l_d1,#l_d2,#l_d3,#l_s1,#l_s2,#l_s3,#l_a1,#l_a2,#l_rl,#l_7",{opacity:0,y:-60,duration:0.2,ease:"power2.in"},21.002);
+tl.set("#l_r6,#l_r7,#l_r8",{opacity:0},21.202);
+tl.to("#sbw",{y:-520,opacity:0,duration:0.26,ease:"power2.in"},21.142);
+tl.fromTo("#s4d",{scale:1},{scale:1.035,duration:4.69,ease:"none"},21.202);
+slide("#b_strap",21.222,-60,0,0.22);
+pop("#b_h",21.252,{frm:1.4,rot:0,dr:0,dx:0,dy:-20,d:0.16});
+tl.fromTo("#b_r6",{y:184},{y:0,duration:0.42,ease:"power3.inOut"},21.222);
+spin("#b_r6n",0.000,0.01);
+tl.fromTo("#b_r7",{y:198},{y:0,duration:0.42,ease:"power3.inOut"},21.252);
+spin("#b_r7n",0.000,0.01);
+tl.fromTo("#b_r8",{y:212},{y:0,duration:0.42,ease:"power3.inOut"},21.282);
+spin("#b_r8n",0.000,0.01);
+gsap.set("#b_r7",{backgroundColor:"#3a2f12"});
+slide("#b_r1",21.302,-260,0,0.22);
+grow("#b_r1p",21.422,0.5,1);
+spin("#b_r1n",21.422,0.6);
+slide("#b_r2",21.362,260,0,0.22);
+grow("#b_r2p",21.482,0.5,1);
+spin("#b_r2n",21.482,0.6);
+slide("#b_r3",21.422,-260,0,0.22);
+grow("#b_r3p",21.542,0.5,1);
+spin("#b_r3n",21.542,0.6);
+slide("#b_r4",21.482,260,0,0.22);
+grow("#b_r4p",21.602,0.5,1);
+spin("#b_r4n",21.602,0.6);
+slide("#b_r5",21.542,-260,0,0.22);
+grow("#b_r5p",21.662,0.5,1);
+spin("#b_r5n",21.662,0.6);
+pop("#b_tag",21.902,{frm:2,rot:0,dr:-6,dx:0,dy:0,d:0.16});
+grow("#b_pan",21.502,0.25,1);
+slide("#b_p1",21.622,0,14,0.22);
+gsap.set("#b_p2",{opacity:0});
+gsap.set("#b_r9",{opacity:0,backgroundColor:"#1d1a22"}); tl.set("#b_r9",{opacity:1},21.602); tl.fromTo("#b_r9",{x:260},{x:0,duration:0.22,ease:"power3.out",immediateRender:false},21.602);
+grow("#b_r9p",21.752,0.5,1);
+spin("#b_r9n",21.752,0.6);
+tl.to("#b_r7",{scale:1.06,x:12,duration:0.16,ease:"power2.out"},21.735); tl.to("#b_r7",{scale:1,x:0,duration:0.3,ease:"power2.inOut"},22.447);
+grow("#b_cut",22.582,0.22,1);
+tl.to("#b_r9",{y:-16,duration:0.14,ease:"power2.out"},22.662); tl.to("#b_r9",{y:58,backgroundColor:"#D7261E",duration:0.2,ease:"power3.in"},22.802);
+tl.to("#b_r9",{y:44,duration:0.09,ease:"power2.out"},23.002); tl.to("#b_r9",{y:58,duration:0.12,ease:"power2.in"},23.092);
+tl.fromTo("#s4c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},23.002);
+slide("#b_cl",22.902,-20,0,0.22);
+tl.fromTo("#s4c",{y:0},{y:14,duration:0.06,yoyo:true,repeat:1,ease:"none",immediateRender:false},23.002);
+pop("#b_out",24.047,{frm:2.6,rot:-5,dr:10,dx:0,dy:0,d:0.14});
+tl.fromTo("#s4c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},24.077);
+tl.set("#b_p1",{opacity:0},24.297);
+pop("#b_p2",24.297,{frm:1.3,rot:0,dr:0,dx:0,dy:0,d:0.14});
+tl.to("#s4c",{scale:1.022,transformOrigin:"50% 80%",duration:1.65,ease:"power1.inOut"},24.047);
+tl.to("#b_out",{rotation:-2,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},24.247);
+tl.to("#b_strap,#b_h,#b_r1,#b_r2,#b_r3,#b_r4,#b_r5,#b_r6,#b_r7,#b_r8,#b_cut,#b_cl,#b_out,#b_pan,#b_p2",{opacity:0,y:-80,duration:0.2,stagger:0.008,ease:"power2.in"},25.697);
+tl.to("#b_r9",{opacity:0,duration:0.12,ease:"none"},25.957);
+tl.fromTo("#s5d",{scale:1},{scale:1.035,duration:3.38,ease:"none"},25.897);
+gsap.set("#q_t",{opacity:0}); tl.set("#q_t",{opacity:1},25.897); tl.fromTo("#q_t",{x:-364,y:901,scale:0.272,rotation:0},{x:0,y:0,scale:1,rotation:-5,duration:0.45,ease:"back.out(1.3)",immediateRender:false},25.897);
+slide("#q_strap",25.997,-60,0,0.22);
+pop("#q_1",25.997,{frm:1.5,rot:0,dr:0,dx:0,dy:-20,d:0.16});
+pop("#q_2",26.420,{frm:1.7,rot:0,dr:3,dx:0,dy:0,d:0.16});
+pop("#q_y",26.197,{frm:1.9,rot:-3,dr:-8,dx:0,dy:0,d:0.14});
+pop("#q_n",26.347,{frm:1.9,rot:3,dr:8,dx:0,dy:0,d:0.14});
+slide("#q_c",26.447,0,20,0.22);
+slide("#q_b",26.597,0,20,0.22);
+tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},26.747);
+tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},27.107);
+tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},27.467);
+tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},27.827);
+tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},28.187);
+tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},28.547);
+tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},28.907);
+tl.to("#q_y",{scale:1.16,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},27.324);
+tl.to("#q_n",{scale:1.16,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},27.848);
+tl.to("#q_t",{rotation:5,duration:0.9,yoyo:true,repeat:3,ease:"sine.inOut"},26.397);
+tl.to("#s5c",{scale:1.018,transformOrigin:"50% 45%",duration:2.83,ease:"power1.inOut"},26.397);
 gsap.set("#cp0",{opacity:0}); tl.set("#cp0",{opacity:1},0.100); tl.fromTo("#cp0 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},0.100); tl.set("#cp0",{opacity:0},1.848);
 gsap.set("#cp1",{opacity:0}); tl.set("#cp1",{opacity:1},1.848); tl.fromTo("#cp1 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},1.848); tl.set("#cp1",{opacity:0},3.970);
 gsap.set("#cp2",{opacity:0}); tl.set("#cp2",{opacity:1},4.020); tl.fromTo("#cp2 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},4.020); tl.set("#cp2",{opacity:0},4.802);
 gsap.set("#cp3",{opacity:0}); tl.set("#cp3",{opacity:1},4.802); tl.fromTo("#cp3 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},4.802); tl.set("#cp3",{opacity:0},6.228);
-gsap.set("#cp4",{opacity:0}); tl.set("#cp4",{opacity:1},6.278); tl.fromTo("#cp4 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},6.278); tl.set("#cp4",{opacity:0},7.979);
-gsap.set("#cp5",{opacity:0}); tl.set("#cp5",{opacity:1},7.979); tl.fromTo("#cp5 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},7.979); tl.set("#cp5",{opacity:0},9.113);
-gsap.set("#cp6",{opacity:0}); tl.set("#cp6",{opacity:1},9.113); tl.fromTo("#cp6 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},9.113); tl.set("#cp6",{opacity:0},9.869);
-gsap.set("#cp7",{opacity:0}); tl.set("#cp7",{opacity:1},9.869); tl.fromTo("#cp7 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},9.869); tl.set("#cp7",{opacity:0},11.073);
-gsap.set("#cp8",{opacity:0}); tl.set("#cp8",{opacity:1},11.123); tl.fromTo("#cp8 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},11.123); tl.set("#cp8",{opacity:0},11.990);
-gsap.set("#cp9",{opacity:0}); tl.set("#cp9",{opacity:1},11.990); tl.fromTo("#cp9 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},11.990); tl.set("#cp9",{opacity:0},13.681);
-gsap.set("#cp10",{opacity:0}); tl.set("#cp10",{opacity:1},13.731); tl.fromTo("#cp10 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},13.731); tl.set("#cp10",{opacity:0},14.569);
-gsap.set("#cp11",{opacity:0}); tl.set("#cp11",{opacity:1},14.569); tl.fromTo("#cp11 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},14.569); tl.set("#cp11",{opacity:0},15.930);
-gsap.set("#cp12",{opacity:0}); tl.set("#cp12",{opacity:1},15.930); tl.fromTo("#cp12 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},15.930); tl.set("#cp12",{opacity:0},17.605);
-gsap.set("#cp13",{opacity:0}); tl.set("#cp13",{opacity:1},17.605); tl.fromTo("#cp13 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},17.605); tl.set("#cp13",{opacity:0},19.116);
-gsap.set("#cp14",{opacity:0}); tl.set("#cp14",{opacity:1},19.166); tl.fromTo("#cp14 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},19.166); tl.set("#cp14",{opacity:0},20.607);
-gsap.set("#cp15",{opacity:0}); tl.set("#cp15",{opacity:1},20.607); tl.fromTo("#cp15 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},20.607); tl.set("#cp15",{opacity:0},21.616);
-gsap.set("#cp16",{opacity:0}); tl.set("#cp16",{opacity:1},21.616); tl.fromTo("#cp16 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},21.616); tl.set("#cp16",{opacity:0},22.919);
-gsap.set("#cp17",{opacity:0}); tl.set("#cp17",{opacity:1},22.969); tl.fromTo("#cp17 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},22.969); tl.set("#cp17",{opacity:0},24.303);
-gsap.set("#cp18",{opacity:0}); tl.set("#cp18",{opacity:1},24.303); tl.fromTo("#cp18 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},24.303); tl.set("#cp18",{opacity:0},25.458);
-gsap.set("#cp19",{opacity:0}); tl.set("#cp19",{opacity:1},25.458); tl.fromTo("#cp19 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},25.458); tl.set("#cp19",{opacity:0},27.614);
-gsap.set("#cp20",{opacity:0}); tl.set("#cp20",{opacity:1},27.664); tl.fromTo("#cp20 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},27.664); tl.set("#cp20",{opacity:0},28.996);
-gsap.set("#cp21",{opacity:0}); tl.set("#cp21",{opacity:1},28.996); tl.fromTo("#cp21 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},28.996); tl.set("#cp21",{opacity:0},31.290);
-tl.fromTo("#sl1",{x:-120},{x:260,duration:31.29,ease:"none"},0); tl.fromTo("#sl2",{x:160},{x:-240,duration:31.29,ease:"none"},0);
-tl.fromTo("#grid",{y:0},{y:-240,duration:31.29,ease:"none"},0); tl.fromTo("#mq",{x:0},{x:-1314,duration:31.29,ease:"none"},0);
-tl.fromTo("#eq0",{scaleY:0.25},{scaleY:0.70,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
-tl.fromTo("#eq1",{scaleY:0.61},{scaleY:0.80,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
-tl.fromTo("#eq2",{scaleY:0.49},{scaleY:0.90,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
-tl.fromTo("#eq3",{scaleY:0.37},{scaleY:1.00,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
-tl.fromTo("#eq4",{scaleY:0.25},{scaleY:0.70,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
-tl.fromTo("#eq5",{scaleY:0.61},{scaleY:0.80,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
-tl.fromTo("#eq6",{scaleY:0.49},{scaleY:0.90,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
-tl.fromTo("#eq7",{scaleY:0.37},{scaleY:1.00,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
-tl.fromTo("#eq8",{scaleY:0.25},{scaleY:0.70,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
-tl.fromTo("#eq9",{scaleY:0.61},{scaleY:0.80,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
-tl.fromTo("#eq10",{scaleY:0.49},{scaleY:0.90,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
-tl.fromTo("#eq11",{scaleY:0.37},{scaleY:1.00,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
-tl.fromTo("#eq12",{scaleY:0.25},{scaleY:0.70,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
-tl.fromTo("#eq13",{scaleY:0.61},{scaleY:0.80,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
-tl.fromTo("#eq14",{scaleY:0.49},{scaleY:0.90,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
-tl.fromTo("#eq15",{scaleY:0.37},{scaleY:1.00,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
-tl.fromTo("#eq16",{scaleY:0.25},{scaleY:0.70,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
-tl.fromTo("#eq17",{scaleY:0.61},{scaleY:0.80,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
-tl.fromTo("#eq18",{scaleY:0.49},{scaleY:0.90,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
-tl.fromTo("#eq19",{scaleY:0.37},{scaleY:1.00,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
-tl.fromTo("#eq20",{scaleY:0.25},{scaleY:0.70,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
-tl.fromTo("#eq21",{scaleY:0.61},{scaleY:0.80,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
-tl.fromTo("#eq22",{scaleY:0.49},{scaleY:0.90,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
-tl.fromTo("#eq23",{scaleY:0.37},{scaleY:1.00,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
-tl.fromTo("#eq24",{scaleY:0.25},{scaleY:0.70,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
-tl.fromTo("#eq25",{scaleY:0.61},{scaleY:0.80,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
-tl.fromTo("#eq26",{scaleY:0.49},{scaleY:0.90,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
-tl.fromTo("#eq27",{scaleY:0.37},{scaleY:1.00,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
-tl.fromTo("#eq28",{scaleY:0.25},{scaleY:0.70,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
-tl.fromTo("#eq29",{scaleY:0.61},{scaleY:0.80,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+gsap.set("#cp4",{opacity:0}); tl.set("#cp4",{opacity:1},6.278); tl.fromTo("#cp4 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},6.278); tl.set("#cp4",{opacity:0},7.976);
+gsap.set("#cp5",{opacity:0}); tl.set("#cp5",{opacity:1},7.976); tl.fromTo("#cp5 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},7.976); tl.set("#cp5",{opacity:0},9.306);
+gsap.set("#cp6",{opacity:0}); tl.set("#cp6",{opacity:1},9.356); tl.fromTo("#cp6 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},9.356); tl.set("#cp6",{opacity:0},10.223);
+gsap.set("#cp7",{opacity:0}); tl.set("#cp7",{opacity:1},10.223); tl.fromTo("#cp7 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},10.223); tl.set("#cp7",{opacity:0},11.914);
+gsap.set("#cp8",{opacity:0}); tl.set("#cp8",{opacity:1},11.964); tl.fromTo("#cp8 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},11.964); tl.set("#cp8",{opacity:0},12.802);
+gsap.set("#cp9",{opacity:0}); tl.set("#cp9",{opacity:1},12.802); tl.fromTo("#cp9 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},12.802); tl.set("#cp9",{opacity:0},14.163);
+gsap.set("#cp10",{opacity:0}); tl.set("#cp10",{opacity:1},14.163); tl.fromTo("#cp10 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},14.163); tl.set("#cp10",{opacity:0},15.838);
+gsap.set("#cp11",{opacity:0}); tl.set("#cp11",{opacity:1},15.838); tl.fromTo("#cp11 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},15.838); tl.set("#cp11",{opacity:0},17.349);
+gsap.set("#cp12",{opacity:0}); tl.set("#cp12",{opacity:1},17.399); tl.fromTo("#cp12 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},17.399); tl.set("#cp12",{opacity:0},18.840);
+gsap.set("#cp13",{opacity:0}); tl.set("#cp13",{opacity:1},18.840); tl.fromTo("#cp13 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},18.840); tl.set("#cp13",{opacity:0},19.849);
+gsap.set("#cp14",{opacity:0}); tl.set("#cp14",{opacity:1},19.849); tl.fromTo("#cp14 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},19.849); tl.set("#cp14",{opacity:0},21.152);
+gsap.set("#cp15",{opacity:0}); tl.set("#cp15",{opacity:1},21.202); tl.fromTo("#cp15 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},21.202); tl.set("#cp15",{opacity:0},22.536);
+gsap.set("#cp16",{opacity:0}); tl.set("#cp16",{opacity:1},22.536); tl.fromTo("#cp16 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},22.536); tl.set("#cp16",{opacity:0},23.691);
+gsap.set("#cp17",{opacity:0}); tl.set("#cp17",{opacity:1},23.691); tl.fromTo("#cp17 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},23.691); tl.set("#cp17",{opacity:0},25.847);
+gsap.set("#cp18",{opacity:0}); tl.set("#cp18",{opacity:1},25.897); tl.fromTo("#cp18 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},25.897); tl.set("#cp18",{opacity:0},27.229);
+gsap.set("#cp19",{opacity:0}); tl.set("#cp19",{opacity:1},27.229); tl.fromTo("#cp19 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},27.229); tl.set("#cp19",{opacity:0},29.280);
+tl.fromTo("#sl1",{x:-120},{x:260,duration:29.28,ease:"none"},0); tl.fromTo("#sl2",{x:160},{x:-240,duration:29.28,ease:"none"},0);
+tl.fromTo("#grid",{y:0},{y:-240,duration:29.28,ease:"none"},0); tl.fromTo("#mq",{x:0},{x:-1230,duration:29.28,ease:"none"},0);
+tl.fromTo("#eq0",{scaleY:0.25},{scaleY:0.70,duration:0.32,yoyo:true,repeat:91,ease:"sine.inOut"},0);
+tl.fromTo("#eq1",{scaleY:0.61},{scaleY:0.80,duration:0.46,yoyo:true,repeat:63,ease:"sine.inOut"},0);
+tl.fromTo("#eq2",{scaleY:0.49},{scaleY:0.90,duration:0.60,yoyo:true,repeat:48,ease:"sine.inOut"},0);
+tl.fromTo("#eq3",{scaleY:0.37},{scaleY:1.00,duration:0.39,yoyo:true,repeat:75,ease:"sine.inOut"},0);
+tl.fromTo("#eq4",{scaleY:0.25},{scaleY:0.70,duration:0.53,yoyo:true,repeat:55,ease:"sine.inOut"},0);
+tl.fromTo("#eq5",{scaleY:0.61},{scaleY:0.80,duration:0.32,yoyo:true,repeat:91,ease:"sine.inOut"},0);
+tl.fromTo("#eq6",{scaleY:0.49},{scaleY:0.90,duration:0.46,yoyo:true,repeat:63,ease:"sine.inOut"},0);
+tl.fromTo("#eq7",{scaleY:0.37},{scaleY:1.00,duration:0.60,yoyo:true,repeat:48,ease:"sine.inOut"},0);
+tl.fromTo("#eq8",{scaleY:0.25},{scaleY:0.70,duration:0.39,yoyo:true,repeat:75,ease:"sine.inOut"},0);
+tl.fromTo("#eq9",{scaleY:0.61},{scaleY:0.80,duration:0.53,yoyo:true,repeat:55,ease:"sine.inOut"},0);
+tl.fromTo("#eq10",{scaleY:0.49},{scaleY:0.90,duration:0.32,yoyo:true,repeat:91,ease:"sine.inOut"},0);
+tl.fromTo("#eq11",{scaleY:0.37},{scaleY:1.00,duration:0.46,yoyo:true,repeat:63,ease:"sine.inOut"},0);
+tl.fromTo("#eq12",{scaleY:0.25},{scaleY:0.70,duration:0.60,yoyo:true,repeat:48,ease:"sine.inOut"},0);
+tl.fromTo("#eq13",{scaleY:0.61},{scaleY:0.80,duration:0.39,yoyo:true,repeat:75,ease:"sine.inOut"},0);
+tl.fromTo("#eq14",{scaleY:0.49},{scaleY:0.90,duration:0.53,yoyo:true,repeat:55,ease:"sine.inOut"},0);
+tl.fromTo("#eq15",{scaleY:0.37},{scaleY:1.00,duration:0.32,yoyo:true,repeat:91,ease:"sine.inOut"},0);
+tl.fromTo("#eq16",{scaleY:0.25},{scaleY:0.70,duration:0.46,yoyo:true,repeat:63,ease:"sine.inOut"},0);
+tl.fromTo("#eq17",{scaleY:0.61},{scaleY:0.80,duration:0.60,yoyo:true,repeat:48,ease:"sine.inOut"},0);
+tl.fromTo("#eq18",{scaleY:0.49},{scaleY:0.90,duration:0.39,yoyo:true,repeat:75,ease:"sine.inOut"},0);
+tl.fromTo("#eq19",{scaleY:0.37},{scaleY:1.00,duration:0.53,yoyo:true,repeat:55,ease:"sine.inOut"},0);
+tl.fromTo("#eq20",{scaleY:0.25},{scaleY:0.70,duration:0.32,yoyo:true,repeat:91,ease:"sine.inOut"},0);
+tl.fromTo("#eq21",{scaleY:0.61},{scaleY:0.80,duration:0.46,yoyo:true,repeat:63,ease:"sine.inOut"},0);
+tl.fromTo("#eq22",{scaleY:0.49},{scaleY:0.90,duration:0.60,yoyo:true,repeat:48,ease:"sine.inOut"},0);
+tl.fromTo("#eq23",{scaleY:0.37},{scaleY:1.00,duration:0.39,yoyo:true,repeat:75,ease:"sine.inOut"},0);
+tl.fromTo("#eq24",{scaleY:0.25},{scaleY:0.70,duration:0.53,yoyo:true,repeat:55,ease:"sine.inOut"},0);
+tl.fromTo("#eq25",{scaleY:0.61},{scaleY:0.80,duration:0.32,yoyo:true,repeat:91,ease:"sine.inOut"},0);
+tl.fromTo("#eq26",{scaleY:0.49},{scaleY:0.90,duration:0.46,yoyo:true,repeat:63,ease:"sine.inOut"},0);
+tl.fromTo("#eq27",{scaleY:0.37},{scaleY:1.00,duration:0.60,yoyo:true,repeat:48,ease:"sine.inOut"},0);
+tl.fromTo("#eq28",{scaleY:0.25},{scaleY:0.70,duration:0.39,yoyo:true,repeat:75,ease:"sine.inOut"},0);
+tl.fromTo("#eq29",{scaleY:0.61},{scaleY:0.80,duration:0.53,yoyo:true,repeat:55,ease:"sine.inOut"},0);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>

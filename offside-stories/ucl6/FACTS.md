@@ -237,6 +237,11 @@ web search (returned only the April 2025 Arsenal v Real Madrid tie); direct fetc
 (hosts not allowed in this session). BBC, Sky, UEFA, ESPN and the Guardian stay blocked for direct fetch. **Nothing new was verified in this build.**
 So the rules from the brief were applied: the minute, the goal-difference reason and the arrows were cut.
 
+**Layout rework (v2, same day): re-check tried again at 08:02 UTC.** Firecrawl still returned "insufficient credits" (reset due 09:56 UTC), and the
+rework finished at about 08:15 UTC, before the refresh. No second source was read for the lead-match scorers and minutes (incl. Gyökeres 38'),
+for "9th on goal difference", or for the Liverpool v Porto scorers. **Nothing was restored; every cut below stands.** No fact was added in v2.
+The voice-over line "Mbappé, then Diomande" was dropped for length; both names and minutes are still on screen with their sources unchanged.
+
 | Used in the video | Where | Sources (from sections 1-4) |
 |---|---|---|
 | Arsenal conceded 4 goals in their first 5 league-phase games | hook, VO | S10a (CBS) directly; S4 (ESPN table: 8 conceded after six, minus 4) |

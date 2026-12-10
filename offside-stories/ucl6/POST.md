@@ -4,12 +4,12 @@ Facts and sources: offside-stories/ucl6/FACTS.md, section 8. Short only (no long
 
 | File | Use |
 |---|---|
-| ucl6-ig-nomusic.mp4 (31.4 s) | Owner: Instagram Reel + trending sound at ~10% (no outro, loops) |
-| ucl6-yt-nomusic.mp4 (33.9 s) | Owner: YouTube Short + sound at ~10% (with outro) |
-| ucl6-ig.mp4 (31.4 s) | FULL (our original score): Facebook, and Instagram fallback |
-| ucl6-yt.mp4 (33.9 s) | FULL: YouTube fallback |
+| ucl6-ig-nomusic.mp4 (29.4 s) | Owner: Instagram Reel + trending sound at ~10% (no outro, loops) |
+| ucl6-yt-nomusic.mp4 (31.9 s) | Owner: YouTube Short + sound at ~10% (with outro) |
+| ucl6-ig.mp4 (29.4 s) | FULL (our original score): Facebook, and Instagram fallback |
+| ucl6-yt.mp4 (31.9 s) | FULL: YouTube fallback |
 | ucl6-cover.jpg | Cover, caption-free. Score tiles, 4 GOALS CONCEDED and IN 45 MINUTES all inside the 4:5 grid crop |
-| ucl6-contact-sheet.png | 15 frames from the rendered Reel |
+| ucl6-contact-sheet.png | 18 frames from the rendered Reel (0, 0.4, 0.8, 1.5 s and at least two per scene) |
 
 ## Trending sounds
 Not researched in this build: no search route worked from this machine. Pick an instrumental from the in-app trending list, set it to ~10%, and check it is available to a business account.
@@ -52,18 +52,25 @@ Not affiliated with UEFA or any club. Synthetic narration; graphics and music ar
 **Playlist:** none assigned · category Sports (17) · public · altered/synthetic content: Yes (synthetic voice)
 
 ## Script (Kokoro bm_george, 1.14x; start times in s)
-0.10 Arsenal conceded 4 goals in 5 Champions League games. · 4.02 Then 4 in 45 minutes. · 6.28 Real Madrid led 2-0 after four minutes. Mbappé, then Diomande. · 11.12 Six goals, all of them before half-time. · 13.73 Arsenal 2, Real Madrid 4. Madrid: six wins from six, and first club through. · 19.17 Liverpool led Porto, then lost 2-1 to two late goals. · 22.97 Liverpool are 7th. Arsenal are 9th, one place outside the top eight. · 27.66 Do Arsenal make it? Yes or no. (speech ends 30.04; body 31.29 s)
+0.10 Arsenal conceded 4 goals in 5 Champions League games. · 4.02 Then 4 in 45 minutes. · 6.28 Real Madrid led 2-0 after four minutes. · 9.36 Six goals, all of them before half-time. · 11.96 Arsenal 2, Real Madrid 4. Madrid: six wins from six, and first club through. · 17.40 Liverpool led Porto, then lost 2-1 to two late goals. · 21.20 Liverpool are 7th. Arsenal are 9th, one place outside the top eight. · 25.90 Do Arsenal make it? Yes or no. (speech ends 28.28; body 29.28 s)
+
+Scenes: hook 0-6.28 · goal timeline 6.28-11.96 · result ladder 11.96-17.40 · Liverpool v Porto 17.40-21.20 · top-8 table 21.20-25.90 · question 25.90-29.28.
 
 ## Notes / decisions
 - Style C (data broadcast) throughout; the result card uses style A's paper scorer ladder. Bayern v Slavia dropped.
-- Hook: frame 0 already shows the 4 (about half the frame height), the ARS tile and ARSENAL, all moving. CONCEDED lands at 0.22 s, GOALS 0.42 s, IN 5 GAMES 0.66 s, THEN 4 at 1.15 s and IN 45 MIN at 1.40 s. First spoken word at 0.10 s. Captions run throughout.
-- Length is 31.3 s, a little over the 30 s target; the hook sentence takes 6 s to say. Cutting "Mbappé, then Diomande" would save about 2 s.
-- Every club is a text tile in club colours. No crests, no photos, no competition logo.
-- Gyökeres is shown with no minute ("1ST HALF" on the timeline, "1H" on the ladder): the minute had one source. "9th" is stated without "on goal difference". No movement arrows.
-- "First club through" is used without naming the round: four sources say round of 16, CBS says knockout phase.
+- Layout and animation rework (v2), same facts. "Mbappé, then Diomande" is no longer spoken (their names and minutes stay on screen); that brought the Reel to 29.4 s.
+- Hook: frame 0 already shows the giant 4, the ARS tile, ARSENAL, GOALS sliding in, the 450-minute bar racing and a 0-0 scoreboard whose digits are rolling towards 2-4 in the lower half. CONCEDED lands at 0.22 s, IN 5 GAMES 0.66 s, the scoreboard reads 2-4 by 0.8 s, THEN 4 at 1.15 s and IN 45 MIN at 1.40 s. First spoken word at 0.10 s. Captions run throughout.
+- One scoreboard carries through the first four scenes: it flies to the top and rewinds to 0-0 for the timeline, rolls with each goal, and its tiles flip to LIV / POR for the Liverpool beat. Table rows 6-8 carry from the Liverpool scene into the table; the ARS tile carries from the table into the question.
+- Numbers roll or count (scoreboard digits, match clock, 450 and points counters use the registry number-wheel component or the same strip technique). Timeline pins drop one per goal; ladder rows slam in one at a time; Arsenal's row turns red and drops below the top-8 line at "Arsenal are 9th".
+- The table's lower panel arrives 0.3 s into its scene; YES and NO arrive 0.30 s and 0.45 s into the question scene.
+- Empty-band scan of the final Reel (a frame every 0.5 s, 10% to 80% of the height, after each scene's first second): no empty band taller than 8% except one frame at 21.0 s, which is the fade between the Liverpool scene and the table.
 - Motion check on the render: every pair of frames one second apart differs in the content area.
-- The voice-over was not listened to by a person, and the transcript check could not run (speech model download blocked). Please listen once for "Mbappé" and "Diomande": they were spelled phonetically for the voice ("Em-bappay", "Dee-o-mahnday").
-- Loudness: both Instagram files measure -13.9 LUFS. The music mix was not listened to.
-- Second-source attempt for this build failed on every route (details in FACTS.md section 8). Three source pages are still excerpt-only.
+- Cover: the big 4 now stops above the red IN 45 MINUTES block.
+- Every club is a text tile in club colours. No crests, no photos, no competition logo.
+- Gyökeres is shown with no minute ("1ST HALF" on the timeline, "1H" on the ladder): the minute had one source. "9th" is stated without "on goal difference". No movement arrows. Liverpool v Porto has no scorer names.
+- "First club through" is used without naming the round: four sources say round of 16, CBS says knockout phase.
+- The voice-over and the music mix were not listened to by a person, and the transcript check could not run (speech model download blocked). No player name is spoken any more.
+- Loudness: the Instagram file measures about -13.8 LUFS.
+- Second-source re-check for v2: tried at 08:02 UTC on 10 Dec, Firecrawl credits had not refreshed (reset due 09:56 UTC). Nothing restored; details in FACTS.md section 8. Three source pages are still excerpt-only.
 - No betting. No match footage, broadcast audio or commercial music in any file.
 - Nothing has been posted or uploaded; the queue CSV and the Sheet are untouched. Nothing committed.

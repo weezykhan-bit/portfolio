@@ -2,10 +2,10 @@
 
 **Slot:** EVENING story slot (§3t). **Post by 20:00 IST Fri 11 Dec 2026** (window 19:30-21:00 IST).
 **Files** (in `offside-stories/st05/`, not in git):
-- `st05-ig.mp4`: original score, no outro, loops (Instagram / Facebook FULL), IGDUR s
-- `st05-ig-nomusic.mp4`: voice + SFX only, no outro (owner adds a trending sound in-app, about 10% under the voice), IGDUR s
-- `st05-yt.mp4`: original score + `outro_s2.mp4` (YouTube FULL), YTDUR s
-- `st05-yt-nomusic.mp4`: voice + SFX + outro (YouTube with trending sound), YTDUR s
+- `st05-ig.mp4`: original score, no outro, loops (Instagram / Facebook FULL), 40.9 s
+- `st05-ig-nomusic.mp4`: voice + SFX only, no outro (owner adds a trending sound in-app, about 10% under the voice), 40.9 s
+- `st05-yt.mp4`: original score + `outro_s2.mp4` (YouTube FULL), 43.4 s
+- `st05-yt-nomusic.mp4`: voice + SFX + outro (YouTube with trending sound), 43.4 s
 - `st05-cover.jpg`: FREE · 2024 · MBAPPÉ, caption-free, all text inside the 4:5 crop
 - `st05-contact-sheet.png`: 12 frames from the final render
 
@@ -61,7 +61,7 @@ mbappe real madrid free transfer · mbappe psg unpaid wages · mbappe psg court 
 
 ## YouTube Short
 **Title:** Mbappé Turned Down Real Madrid, Then Joined for Free #Shorts
-(51 characters before " #Shorts"; 59 total)
+(52 characters before " #Shorts"; 60 total)
 
 **Description:**
 Mbappé turned down Real Madrid in 2022. Two years later, he joined them for free.

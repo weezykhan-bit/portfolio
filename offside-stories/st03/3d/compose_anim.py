@@ -119,7 +119,9 @@ def speed_lines(d, f):
             d.line((x0, y0, min(CW - 6, x0 + Lk), y0 + Lk * 0.07), fill=col, width=w)
 
 
-def comp(f):
+def comp(f, t=None):
+    """f: raw frame; t: overlay clock in sequence frames since the first contact frame (None = f - FC)"""
+    if t is None: t = f - FC
     r = Image.open(os.path.join(RAW, f'f{f:03d}.png')).convert('RGB').crop(CROP).resize((CW, CH), Image.LANCZOS)
     r = C.halftone(r, cell=6, mix=0.28)
     c = C.grain(r, 4, seed=f).convert('RGBA')
@@ -127,10 +129,10 @@ def comp(f):
     dl = dust_layer(f)
     if dl: c.alpha_composite(dl)
     # impact star: pops on the contact frame, holds, fades
-    if FC <= f < FC + 10:
-        kx, ky = r2c(K_SOLE_FC); t = f - FC
-        s = (0.7, 1.15, 1.0)[t] if t < 3 else 1.0
-        a = 1.0 if t < 7 else (10 - t) / 4
+    if 0 <= t < 13:
+        kx, ky = r2c(K_SOLE_FC)
+        s = (0.75, 1.18, 1.0)[t] if t < 3 else 1.0
+        a = 1.0 if t < 9 else (13 - t) / 5
         st = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
         C.burst(st, kx - 58, ky - 40, r=int(64 * s), n=11, fill='#FFE600', seed=6)
         C.burst(st, kx - 58, ky - 40, r=int(34 * s), n=9, fill='#FFFFFF', outline=None, seed=7)
@@ -139,27 +141,32 @@ def comp(f):
     base = BASE.copy(); base.paste(c, (FX, FY), CM)
     # name stickers anchored above the heads
     hx, hy = HS[f]; hw = NMW['nm_haaland'] / 2
-    x, y = clampxy(hx + 30, hy - 120, hw + 40)
+    lift = 120 + 70 * min(1.0, max(0.0, (f - 36) / 8))       # rise clear of the body as he goes down
+    x, y = clampxy(hx + 30, hy - lift, hw + 40)
     name_sticker(base, 'nm_haaland', 'c_city_s', FX + x, FY + y, 1)
     if f >= 23 and f in KS:
         kx_, ky_ = KS[f]; kw = NMW['nm_keane'] / 2
         x, y = clampxy(kx_ + 20, ky_ - 135, kw + 40)
         name_sticker(base, 'nm_keane', 'c_utd_s', FX + x, FY + y, -1, pop(f - 23))
     # RIGHT KNEE callout from the contact frame, pointer tracks the knee
-    if f >= FC and f in H_knee:
-        nx, ny = r2c(H_knee[f]); lx, ly = 380, 905; t = f - FC
+    if t >= 0 and f in H_knee:
+        nx, ny = r2c(H_knee[f]); lx, ly = 300, 1005
         dd = ImageDraw.Draw(base)
         dd.line((FX + lx, FY + ly, FX + nx, FY + ny), fill=(255, 230, 0), width=6)
         dd.ellipse((FX + nx - 9, FY + ny - 9, FX + nx + 9, FY + ny + 9), fill=(255, 230, 0))
-        C.sticker(base, 'knee', FX + lx, FY + ly, -4, pop(t))
+        C.sticker(base, 'knee', FX + lx, FY + ly, -4, pop(min(max(t - 1, 0), 3)) if t >= 1 else 0.55)
     base.alpha_composite(TOP)
     return base.convert('RGB')
 
 
+# playback order at 12 fps: hold the opening frame, run-in + slide, hold the contact, then the fall up to f50
+SEQ = [0] * 5 + list(range(1, FC)) + [FC] * 5 + list(range(FC + 1, 51))
+I_FC = SEQ.index(FC)
+
 if __name__ == '__main__':
-    frames = sorted(int(n[1:4]) for n in os.listdir(RAW) if n.startswith('f') and n.endswith('.png'))
+    SEQD = os.path.join(HERE, 'anim', 'seq'); os.makedirs(SEQD, exist_ok=True)
     only = set(int(a) for a in sys.argv[1:])
-    for f in frames:
-        if only and f not in only: continue
-        comp(f).save(os.path.join(OUTD, f'c{f:03d}.png'))
-    print('composed', len(frames))
+    for i, f in enumerate(SEQ):
+        if only and i not in only: continue
+        comp(f, i - I_FC).save(os.path.join(SEQD, f's{i:03d}.png'))
+    print('sequence frames', len(SEQ), 'contact at index', I_FC)

@@ -74,3 +74,6 @@ Scenes: hook 0-6.28 · goal timeline 6.28-11.96 · result ladder 11.96-17.40 · 
 - Second-source re-check for v2: tried at 08:02 UTC on 10 Dec, Firecrawl credits had not refreshed (reset due 09:56 UTC). Nothing restored; details in FACTS.md section 8. Three source pages are still excerpt-only.
 - No betting. No match footage, broadcast audio or commercial music in any file.
 - Nothing has been posted or uploaded; the queue CSV and the Sheet are untouched. Nothing committed.
+
+## Posted
+- 10 Dec 2026, 14:34 IST, on owner instruction, before the fact re-check: Instagram https://www.instagram.com/reel/DgwyfHJIgwh/ (media 18433387834154307, first comment added); Facebook video 3197227974001613. YouTube not uploaded (owner).

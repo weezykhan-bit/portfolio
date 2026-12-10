@@ -1,0 +1,32 @@
+"""UCL-6 cover (1080x1920, caption-free). Every word sits inside the 4:5 grid crop (y 285-1635). Text tiles, no crests."""
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+Y, R, CR, INK, BG = '#F2C200', '#D7261E', '#F1ECE0', '#151312', '#0d0c10'
+def LG(s): return ImageFont.truetype('assets/fonts/league-400-normal.ttf', s)
+def CP(s): return ImageFont.truetype('assets/fonts/courier-700-normal.ttf', s)
+C = Image.new('RGB', (1080, 1920), BG)
+g = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+gd.polygon([(-100, 900), (1180, 330), (1180, 560), (-100, 1130)], fill=(242, 194, 0, 46))
+gd.polygon([(300, 1700), (1180, 1300), (1180, 1520), (300, 1920)], fill=(215, 38, 30, 60))
+C.paste(g.filter(ImageFilter.GaussianBlur(30)), (0, 0), g.filter(ImageFilter.GaussianBlur(30)))
+d = ImageDraw.Draw(C)
+def ctext(t, y, f, fill, cx=540): w = d.textlength(t, font=f); d.text((cx - w / 2, y), t, font=f, fill=fill)
+def tile(code, x, y, s, bg, fg, bd):
+    d.rounded_rectangle((x + 8, y + 12, x + s + 8, y + s + 12), s * .18, fill='#000')
+    d.rounded_rectangle((x, y, x + s, y + s), s * .18, fill=bg, outline=bd, width=10)
+    f = LG(int(s * .5)); w = d.textlength(code, font=f); d.text((x + s / 2 - w / 2, y + s * .26), code, font=f, fill=fg)
+def flap(t, x, y, w, h, fill):
+    d.rounded_rectangle((x + 10, y + 16, x + w + 10, y + h + 16), 22, fill='#000')
+    d.rounded_rectangle((x, y, x + w, y + h), 22, fill='#221f27', outline=CR, width=7)
+    f = LG(int(h * 1.12)); tw = d.textlength(t, font=f); d.text((x + w / 2 - tw / 2, y - h * .06), t, font=f, fill=fill)
+    d.line((x + 7, y + h / 2, x + w - 7, y + h / 2), fill='#08070a', width=5)
+ctext('CHAMPIONS LEAGUE · MATCHDAY 6', 318, CP(40), Y)
+tile('ARS', 70, 420, 190, '#EF0107', '#fff', '#fff'); tile('RMA', 820, 420, 190, '#fff', '#1b2a5c', '#D9B44A')
+flap('2', 296, 392, 220, 250, CR); flap('4', 564, 392, 220, 250, Y)
+ctext('ARSENAL', 632, LG(64), CR, 165); ctext('REAL MADRID', 632, LG(64), CR, 915)
+ctext('4', 640, LG(760), Y, 250)
+d.text((470, 760), 'GOALS', font=LG(250), fill=CR)
+d.text((470, 1000), 'CONCEDED', font=LG(150), fill=CR)
+d.rectangle((90, 1322, 1010, 1522), fill='#000'); d.rectangle((78, 1310, 998, 1510), fill=R)
+ctext('IN 45 MINUTES', 1322, LG(190), '#fff', 538)
+ctext('ALL SIX GOALS BEFORE HALF-TIME', 1560, CP(40), Y)
+C.save('ucl6-cover.jpg', quality=92); print('cover', C.size)

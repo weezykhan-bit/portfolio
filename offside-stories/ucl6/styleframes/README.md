@@ -5,8 +5,8 @@ Every number is in `../FACTS.md`.
 
 - `A.png`, `B.png`, `C.png`: three stills side by side per direction. `all.png`: all nine.
 - `stills/`: the nine frames at 1080x1920.
-- Rebuild: `python3 build.py` in `offside-stories/ucl6`, then from the repo root
-  `node .claude/skills/hyperframes/scripts/plugin-cli.mjs snapshot offside-stories/ucl6 --at 1.5,4.5,7.5,10.5,13.5,16.5,19.5,22.5,25.5`, then `python3 sheets.py`.
+- Rebuild: `python3 styleframes/build_stills.py` in `offside-stories/ucl6`, then from the repo root
+  `node .claude/skills/hyperframes/scripts/plugin-cli.mjs snapshot offside-stories/ucl6 --at 1.5,4.5,7.5,10.5,13.5,16.5,19.5,22.5,25.5`, then `python3 styleframes/sheets_stills.py`.
 - `check` passes with 0 errors. Its warnings are expected for a sheet of stills: no sound, 3 s holds, small shirt numbers.
 
 Key content sits between y 192 and y 1632 (clear of the top 10% and bottom 15%). In B the avatar's body runs into the bottom margin, as §3v allows.

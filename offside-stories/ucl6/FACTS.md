@@ -1,6 +1,6 @@
 # UCL 2026-27 · League phase Matchday 6 (8-9 Dec 2026) · FACTS
 
-Compiled Thu 10 Dec 2026. Status: **research for styleframes, not a final script.**
+Compiled Thu 10 Dec 2026. Sections 1-7: research for the styleframes. **Section 8 is the record for the finished video** and overrides anything above it.
 
 ## How this was checked (read first)
 
@@ -229,3 +229,38 @@ Wording: neutral throughout. No odds (several source pages carry betting lines; 
 None of them played a part in these matches (van Dijk was rested, S3). **No usable photo for:** Mbappé, Diomande, Bellingham, Ødegaard, Gyökeres, Wirtz, Pepê, Sainz, Jurásek, Kubiak, Raphinha, Haaland. Wikimedia Commons was not queried (no network route). The styleframes use no player photos; frame 0 uses the two crests.
 
 No match footage, no broadcast audio, no competition logo or star-ball, no AI faces. The avatar is the owner's own (`avatar/avatar.svg` with the `t03/rig.py` rig).
+
+## 8. Final video (built Thu 10 Dec 2026): what is on screen or spoken, and how it was verified
+
+**Second-source attempt made for this build (one try each, all failed):** Firecrawl search (still out of credits, reset 09:56 UTC);
+web search (returned only the April 2025 Arsenal v Real Madrid tie); direct fetch of the AP report (refused), NBC Sports and Yahoo Sports
+(hosts not allowed in this session). BBC, Sky, UEFA, ESPN and the Guardian stay blocked for direct fetch. **Nothing new was verified in this build.**
+So the rules from the brief were applied: the minute, the goal-difference reason and the arrows were cut.
+
+| Used in the video | Where | Sources (from sections 1-4) |
+|---|---|---|
+| Arsenal conceded 4 goals in their first 5 league-phase games | hook, VO | S10a (CBS) directly; S4 (ESPN table: 8 conceded after six, minus 4) |
+| 4 conceded in 45 minutes v Real Madrid; score 2-4; all six goals before half-time | hook, timeline, card, VO | S1, S9 (excerpt), S12 (excerpt) |
+| Mbappé 2', Diomande 4', Ødegaard 13', Mbappé 19', Bellingham 45+3' | timeline, ladder | as section 3 (ESPN feed plus S1/S9/S10a/S12/S13 per goal) |
+| Real Madrid 2-0 up after four minutes | timeline, VO | S2; S9 "2-0 up with barely four minutes gone" |
+| Gyökeres scored (Arsenal's second, 2-3) | timeline, ladder | scorer: S1/S2 (ESPN), S9, S10a |
+| Real Madrid: 6 wins from 6, 18 points, first club through | card, table, VO | S1, S4, S9, S10a, S10b. CBS says "knockout phase", the others "round of 16"; the video says only "through" |
+| Liverpool 1-2 Porto; Liverpool led, lost to two late goals | Liverpool beat, VO | S3, S9 (excerpt), S12 (excerpt) |
+| Top nine: positions and points | table | S4 (ESPN) and S10b (OneFootball) agree |
+| Liverpool 7th, 12 points; Arsenal 9th, 11 points, level on points with 8th | table, VO | S1, S3, S4, S10b |
+| After 6 of 8 games, 2 to play | straps | league-phase format; S4 shows six played |
+
+| Cut from the video | Why |
+|---|---|
+| Gyökeres 38' | Only ESPN (feed and PA text on the same host). He is shown as "1ST HALF" / "1H" with no minute and no pin on the minute bar |
+| "9th on goal difference" | Goal difference is ESPN only. The video says "9th" and "level on 11 points with 8th" |
+| Table movement arrows | Positions before the round were never sourced |
+| Liverpool v Porto scorers and minutes (Wirtz 60', Pepê 80', Sainz 89') | ESPN only. The beat shows 1-0, 1-1, 1-2 as states, labelled "ahead" and "late goal", with no names or minutes |
+| Bayern 3-5 Slavia Prague | Dropped on the owner's instruction (30 s cut) |
+| Top scorer, xG, possession, shots, "no red cards", all records and streaks | As sections 3-4; not needed or single-source |
+| "Top 8 go to the round of 16, 9-24 to a play-off" | Format line not re-read this run; the table shows only a "TOP 8 LINE" |
+
+Still open before posting: a full read of the UEFA Wednesday round-up, the Guardian and AP pages (seen as excerpts only), and a BBC or Sky report for the lead match.
+CBS Sports and OneFootball remain second sources outside the preferred list.
+
+Visual rules followed: text tiles in club colours for every club (no crests), no player photos, no AI faces, no competition logo, no footage, no broadcast audio, no commercial music, no betting.

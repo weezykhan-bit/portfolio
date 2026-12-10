@@ -1,415 +1,517 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<style>@font-face{font-family:'League Gothic';font-weight:400;src:url(assets/fonts/league-400-normal.ttf) format('truetype')}
+<style>
+@font-face{font-family:'League Gothic';font-weight:400;src:url(assets/fonts/league-400-normal.ttf) format('truetype')}
 @font-face{font-family:'Courier Prime';font-weight:700;src:url(assets/fonts/courier-700-normal.ttf) format('truetype')}
-@font-face{font-family:'EB Garamond';font-weight:800;src:url(assets/fonts/garamond-800-normal.ttf) format('truetype')}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#151312}
-#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#151312;font-family:'Inter',sans-serif}
-.sc{position:absolute;inset:0;overflow:hidden}
-.z{position:absolute;inset:0;transform-origin:50% 45%}
-.z>*{position:absolute}
-img{display:block}
-
-/* ---------- A · collage scoreboard ---------- */
-.board{inset:-40px;background:url(assets/img/board.jpg) 0 0/3240px 2000px}
-.sA .z::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 65% at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.62) 100%);pointer-events:none}
-.paper{filter:drop-shadow(7px 10px 7px rgba(0,0,0,.55));opacity:.92}
-.stk{filter:drop-shadow(8px 12px 8px rgba(0,0,0,.6));z-index:4}
-.stk.gh{filter:none;z-index:3}
-.strip{background:#F1ECE0;color:#1f1c1a;font:700 40px/1 'Courier Prime',monospace;padding:16px 24px 10px;box-shadow:6px 9px 0 rgba(0,0,0,.45);white-space:nowrap;z-index:6}
-.lab{font-family:'League Gothic',sans-serif;line-height:.98;padding:14px 28px 8px;box-shadow:8px 11px 0 rgba(0,0,0,.5);white-space:nowrap;z-index:7;letter-spacing:1px}
-.lab.red{background:#D7261E;color:#fff}.lab.yel{background:#F2C200;color:#141210}.lab.ink{background:#1f1c1a;color:#F1ECE0}
-.flip{background:linear-gradient(180deg,#26221f 0 49.4%,#0c0b0a 49.4% 50.6%,#1b1816 50.6%);color:#F1ECE0;font-family:'League Gothic',sans-serif;text-align:center;border-radius:20px;box-shadow:0 0 0 7px #F1ECE0,10px 16px 0 7px rgba(0,0,0,.5);z-index:5;overflow:hidden}
-.flip u{position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2px;background:#0c0b0a}
-.flip .fold{position:absolute;left:0;top:0;width:100%;height:50%;overflow:hidden;font-style:normal;background:#3a342f;color:#F2C200;transform-origin:50% 100%;transform:perspective(700px) rotateX(-52deg);box-shadow:0 12px 18px rgba(0,0,0,.6);border-radius:20px 20px 0 0}
-.dash{width:56px;height:26px;background:#F1ECE0;box-shadow:5px 7px 0 rgba(0,0,0,.5);z-index:5}
-.gs{width:610px;height:94px;background:#F1ECE0;color:#1f1c1a;font:700 50px/94px 'Courier Prime',monospace;padding:4px 20px 0 0;box-shadow:6px 9px 0 rgba(0,0,0,.45);z-index:6;white-space:nowrap}
-.gs b{display:inline-block;width:168px;height:94px;margin:-4px 22px 0 0;background:#1f1c1a;color:#F2C200;text-align:center;font:400 70px/100px 'League Gothic',sans-serif;vertical-align:top}
-.gs em{float:right;font:400 62px/92px 'League Gothic',sans-serif;color:#D7261E}
-.gs.ga b{background:#D7261E;color:#fff}
-.stamp{border:10px solid #D7261E;color:#D7261E;background:rgba(241,236,224,.96);font:400 112px/.98 'League Gothic',sans-serif;padding:18px 40px 10px;transform:rotate(-3deg);border-radius:14px;box-shadow:8px 11px 0 rgba(0,0,0,.5);z-index:8;text-align:center;letter-spacing:2px;white-space:nowrap}
-.ts{left:70px;width:940px;height:92px;background:#F1ECE0;color:#1f1c1a;font:400 68px/98px 'League Gothic',sans-serif;box-shadow:6px 8px 0 rgba(0,0,0,.45);z-index:6;display:flex;align-items:center;gap:22px;padding-right:26px;letter-spacing:1.5px}
-.ts b{width:96px;height:92px;background:#1f1c1a;color:#F2C200;text-align:center;font-weight:400}
-.ts em{margin-left:auto;font-style:normal;font:700 60px/92px 'Courier Prime',monospace;padding-top:8px}
-.ts.tsa{background:#D7261E;color:#fff}.ts.tsa b{background:#fff;color:#D7261E}
-.tile{width:74px;height:74px;display:flex;align-items:center;justify-content:center;flex:none}
-.tile img{max-width:74px;max-height:74px}
-.tile.tx{background:#1f1c1a;color:#F1ECE0;font:700 26px/1 'Courier Prime',monospace;border-radius:50%;padding-top:5px}
-.tear{left:0;width:1080px;height:62px;background:#141210;color:#F2C200;font:700 36px/66px 'Courier Prime',monospace;text-align:center;z-index:7;clip-path:polygon(0 18%,4% 4%,9% 20%,15% 6%,22% 18%,29% 3%,36% 16%,44% 5%,52% 19%,60% 4%,68% 17%,76% 5%,84% 19%,92% 6%,100% 16%,100% 84%,95% 97%,88% 82%,80% 96%,72% 83%,64% 97%,56% 82%,47% 96%,39% 83%,31% 97%,23% 84%,14% 96%,7% 83%,0 95%)}
-
-/* ---------- B · tactics board + avatar ---------- */
-.grass{inset:0;background:radial-gradient(ellipse at 50% 40%,#17603f 0%,#0d3b28 60%,#072216 100%)}
-.pitch{left:0;top:0}
-.sbar{left:150px;width:780px;height:100px;display:flex;align-items:center;justify-content:center;gap:20px;font:800 50px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.45);border-radius:18px;z-index:12}
-.sbar img{height:84px}.sbar span{font:900 66px 'Inter',sans-serif;background:#fff;color:#111;padding:0 16px;border-radius:12px}
-.sbar i{font-style:normal;font-size:28px;color:#F2C200}
-.ln{left:56px;width:968px;font:800 72px/1.12 'Inter',sans-serif;color:#fff;letter-spacing:-1.4px;text-shadow:0 5px 0 rgba(0,0,0,.45);z-index:12}
-.hot{background:#F2C200;color:#111;padding:0 12px;border-radius:8px;text-shadow:none;white-space:nowrap}
-.dot{width:52px;height:52px;border-radius:50%;border:6px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.35);font:800 22px/40px 'JetBrains Mono',monospace;text-align:center;z-index:4}
-.dot.wht{background:#f4f4f4;border-color:#F2C200;color:#111}.dot.red{background:#d6332b;border-color:#ffe2df}.dot.gk{background:#222;border-color:#ffe2df}
-.dot.gd{opacity:.3}.dot.gd2{opacity:.55}
-.ball{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #111;box-shadow:0 4px 0 rgba(0,0,0,.4);z-index:5}
-.ball.gho{opacity:.5}.ball.gho2{opacity:.25}
-.tag{font:800 36px 'JetBrains Mono',monospace;color:#111;background:#F2C200;padding:6px 16px;border-radius:8px;z-index:6;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-.tag.dk{background:rgba(0,0,0,.55);color:#fff;font-size:26px;box-shadow:none}
-.num{width:58px;height:58px;border-radius:50%;background:#111;color:#F2C200;font:900 36px/58px 'Inter',sans-serif;text-align:center;z-index:6;border:4px solid #F2C200}
-.chipb{background:#132257;color:#fff;border:8px solid #fff;border-radius:22px;padding:14px 26px 18px;font:900 76px/1 'Inter',sans-serif;letter-spacing:-2px;box-shadow:0 12px 0 rgba(0,0,0,.35);z-index:9;transform:rotate(-3deg)}
-.chipb small{display:block;font:800 30px 'JetBrains Mono',monospace;color:#F2C200;letter-spacing:0;margin-bottom:8px}
-.mts{width:430px;display:flex;flex-direction:column;gap:8px;z-index:9}
-.mt{font:800 32px/46px 'JetBrains Mono',monospace;color:#111;background:#fbf8f1;border-radius:8px;padding:0 12px 0 0;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.35)}
-.mt b{display:inline-block;width:124px;text-align:center;background:#111;color:#F2C200;border-radius:8px 0 0 8px;margin-right:12px}
-.mt.mta b{background:#c0262d;color:#fff}
-.av{left:470px;top:1150px;width:600px;height:760px;z-index:11}
-.av svg{overflow:visible}
-.tbl{left:70px;width:940px;z-index:8}
-.row{display:flex;align-items:center;gap:22px;font:900 64px 'Inter',sans-serif;color:#fff;background:rgba(0,0,0,.62);border-radius:18px;padding:8px 26px;margin-bottom:12px;border:5px solid transparent;letter-spacing:-1px}
-.row b{font-family:'JetBrains Mono',monospace;color:#F2C200;width:76px}.row span{margin-left:auto;font-family:'JetBrains Mono',monospace}
-.row.rowa{border-color:#F2C200;background:#9c1c1c}
-.rt{width:86px;height:86px;display:flex;align-items:center;justify-content:center;flex:none}
-.rt img{max-width:86px;max-height:86px}
-.rt.tx{background:#fbf8f1;color:#111;border-radius:50%;font:800 28px 'JetBrains Mono',monospace}
-.dots{color:#fff;font:900 50px/30px 'Inter',sans-serif;text-align:center;margin:-12px 0 10px;opacity:.7}
-.cut{color:#111;background:#F2C200;font:800 34px/58px 'JetBrains Mono',monospace;text-align:center;border-radius:10px;margin:2px -20px 14px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-
-/* ---------- C · data broadcast ---------- */
-.dark{inset:0;background:linear-gradient(160deg,#17141c 0%,#0a090c 55%,#120d0c 100%)}
-.slash{width:900px;height:240px;background:linear-gradient(90deg,rgba(242,194,0,0),rgba(242,194,0,.16) 40%,rgba(242,194,0,0));transform:rotate(-24deg)}
-.slash.s2{background:linear-gradient(90deg,rgba(215,38,30,0),rgba(215,38,30,.22) 50%,rgba(215,38,30,0))}
-.kick{left:0;width:1080px;text-align:center;font:800 32px 'JetBrains Mono',monospace;color:#F2C200;letter-spacing:3px}
-.h{left:0;width:1080px;text-align:center;font:400 168px/1 'League Gothic',sans-serif;color:#F1ECE0;letter-spacing:3px}
-.col{width:460px;height:620px;overflow:hidden;text-align:center;border-top:8px solid #F1ECE0;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
-.col .bign{font:400 520px/470px 'League Gothic',sans-serif;margin-top:26px}
-.col .roll{position:absolute;left:0;width:460px;top:-250px;font:400 520px/470px 'League Gothic',sans-serif;color:#F1ECE0;opacity:.12}
-.col .roll.dn{top:345px;opacity:.07}
-.col p{position:absolute;left:0;bottom:16px;width:460px;font:800 36px 'JetBrains Mono',monospace;color:#F1ECE0;background:#0a090c;padding:10px 0}
-.cr{color:#F1ECE0}.y{color:#F2C200}.col p.y{color:#F2C200}
-.col:nth-of-type(n) .y.roll{color:#F2C200}
-.barl{left:60px;font:800 30px 'JetBrains Mono',monospace;color:#9c978d;letter-spacing:3px}
-.bar{left:60px;height:86px;border-radius:6px}
-.bar span{position:absolute;right:20px;top:0;font:400 80px/92px 'League Gothic',sans-serif;color:#111}
-.bar i{position:absolute;top:8px;width:10px;height:70px;background:#F2C200;border-radius:4px}
-.bar i:nth-of-type(1){left:250px;opacity:.5}.bar i:nth-of-type(2){left:330px;opacity:.28}.bar i:nth-of-type(3){left:430px;opacity:.12}
-.lock{left:40px;width:1000px;height:150px;background:#F1ECE0;color:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:20px;font:400 76px/1 'League Gothic',sans-serif;letter-spacing:2px;padding-top:6px}
-.lock b{font-weight:400;background:#111;color:#F2C200;padding:8px 22px 2px;border-radius:8px;font-size:92px}
-.bd{width:112px;height:112px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 5px #F2C200}
-.bd img{max-width:74%;max-height:74%}
-.lock .bd{margin-top:-6px;box-shadow:0 0 0 5px #111}
-.bd.big{width:220px;height:220px;box-shadow:0 0 0 8px #F2C200}
-.bd.sm{width:82px;height:82px;box-shadow:0 0 0 4px #F2C200}
-.bd.tx{background:#26222b;color:#F1ECE0;font:800 26px 'JetBrains Mono',monospace;box-shadow:0 0 0 4px #5a5560}
-.score{left:290px;width:500px;display:flex;align-items:center;justify-content:center;gap:34px;font:400 400px/420px 'League Gothic',sans-serif}
-.score i{width:54px;height:22px;background:#F1ECE0}
-.tn{width:280px;text-align:center;font:400 58px 'League Gothic',sans-serif;color:#F1ECE0;letter-spacing:2px}
-.axis{left:536px;width:8px;background:linear-gradient(180deg,#F2C200,#F1ECE0)}
-.tk{height:88px;display:flex;align-items:center;gap:18px;font:400 68px/1 'League Gothic',sans-serif;letter-spacing:2px;color:#111}
-.tk b{font:800 34px/64px 'JetBrains Mono',monospace;width:140px;height:64px;text-align:center;border-radius:32px;background:#111;color:#F2C200;border:4px solid #F2C200;flex:none}
-.tk span{padding:10px 20px 2px;border-radius:6px}
-.tk em{font:800 34px 'JetBrains Mono',monospace;font-style:normal;color:#9c978d;letter-spacing:0}
-.tk.tkr{left:470px;width:590px}.tk.tkr span{background:#F2C200}
-.tk.tka{left:20px;width:590px;flex-direction:row-reverse}.tk.tka span{background:#D7261E;color:#fff}.tk.tka b{border-color:#D7261E;color:#fff}
-.half{left:60px;width:960px;display:flex;flex-direction:column;gap:12px;font:800 34px/70px 'JetBrains Mono',monospace}
-.half div{height:70px;border-radius:6px;padding:0 20px;white-space:nowrap}
-.half b{float:right;font:400 68px/76px 'League Gothic',sans-serif}
-.half .h0{width:300px;color:#9c978d;border:3px dashed #5a5560;line-height:64px}
-.tr{left:50px;width:980px;height:96px;background:#1d1a22;border-left:10px solid #F1ECE0;display:flex;align-items:center;gap:20px;font:400 62px/1 'League Gothic',sans-serif;color:#F1ECE0;letter-spacing:2px;padding:6px 22px 0 0}
-.tr b{font-weight:400;width:80px;text-align:center;font-size:72px;color:#F2C200}
-.tr .nm{width:310px;white-space:nowrap}
-.tr .pb{height:34px;background:#F1ECE0;border-radius:4px;margin-top:-6px}
-.tr em{font-style:normal;font-size:72px;width:70px;text-align:right;margin-left:auto}
-.tr i{font-style:normal;font:800 34px 'JetBrains Mono',monospace;width:40px;text-align:center;margin-top:-6px}
-.tr .up{color:#3ddc84}.tr .dn{color:#ff5a4f}.tr .eq{color:#8d8894}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0c10}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1c1a22 0%,#0d0c10 70%);font-family:'League Gothic',sans-serif;color:#F1ECE0}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.scene{z-index:2}.drift,.cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.scene .cam>*{position:absolute}
+#bg{z-index:1}#caps{z-index:6}
+.slash{position:absolute;width:1500px;height:230px;background:linear-gradient(90deg,rgba(242,194,0,0),rgba(242,194,0,.2) 40%,rgba(242,194,0,0));transform:rotate(-24deg)}
+.slash.s2{background:linear-gradient(90deg,rgba(215,38,30,0),rgba(215,38,30,.26) 50%,rgba(215,38,30,0))}
+.grid{position:absolute;left:0;top:0;width:1080px;height:2400px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 120px)}
+.band{position:absolute;left:0;top:1650px;width:1080px;height:270px;background:linear-gradient(180deg,rgba(13,12,16,0),#0a090c 30%);overflow:hidden}
+.mq{position:absolute;left:0;top:70px;white-space:nowrap;font:400 54px/1 'League Gothic',sans-serif;letter-spacing:4px;color:rgba(241,236,224,.32)}
+.mq i{font-style:normal;color:#F2C200;opacity:.7}
+.eq{position:absolute;left:8px;top:150px;width:1080px;height:100px}
+.eq span{position:absolute;bottom:0;width:22px;height:100px;background:rgba(242,194,0,.28);transform-origin:50% 100%}
+.eq span:nth-child(3n){background:rgba(215,38,30,.4)}
+.lg{font-family:'League Gothic',sans-serif;font-weight:400;line-height:1;letter-spacing:2px;white-space:nowrap;color:#F1ECE0}
+.mono{font-family:'Courier Prime',monospace;font-weight:700;letter-spacing:2px;white-space:nowrap}
+.y,.lg.y,.mono.y{color:#F2C200}.dim,.lg.dim,.mono.dim{color:#a39daa}.ink,.lg.ink,.mono.ink{color:#151312}
+.strap{left:0;width:1080px;text-align:center;font:700 34px/1 'Courier Prime',monospace;letter-spacing:5px;color:#F2C200;white-space:nowrap}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:18%;font-family:'League Gothic',sans-serif;letter-spacing:2px;line-height:1;padding-top:.06em;box-shadow:0 10px 0 rgba(0,0,0,.45);flex:none}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border-top:8px solid #F1ECE0}
+.red{background:#D7261E;display:flex;align-items:center;justify-content:center;box-shadow:10px 12px 0 rgba(0,0,0,.5)}
+.red .lg{color:#fff;padding-top:8px}
+.bar{border-radius:6px}.bar.cr{background:#F1ECE0}.bar.yb{background:#F2C200}.bar.track{background:#2b2832}
+.tick{width:18px;height:86px;background:#151312;border:4px solid #fff;border-radius:6px}
+.flap{background:linear-gradient(180deg,#2a262f 0 49.2%,#08070a 49.2% 50.8%,#1d1a22 50.8%);color:#F1ECE0;font-family:'League Gothic',sans-serif;text-align:center;border-radius:20px;box-shadow:0 0 0 6px #F1ECE0,10px 16px 0 6px rgba(0,0,0,.5);overflow:hidden}
+.flap span{position:absolute;left:0;top:0;width:100%;text-align:center}
+.flap.fy{color:#F2C200}
+.head{width:18px;height:58px;background:#fff;border-radius:6px;box-shadow:0 0 0 4px #0d0c10}
+.stem{width:6px}.stem.sy{background:#F2C200}.stem.sr{background:#D7261E}
+.pin{width:34px;height:34px;border-radius:50%;border:5px solid #0d0c10}.pin.py{background:#F2C200}.pin.pr{background:#D7261E}
+.chip{font:400 58px/64px 'League Gothic',sans-serif;letter-spacing:2px;padding:4px 16px 0;white-space:nowrap;box-shadow:6px 8px 0 rgba(0,0,0,.5)}
+.chip.cy{background:#F2C200;color:#151312}.chip.crd{background:#D7261E;color:#fff}
+.span{height:22px;border:4px dashed #D7261E;border-top:0}
+.dash{border:4px dashed #6d6775;border-radius:6px}
+.paper{background:#F1ECE0;color:#151312}
+.lab{font-family:'Courier Prime',monospace;font-weight:700;letter-spacing:3px;padding:14px 24px 8px;white-space:nowrap;box-shadow:8px 10px 0 rgba(0,0,0,.5)}
+.strip{width:640px;height:92px;display:flex;align-items:center;background:#F1ECE0;color:#151312;box-shadow:8px 10px 0 rgba(0,0,0,.55)}
+.strip b{flex:none;width:170px;height:92px;font:400 78px/100px 'League Gothic',sans-serif;text-align:center;letter-spacing:1px}
+.strip.sm b{background:#151312;color:#F2C200}.strip.sa b{background:#D7261E;color:#fff}
+.strip span{font:700 44px/1 'Courier Prime',monospace;margin-left:22px;padding-top:6px;letter-spacing:1px}
+.strip i{font:400 72px/1 'League Gothic',sans-serif;font-style:normal;color:#D7261E;margin-left:auto;margin-right:22px;padding-top:8px}
+.w{width:52px;height:60px;background:#F2C200;color:#151312;font:400 52px/66px 'League Gothic',sans-serif;text-align:center;border-radius:6px}
+.stamp{font:400 84px/.96 'League Gothic',sans-serif;letter-spacing:3px;color:#151312;background:#F2C200;padding:18px 24px 8px;text-align:center;box-shadow:10px 12px 0 rgba(0,0,0,.55);white-space:nowrap}
+.stamp.sr2{background:#fff;color:#D7261E;border:8px solid #D7261E;font-size:74px;padding:12px 20px 4px}
+.step{width:296px;height:160px;border-radius:14px;background:#24212b;border:6px solid #F1ECE0;text-align:center;font:400 104px/1 'League Gothic',sans-serif;letter-spacing:2px}
+.step small{display:block;font:700 28px/1 'Courier Prime',monospace;letter-spacing:2px;color:#a39daa;margin:16px 0 2px}
+.step.s1{border-color:#F2C200;color:#F2C200}.step.s3{background:#00428C;border-color:#fff}.step.s3 small{color:#fff}
+.tr{width:980px;height:80px;background:#1d1a22;border-left:10px solid #F1ECE0;display:flex;align-items:center;gap:18px;font:400 58px/1 'League Gothic',sans-serif;color:#F1ECE0;letter-spacing:2px;padding:4px 22px 0 0}
+.tr b{font-weight:400;width:74px;text-align:center;font-size:66px;color:#F2C200;flex:none}
+.tr .tile{box-shadow:none;margin-top:-4px}
+.tr .nm{width:300px;white-space:nowrap;flex:none}
+.tr .pb{height:30px;background:#F1ECE0;border-radius:4px;margin-top:-4px;transform-origin:0 50%;flex:none}
+.tr em{font-style:normal;font-size:68px;width:70px;text-align:right;margin-left:auto}
+.tr u{position:absolute;right:120px;top:-14px;text-decoration:none;font:700 28px/1 'Courier Prime',monospace;background:#F2C200;color:#151312;padding:7px 10px 3px;letter-spacing:2px;box-shadow:4px 5px 0 rgba(0,0,0,.5)}
 .tr.tr1{border-left-color:#F2C200}.tr.tr1 .pb{background:#F2C200}
-.tr.tra{background:#D7261E;border-left-color:#fff}.tr.tra b{color:#fff}.tr.tra .pb{background:#fff}.tr.tra .dn{color:#fff}
-.tr.gh9{background:#D7261E;opacity:.12;border:0}.tr.gh9b{background:#D7261E;opacity:.26;border:0}
-.cutc{left:0;width:1080px;height:50px;border-top:6px dashed #F2C200;display:flex;justify-content:space-between;padding:8px 50px 0;font:800 30px 'JetBrains Mono',monospace;color:#F2C200;z-index:5}
-.cutc .r{color:#ff5a4f;margin-top:0}
-.note{left:50px;width:980px;font:800 34px/1.35 'JetBrains Mono',monospace;color:#9c978d;text-align:center}
-.note b{color:#F1ECE0}
-</style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1080" data-height="1920">
-<div class="clip sc sA" id="A1" data-start="0" data-duration="3" data-track-index="0"><div class="z" id="A1z"><div class="board"></div><img class="paper" src="assets/img/news2.png" style="left:-90px;top:300px;width:760px;transform:rotate(-5deg)" alt="">
-<img class="paper" src="assets/img/news1.png" style="left:330px;top:1130px;width:900px;transform:rotate(3deg)" alt="">
-<div class="strip" style="left:150px;top:212px;transform:rotate(-1.5deg)">CHAMPIONS LEAGUE · MATCHDAY 6</div>
-<img class="stk gh" src="assets/img/c_afc.png" style="left:8px;top:262px;width:372px;transform:rotate(-17deg);opacity:.16" alt=""><img class="stk gh" src="assets/img/c_afc.png" style="left:34px;top:300px;width:372px;transform:rotate(-12deg);opacity:.3" alt="">
-<img class="stk" src="assets/img/c_afc.png" style="left:64px;top:340px;width:372px;transform:rotate(-7deg)" alt="">
-<img class="stk gh" src="assets/img/c_rma.png" style="left:742px;top:268px;width:330px;transform:rotate(18deg);opacity:.16" alt=""><img class="stk gh" src="assets/img/c_rma.png" style="left:712px;top:306px;width:330px;transform:rotate(12deg);opacity:.3" alt="">
-<img class="stk" src="assets/img/c_rma.png" style="left:680px;top:348px;width:330px;transform:rotate(6deg)" alt="">
-<div class="flip" style="left:250px;top:800px;width:250px;height:330px;font-size:330px;line-height:330px">2<u></u></div><div class="dash" style="left:512px;top:940px"></div><div class="flip" style="left:580px;top:800px;width:250px;height:330px;font-size:330px;line-height:330px">4<i class="fold" style="font-size:330px;line-height:330px">3</i><u></u></div>
-<div class="lab red" style="left:74px;top:1180px;font-size:104px;transform:rotate(-2deg)">ARSENAL: 4 GOALS CONCEDED<br>IN 5 GAMES</div>
-<div class="lab yel" style="left:120px;top:1440px;font-size:118px;transform:rotate(1.6deg)">THEN 4 IN 45 MINUTES</div></div></div>
-<div class="clip sc sA" id="A2" data-start="3" data-duration="3" data-track-index="1"><div class="z" id="A2z"><div class="board" style="background-position:-1100px 0"></div><img class="paper" src="assets/img/news1.png" style="left:-120px;top:560px;width:1000px;transform:rotate(-3deg)" alt="">
-<img class="paper" src="assets/img/news2.png" style="left:420px;top:900px;width:760px;transform:rotate(4deg)" alt="">
-<div class="strip" style="left:190px;top:206px;transform:rotate(1deg)">FULL TIME · EMIRATES STADIUM</div>
-<img class="stk" src="assets/img/c_afc.png" style="left:70px;top:300px;width:230px;transform:rotate(-6deg)" alt=""><img class="stk" src="assets/img/c_rma.png" style="left:790px;top:304px;width:212px;transform:rotate(6deg)" alt="">
-<div class="flip" style="left:340px;top:318px;width:170px;height:236px;font-size:236px;line-height:236px">2<u></u></div><div class="dash" style="left:522px;top:420px;width:36px"></div><div class="flip" style="left:570px;top:318px;width:170px;height:236px;font-size:236px;line-height:236px">4<u></u></div>
-<div class="lab ink" style="left:84px;top:584px;font-size:54px;transform:rotate(-2deg)">ARSENAL</div><div class="lab ink" style="left:748px;top:584px;font-size:54px;transform:rotate(2deg)">REAL MADRID</div>
-<div class="gs gr" style="left:400px;top:690px;transform:rotate(-1.2deg)"><b>2'</b>MBAPPÉ<em>0–1</em></div><div class="gs gr" style="left:400px;top:802px;transform:rotate(0.9deg)"><b>4'</b>DIOMANDE<em>0–2</em></div><div class="gs ga" style="left:70px;top:914px;transform:rotate(1.4deg)"><b>13'</b>ØDEGAARD<em>1–2</em></div><div class="gs gr" style="left:400px;top:1026px;transform:rotate(-0.8deg)"><b>19'</b>MBAPPÉ<em>1–3</em></div><div class="gs ga" style="left:70px;top:1138px;transform:rotate(-1.5deg)"><b>38'</b>GYÖKERES<em>2–3</em></div><div class="gs gr" style="left:400px;top:1250px;transform:rotate(1.1deg)"><b>45+3'</b>BELLINGHAM<em>2–4</em></div>
-<div class="stamp" style="left:120px;top:1385px">ALL 6 GOALS<br>BEFORE HALF-TIME</div></div></div>
-<div class="clip sc sA" id="A3" data-start="6" data-duration="3" data-track-index="0"><div class="z" id="A3z"><div class="board" style="background-position:-2100px 0"></div><img class="paper" src="assets/img/news2.png" style="left:380px;top:240px;width:760px;transform:rotate(5deg)" alt="">
-<div class="strip" style="left:60px;top:206px;transform:rotate(-1.2deg)">AFTER MATCHDAY 6 · 2 GAMES LEFT</div>
-<div class="lab red" style="left:60px;top:300px;font-size:112px;transform:rotate(-1.5deg)">WHO SKIPS THE PLAY-OFF?</div>
-<div class="ts " style="top:470px;transform:rotate(0.5deg)"><b>1</b><span class="tile"><img src="assets/img/c_rma.png" alt=""></span><span class="nm">REAL MADRID</span><em>18</em></div><div class="ts " style="top:572px;transform:rotate(-0.4deg)"><b>2</b><span class="tile tx">BAR</span><span class="nm">BARCELONA</span><em>15</em></div><div class="ts " style="top:674px;transform:rotate(0.3deg)"><b>3</b><span class="tile tx">PSG</span><span class="nm">PARIS SG</span><em>14</em></div><div class="ts " style="top:776px;transform:rotate(-0.5deg)"><b>4</b><span class="tile tx">COM</span><span class="nm">COMO</span><em>13</em></div><div class="ts " style="top:878px;transform:rotate(0.4deg)"><b>5</b><span class="tile tx">BET</span><span class="nm">REAL BETIS</span><em>13</em></div><div class="ts " style="top:980px;transform:rotate(-0.3deg)"><b>6</b><span class="tile"><img src="assets/img/crest_bvb.png" alt=""></span><span class="nm">DORTMUND</span><em>13</em></div><div class="ts " style="top:1082px;transform:rotate(0.5deg)"><b>7</b><span class="tile"><img src="assets/img/crest_lfc.svg" alt=""></span><span class="nm">LIVERPOOL</span><em>12</em></div><div class="ts " style="top:1184px;transform:rotate(-0.4deg)"><b>8</b><span class="tile tx">SCP</span><span class="nm">SPORTING CP</span><em>11</em></div><div class="ts tsa" style="top:1360px;transform:rotate(-1.2deg)"><b>9</b><span class="tile"><img src="assets/img/c_afc.png" alt=""></span><span class="nm">ARSENAL</span><em>11</em></div>
-<div class="lab yel" style="left:548px;top:478px;font-size:44px;transform:rotate(-2deg);z-index:9;padding:10px 16px 4px;box-shadow:4px 6px 0 rgba(0,0,0,.5)">THROUGH TO LAST 16</div>
-<div class="tear" style="top:1290px"><span>— TOP 8 GO STRAIGHT TO THE LAST 16 —</span></div>
-<div class="stamp" style="left:420px;top:1492px;font-size:84px;padding:8px 26px;transform:rotate(-4deg)">9TH = PLAY-OFF PLACE</div></div></div>
-<div class="clip sc sB" id="B1" data-start="9" data-duration="3" data-track-index="1"><div class="z" id="B1z"><div class="grass"></div><svg class="pitch" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6"><g transform="translate(0,190)"><rect x="90" y="430" width="900" height="740" rx="4"/><path d="M408 1170 A132 132 0 0 1 672 1170"/><rect x="273" y="430" width="534" height="235"/><rect x="419" y="430" width="242" height="80"/><circle cx="540" cy="585" r="6" fill="rgba(255,255,255,.6)"/><path d="M455 665 A110 110 0 0 0 625 665"/><rect x="491" y="398" width="98" height="32" stroke="#fff" stroke-width="8"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2C200" stroke="none"/></marker></defs><path d="M330 790 Q430 700 548 706" stroke="#F2C200" stroke-width="10" stroke-linecap="round" fill="none" marker-end="url(#ah)" stroke-dasharray='4 22'/><path d="M566 690 L574 452" stroke="#F2C200" stroke-width="10" stroke-linecap="round" fill="none" marker-end="url(#ah)" /></g></svg>
-<div class="sbar" style="top:200px"><img src="assets/img/c_afc.png" alt="">ARS <span>2–4</span> RMA<img src="assets/img/c_rma.png" alt=""><i>FT</i></div>
-<div class="ln" style="top:322px">Arsenal conceded <span class="hot">4 goals</span> in 5 games.<br>Then <span class="hot">4 in 45 minutes.</span></div>
-<div class="dot wht" style="left:304px;top:954px">25</div><div class="dot wht" style="left:534px;top:870px">10</div><div class="dot red" style="left:444px;top:804px"></div><div class="dot red" style="left:614px;top:814px"></div><div class="dot red" style="left:354px;top:864px"></div><div class="dot red" style="left:674px;top:924px"></div><div class="dot gk" style="left:514px;top:626px"></div>
-<div class="ball" style="left:566px;top:750px"></div><div class="ball gho" style="left:563px;top:800px"></div><div class="ball gho2" style="left:561px;top:845px"></div>
-<div class="tag" style="left:620px;top:730px">2' MBAPPÉ · 0–1</div><div class="tag dk" style="left:112px;top:1290px">ILLUSTRATIVE POSITIONS</div>
-<div class="chipb" style="left:56px;top:1392px"><small>REAL MADRID</small>6 WINS<br>FROM 6</div>
-<div id="b1_av" class="av"><div id="b1_avbody"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
-<defs>
- <linearGradient id="b1_av_lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4db4ff"/><stop offset=".5" stop-color="#1656e0"/><stop offset="1" stop-color="#0b2c8f"/></linearGradient>
- <radialGradient id="b1_av_skin" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f6d3ba"/><stop offset=".75" stop-color="#ecbd9f"/><stop offset="1" stop-color="#dca487"/></radialGradient>
- <linearGradient id="b1_av_beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a22" stop-opacity=".35"/><stop offset=".28" stop-color="#3b2a22" stop-opacity=".85"/><stop offset="1" stop-color="#2e201a"/></linearGradient>
- <linearGradient id="b1_av_side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1e18"/><stop offset="1" stop-color="#2b1e18" stop-opacity=".45"/></linearGradient>
- <linearGradient id="b1_av_hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a342a"/><stop offset=".6" stop-color="#2d1f19"/><stop offset="1" stop-color="#21160f"/></linearGradient>
- <linearGradient id="b1_av_shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebe4"/></linearGradient>
- <clipPath id="b1_av_faceclip"><path id="b1_av_faceP" d="M168 232 C166 305 172 372 192 424 C218 488 262 524 300 526 C338 524 382 488 408 424 C428 372 434 305 432 232 C430 150 376 108 300 108 C224 108 170 150 168 232 Z"/></clipPath>
-</defs>
-<g stroke="#2a1d17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
- <!-- shirt -->
- <path d="M120 760 C128 664 172 604 240 580 L360 580 C428 604 472 664 480 760 Z" fill="url(#b1_av_shirt)"/>
- <path d="M188 664 C198 700 202 730 200 760 M412 664 C402 700 398 730 400 760" fill="none" stroke="#cfd2c8" stroke-width="4"/>
- <path d="M252 576 L300 664 L348 576 Z" fill="#1d2433"/>
- <!-- neck -->
- <path d="M262 488 L262 588 C284 604 316 604 338 588 L338 488 Z" fill="#dfa686"/>
- <path d="M262 520 C286 544 314 544 338 520 L338 488 L262 488 Z" fill="#c98f70" stroke="none"/>
- <!-- collar -->
- <path d="M228 570 L300 666 L258 706 L204 604 Z" fill="#fff"/>
- <path d="M372 570 L300 666 L342 706 L396 604 Z" fill="#fff"/>
- <path d="M300 666 L300 760" fill="none" stroke-width="4"/>
- <circle cx="300" cy="700" r="5" fill="#e6e6df" stroke-width="2"/><circle cx="300" cy="740" r="5" fill="#e6e6df" stroke-width="2"/>
- <g id="b1_head" style="transform-origin:300px 520px"><g transform="translate(36 0) scale(0.88 1)">
- <!-- ears -->
- <path d="M172 290 C140 280 132 320 140 348 C146 372 162 382 178 378 Z" fill="#e8b394"/>
- <path d="M428 290 C460 280 468 320 460 348 C454 372 438 382 422 378 Z" fill="#e8b394"/>
- <path d="M160 312 C150 322 152 342 162 352 M440 312 C450 322 448 342 438 352" fill="none" stroke="#b97d61" stroke-width="4"/>
- <!-- face -->
- <use href="#b1_av_faceP" fill="url(#b1_av_skin)"/>
- <g clip-path="url(#b1_av_faceclip)" stroke="none">
-  <ellipse cx="215" cy="380" rx="34" ry="20" fill="#e8977f" opacity=".35"/>
-  <ellipse cx="385" cy="380" rx="34" ry="20" fill="#e8977f" opacity=".35"/>
-  <!-- trimmed beard: sideburns, cheek line fades, full on jaw and chin -->
-  <path d="M160 250 L186 250 C186 300 190 345 205 382 C222 410 248 418 270 414 C285 408 315 408 330 414 C352 418 378 410 395 382 C410 345 414 300 414 250 L440 250 L440 540 L160 540 Z" fill="url(#b1_av_beard)"/>
-  <!-- skin under lower lip -->
-  <path d="M276 462 C290 470 310 470 324 462 C318 476 282 476 276 462 Z" fill="#e4ad8f"/>
-  <path d="M192 250 L172 250 L172 330 C178 300 184 275 192 250 Z M408 250 L428 250 L428 330 C422 300 416 275 408 250 Z" fill="url(#b1_av_side)"/>
- </g>
- <use href="#b1_av_faceP" fill="none"/>
- <!-- beard texture -->
- <path d="M215 440 l6 10 M240 470 l4 10 M265 492 l3 10 M335 492 l-3 10 M360 470 l-4 10 M385 440 l-6 10 M300 505 l0 10" stroke="#5c4336" stroke-width="3"/>
- <!-- nose -->
- <path d="M302 338 C300 360 294 376 286 386" fill="none" stroke="#b9826a" stroke-width="5"/>
- <path d="M282 390 C292 400 310 400 320 390" fill="none" stroke="#b9826a" stroke-width="5"/>
- <!-- moustache -->
- <path d="M258 432 C272 414 290 414 300 422 C310 414 328 414 342 432 C328 428 314 430 300 434 C286 430 272 428 258 432 Z" fill="#2e201a"/>
- <!-- mouth -->
- <path id="b1_mClosed" d="M276 446 C290 452 310 452 324 446" fill="none" stroke="#7d302d" stroke-width="6" style="opacity:1"/><g id="b1_mouth" style="opacity:0">
-  <path d="M268 440 C288 446 312 446 332 440 C328 460 314 466 300 466 C286 466 272 460 268 440 Z" fill="#7d302d"/>
-  <path d="M273 443 C291 448 309 448 327 443 L325 450 C309 454 291 454 275 450 Z" fill="#fff" stroke-width="0"/>
-  <path d="M284 461 C294 465 306 465 316 461" fill="none" stroke="#d97373" stroke-width="4"/>
- </g>
- <!-- hair: short sides, tall swept quiff -->
- <path d="M166 268 C150 190 170 118 222 76 C258 46 306 26 368 26 C346 38 336 48 334 56 C392 46 444 70 466 112 C438 104 420 108 412 114 C446 146 452 206 434 268 C428 226 416 200 394 186 C368 172 332 166 300 170 C262 166 222 176 200 198 C182 218 172 244 166 268 Z" fill="url(#b1_av_hair)"/>
- <path d="M228 98 C268 72 320 64 364 72 M214 136 C262 110 330 102 396 120 M250 158 C290 140 340 140 380 152" fill="none" stroke="#6b4d3e" stroke-width="4"/>
- <g id="b1_brows">
- <path d="M198 228 C222 214 254 214 276 224" fill="none" stroke="#2b1e18" stroke-width="13"/>
- <path d="M324 224 C346 214 378 214 402 228" fill="none" stroke="#2b1e18" stroke-width="13"/>
- </g>
- <!-- sunglasses -->
- <path d="M172 244 L292 244 L286 320 C282 336 270 340 256 340 L208 340 C192 340 182 332 180 316 Z" fill="url(#b1_av_lens)" stroke="#4a2420" stroke-width="12"/>
- <path d="M308 244 L428 244 L420 316 C418 332 408 340 392 340 L344 340 C330 340 318 336 314 320 Z" fill="url(#b1_av_lens)" stroke="#4a2420" stroke-width="12"/>
- <path d="M290 264 C296 258 304 258 310 264" fill="none" stroke="#4a2420" stroke-width="10"/>
- <path d="M172 258 L158 266 M428 258 L442 266" stroke="#4a2420" stroke-width="10"/>
- <path d="M194 262 L236 262 M330 262 L372 262 M200 318 L214 306" stroke="#cdeeff" stroke-width="6" opacity=".75"/>
- <circle cx="186" cy="254" r="3" fill="#d8c8a0" stroke="none"/><circle cx="414" cy="254" r="3" fill="#d8c8a0" stroke="none"/>
-</g>
-</g></g>
-</svg>
-</div><div class="arm" id="b1_armL" style="position:absolute;left:172px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate(8deg)"><svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible"><path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/><path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg><div class="fore" id="b1_foreL" style="transform:rotate(0deg);position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0"><svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible"><path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/><path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/><rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/><rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><ellipse cx="10" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg></div></div><div class="arm" id="b1_armR" style="position:absolute;left:362px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate(-148deg)"><svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible"><path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/><path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg><div class="fore" id="b1_foreR" style="transform:rotate(-12deg);position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0"><svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible"><path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/><path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/><rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/><rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><ellipse cx="56" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg></div></div></div></div></div>
-<div class="clip sc sB" id="B2" data-start="12" data-duration="3" data-track-index="0"><div class="z" id="B2z"><div class="grass"></div><svg class="pitch" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6"><g transform="translate(0,190)"><rect x="90" y="430" width="900" height="740" rx="4"/><path d="M408 1170 A132 132 0 0 1 672 1170"/><rect x="273" y="430" width="534" height="235"/><rect x="419" y="430" width="242" height="80"/><circle cx="540" cy="585" r="6" fill="rgba(255,255,255,.6)"/><path d="M455 665 A110 110 0 0 0 625 665"/><rect x="491" y="398" width="98" height="32" stroke="#fff" stroke-width="8"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2C200" stroke="none"/></marker></defs><path d="M300 1090 Q420 860 628 800" stroke="#F2C200" stroke-width="10" stroke-linecap="round" fill="none" marker-end="url(#ah)" stroke-dasharray='4 22'/><path d="M640 790 Q690 690 640 600" stroke="#F2C200" stroke-width="10" stroke-linecap="round" fill="none" marker-end="url(#ah)" /><path d="M628 588 L506 452" stroke="#F2C200" stroke-width="10" stroke-linecap="round" fill="none" marker-end="url(#ah)" /></g></svg>
-<div class="sbar" style="top:200px"><img src="assets/img/c_afc.png" alt="">ARS <span>2–4</span> RMA<img src="assets/img/c_rma.png" alt=""><i>FT</i></div>
-<div class="ln" style="top:322px;font-size:66px">Goal 4 of 6: one long ball, <span class="hot">one sprint,</span> far corner.</div>
-<div class="dot wht" style="left:274px;top:1254px">8</div><div class="dot wht" style="left:614px;top:760px">10</div><div class="dot red" style="left:570px;top:864px"></div><div class="dot red" style="left:404px;top:824px"></div><div class="dot gk" style="left:514px;top:626px"></div>
-<div class="dot wht gd" style="left:614px;top:954px"></div><div class="dot wht gd2" style="left:646px;top:864px"></div>
-<div class="ball" style="left:520px;top:652px"></div>
-<div class="num" style="left:400px;top:1070px">1</div><div class="num" style="left:560px;top:950px">2</div><div class="num" style="left:590px;top:676px">3</div>
-<div class="tag" style="left:690px;top:756px">19' MBAPPÉ · 1–3</div><div class="tag dk" style="left:112px;top:1290px">ILLUSTRATIVE POSITIONS</div>
-<div class="chipb" style="left:700px;top:860px;transform:rotate(3deg);font-size:62px"><small>ALL 6 GOALS</small>BEFORE<br>HALF-TIME</div>
-<div class="mts" style="left:50px;top:1352px"><div class="mt "><b>2'</b>MBAPPÉ</div><div class="mt "><b>4'</b>DIOMANDE</div><div class="mt mta"><b>13'</b>ØDEGAARD</div><div class="mt "><b>19'</b>MBAPPÉ</div><div class="mt mta"><b>38'</b>GYÖKERES</div><div class="mt "><b>45+3'</b>BELLINGHAM</div></div>
-<div id="b2_av" class="av"><div id="b2_avbody"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
-<defs>
- <linearGradient id="b2_av_lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4db4ff"/><stop offset=".5" stop-color="#1656e0"/><stop offset="1" stop-color="#0b2c8f"/></linearGradient>
- <radialGradient id="b2_av_skin" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f6d3ba"/><stop offset=".75" stop-color="#ecbd9f"/><stop offset="1" stop-color="#dca487"/></radialGradient>
- <linearGradient id="b2_av_beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a22" stop-opacity=".35"/><stop offset=".28" stop-color="#3b2a22" stop-opacity=".85"/><stop offset="1" stop-color="#2e201a"/></linearGradient>
- <linearGradient id="b2_av_side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1e18"/><stop offset="1" stop-color="#2b1e18" stop-opacity=".45"/></linearGradient>
- <linearGradient id="b2_av_hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a342a"/><stop offset=".6" stop-color="#2d1f19"/><stop offset="1" stop-color="#21160f"/></linearGradient>
- <linearGradient id="b2_av_shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebe4"/></linearGradient>
- <clipPath id="b2_av_faceclip"><path id="b2_av_faceP" d="M168 232 C166 305 172 372 192 424 C218 488 262 524 300 526 C338 524 382 488 408 424 C428 372 434 305 432 232 C430 150 376 108 300 108 C224 108 170 150 168 232 Z"/></clipPath>
-</defs>
-<g stroke="#2a1d17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
- <!-- shirt -->
- <path d="M120 760 C128 664 172 604 240 580 L360 580 C428 604 472 664 480 760 Z" fill="url(#b2_av_shirt)"/>
- <path d="M188 664 C198 700 202 730 200 760 M412 664 C402 700 398 730 400 760" fill="none" stroke="#cfd2c8" stroke-width="4"/>
- <path d="M252 576 L300 664 L348 576 Z" fill="#1d2433"/>
- <!-- neck -->
- <path d="M262 488 L262 588 C284 604 316 604 338 588 L338 488 Z" fill="#dfa686"/>
- <path d="M262 520 C286 544 314 544 338 520 L338 488 L262 488 Z" fill="#c98f70" stroke="none"/>
- <!-- collar -->
- <path d="M228 570 L300 666 L258 706 L204 604 Z" fill="#fff"/>
- <path d="M372 570 L300 666 L342 706 L396 604 Z" fill="#fff"/>
- <path d="M300 666 L300 760" fill="none" stroke-width="4"/>
- <circle cx="300" cy="700" r="5" fill="#e6e6df" stroke-width="2"/><circle cx="300" cy="740" r="5" fill="#e6e6df" stroke-width="2"/>
- <g id="b2_head" style="transform-origin:300px 520px"><g transform="translate(36 0) scale(0.88 1)">
- <!-- ears -->
- <path d="M172 290 C140 280 132 320 140 348 C146 372 162 382 178 378 Z" fill="#e8b394"/>
- <path d="M428 290 C460 280 468 320 460 348 C454 372 438 382 422 378 Z" fill="#e8b394"/>
- <path d="M160 312 C150 322 152 342 162 352 M440 312 C450 322 448 342 438 352" fill="none" stroke="#b97d61" stroke-width="4"/>
- <!-- face -->
- <use href="#b2_av_faceP" fill="url(#b2_av_skin)"/>
- <g clip-path="url(#b2_av_faceclip)" stroke="none">
-  <ellipse cx="215" cy="380" rx="34" ry="20" fill="#e8977f" opacity=".35"/>
-  <ellipse cx="385" cy="380" rx="34" ry="20" fill="#e8977f" opacity=".35"/>
-  <!-- trimmed beard: sideburns, cheek line fades, full on jaw and chin -->
-  <path d="M160 250 L186 250 C186 300 190 345 205 382 C222 410 248 418 270 414 C285 408 315 408 330 414 C352 418 378 410 395 382 C410 345 414 300 414 250 L440 250 L440 540 L160 540 Z" fill="url(#b2_av_beard)"/>
-  <!-- skin under lower lip -->
-  <path d="M276 462 C290 470 310 470 324 462 C318 476 282 476 276 462 Z" fill="#e4ad8f"/>
-  <path d="M192 250 L172 250 L172 330 C178 300 184 275 192 250 Z M408 250 L428 250 L428 330 C422 300 416 275 408 250 Z" fill="url(#b2_av_side)"/>
- </g>
- <use href="#b2_av_faceP" fill="none"/>
- <!-- beard texture -->
- <path d="M215 440 l6 10 M240 470 l4 10 M265 492 l3 10 M335 492 l-3 10 M360 470 l-4 10 M385 440 l-6 10 M300 505 l0 10" stroke="#5c4336" stroke-width="3"/>
- <!-- nose -->
- <path d="M302 338 C300 360 294 376 286 386" fill="none" stroke="#b9826a" stroke-width="5"/>
- <path d="M282 390 C292 400 310 400 320 390" fill="none" stroke="#b9826a" stroke-width="5"/>
- <!-- moustache -->
- <path d="M258 432 C272 414 290 414 300 422 C310 414 328 414 342 432 C328 428 314 430 300 434 C286 430 272 428 258 432 Z" fill="#2e201a"/>
- <!-- mouth -->
- <path id="b2_mClosed" d="M276 446 C290 452 310 452 324 446" fill="none" stroke="#7d302d" stroke-width="6" style="opacity:1"/><g id="b2_mouth" style="opacity:0">
-  <path d="M268 440 C288 446 312 446 332 440 C328 460 314 466 300 466 C286 466 272 460 268 440 Z" fill="#7d302d"/>
-  <path d="M273 443 C291 448 309 448 327 443 L325 450 C309 454 291 454 275 450 Z" fill="#fff" stroke-width="0"/>
-  <path d="M284 461 C294 465 306 465 316 461" fill="none" stroke="#d97373" stroke-width="4"/>
- </g>
- <!-- hair: short sides, tall swept quiff -->
- <path d="M166 268 C150 190 170 118 222 76 C258 46 306 26 368 26 C346 38 336 48 334 56 C392 46 444 70 466 112 C438 104 420 108 412 114 C446 146 452 206 434 268 C428 226 416 200 394 186 C368 172 332 166 300 170 C262 166 222 176 200 198 C182 218 172 244 166 268 Z" fill="url(#b2_av_hair)"/>
- <path d="M228 98 C268 72 320 64 364 72 M214 136 C262 110 330 102 396 120 M250 158 C290 140 340 140 380 152" fill="none" stroke="#6b4d3e" stroke-width="4"/>
- <g id="b2_brows">
- <path d="M198 228 C222 214 254 214 276 224" fill="none" stroke="#2b1e18" stroke-width="13"/>
- <path d="M324 224 C346 214 378 214 402 228" fill="none" stroke="#2b1e18" stroke-width="13"/>
- </g>
- <!-- sunglasses -->
- <path d="M172 244 L292 244 L286 320 C282 336 270 340 256 340 L208 340 C192 340 182 332 180 316 Z" fill="url(#b2_av_lens)" stroke="#4a2420" stroke-width="12"/>
- <path d="M308 244 L428 244 L420 316 C418 332 408 340 392 340 L344 340 C330 340 318 336 314 320 Z" fill="url(#b2_av_lens)" stroke="#4a2420" stroke-width="12"/>
- <path d="M290 264 C296 258 304 258 310 264" fill="none" stroke="#4a2420" stroke-width="10"/>
- <path d="M172 258 L158 266 M428 258 L442 266" stroke="#4a2420" stroke-width="10"/>
- <path d="M194 262 L236 262 M330 262 L372 262 M200 318 L214 306" stroke="#cdeeff" stroke-width="6" opacity=".75"/>
- <circle cx="186" cy="254" r="3" fill="#d8c8a0" stroke="none"/><circle cx="414" cy="254" r="3" fill="#d8c8a0" stroke="none"/>
-</g>
-</g></g>
-</svg>
-</div><div class="arm" id="b2_armL" style="position:absolute;left:172px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate(8deg)"><svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible"><path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/><path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg><div class="fore" id="b2_foreL" style="transform:rotate(0deg);position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0"><svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible"><path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/><path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/><rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/><rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><ellipse cx="10" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg></div></div><div class="arm" id="b2_armR" style="position:absolute;left:362px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate(-165deg)"><svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible"><path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/><path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg><div class="fore" id="b2_foreR" style="transform:rotate(0deg);position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0"><svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible"><path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/><path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/><rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/><rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><ellipse cx="56" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg></div></div></div></div></div>
-<div class="clip sc sB" id="B3" data-start="15" data-duration="3" data-track-index="1"><div class="z" id="B3z"><div class="grass"></div><div style="opacity:.28"><svg class="pitch" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6"><g transform="translate(0,190)"><rect x="90" y="430" width="900" height="740" rx="4"/><path d="M408 1170 A132 132 0 0 1 672 1170"/><rect x="273" y="430" width="534" height="235"/><rect x="419" y="430" width="242" height="80"/><circle cx="540" cy="585" r="6" fill="rgba(255,255,255,.6)"/><path d="M455 665 A110 110 0 0 0 625 665"/><rect x="491" y="398" width="98" height="32" stroke="#fff" stroke-width="8"/></g></svg></div>
-<div class="ln" style="top:206px">Real Madrid: <span class="hot">through.</span><br>Arsenal: <span class="hot">9th.</span></div>
-<div class="tbl" style="top:400px"><div class="row "><b>1</b><span class="rt"><img src="assets/img/c_rma.png" alt=""></span>REAL MADRID<span>18</span></div><div class="row "><b>2</b><span class="rt tx">BAR</span>BARCELONA<span>15</span></div><div class="dots">· · ·</div><div class="row "><b>7</b><span class="rt"><img src="assets/img/crest_lfc.svg" alt=""></span>LIVERPOOL<span>12</span></div><div class="row "><b>8</b><span class="rt tx">SCP</span>SPORTING CP<span>11</span></div><div class="cut">TOP 8 · STRAIGHT TO THE LAST 16</div><div class="row rowa"><b>9</b><span class="rt"><img src="assets/img/c_afc.png" alt=""></span>ARSENAL<span>11</span></div></div>
-<div class="chipb" style="left:56px;top:1392px"><small>9TH TO 24TH</small>PLAY-OFF<br>ROUND</div>
-<div id="b3_av" class="av"><div id="b3_avbody"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
-<defs>
- <linearGradient id="b3_av_lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4db4ff"/><stop offset=".5" stop-color="#1656e0"/><stop offset="1" stop-color="#0b2c8f"/></linearGradient>
- <radialGradient id="b3_av_skin" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f6d3ba"/><stop offset=".75" stop-color="#ecbd9f"/><stop offset="1" stop-color="#dca487"/></radialGradient>
- <linearGradient id="b3_av_beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a22" stop-opacity=".35"/><stop offset=".28" stop-color="#3b2a22" stop-opacity=".85"/><stop offset="1" stop-color="#2e201a"/></linearGradient>
- <linearGradient id="b3_av_side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1e18"/><stop offset="1" stop-color="#2b1e18" stop-opacity=".45"/></linearGradient>
- <linearGradient id="b3_av_hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a342a"/><stop offset=".6" stop-color="#2d1f19"/><stop offset="1" stop-color="#21160f"/></linearGradient>
- <linearGradient id="b3_av_shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebe4"/></linearGradient>
- <clipPath id="b3_av_faceclip"><path id="b3_av_faceP" d="M168 232 C166 305 172 372 192 424 C218 488 262 524 300 526 C338 524 382 488 408 424 C428 372 434 305 432 232 C430 150 376 108 300 108 C224 108 170 150 168 232 Z"/></clipPath>
-</defs>
-<g stroke="#2a1d17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
- <!-- shirt -->
- <path d="M120 760 C128 664 172 604 240 580 L360 580 C428 604 472 664 480 760 Z" fill="url(#b3_av_shirt)"/>
- <path d="M188 664 C198 700 202 730 200 760 M412 664 C402 700 398 730 400 760" fill="none" stroke="#cfd2c8" stroke-width="4"/>
- <path d="M252 576 L300 664 L348 576 Z" fill="#1d2433"/>
- <!-- neck -->
- <path d="M262 488 L262 588 C284 604 316 604 338 588 L338 488 Z" fill="#dfa686"/>
- <path d="M262 520 C286 544 314 544 338 520 L338 488 L262 488 Z" fill="#c98f70" stroke="none"/>
- <!-- collar -->
- <path d="M228 570 L300 666 L258 706 L204 604 Z" fill="#fff"/>
- <path d="M372 570 L300 666 L342 706 L396 604 Z" fill="#fff"/>
- <path d="M300 666 L300 760" fill="none" stroke-width="4"/>
- <circle cx="300" cy="700" r="5" fill="#e6e6df" stroke-width="2"/><circle cx="300" cy="740" r="5" fill="#e6e6df" stroke-width="2"/>
- <g id="b3_head" style="transform-origin:300px 520px"><g transform="translate(36 0) scale(0.88 1)">
- <!-- ears -->
- <path d="M172 290 C140 280 132 320 140 348 C146 372 162 382 178 378 Z" fill="#e8b394"/>
- <path d="M428 290 C460 280 468 320 460 348 C454 372 438 382 422 378 Z" fill="#e8b394"/>
- <path d="M160 312 C150 322 152 342 162 352 M440 312 C450 322 448 342 438 352" fill="none" stroke="#b97d61" stroke-width="4"/>
- <!-- face -->
- <use href="#b3_av_faceP" fill="url(#b3_av_skin)"/>
- <g clip-path="url(#b3_av_faceclip)" stroke="none">
-  <ellipse cx="215" cy="380" rx="34" ry="20" fill="#e8977f" opacity=".35"/>
-  <ellipse cx="385" cy="380" rx="34" ry="20" fill="#e8977f" opacity=".35"/>
-  <!-- trimmed beard: sideburns, cheek line fades, full on jaw and chin -->
-  <path d="M160 250 L186 250 C186 300 190 345 205 382 C222 410 248 418 270 414 C285 408 315 408 330 414 C352 418 378 410 395 382 C410 345 414 300 414 250 L440 250 L440 540 L160 540 Z" fill="url(#b3_av_beard)"/>
-  <!-- skin under lower lip -->
-  <path d="M276 462 C290 470 310 470 324 462 C318 476 282 476 276 462 Z" fill="#e4ad8f"/>
-  <path d="M192 250 L172 250 L172 330 C178 300 184 275 192 250 Z M408 250 L428 250 L428 330 C422 300 416 275 408 250 Z" fill="url(#b3_av_side)"/>
- </g>
- <use href="#b3_av_faceP" fill="none"/>
- <!-- beard texture -->
- <path d="M215 440 l6 10 M240 470 l4 10 M265 492 l3 10 M335 492 l-3 10 M360 470 l-4 10 M385 440 l-6 10 M300 505 l0 10" stroke="#5c4336" stroke-width="3"/>
- <!-- nose -->
- <path d="M302 338 C300 360 294 376 286 386" fill="none" stroke="#b9826a" stroke-width="5"/>
- <path d="M282 390 C292 400 310 400 320 390" fill="none" stroke="#b9826a" stroke-width="5"/>
- <!-- moustache -->
- <path d="M258 432 C272 414 290 414 300 422 C310 414 328 414 342 432 C328 428 314 430 300 434 C286 430 272 428 258 432 Z" fill="#2e201a"/>
- <!-- mouth -->
- <path id="b3_mClosed" d="M276 446 C290 452 310 452 324 446" fill="none" stroke="#7d302d" stroke-width="6" style="opacity:1"/><g id="b3_mouth" style="opacity:0">
-  <path d="M268 440 C288 446 312 446 332 440 C328 460 314 466 300 466 C286 466 272 460 268 440 Z" fill="#7d302d"/>
-  <path d="M273 443 C291 448 309 448 327 443 L325 450 C309 454 291 454 275 450 Z" fill="#fff" stroke-width="0"/>
-  <path d="M284 461 C294 465 306 465 316 461" fill="none" stroke="#d97373" stroke-width="4"/>
- </g>
- <!-- hair: short sides, tall swept quiff -->
- <path d="M166 268 C150 190 170 118 222 76 C258 46 306 26 368 26 C346 38 336 48 334 56 C392 46 444 70 466 112 C438 104 420 108 412 114 C446 146 452 206 434 268 C428 226 416 200 394 186 C368 172 332 166 300 170 C262 166 222 176 200 198 C182 218 172 244 166 268 Z" fill="url(#b3_av_hair)"/>
- <path d="M228 98 C268 72 320 64 364 72 M214 136 C262 110 330 102 396 120 M250 158 C290 140 340 140 380 152" fill="none" stroke="#6b4d3e" stroke-width="4"/>
- <g id="b3_brows">
- <path d="M198 228 C222 214 254 214 276 224" fill="none" stroke="#2b1e18" stroke-width="13"/>
- <path d="M324 224 C346 214 378 214 402 228" fill="none" stroke="#2b1e18" stroke-width="13"/>
- </g>
- <!-- sunglasses -->
- <path d="M172 244 L292 244 L286 320 C282 336 270 340 256 340 L208 340 C192 340 182 332 180 316 Z" fill="url(#b3_av_lens)" stroke="#4a2420" stroke-width="12"/>
- <path d="M308 244 L428 244 L420 316 C418 332 408 340 392 340 L344 340 C330 340 318 336 314 320 Z" fill="url(#b3_av_lens)" stroke="#4a2420" stroke-width="12"/>
- <path d="M290 264 C296 258 304 258 310 264" fill="none" stroke="#4a2420" stroke-width="10"/>
- <path d="M172 258 L158 266 M428 258 L442 266" stroke="#4a2420" stroke-width="10"/>
- <path d="M194 262 L236 262 M330 262 L372 262 M200 318 L214 306" stroke="#cdeeff" stroke-width="6" opacity=".75"/>
- <circle cx="186" cy="254" r="3" fill="#d8c8a0" stroke="none"/><circle cx="414" cy="254" r="3" fill="#d8c8a0" stroke="none"/>
-</g>
-</g></g>
-</svg>
-</div><div class="arm" id="b3_armL" style="position:absolute;left:172px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate(122deg)"><svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible"><path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/><path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg><div class="fore" id="b3_foreL" style="transform:rotate(-4deg);position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0"><svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible"><path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/><path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/><rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/><rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><ellipse cx="10" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg></div></div><div class="arm" id="b3_armR" style="position:absolute;left:362px;top:604px;width:66px;height:175px;transform-origin:33px 0;transform:rotate(-8deg)"><svg width="66" height="175" viewBox="0 0 66 175" style="overflow:visible"><path d="M5 0 C5 -11 61 -11 61 0 L57 162 C57 172 9 172 9 162 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5"/><path d="M19 40 C23 80 23 120 20 150" fill="none" stroke="#cfd2c8" stroke-width="4"/></svg><div class="fore" id="b3_foreR" style="transform:rotate(0deg);position:absolute;left:0;top:152px;width:66px;height:230px;transform-origin:33px 0"><svg width="66" height="230" viewBox="0 0 66 230" style="overflow:visible"><path d="M9 0 L57 0 L54 92 L12 92 Z" fill="#f4f4ef" stroke="#2a1d17" stroke-width="5" stroke-linejoin="round"/><path d="M11 78 L55 78" stroke="#2a1d17" stroke-width="4"/><rect x="19" y="88" width="28" height="20" rx="7" fill="#e2ab8b" stroke="#2a1d17" stroke-width="5"/><rect x="11" y="102" width="44" height="52" rx="18" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><rect x="25" y="142" width="16" height="58" rx="8" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><ellipse cx="56" cy="124" rx="9" ry="16" fill="#ecbd9f" stroke="#2a1d17" stroke-width="5"/><path d="M18 146 C26 151 40 151 48 146" fill="none" stroke="#c98f70" stroke-width="4"/></svg></div></div></div></div></div>
-<div class="clip sc sC" id="C1" data-start="18" data-duration="3" data-track-index="0"><div class="z" id="C1z"><div class="dark"></div><div class="slash" style="left:-200px;top:520px"></div><div class="slash s2" style="left:520px;top:1180px"></div>
-<div class="kick" style="top:214px">CHAMPIONS LEAGUE · MATCHDAY 6 · ARSENAL</div>
-<div class="h" style="top:270px">GOALS CONCEDED</div>
-<div class="col" style="left:60px;top:470px"><div class="roll" data-layout-ignore aria-hidden="true">3</div><div class="bign cr">4</div><div class="roll dn" data-layout-ignore aria-hidden="true">5</div><p>FIRST 5 GAMES</p></div>
-<div class="col" style="left:560px;top:470px"><div class="roll y" data-layout-ignore aria-hidden="true">3</div><div class="bign y">4</div><div class="roll dn y" data-layout-ignore aria-hidden="true">5</div><p class="y">LAST NIGHT, 45 MIN</p></div>
-<div class="barl" style="top:1130px">MINUTES IT TOOK</div>
-<div class="bar" style="top:1186px;width:960px;background:#F1ECE0"><span>450</span></div>
-<div class="bar" style="top:1296px;width:96px;background:#F2C200"><span style="left:118px;color:#F2C200">45</span><i></i><i></i><i></i></div>
-<div class="lock" style="top:1440px"><span class="bd"><img src="assets/img/c_afc.png" alt=""></span>ARSENAL <b>2–4</b> REAL MADRID<span class="bd"><img src="assets/img/c_rma.png" alt=""></span></div></div></div>
-<div class="clip sc sC" id="C2" data-start="21" data-duration="3" data-track-index="1"><div class="z" id="C2z"><div class="dark"></div><div class="slash" style="left:-260px;top:300px"></div>
-<div class="kick" style="top:214px">FULL TIME · EMIRATES STADIUM · 9 DEC</div>
-<span class="bd big" style="left:70px;top:300px"><img src="assets/img/c_afc.png" alt=""></span><span class="bd big" style="left:790px;top:300px"><img src="assets/img/c_rma.png" alt=""></span>
-<div class="score" style="top:250px"><span class="cr">2</span><i></i><span class="y">4</span></div>
-<div class="tn" style="left:40px;top:540px">ARSENAL</div><div class="tn" style="left:760px;top:540px">REAL MADRID</div>
-<div class="axis" style="top:790px;height:640px"></div><div class="barl" style="top:690px;text-align:center;left:0;width:1080px">GOAL TIMELINE · FIRST HALF</div>
-<div class="tk tkr" style="top:800px"><b>2'</b><span>MBAPPÉ</span><em>0–1</em></div><div class="tk tkr" style="top:904px"><b>4'</b><span>DIOMANDE</span><em>0–2</em></div><div class="tk tka" style="top:1008px"><b>13'</b><span>ØDEGAARD</span><em>1–2</em></div><div class="tk tkr" style="top:1112px"><b>19'</b><span>MBAPPÉ</span><em>1–3</em></div><div class="tk tka" style="top:1216px"><b>38'</b><span>GYÖKERES</span><em>2–3</em></div><div class="tk tkr" style="top:1320px"><b>45+3'</b><span>BELLINGHAM</span><em>2–4</em></div>
-<div class="half" style="top:1462px"><div style="width:716px;background:#F2C200;color:#111">1ST HALF <b>6</b></div><div class="h0">2ND HALF <b>0</b></div></div></div></div>
-<div class="clip sc sC" id="C3" data-start="24" data-duration="3" data-track-index="0"><div class="z" id="C3z"><div class="dark"></div><div class="slash s2" style="left:420px;top:200px"></div>
-<div class="kick" style="top:214px">LEAGUE PHASE · AFTER 6 OF 8 GAMES</div>
-<div class="h" style="top:262px;font-size:124px">THE TOP 8 LINE</div>
-<div class="tr  tr1" style="top:428px"><b>1</b><span class="bd sm"><img src="assets/img/c_rma.png" alt=""></span><span class="nm">REAL MADRID</span><div class="pb" style="width:306px"></div><em>18</em><i class="up">▲</i></div><div class="tr " style="top:536px"><b>2</b><span class="bd sm tx">BAR</span><span class="nm">BARCELONA</span><div class="pb" style="width:255px"></div><em>15</em><i class="eq">–</i></div><div class="tr " style="top:644px"><b>3</b><span class="bd sm tx">PSG</span><span class="nm">PARIS SG</span><div class="pb" style="width:238px"></div><em>14</em><i class="eq">–</i></div><div class="tr " style="top:752px"><b>4</b><span class="bd sm tx">COM</span><span class="nm">COMO</span><div class="pb" style="width:221px"></div><em>13</em><i class="eq">–</i></div><div class="tr " style="top:860px"><b>5</b><span class="bd sm tx">BET</span><span class="nm">REAL BETIS</span><div class="pb" style="width:221px"></div><em>13</em><i class="eq">–</i></div><div class="tr " style="top:968px"><b>6</b><span class="bd sm"><img src="assets/img/crest_bvb.png" alt=""></span><span class="nm">DORTMUND</span><div class="pb" style="width:221px"></div><em>13</em><i class="eq">–</i></div><div class="tr " style="top:1076px"><b>7</b><span class="bd sm"><img src="assets/img/crest_lfc.svg" alt=""></span><span class="nm">LIVERPOOL</span><div class="pb" style="width:204px"></div><em>12</em><i class="dn">▼</i></div><div class="tr " style="top:1184px"><b>8</b><span class="bd sm tx">SCP</span><span class="nm">SPORTING CP</span><div class="pb" style="width:187px"></div><em>11</em><i class="eq">–</i></div><div class="tr gh9" style="top:1292px"></div><div class="tr gh9b" style="top:1320px"></div><div class="tr tra" style="top:1350px"><b>9</b><span class="bd sm"><img src="assets/img/c_afc.png" alt=""></span><span class="nm">ARSENAL</span><div class="pb" style="width:187px"></div><em>11</em><i class="dn">▼</i></div>
-<div class="cutc" style="top:1296px"><span>TOP 8 → ROUND OF 16</span><span class="r">9–24 → PLAY-OFF</span></div>
-<div class="note" style="top:1512px"><b>REAL MADRID</b> FIRST CLUB THROUGH · <b>ARSENAL</b> 9TH ON GOAL DIFFERENCE</div></div></div>
+.tr.tra{background:#D7261E;border-left-color:#fff;height:92px}.tr.tra b{color:#fff}.tr.tra .pb{background:#fff}
+.cutl{width:1080px;height:0;border-top:6px dashed #F2C200}
+.btn{width:440px;height:200px;border-radius:24px;font:400 170px/214px 'League Gothic',sans-serif;text-align:center;letter-spacing:4px;box-shadow:10px 14px 0 rgba(0,0,0,.5)}
+.btn.by{background:#F2C200;color:#151312}.btn.bn{background:#D7261E;color:#fff}
+.cap{position:absolute;left:0;top:1462px;width:1080px;text-align:center}
+.cap span{display:inline-block;background:#F1ECE0;color:#151312;font:400 70px/1 'League Gothic',sans-serif;letter-spacing:2px;padding:20px 30px 10px;border-radius:10px;box-shadow:8px 10px 0 rgba(0,0,0,.55);white-space:nowrap}
+
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="31.29" data-width="1080" data-height="1920">
+<div id="bg" class="clip" data-start="0" data-duration="31.29" data-track-index="0" data-track-kind="graphics" data-layout-ignore aria-hidden="true"><div class="slash" id="sl1" style="left:-260px;top:420px"></div><div class="slash s2" id="sl2" style="left:480px;top:1150px"></div><div class="grid" id="grid"></div><div class="band" id="band"><div class="mq" id="mq">OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> OFFSIDE STORIES <i>/</i> MATCHDAY 6 <i>/</i> </div><div class="eq"><span id="eq0" style="left:0px"></span><span id="eq1" style="left:36px"></span><span id="eq2" style="left:72px"></span><span id="eq3" style="left:108px"></span><span id="eq4" style="left:144px"></span><span id="eq5" style="left:180px"></span><span id="eq6" style="left:216px"></span><span id="eq7" style="left:252px"></span><span id="eq8" style="left:288px"></span><span id="eq9" style="left:324px"></span><span id="eq10" style="left:360px"></span><span id="eq11" style="left:396px"></span><span id="eq12" style="left:432px"></span><span id="eq13" style="left:468px"></span><span id="eq14" style="left:504px"></span><span id="eq15" style="left:540px"></span><span id="eq16" style="left:576px"></span><span id="eq17" style="left:612px"></span><span id="eq18" style="left:648px"></span><span id="eq19" style="left:684px"></span><span id="eq20" style="left:720px"></span><span id="eq21" style="left:756px"></span><span id="eq22" style="left:792px"></span><span id="eq23" style="left:828px"></span><span id="eq24" style="left:864px"></span><span id="eq25" style="left:900px"></span><span id="eq26" style="left:936px"></span><span id="eq27" style="left:972px"></span><span id="eq28" style="left:1008px"></span><span id="eq29" style="left:1044px"></span></div></div></div>
+<div id="s0" class="clip scene" data-start="0.000" data-duration="6.278" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s0d"><div class="cam" id="s0c"><div class="strap" id="h_strap" style="top:212px">CHAMPIONS LEAGUE · MATCHDAY 6</div>
+<div id='h_tile' class="tile" style="width:128px;height:128px;font-size:64px;background:#EF0107;color:#fff;border:6px solid #fff;left:56px;top:272px;z-index:3">ARS</div>
+<div class="lg" id="h_w1" style="left:206px;top:274px;font-size:130px;z-index:3">ARSENAL</div>
+<div class="lg" id="h_w2" style="left:572px;top:274px;font-size:130px;z-index:3">CONCEDED</div>
+<div class="panel" id="h_pan" style="left:50px;top:430px;width:450px;height:720px"></div>
+<div class="lg y" id="h_four" style="left:50px;top:416px;width:450px;text-align:center;font-size:980px;line-height:760px">4</div>
+<div class="lg" id="h_goals" style="left:540px;top:432px;font-size:236px">GOALS</div>
+<div class="lg y" id="h_in5" style="left:540px;top:658px;font-size:150px">IN 5 GAMES</div>
+<div class="mono" id="h_450" style="left:544px;top:818px;font-size:34px;color:#F1ECE0">= 450 MINUTES</div>
+<div class="red" id="h_then" style="left:530px;top:884px;width:500px;height:130px"><span class="lg" style="font-size:128px">THEN 4</span></div>
+<div class="red" id="h_in45" style="left:530px;top:1014px;width:500px;height:136px"><span class="lg" style="font-size:128px">IN 45 MIN</span></div>
+<div class="mono dim" id="h_lab" style="left:52px;top:1186px;font-size:30px">MINUTES IT TOOK TO CONCEDE 4</div>
+<div class="bar cr" id="h_b1" style="left:50px;top:1232px;width:980px;height:62px"></div>
+<div class="lg ink" id="h_b1n" style="left:900px;top:1232px;width:120px;text-align:right;font-size:60px;line-height:68px">450</div>
+<div class="mono ink" id="h_b1l" style="left:66px;top:1245px;font-size:32px">FIRST 5 GAMES</div>
+<div class="bar yb" id="h_b2" style="left:50px;top:1312px;width:98px;height:62px"></div>
+<div class="bar yb" id="h_b2x" style="left:50px;top:1312px;width:980px;height:62px"></div>
+<div class="lg y" id="h_b2n" style="left:164px;top:1312px;font-size:60px;line-height:68px">45</div>
+<div class="mono y" id="h_b2l" style="left:240px;top:1326px;font-size:32px">v REAL MADRID</div>
+<div class="mono ink" id="h_b2xl" style="left:500px;top:1326px;font-size:32px">45 MIN v REAL MADRID</div>
+<div class="tick" id="h_t0" style="left:109px;top:1300px"></div><div class="tick" id="h_t1" style="left:148px;top:1300px"></div><div class="tick" id="h_t2" style="left:442px;top:1300px"></div><div class="tick" id="h_t3" style="left:1010px;top:1300px"></div></div></div></div>
+<div id="s1" class="clip scene" data-start="6.278" data-duration="7.453" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s1d"><div class="cam" id="s1c"><div class="strap" style="top:212px">ARSENAL v REAL MADRID · FIRST HALF</div>
+<div id='t_ta' class="tile" style="width:170px;height:170px;font-size:85px;background:#EF0107;color:#fff;border:8px solid #fff;left:60px;top:300px">ARS</div><div id='t_tr' class="tile" style="width:170px;height:170px;font-size:85px;background:#fff;color:#1b2a5c;border:8px solid #D9B44A;left:850px;top:300px">RMA</div>
+<div class="flap" id="t_fa" style="left:268px;top:268px;width:212px;height:262px;font-size:300px;line-height:272px"><span id="t_fa_0" style="opacity:1">0</span><span id="t_fa_1" style="opacity:0">1</span><span id="t_fa_2" style="opacity:0">2</span></div><div class="lg" id="t_dash" style="left:494px;top:300px;font-size:200px;width:92px;text-align:center">–</div><div class="flap" id="t_fr" style="left:600px;top:268px;width:212px;height:262px;font-size:300px;line-height:272px"><span id="t_fr_0" style="opacity:1">0</span><span id="t_fr_1" style="opacity:0">1</span><span id="t_fr_2" style="opacity:0">2</span><span id="t_fr_3" style="opacity:0">3</span><span id="t_fr_4" style="opacity:0">4</span></div>
+<div class="lg y" id="t_clk" style="left:60px;top:590px;width:330px;text-align:right;font-size:330px;line-height:300px"><span id="t_min">0</span></div>
+<div class="lg y" id="t_ap" style="left:394px;top:590px;font-size:330px;line-height:300px">'</div>
+<div class="mono dim" id="t_ml" style="left:64px;top:878px;font-size:32px">MINUTE</div>
+<div class="lg y" id="t_gc" style="left:60px;top:590px;width:330px;text-align:center;font-size:330px;line-height:300px"><span id="t_gc_0">4</span><span id="t_gc_1">5</span><span id="t_gc_2">6</span></div>
+<div class="mono y" id="t_gl" style="left:64px;top:878px;width:330px;text-align:center;font-size:32px">GOALS</div>
+<div class="lg" id="t_h1" style="left:500px;top:606px;font-size:132px">REAL MADRID</div>
+<div class="lg y" id="t_h2" style="left:500px;top:738px;font-size:160px">2–0 UP</div>
+<div class="lg" id="t_h3" style="left:470px;top:606px;font-size:132px">ALL 6 GOALS</div>
+<div class="lg y" id="t_h4" style="left:470px;top:742px;font-size:96px">BEFORE HALF-TIME</div>
+<div class="bar track" id="t_bar" style="left:90px;top:1096px;width:900px;height:26px"></div>
+<div class="bar yb" id="t_fill" style="left:90px;top:1096px;width:900px;height:26px"></div>
+<div class="mono dim" style="left:60px;top:1090px;font-size:28px">0'</div><div class="mono dim" style="left:1002px;top:1090px;font-size:28px">HT</div>
+<div class="head" id="t_head" style="left:81px;top:1080px"></div>
+<div class="stem sy" id="t_p1s" style="left:125px;top:990px;height:106px"></div><div class="pin py" id="t_p1d" style="left:111px;top:1092px"></div><div class="chip cy" id="t_p1" style="left:125px;top:926px">MBAPPÉ 2'</div><div class="stem sy" id="t_p2s" style="left:162px;top:1068px;height:28px"></div><div class="pin py" id="t_p2d" style="left:148px;top:1092px"></div><div class="chip cy" id="t_p2" style="left:162px;top:1004px">DIOMANDE 4'</div><div class="stem sr" id="t_p3s" style="left:331px;top:1122px;height:30px"></div><div class="pin pr" id="t_p3d" style="left:317px;top:1092px"></div><div class="chip crd" id="t_p3" style="left:331px;top:1152px">ØDEGAARD 13'</div><div class="stem sy" id="t_p4s" style="left:443px;top:990px;height:106px"></div><div class="pin py" id="t_p4d" style="left:429px;top:1092px"></div><div class="chip cy" id="t_p4" style="left:443px;top:926px">MBAPPÉ 19'</div><div class="stem sy" id="t_p6s" style="left:987px;top:1068px;height:28px"></div><div class="pin py" id="t_p6d" style="left:973px;top:1092px"></div><div class="chip cy" id="t_p6" style="right:87px;top:1004px">BELLINGHAM 45+3'</div><div class="span" id="t_gs" style="left:476px;top:1200px;width:428px"></div>
+<div class="chip crd" id="t_p5" style="left:506px;top:1232px">GYÖKERES · 1ST HALF</div>
+<div class="bar yb" id="t_hb1" style="left:50px;top:1318px;width:640px;height:84px"></div>
+<div class="mono ink" id="t_hb1l" style="left:70px;top:1342px;font-size:36px">1ST HALF</div><div class="lg ink" id="t_hb1n" style="left:600px;top:1318px;width:70px;text-align:right;font-size:80px;line-height:92px">6</div>
+<div class="dash" id="t_hb2" style="left:710px;top:1318px;width:320px;height:84px"></div>
+<div class="mono dim" id="t_hb2l" style="left:728px;top:1342px;font-size:36px">2ND HALF</div><div class="lg dim" id="t_hb2n" style="left:950px;top:1318px;width:60px;text-align:right;font-size:80px;line-height:92px">0</div>
+</div></div></div>
+<div id="s2" class="clip scene" data-start="13.731" data-duration="5.435" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s2d"><div class="cam" id="s2c"><div class="paper lab" id="r_ft" style="left:230px;top:208px;font-size:40px">FULL TIME · EMIRATES STADIUM</div>
+<div id='r_ta' class="tile" style="width:180px;height:180px;font-size:90px;background:#EF0107;color:#fff;border:9px solid #fff;left:60px;top:300px">ARS</div><div id='r_tr' class="tile" style="width:180px;height:180px;font-size:90px;background:#fff;color:#1b2a5c;border:9px solid #D9B44A;left:840px;top:300px">RMA</div>
+<div class="flap" id="r_fa" style="left:270px;top:280px;width:220px;height:240px;font-size:290px;line-height:250px"><span>2</span></div>
+<div class="lg" id="r_dash" style="left:494px;top:300px;font-size:200px;width:92px;text-align:center">–</div>
+<div class="flap fy" id="r_fr" style="left:590px;top:280px;width:220px;height:240px;font-size:290px;line-height:250px"><span>4</span></div>
+<div class="strip sm" id="r_s0" style="left:380px;top:560px"><b>2'</b><span>MBAPPÉ</span><i>0–1</i></div><div class="strip sm" id="r_s1" style="left:380px;top:662px"><b>4'</b><span>DIOMANDE</span><i>0–2</i></div><div class="strip sa" id="r_s2" style="left:60px;top:764px"><b>13'</b><span>ØDEGAARD</span><i>1–2</i></div><div class="strip sm" id="r_s3" style="left:380px;top:866px"><b>19'</b><span>MBAPPÉ</span><i>1–3</i></div><div class="strip sa" id="r_s4" style="left:60px;top:968px"><b>1H</b><span>GYÖKERES</span><i>2–3</i></div><div class="strip sm" id="r_s5" style="left:380px;top:1070px"><b>45+3'</b><span>BELLINGHAM</span><i>2–4</i></div><div class="panel" id="r_pan" style="left:50px;top:1190px;width:980px;height:196px"></div>
+<div id='r_t2' class="tile" style="width:120px;height:120px;font-size:60px;background:#fff;color:#1b2a5c;border:6px solid #D9B44A;left:74px;top:1228px">RMA</div>
+<div class="lg" id="r_66" style="left:216px;top:1204px;font-size:84px">6 WINS · 18 PTS</div>
+<div class="w" id="r_w0" style="left:218px;top:1304px">W</div><div class="w" id="r_w1" style="left:280px;top:1304px">W</div><div class="w" id="r_w2" style="left:342px;top:1304px">W</div><div class="w" id="r_w3" style="left:404px;top:1304px">W</div><div class="w" id="r_w4" style="left:466px;top:1304px">W</div><div class="w" id="r_w5" style="left:528px;top:1304px">W</div>
+<div class="stamp" id="r_thr" style="left:672px;top:1200px">FIRST CLUB<br>THROUGH</div></div></div></div>
+<div id="s3" class="clip scene" data-start="19.166" data-duration="3.803" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s3d"><div class="cam" id="s3c"><div class="strap" style="top:212px">ANFIELD · WEDNESDAY 9 DECEMBER</div>
+<div id='l_ta' class="tile" style="width:200px;height:200px;font-size:100px;background:#C8102E;color:#fff;border:10px solid #fff;left:60px;top:300px">LIV</div><div id='l_tp' class="tile" style="width:200px;height:200px;font-size:100px;background:#00428C;color:#fff;border:10px solid #fff;left:820px;top:300px">POR</div>
+<div class="lg" id="l_na" style="left:40px;top:514px;width:240px;text-align:center;font-size:64px">LIVERPOOL</div>
+<div class="lg" id="l_np" style="left:800px;top:514px;width:240px;text-align:center;font-size:64px">PORTO</div>
+<div class="flap" id="l_fa" style="left:286px;top:286px;width:212px;height:280px;font-size:320px;line-height:291px"><span id="l_fa_0" style="opacity:1">1</span></div><div class="lg" id="l_dash" style="left:494px;top:330px;font-size:200px;width:92px;text-align:center">–</div><div class="flap" id="l_fp" style="left:582px;top:286px;width:212px;height:280px;font-size:320px;line-height:291px"><span id="l_fp_0" style="opacity:1">0</span><span id="l_fp_1" style="opacity:0">1</span><span id="l_fp_2" style="opacity:0">2</span></div>
+<div class="lg y" id="l_led" style="left:50px;top:640px;width:980px;text-align:center;font-size:190px">LIVERPOOL LED</div>
+<div class="red" id="l_lost" style="left:190px;top:646px;width:700px;height:190px"><span class="lg" style="font-size:176px">LOST 2–1</span></div>
+<div class="dash" style="left:50px;top:900px;width:296px;height:160px"></div><div class="dash" style="left:392px;top:900px;width:296px;height:160px"></div><div class="dash" style="left:734px;top:900px;width:296px;height:160px"></div>
+<div class="step s1" id="l_s1" style="left:50px;top:900px"><small>AHEAD</small>1–0</div>
+<div class="lg dim" id="l_a1" style="left:330px;top:930px;font-size:110px">›</div>
+<div class="step s2" id="l_s2" style="left:392px;top:900px"><small>LATE GOAL</small>1–1</div>
+<div class="lg dim" id="l_a2" style="left:672px;top:930px;font-size:110px">›</div>
+<div class="step s3" id="l_s3" style="left:734px;top:900px"><small>LATE GOAL</small>1–2</div>
+<div class="tr" id="l_row" style="left:50px;top:1222px"><b>7</b><div  class="tile" style="width:76px;height:76px;font-size:38px;background:#C8102E;color:#fff;border:4px solid #fff;">LIV</div><span class="nm">LIVERPOOL</span><span class="pb" id="l_pb" style="width:240px"></span><em>12</em></div>
+<div class="mono dim" id="l_rl" style="left:52px;top:1330px;font-size:32px">LEAGUE PHASE TABLE · AFTER 6 OF 8 GAMES</div>
+<div class="lg y" id="l_7" style="left:60px;top:1092px;font-size:110px">NOW 7TH</div><div class="lg" id="l_12" style="left:400px;top:1092px;font-size:110px">· 12 POINTS</div></div></div></div>
+<div id="s4" class="clip scene" data-start="22.969" data-duration="4.695" data-track-index="1" data-track-kind="graphics"><div class="drift" id="s4d"><div class="cam" id="s4c"><div class="strap" style="top:212px">LEAGUE PHASE · AFTER 6 OF 8 GAMES</div>
+<div class="lg" id="b_h" style="left:50px;top:256px;width:980px;text-align:center;font-size:150px">THE TOP 8 LINE</div><div class="tr tr1" id="b_r1" style="left:50px;top:424px"><b>1</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#fff;color:#1b2a5c;border:4px solid #D9B44A;">RMA</div><span class="nm">REAL MADRID</span><u id="b_tag">THROUGH</u><span class="pb" id="b_p1" style="width:306px"></span><em>18</em></div><div class="tr" id="b_r2" style="left:50px;top:512px"><b>2</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#A50044;color:#fff;border:4px solid #004D98;">BAR</div><span class="nm">BARCELONA</span><span class="pb" id="b_p2" style="width:255px"></span><em>15</em></div><div class="tr" id="b_r3" style="left:50px;top:600px"><b>3</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#004170;color:#fff;border:4px solid #DA291C;">PSG</div><span class="nm">PARIS SG</span><span class="pb" id="b_p3" style="width:238px"></span><em>14</em></div><div class="tr" id="b_r4" style="left:50px;top:688px"><b>4</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#1c3f94;color:#fff;border:4px solid #fff;">COM</div><span class="nm">COMO</span><span class="pb" id="b_p4" style="width:221px"></span><em>13</em></div><div class="tr" id="b_r5" style="left:50px;top:776px"><b>5</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#0BB363;color:#fff;border:4px solid #fff;">BET</div><span class="nm">REAL BETIS</span><span class="pb" id="b_p5" style="width:221px"></span><em>13</em></div><div class="tr" id="b_r6" style="left:50px;top:864px"><b>6</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#FDE100;color:#111;border:4px solid #111;">BVB</div><span class="nm">DORTMUND</span><span class="pb" id="b_p6" style="width:221px"></span><em>13</em></div><div class="tr" id="b_r7" style="left:50px;top:952px"><b>7</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#C8102E;color:#fff;border:4px solid #fff;">LIV</div><span class="nm">LIVERPOOL</span><span class="pb" id="b_p7" style="width:204px"></span><em>12</em></div><div class="tr" id="b_r8" style="left:50px;top:1040px"><b>8</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#008057;color:#fff;border:4px solid #fff;">SCP</div><span class="nm">SPORTING CP</span><span class="pb" id="b_p8" style="width:187px"></span><em>11</em></div><div class="tr tra" id="b_r9" style="left:50px;top:1184px"><b>9</b><div  class="tile" style="width:68px;height:68px;font-size:34px;background:#EF0107;color:#fff;border:4px solid #fff;">ARS</div><span class="nm">ARSENAL</span><span class="pb" id="b_p9" style="width:187px"></span><em>11</em></div><div class="cutl" id="b_cut" style="left:0;top:1136px"></div>
+<div class="mono y" id="b_cl" style="left:52px;top:1142px;font-size:30px">TOP 8 LINE</div>
+<div class="stamp sr2" id="b_out" style="left:470px;top:1172px">ONE PLACE OUT</div>
+<div class="panel" id="b_pan" style="left:50px;top:1290px;width:980px;height:100px"></div>
+<div class="lg" id="b_lv" style="left:80px;top:1306px;font-size:62px">LEVEL ON 11 POINTS WITH 8TH</div>
+<div class="lg y" id="b_2l" style="left:700px;top:1306px;font-size:62px">· 2 TO PLAY</div></div></div></div>
+<div id="s5" class="clip scene" data-start="27.664" data-duration="3.626" data-track-index="2" data-track-kind="graphics"><div class="drift" id="s5d"><div class="cam" id="s5c"><div class="strap" style="top:212px">2 GAMES LEFT · YOUR CALL</div>
+<div id='q_t' class="tile" style="width:250px;height:250px;font-size:125px;background:#EF0107;color:#fff;border:12px solid #fff;left:415px;top:290px">ARS</div>
+<div class="lg" id="q_1" style="left:50px;top:560px;width:980px;text-align:center;font-size:220px">DO ARSENAL</div>
+<div class="lg y" id="q_2" style="left:50px;top:780px;width:980px;text-align:center;font-size:172px">MAKE THE TOP 8?</div>
+<div class="btn by" id="q_y" style="left:80px;top:990px">YES</div><div class="btn bn" id="q_n" style="left:560px;top:990px">NO</div>
+<div class="lg" id="q_c" style="left:50px;top:1236px;width:980px;text-align:center;font-size:104px">COMMENT YES OR NO</div>
+<div class="mono dim" id="q_b" style="left:50px;top:1356px;width:980px;text-align:center;font-size:30px">9TH · 11 POINTS · OFFSIDE STORIES</div></div></div></div>
+<div id="caps" class="clip" data-start="0" data-duration="31.29" data-track-index="5" data-track-kind="captions"><div class="cap" id="cp0"><span>Arsenal conceded 4 goals</span></div><div class="cap" id="cp1"><span>in 5 Champions League games.</span></div><div class="cap" id="cp2"><span>Then 4</span></div><div class="cap" id="cp3"><span>in 45 minutes.</span></div><div class="cap" id="cp4"><span>Real Madrid led 2-0</span></div><div class="cap" id="cp5"><span>after four minutes.</span></div><div class="cap" id="cp6"><span>Mbappé,</span></div><div class="cap" id="cp7"><span>then Diomande.</span></div><div class="cap" id="cp8"><span>Six goals,</span></div><div class="cap" id="cp9"><span>all of them before half-time.</span></div><div class="cap" id="cp10"><span>Arsenal 2,</span></div><div class="cap" id="cp11"><span>Real Madrid 4.</span></div><div class="cap" id="cp12"><span>Madrid: six wins from six,</span></div><div class="cap" id="cp13"><span>and first club through.</span></div><div class="cap" id="cp14"><span>Liverpool led Porto,</span></div><div class="cap" id="cp15"><span>then lost 2-1</span></div><div class="cap" id="cp16"><span>to two late goals.</span></div><div class="cap" id="cp17"><span>Liverpool are 7th.</span></div><div class="cap" id="cp18"><span>Arsenal are 9th,</span></div><div class="cap" id="cp19"><span>one place outside the top eight.</span></div><div class="cap" id="cp20"><span>Do Arsenal make it?</span></div><div class="cap" id="cp21"><span>Yes or no.</span></div></div>
+<audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="31.29" data-track-index="10" data-volume="1"></audio>
+<audio id="x0" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="0.000" data-duration="2.500" data-track-index="20" data-volume="0.5"></audio>
+<audio id="x1" class="clip" src="assets/sfx/pop.mp3" data-start="0.220" data-duration="0.700" data-track-index="21" data-volume="0.45"></audio>
+<audio id="x2" class="clip" src="assets/sfx/pop.mp3" data-start="0.660" data-duration="0.700" data-track-index="22" data-volume="0.45"></audio>
+<audio id="x3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="1.150" data-duration="2.100" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x4" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="1.400" data-duration="2.500" data-track-index="24" data-volume="0.45"></audio>
+<audio id="x5" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.820" data-duration="0.570" data-track-index="25" data-volume="0.35"></audio>
+<audio id="x6" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.020" data-duration="2.100" data-track-index="20" data-volume="0.45"></audio>
+<audio id="x7" class="clip" src="assets/sfx/key-press.mp3" data-start="4.570" data-duration="0.500" data-track-index="21" data-volume="0.55"></audio>
+<audio id="x8" class="clip" src="assets/sfx/key-press.mp3" data-start="4.930" data-duration="0.500" data-track-index="22" data-volume="0.55"></audio>
+<audio id="x9" class="clip" src="assets/sfx/key-press.mp3" data-start="5.290" data-duration="0.500" data-track-index="23" data-volume="0.55"></audio>
+<audio id="x10" class="clip" src="assets/sfx/key-press.mp3" data-start="5.650" data-duration="0.500" data-track-index="24" data-volume="0.55"></audio>
+<audio id="x11" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="6.078" data-duration="1.000" data-track-index="25" data-volume="0.4"></audio>
+<audio id="x12" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="6.892" data-duration="2.100" data-track-index="20" data-volume="0.45"></audio>
+<audio id="x13" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="7.695" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
+<audio id="x14" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="7.815" data-duration="2.500" data-track-index="22" data-volume="0.5"></audio>
+<audio id="x15" class="clip" src="assets/sfx/pop.mp3" data-start="9.302" data-duration="0.700" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x16" class="clip" src="assets/sfx/pop.mp3" data-start="10.058" data-duration="0.700" data-track-index="24" data-volume="0.5"></audio>
+<audio id="x17" class="clip" src="assets/sfx/pop.mp3" data-start="11.023" data-duration="0.700" data-track-index="25" data-volume="0.6"></audio>
+<audio id="x18" class="clip" src="assets/sfx/pop.mp3" data-start="11.343" data-duration="0.700" data-track-index="20" data-volume="0.6"></audio>
+<audio id="x19" class="clip" src="assets/sfx/pop.mp3" data-start="11.743" data-duration="0.700" data-track-index="21" data-volume="0.6"></audio>
+<audio id="x20" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.173" data-duration="2.100" data-track-index="22" data-volume="0.45"></audio>
+<audio id="x21" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="12.327" data-duration="2.500" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x22" class="clip" src="assets/sfx/key-press.mp3" data-start="12.873" data-duration="0.500" data-track-index="24" data-volume="0.6"></audio>
+<audio id="x23" class="clip" src="assets/sfx/whoosh.mp3" data-start="13.531" data-duration="0.570" data-track-index="25" data-volume="0.35"></audio>
+<audio id="x24" class="clip" src="assets/sfx/key-press.mp3" data-start="14.081" data-duration="0.500" data-track-index="20" data-volume="0.5"></audio>
+<audio id="x25" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="14.255" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
+<audio id="x26" class="clip" src="assets/sfx/pop.mp3" data-start="14.321" data-duration="0.500" data-track-index="22" data-volume="0.5"></audio>
+<audio id="x27" class="clip" src="assets/sfx/key-press.mp3" data-start="14.561" data-duration="0.500" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x28" class="clip" src="assets/sfx/pop.mp3" data-start="14.801" data-duration="0.500" data-track-index="24" data-volume="0.5"></audio>
+<audio id="x29" class="clip" src="assets/sfx/key-press.mp3" data-start="15.041" data-duration="0.500" data-track-index="25" data-volume="0.5"></audio>
+<audio id="x30" class="clip" src="assets/sfx/pop.mp3" data-start="15.281" data-duration="0.500" data-track-index="20" data-volume="0.5"></audio>
+<audio id="x31" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="15.302" data-duration="2.500" data-track-index="21" data-volume="0.55"></audio>
+<audio id="x32" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="16.349" data-duration="2.100" data-track-index="22" data-volume="0.4"></audio>
+<audio id="x33" class="clip" src="assets/sfx/key-press.mp3" data-start="16.453" data-duration="0.500" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x34" class="clip" src="assets/sfx/key-press.mp3" data-start="16.583" data-duration="0.500" data-track-index="24" data-volume="0.5"></audio>
+<audio id="x35" class="clip" src="assets/sfx/key-press.mp3" data-start="16.713" data-duration="0.500" data-track-index="25" data-volume="0.5"></audio>
+<audio id="x36" class="clip" src="assets/sfx/key-press.mp3" data-start="16.843" data-duration="0.500" data-track-index="20" data-volume="0.5"></audio>
+<audio id="x37" class="clip" src="assets/sfx/key-press.mp3" data-start="16.973" data-duration="0.500" data-track-index="21" data-volume="0.5"></audio>
+<audio id="x38" class="clip" src="assets/sfx/key-press.mp3" data-start="17.103" data-duration="0.500" data-track-index="22" data-volume="0.5"></audio>
+<audio id="x39" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="17.919" data-duration="2.500" data-track-index="23" data-volume="0.6"></audio>
+<audio id="x40" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="18.966" data-duration="1.000" data-track-index="24" data-volume="0.4"></audio>
+<audio id="x41" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="19.226" data-duration="2.100" data-track-index="25" data-volume="0.45"></audio>
+<audio id="x42" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="20.679" data-duration="2.500" data-track-index="20" data-volume="0.55"></audio>
+<audio id="x43" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.328" data-duration="2.100" data-track-index="21" data-volume="0.45"></audio>
+<audio id="x44" class="clip" src="assets/sfx/pop.mp3" data-start="21.832" data-duration="0.700" data-track-index="22" data-volume="0.5"></audio>
+<audio id="x45" class="clip" src="assets/sfx/pop.mp3" data-start="22.052" data-duration="0.700" data-track-index="23" data-volume="0.5"></audio>
+<audio id="x46" class="clip" src="assets/sfx/whoosh.mp3" data-start="22.769" data-duration="0.570" data-track-index="24" data-volume="0.35"></audio>
+<audio id="x47" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="22.989" data-duration="2.100" data-track-index="25" data-volume="0.4"></audio>
+<audio id="x48" class="clip" src="assets/sfx/key-press.mp3" data-start="23.049" data-duration="0.500" data-track-index="20" data-volume="0.4"></audio>
+<audio id="x49" class="clip" src="assets/sfx/key-press.mp3" data-start="23.189" data-duration="0.500" data-track-index="21" data-volume="0.4"></audio>
+<audio id="x50" class="clip" src="assets/sfx/key-press.mp3" data-start="23.329" data-duration="0.500" data-track-index="22" data-volume="0.4"></audio>
+<audio id="x51" class="clip" src="assets/sfx/key-press.mp3" data-start="23.469" data-duration="0.500" data-track-index="23" data-volume="0.4"></audio>
+<audio id="x52" class="clip" src="assets/sfx/pop.mp3" data-start="23.591" data-duration="0.700" data-track-index="24" data-volume="0.6"></audio>
+<audio id="x53" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="24.480" data-duration="2.500" data-track-index="25" data-volume="0.6"></audio>
+<audio id="x54" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.458" data-duration="0.570" data-track-index="20" data-volume="0.3"></audio>
+<audio id="x55" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="25.903" data-duration="2.100" data-track-index="21" data-volume="0.5"></audio>
+<audio id="x56" class="clip" src="assets/sfx/whoosh.mp3" data-start="27.464" data-duration="0.570" data-track-index="22" data-volume="0.35"></audio>
+<audio id="x57" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="27.714" data-duration="2.100" data-track-index="23" data-volume="0.4"></audio>
+<audio id="x58" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="28.259" data-duration="2.500" data-track-index="24" data-volume="0.45"></audio>
+<audio id="x59" class="clip" src="assets/sfx/pop.mp3" data-start="28.735" data-duration="0.700" data-track-index="25" data-volume="0.6"></audio>
+<audio id="x60" class="clip" src="assets/sfx/pop.mp3" data-start="29.377" data-duration="0.700" data-track-index="20" data-volume="0.6"></audio>
 </div>
-<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});tl.fromTo("#A1z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},0);tl.fromTo("#A2z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},3);tl.fromTo("#A3z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},6);tl.fromTo("#B1z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},9);tl.fromTo("#B2z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},12);tl.fromTo("#B3z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},15);tl.fromTo("#C1z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},18);tl.fromTo("#C2z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},21);tl.fromTo("#C3z",{scale:1.035},{scale:1,duration:3,ease:"power2.out"},24);window.__timelines["main"]=tl;</script>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+function pop(sel,t,o){ gsap.set(sel,{opacity:0,rotation:o.rot||0}); tl.set(sel,{opacity:1},t);
+  tl.fromTo(sel,{scale:o.frm,rotation:(o.rot||0)+(o.dr||0),x:o.dx||0,y:o.dy||0},{scale:1,rotation:o.rot||0,x:0,y:0,duration:o.d,ease:"back.out(1.8)",immediateRender:false},t); }
+function slide(sel,t,dx,dy,d){ gsap.set(sel,{opacity:0}); tl.set(sel,{opacity:1},t); tl.fromTo(sel,{x:dx,y:dy},{x:0,y:0,duration:d,ease:"power3.out",immediateRender:false},t); }
+function grow(sel,t,d,to){ const v=document.querySelector(sel).classList.contains("stem"); gsap.set(sel, v?{scaleY:0}:{scaleX:0,transformOrigin:"0% 50%"}); tl.to(sel, v?{scaleY:1,duration:d,ease:"power2.out"}:{scaleX:to,duration:d,ease:"power3.out"},t); }
+
+tl.fromTo("#s0d",{scale:1},{scale:1.045,duration:6.28,ease:"none"},0.000);
+tl.fromTo("#h_four",{scale:1.22,rotation:-4,transformOrigin:"50% 75%"},{scale:1,rotation:0,duration:0.55,ease:"back.out(1.6)"},0);
+tl.fromTo("#h_pan",{scaleY:0.2,transformOrigin:"50% 0%"},{scaleY:1,duration:0.4,ease:"power3.out"},0);
+tl.fromTo("#h_tile",{scale:1.4,rotation:-12},{scale:1,rotation:-4,duration:0.3,ease:"back.out(2)"},0);
+tl.fromTo("#h_w1",{x:90},{x:0,duration:0.28,ease:"power3.out"},0);
+tl.fromTo("#h_strap",{x:-60},{x:0,duration:0.4,ease:"power2.out"},0);
+tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},0.120);
+pop("#h_w2",0.220,{frm:1.5,rot:0,dr:0,dx:0,dy:-20,d:0.16});
+pop("#h_goals",0.420,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#h_in5",0.660,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
+slide("#h_450",0.800,40,0,0.22);
+slide("#h_lab",0.850,0,20,0.22);
+grow("#h_b1",0.850,0.5,1);
+slide("#h_b1n",1.200,20,0,0.22);
+slide("#h_b1l",1.000,-20,0,0.22);
+pop("#h_then",1.150,{frm:2.0,rot:-3,dr:8,dx:0,dy:0,d:0.14});
+tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},1.200);
+pop("#h_in45",1.400,{frm:2.0,rot:-3,dr:-8,dx:0,dy:0,d:0.14});
+tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},1.450);
+grow("#h_b2",1.450,0.25,1);
+slide("#h_b2n",1.600,-20,0,0.22);
+slide("#h_b2l",1.700,-20,0,0.22);
+gsap.set("#h_b2x",{opacity:0,scaleX:0.1,transformOrigin:"0% 50%"}); gsap.set("#h_b2xl",{opacity:0}); gsap.set(".tick",{opacity:0,scale:0});
+tl.to("#h_four",{rotation:3,duration:1.1,yoyo:true,repeat:1,ease:"sine.inOut"},0.7);
+tl.to("#s0c",{scale:1.027,transformOrigin:"50% 40%",duration:1.60,ease:"power1.inOut"},1.900);
+tl.to("#h_in5",{scale:1.08,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},2.076);
+tl.to("#h_b1",{scale:1.02,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},2.380);
+tl.to("#s0c",{scale:1.0,transformOrigin:"50% 50%",duration:0.30,ease:"power1.inOut"},3.870);
+tl.to("#h_four",{color:"#D7261E",scale:1.12,duration:0.18,ease:"power2.out"},4.020); tl.to("#h_four",{scale:1,duration:0.3,ease:"back.out(2)"},4.200);
+tl.to("#h_then",{scale:1.1,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},4.070);
+tl.to("#h_in45",{scale:1.1,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},4.946);
+tl.to("#h_b1",{opacity:0.25,duration:0.2,ease:"none"},4.020);
+tl.to("#h_b1n",{opacity:0.3,duration:0.2,ease:"none"},4.020);
+tl.to("#h_b1l",{opacity:0.3,duration:0.2,ease:"none"},4.020);
+tl.to("#h_in5",{opacity:0.3,duration:0.2,ease:"none"},4.020);
+tl.to("#h_450",{opacity:0.3,duration:0.2,ease:"none"},4.020);
+tl.set("#h_b2x",{opacity:1},4.120); tl.to("#h_b2x",{scaleX:1,duration:0.45,ease:"power3.out"},4.120);
+tl.set("#h_b2n",{opacity:0},4.120);
+tl.set("#h_b2l",{opacity:0},4.120);
+tl.to("#h_b2xl",{opacity:1,duration:0.1,ease:"none"},4.420);
+tl.to("#h_t0",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},4.570);
+tl.to("#h_t1",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},4.930);
+tl.to("#h_t2",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},5.290);
+tl.to("#h_t3",{opacity:1,scale:1,duration:0.14,ease:"back.out(3)"},5.650);
+tl.fromTo("#s0c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},4.070);
+tl.to("#s0c",{scale:1.032,transformOrigin:"50% 75%",duration:1.76,ease:"power1.inOut"},4.320);
+tl.fromTo("#s1d",{scale:1},{scale:1.045,duration:7.45,ease:"none"},6.278);
+pop("#t_ta",6.298,{frm:1.6,rot:0,dr:-10,dx:0,dy:0,d:0.16});
+pop("#t_tr",6.358,{frm:1.6,rot:0,dr:10,dx:0,dy:0,d:0.16});
+pop("#t_fa",6.328,{frm:1.3,rot:0,dr:0,dx:0,dy:0,d:0.16});
+pop("#t_fr",6.378,{frm:1.3,rot:0,dr:0,dx:0,dy:0,d:0.16});
+slide("#t_clk",6.378,-40,0,0.22);
+slide("#t_ap",6.378,-40,0,0.22);
+slide("#t_ml",6.428,0,20,0.22);
+grow("#t_bar",6.378,0.3,1);
+gsap.set("#t_fill",{scaleX:0,transformOrigin:"0% 50%"}); gsap.set("#t_gc,#t_gl,#t_h3,#t_h4",{opacity:0}); gsap.set("#t_gc_1,#t_gc_2",{opacity:0});
+gsap.set("#t_p1s",{transformOrigin:"50% 100%"});
+gsap.set("#t_p2s",{transformOrigin:"50% 100%"});
+gsap.set("#t_p3s",{transformOrigin:"50% 0%"});
+gsap.set("#t_p4s",{transformOrigin:"50% 100%"});
+gsap.set("#t_p6s",{transformOrigin:"50% 100%"});
+tl.fromTo("#t_min",{innerText:0},{innerText:2,snap:{innerText:1},duration:0.414,ease:"none",immediateRender:false},6.478);
+tl.to("#t_fill",{scaleX:0.0417,duration:0.414,ease:"none"},6.478); tl.to("#t_head",{x:37.5,duration:0.414,ease:"none"},6.478);
+pop("#t_p1d",6.892,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
+grow("#t_p1s",6.892,0.12,1);
+pop("#t_p1",6.942,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
+tl.set("#t_fr_0",{opacity:0},6.892); tl.set("#t_fr_1",{opacity:1},6.892); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},6.892);
+tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},6.892);
+tl.fromTo("#t_min",{innerText:2},{innerText:4,snap:{innerText:1},duration:0.653,ease:"none",immediateRender:false},7.042);
+tl.to("#t_fill",{scaleX:0.0833,duration:0.653,ease:"none"},7.042); tl.to("#t_head",{x:75.0,duration:0.653,ease:"none"},7.042);
+pop("#t_p2d",7.695,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
+grow("#t_p2s",7.695,0.12,1);
+pop("#t_p2",7.745,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
+tl.set("#t_fr_1",{opacity:0},7.695); tl.set("#t_fr_2",{opacity:1},7.695); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},7.695);
+tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},7.695);
+pop("#t_h1",6.372,{frm:1.4,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#t_h2",7.815,{frm:1.9,rot:0,dr:6,dx:0,dy:0,d:0.16});
+tl.to("#s1c",{scale:1.032,transformOrigin:"50% 30%",duration:0.50,ease:"power1.inOut"},7.895);
+tl.to("#s1c",{scale:1.0,transformOrigin:"50% 50%",duration:0.30,ease:"power1.inOut"},8.924);
+tl.to("#t_p1",{scale:1.18,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},9.302);
+tl.to("#t_p1d",{scale:1.6,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},9.302);
+tl.to("#t_p2",{scale:1.18,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},10.058);
+tl.to("#t_p2d",{scale:1.6,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},10.058);
+tl.to("#s1c",{scale:1.036,transformOrigin:"40% 58%",duration:0.40,ease:"power1.inOut"},9.113);
+tl.to("#s1c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},10.767);
+tl.set("#t_h1",{opacity:0},10.923);
+tl.set("#t_h2",{opacity:0},10.923);
+tl.fromTo("#t_min",{innerText:4},{innerText:13,snap:{innerText:1},duration:0.300,ease:"none",immediateRender:false},10.723);
+tl.to("#t_fill",{scaleX:0.2708,duration:0.300,ease:"none"},10.723); tl.to("#t_head",{x:243.7,duration:0.300,ease:"none"},10.723);
+pop("#t_p3d",11.023,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
+grow("#t_p3s",11.023,0.12,1);
+pop("#t_p3",11.073,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
+tl.set("#t_fa_0",{opacity:0},11.023); tl.set("#t_fa_1",{opacity:1},11.023); tl.fromTo("#t_fa",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},11.023);
+tl.fromTo("#t_min",{innerText:13},{innerText:19,snap:{innerText:1},duration:0.270,ease:"none",immediateRender:false},11.073);
+tl.to("#t_fill",{scaleX:0.3958,duration:0.270,ease:"none"},11.073); tl.to("#t_head",{x:356.2,duration:0.270,ease:"none"},11.073);
+pop("#t_p4d",11.343,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
+grow("#t_p4s",11.343,0.12,1);
+pop("#t_p4",11.393,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
+tl.set("#t_fr_2",{opacity:0},11.343); tl.set("#t_fr_3",{opacity:1},11.343); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},11.343);
+tl.set("#t_clk,#t_ap,#t_ml",{opacity:0},11.443); tl.set("#t_gc,#t_gl",{opacity:1},11.443); tl.fromTo("#t_gc",{scale:1.5},{scale:1,duration:0.2,ease:"back.out(2)",immediateRender:false},11.443);
+tl.to("#t_fill",{scaleX:1,duration:0.730,ease:"none"},11.443); tl.to("#t_head",{x:900,duration:0.730,ease:"none"},11.443);
+grow("#t_gs",11.743,0.15,1);
+pop("#t_p5",11.743,{frm:1.6,rot:0,dr:0,dx:0,dy:10,d:0.14});
+tl.set("#t_fa_1",{opacity:0},11.743); tl.set("#t_fa_2",{opacity:1},11.743); tl.fromTo("#t_fa",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},11.743);
+tl.set("#t_gc_0",{opacity:0},11.743); tl.set("#t_gc_1",{opacity:1},11.743); tl.fromTo("#t_gc",{scale:1.3},{scale:1,duration:0.18,ease:"back.out(2)",immediateRender:false},11.743);
+pop("#t_p6d",12.173,{frm:3,rot:0,dr:0,dx:0,dy:0,d:0.14});
+grow("#t_p6s",12.173,0.12,1);
+pop("#t_p6",12.223,{frm:1.6,rot:0,dr:0,dx:0,dy:-10,d:0.14});
+tl.set("#t_fr_3",{opacity:0},12.173); tl.set("#t_fr_4",{opacity:1},12.173); tl.fromTo("#t_fr",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},12.173);
+tl.fromTo("#s1c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},12.173);
+tl.set("#t_gc_1",{opacity:0},12.173); tl.set("#t_gc_2",{opacity:1},12.173); tl.fromTo("#t_gc",{scale:1.5},{scale:1,duration:0.2,ease:"back.out(2)",immediateRender:false},12.173);
+pop("#t_h3",11.171,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#t_h4",12.327,{frm:1.8,rot:0,dr:5,dx:0,dy:0,d:0.16});
+grow("#t_hb1",12.273,0.35,1);
+slide("#t_hb1l",12.373,-20,0,0.22);
+pop("#t_hb1n",12.573,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.16});
+pop("#t_hb2",12.673,{frm:1.2,rot:0,dr:0,dx:0,dy:0,d:0.16});
+slide("#t_hb2l",12.723,20,0,0.22);
+pop("#t_hb2n",12.873,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.16});
+tl.to("#s1c",{scale:1.027,transformOrigin:"50% 70%",duration:1.11,ease:"power1.inOut"},12.473);
+tl.fromTo("#s2d",{scale:1},{scale:1.045,duration:5.44,ease:"none"},13.731);
+pop("#r_ft",13.751,{frm:1.4,rot:-2,dr:0,dx:0,dy:-20,d:0.16});
+pop("#r_ta",13.781,{frm:1.6,rot:0,dr:-10,dx:0,dy:0,d:0.16});
+pop("#r_fa",14.255,{frm:2,rot:0,dr:0,dx:0,dy:0,d:0.14});
+slide("#r_dash",14.464,0,-20,0.22);
+pop("#r_tr",14.569,{frm:1.6,rot:0,dr:10,dx:0,dy:0,d:0.16});
+pop("#r_fr",15.302,{frm:2.2,rot:0,dr:0,dx:0,dy:0,d:0.14});
+tl.fromTo("#s2c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},15.332);
+pop("#r_s0",14.081,{frm:1.25,rot:1.0,dr:0,dx:160,dy:0,d:0.18});
+pop("#r_s1",14.321,{frm:1.25,rot:-1.2,dr:0,dx:160,dy:0,d:0.18});
+pop("#r_s2",14.561,{frm:1.25,rot:1.0,dr:0,dx:-160,dy:0,d:0.18});
+pop("#r_s3",14.801,{frm:1.25,rot:-1.2,dr:0,dx:160,dy:0,d:0.18});
+pop("#r_s4",15.041,{frm:1.25,rot:1.0,dr:0,dx:-160,dy:0,d:0.18});
+pop("#r_s5",15.281,{frm:1.25,rot:-1.2,dr:0,dx:160,dy:0,d:0.18});
+tl.to("#s2c",{scale:1.022,transformOrigin:"50% 45%",duration:1.60,ease:"power1.inOut"},14.131);
+tl.to("#s2c",{scale:1.0,transformOrigin:"50% 50%",duration:0.30,ease:"power1.inOut"},15.834);
+grow("#r_pan",15.934,0.25,1);
+pop("#r_t2",16.034,{frm:1.6,rot:0,dr:-8,dx:0,dy:0,d:0.16});
+pop("#r_66",16.349,{frm:1.5,rot:0,dr:0,dx:40,dy:0,d:0.16});
+pop("#r_w0",16.453,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w1",16.583,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w2",16.713,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w3",16.843,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w4",16.973,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_w5",17.103,{frm:2.4,rot:0,dr:0,dx:0,dy:0,d:0.12});
+pop("#r_thr",17.919,{frm:2.6,rot:-7,dr:10,dx:0,dy:0,d:0.14});
+tl.fromTo("#s2c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},17.949);
+tl.to("#s2c",{scale:1.032,transformOrigin:"60% 68%",duration:1.05,ease:"power1.inOut"},17.919);
+tl.to("#r_thr",{rotation:-4,duration:0.95,ease:"sine.inOut"},18.119);
+tl.fromTo("#s3d",{scale:1},{scale:1.045,duration:3.80,ease:"none"},19.166);
+pop("#l_ta",19.186,{frm:1.7,rot:0,dr:-10,dx:0,dy:0,d:0.16});
+pop("#l_tp",19.266,{frm:1.7,rot:0,dr:10,dx:0,dy:0,d:0.16});
+slide("#l_na",19.316,0,-20,0.22);
+slide("#l_np",19.366,0,-20,0.22);
+pop("#l_fa",19.226,{frm:1.8,rot:0,dr:0,dx:0,dy:0,d:0.14});
+pop("#l_fp",19.286,{frm:1.8,rot:0,dr:0,dx:0,dy:0,d:0.14});
+slide("#l_dash",19.266,0,-20,0.22);
+slide("#l_row",19.616,-200,0,0.25);
+grow("#l_pb",19.766,0.6,1);
+slide("#l_rl",19.866,0,20,0.22);
+pop("#l_led",19.526,{frm:1.6,rot:0,dr:-4,dx:0,dy:0,d:0.16});
+pop("#l_s1",19.742,{frm:1.5,rot:0,dr:0,dx:0,dy:30,d:0.16});
+tl.to("#s3c",{scale:1.022,transformOrigin:"30% 35%",duration:1.00,ease:"power1.inOut"},19.466);
+tl.to("#s3c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},20.479);
+tl.set("#l_led",{opacity:0},20.679);
+pop("#l_lost",20.679,{frm:2.2,rot:-3,dr:8,dx:0,dy:0,d:0.14});
+tl.fromTo("#s3c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},20.709);
+tl.set("#l_fp_0",{opacity:0},20.699); tl.set("#l_fp_1",{opacity:1},20.699); tl.fromTo("#l_fp",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},20.699);
+slide("#l_a1",20.729,-20,0,0.22);
+pop("#l_s2",20.779,{frm:1.5,rot:0,dr:0,dx:0,dy:30,d:0.16});
+tl.set("#l_fp_1",{opacity:0},21.328); tl.set("#l_fp_2",{opacity:1},21.328); tl.fromTo("#l_fp",{scaleY:0.55},{scaleY:1,duration:0.2,ease:"back.out(3)",immediateRender:false},21.328);
+slide("#l_a2",21.328,-20,0,0.22);
+pop("#l_s3",21.378,{frm:1.7,rot:0,dr:0,dx:0,dy:30,d:0.16});
+tl.to("#l_fp",{color:"#F2C200",duration:0.1},21.328);
+tl.to("#l_s2",{scale:1.1,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},21.832);
+tl.to("#l_s3",{scale:1.12,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},22.052);
+pop("#l_7",21.932,{frm:1.6,rot:0,dr:0,dx:-40,dy:0,d:0.16});
+slide("#l_12",22.132,30,0,0.22);
+tl.to("#l_row",{scale:1.04,duration:0.14,yoyo:true,repeat:1,ease:"power2.out"},21.932);
+tl.to("#s3c",{scale:1.027,transformOrigin:"50% 72%",duration:0.89,ease:"power1.inOut"},21.932);
+tl.fromTo("#s4d",{scale:1},{scale:1.045,duration:4.70,ease:"none"},22.969);
+pop("#b_h",22.989,{frm:1.4,rot:0,dr:0,dx:0,dy:-20,d:0.16});
+slide("#b_r1",23.049,-240,0,0.2);
+grow("#b_p1",23.199,0.45,1);
+slide("#b_r2",23.119,240,0,0.2);
+grow("#b_p2",23.269,0.45,1);
+slide("#b_r3",23.189,-240,0,0.2);
+grow("#b_p3",23.339,0.45,1);
+slide("#b_r4",23.259,240,0,0.2);
+grow("#b_p4",23.409,0.45,1);
+slide("#b_r5",23.329,-240,0,0.2);
+grow("#b_p5",23.479,0.45,1);
+slide("#b_r6",23.399,240,0,0.2);
+grow("#b_p6",23.549,0.45,1);
+slide("#b_r7",23.469,-240,0,0.2);
+grow("#b_p7",23.619,0.45,1);
+slide("#b_r8",23.539,240,0,0.2);
+grow("#b_p8",23.689,0.45,1);
+pop("#b_tag",23.719,{frm:2,rot:0,dr:-6,dx:0,dy:0,d:0.16});
+tl.to("#b_r7",{scale:1.07,x:14,duration:0.16,ease:"power2.out"},23.591); tl.to("#b_r7",{scale:1,x:0,duration:0.3,ease:"power2.inOut"},24.303);
+tl.to("#b_r7",{backgroundColor:"#3a2f12",duration:0.16},23.591);
+tl.to("#s4c",{scale:1.027,transformOrigin:"50% 55%",duration:0.40,ease:"power1.inOut"},23.414);
+tl.to("#s4c",{scale:1.0,transformOrigin:"50% 50%",duration:0.25,ease:"power1.inOut"},24.330);
+pop("#b_r9",24.480,{frm:1.5,rot:0,dr:-4,dx:0,dy:60,d:0.16});
+grow("#b_p9",24.630,0.4,1);
+tl.fromTo("#s4c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},24.510);
+grow("#b_cut",25.458,0.4,1);
+slide("#b_cl",25.658,-20,0,0.22);
+pop("#b_out",25.903,{frm:2.6,rot:-6,dr:10,dx:0,dy:0,d:0.14});
+tl.fromTo("#s4c",{x:0},{x:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},25.933);
+grow("#b_pan",24.780,0.25,1);
+slide("#b_lv",24.880,-30,0,0.22);
+slide("#b_2l",25.080,30,0,0.22);
+tl.to("#s4c",{scale:1.032,transformOrigin:"50% 78%",duration:1.56,ease:"power1.inOut"},25.903);
+tl.to("#b_r9",{x:8,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},24.780);
+tl.fromTo("#s5d",{scale:1},{scale:1.045,duration:3.63,ease:"none"},27.664);
+pop("#q_t",27.684,{frm:1.8,rot:-5,dr:-12,dx:0,dy:0,d:0.16});
+pop("#q_1",27.744,{frm:1.5,rot:0,dr:0,dx:0,dy:-20,d:0.16});
+pop("#q_2",28.259,{frm:1.7,rot:0,dr:3,dx:0,dy:0,d:0.16});
+pop("#q_y",28.735,{frm:1.9,rot:-3,dr:-8,dx:0,dy:0,d:0.14});
+pop("#q_n",29.377,{frm:1.9,rot:3,dr:8,dx:0,dy:0,d:0.14});
+slide("#q_c",29.577,0,20,0.22);
+slide("#q_b",29.727,0,20,0.22);
+tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},29.727);
+tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},30.087);
+tl.to("#q_y",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},30.447);
+tl.to("#q_n",{scale:1.1,duration:0.16,yoyo:true,repeat:1,ease:"power2.out"},30.807);
+tl.to("#q_t",{rotation:5,duration:0.9,yoyo:true,repeat:4,ease:"sine.inOut"},28.064);
+tl.to("#s5c",{scale:1.022,transformOrigin:"50% 45%",duration:3.28,ease:"power1.inOut"},27.964);
+gsap.set("#cp0",{opacity:0}); tl.set("#cp0",{opacity:1},0.100); tl.fromTo("#cp0 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},0.100); tl.set("#cp0",{opacity:0},1.848);
+gsap.set("#cp1",{opacity:0}); tl.set("#cp1",{opacity:1},1.848); tl.fromTo("#cp1 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},1.848); tl.set("#cp1",{opacity:0},3.970);
+gsap.set("#cp2",{opacity:0}); tl.set("#cp2",{opacity:1},4.020); tl.fromTo("#cp2 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},4.020); tl.set("#cp2",{opacity:0},4.802);
+gsap.set("#cp3",{opacity:0}); tl.set("#cp3",{opacity:1},4.802); tl.fromTo("#cp3 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},4.802); tl.set("#cp3",{opacity:0},6.228);
+gsap.set("#cp4",{opacity:0}); tl.set("#cp4",{opacity:1},6.278); tl.fromTo("#cp4 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},6.278); tl.set("#cp4",{opacity:0},7.979);
+gsap.set("#cp5",{opacity:0}); tl.set("#cp5",{opacity:1},7.979); tl.fromTo("#cp5 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},7.979); tl.set("#cp5",{opacity:0},9.113);
+gsap.set("#cp6",{opacity:0}); tl.set("#cp6",{opacity:1},9.113); tl.fromTo("#cp6 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},9.113); tl.set("#cp6",{opacity:0},9.869);
+gsap.set("#cp7",{opacity:0}); tl.set("#cp7",{opacity:1},9.869); tl.fromTo("#cp7 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},9.869); tl.set("#cp7",{opacity:0},11.073);
+gsap.set("#cp8",{opacity:0}); tl.set("#cp8",{opacity:1},11.123); tl.fromTo("#cp8 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},11.123); tl.set("#cp8",{opacity:0},11.990);
+gsap.set("#cp9",{opacity:0}); tl.set("#cp9",{opacity:1},11.990); tl.fromTo("#cp9 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},11.990); tl.set("#cp9",{opacity:0},13.681);
+gsap.set("#cp10",{opacity:0}); tl.set("#cp10",{opacity:1},13.731); tl.fromTo("#cp10 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},13.731); tl.set("#cp10",{opacity:0},14.569);
+gsap.set("#cp11",{opacity:0}); tl.set("#cp11",{opacity:1},14.569); tl.fromTo("#cp11 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},14.569); tl.set("#cp11",{opacity:0},15.930);
+gsap.set("#cp12",{opacity:0}); tl.set("#cp12",{opacity:1},15.930); tl.fromTo("#cp12 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},15.930); tl.set("#cp12",{opacity:0},17.605);
+gsap.set("#cp13",{opacity:0}); tl.set("#cp13",{opacity:1},17.605); tl.fromTo("#cp13 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},17.605); tl.set("#cp13",{opacity:0},19.116);
+gsap.set("#cp14",{opacity:0}); tl.set("#cp14",{opacity:1},19.166); tl.fromTo("#cp14 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},19.166); tl.set("#cp14",{opacity:0},20.607);
+gsap.set("#cp15",{opacity:0}); tl.set("#cp15",{opacity:1},20.607); tl.fromTo("#cp15 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},20.607); tl.set("#cp15",{opacity:0},21.616);
+gsap.set("#cp16",{opacity:0}); tl.set("#cp16",{opacity:1},21.616); tl.fromTo("#cp16 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},21.616); tl.set("#cp16",{opacity:0},22.919);
+gsap.set("#cp17",{opacity:0}); tl.set("#cp17",{opacity:1},22.969); tl.fromTo("#cp17 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},22.969); tl.set("#cp17",{opacity:0},24.303);
+gsap.set("#cp18",{opacity:0}); tl.set("#cp18",{opacity:1},24.303); tl.fromTo("#cp18 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},24.303); tl.set("#cp18",{opacity:0},25.458);
+gsap.set("#cp19",{opacity:0}); tl.set("#cp19",{opacity:1},25.458); tl.fromTo("#cp19 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},25.458); tl.set("#cp19",{opacity:0},27.614);
+gsap.set("#cp20",{opacity:0}); tl.set("#cp20",{opacity:1},27.664); tl.fromTo("#cp20 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},27.664); tl.set("#cp20",{opacity:0},28.996);
+gsap.set("#cp21",{opacity:0}); tl.set("#cp21",{opacity:1},28.996); tl.fromTo("#cp21 span",{scale:0.86,y:10},{scale:1,y:0,duration:0.12,ease:"back.out(2)",immediateRender:false},28.996); tl.set("#cp21",{opacity:0},31.290);
+tl.fromTo("#sl1",{x:-120},{x:260,duration:31.29,ease:"none"},0); tl.fromTo("#sl2",{x:160},{x:-240,duration:31.29,ease:"none"},0);
+tl.fromTo("#grid",{y:0},{y:-240,duration:31.29,ease:"none"},0); tl.fromTo("#mq",{x:0},{x:-1314,duration:31.29,ease:"none"},0);
+tl.fromTo("#eq0",{scaleY:0.25},{scaleY:0.70,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
+tl.fromTo("#eq1",{scaleY:0.61},{scaleY:0.80,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
+tl.fromTo("#eq2",{scaleY:0.49},{scaleY:0.90,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
+tl.fromTo("#eq3",{scaleY:0.37},{scaleY:1.00,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
+tl.fromTo("#eq4",{scaleY:0.25},{scaleY:0.70,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+tl.fromTo("#eq5",{scaleY:0.61},{scaleY:0.80,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
+tl.fromTo("#eq6",{scaleY:0.49},{scaleY:0.90,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
+tl.fromTo("#eq7",{scaleY:0.37},{scaleY:1.00,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
+tl.fromTo("#eq8",{scaleY:0.25},{scaleY:0.70,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
+tl.fromTo("#eq9",{scaleY:0.61},{scaleY:0.80,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+tl.fromTo("#eq10",{scaleY:0.49},{scaleY:0.90,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
+tl.fromTo("#eq11",{scaleY:0.37},{scaleY:1.00,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
+tl.fromTo("#eq12",{scaleY:0.25},{scaleY:0.70,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
+tl.fromTo("#eq13",{scaleY:0.61},{scaleY:0.80,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
+tl.fromTo("#eq14",{scaleY:0.49},{scaleY:0.90,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+tl.fromTo("#eq15",{scaleY:0.37},{scaleY:1.00,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
+tl.fromTo("#eq16",{scaleY:0.25},{scaleY:0.70,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
+tl.fromTo("#eq17",{scaleY:0.61},{scaleY:0.80,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
+tl.fromTo("#eq18",{scaleY:0.49},{scaleY:0.90,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
+tl.fromTo("#eq19",{scaleY:0.37},{scaleY:1.00,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+tl.fromTo("#eq20",{scaleY:0.25},{scaleY:0.70,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
+tl.fromTo("#eq21",{scaleY:0.61},{scaleY:0.80,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
+tl.fromTo("#eq22",{scaleY:0.49},{scaleY:0.90,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
+tl.fromTo("#eq23",{scaleY:0.37},{scaleY:1.00,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
+tl.fromTo("#eq24",{scaleY:0.25},{scaleY:0.70,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+tl.fromTo("#eq25",{scaleY:0.61},{scaleY:0.80,duration:0.32,yoyo:true,repeat:97,ease:"sine.inOut"},0);
+tl.fromTo("#eq26",{scaleY:0.49},{scaleY:0.90,duration:0.46,yoyo:true,repeat:68,ease:"sine.inOut"},0);
+tl.fromTo("#eq27",{scaleY:0.37},{scaleY:1.00,duration:0.60,yoyo:true,repeat:52,ease:"sine.inOut"},0);
+tl.fromTo("#eq28",{scaleY:0.25},{scaleY:0.70,duration:0.39,yoyo:true,repeat:80,ease:"sine.inOut"},0);
+tl.fromTo("#eq29",{scaleY:0.61},{scaleY:0.80,duration:0.53,yoyo:true,repeat:59,ease:"sine.inOut"},0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
 </body></html>

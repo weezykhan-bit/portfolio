@@ -12,6 +12,8 @@ O = bpy.data.objects
 sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 0, NF - 1
 sc.render.fps = 12
+sc.render.engine = 'BLENDER_EEVEE'; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 540, 960, 100
+sc.eevee.taa_render_samples = 8      # runbook 3e: EEVEE 540x960, 8 samples
 
 
 def srgb(h):
@@ -64,7 +66,7 @@ def apply(P, p, f):
         o.keyframe_insert('rotation_euler', frame=f)
 
 
-# ---------------- Blue (H): runs +X with the ball, right (near) leg planted at contact, caught, goes down (falls to his left, away from the slider)
+# ---------------- Blue (H): runs +X with the ball, right (near) leg planted at contact, caught, goes down on his right side, toward the camera and clear of the slider
 H_CONTACT = dict(th_R=(-0.35, 0.0), th_L=(0.55, 0.0), sh_R=0.18, sh_L=1.15, bt_R=0.1, bt_L=0.3,
                  ua_R=(-0.6, 0.9), ua_L=(0.7, -1.2), fa_R=-0.8, fa_L=-0.7, torso=0.2, head=0.1, bob=0)
 H_DOWN = dict(th_R=(0.45, 0.0), th_L=(-0.35, 0.15), sh_R=0.45, sh_L=0.9, bt_R=0.2, bt_L=0.3,
@@ -80,11 +82,11 @@ def h_state(f):
         return (x, 0.0, 1.0 + p['bob']), (0.0, 0.12, 0.0), p
     u = ease((f - FC) / 13.0)
     p = mix(H_CONTACT, H_DOWN, u)
-    x = 0.30 * u + 0.05 * ease((f - FC) / 2.0)
-    y = -0.5 * u                         # goes down on the near side (toward camera), clear of the slider's body
-    z = lerp(1.0, 0.46, u) - (0.05 * ease((f - FC - 13) / 10.0) if f > FC + 13 else 0)
-    tilt = lerp(0.12, 1.28, u) + (0.08 * ease((f - FC - 13) / 10.0) if f > FC + 13 else 0)
-    roll = lerp(0.0, -0.25, u)           # small twist onto his side as he goes down
+    x = 0.15 * u + 0.05 * ease((f - FC) / 2.0)
+    y = -0.38 * u                        # goes down on the near side (toward camera), clear of the slider's body
+    z = lerp(1.0, 0.30, u) - (0.03 * ease((f - FC - 13) / 10.0) if f > FC + 13 else 0)
+    tilt = lerp(0.12, 1.22, u) + (0.06 * ease((f - FC - 13) / 10.0) if f > FC + 13 else 0)
+    roll = lerp(0.0, 0.75, u)            # topples onto his right side, head toward the camera, away from the slider
     return (x, y, z), (roll, tilt, 0.0), p
 
 
@@ -154,10 +156,11 @@ for f in range(NF):
     if f != FC:                         # ground clamp: no boot sinks into the turf (contact frame is solved above and stays exact)
         sc.frame_set(f); bpy.context.view_layer.update()
         for P in ('H', 'K'):
-            zmin = min(wp(f'{P}_bt{s}').z for s in 'LR')
-            if zmin < 0.055:
-                r = O[f'{P}_root']; r.location.z += 0.055 - zmin; r.keyframe_insert('location', frame=f)
-                ZLIFT[f'{P}{f}'] = round(0.055 - zmin, 3)
+            need = max([0.055 - wp(f'{P}_bt{s}').z for s in 'LR'] + [0.13 - wp(f'{P}_head').z]
+                       + [0.04 - wp(f'{P}_hand{s}').z for s in 'LR'])
+            if need > 0:
+                r = O[f'{P}_root']; r.location.z += need; r.keyframe_insert('location', frame=f)
+                ZLIFT[f'{P}{f}'] = round(need, 3)
 
 # ball: at the blue player's feet (far side), then rolls on after contact
 ball = O['PROP_ball']
@@ -165,8 +168,8 @@ for f in range(NF):
     hx = h_state(min(f, FC))[0][0]
     if f <= FC: x = hx + 0.55
     else:
-        ts = (f - FC) / FPS; x = h_state(FC)[0][0] + 0.55 + 1.6 * ts - 0.6 * ts * ts
-    ball.location = (x, 0.42, 0.11); ball.rotation_euler = (0, x / 0.11, 0)
+        ts = (f - FC) / FPS; x = h_state(FC)[0][0] + 0.55 + 1.2 * ts - 0.4 * ts * ts
+    ball.location = (x, 0.42 + (0.55 * ease((f - FC) / 8.0) if f > FC else 0.0), 0.11); ball.rotation_euler = (0, x / 0.11, 0)   # squirts away behind the slider
     ball.keyframe_insert('location', frame=f); ball.keyframe_insert('rotation_euler', frame=f)
 
 # skid mark grows behind the slide; turf bits kicked up from the trailing hip

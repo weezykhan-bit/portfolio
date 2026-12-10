@@ -269,3 +269,12 @@ Still open before posting: a full read of the UEFA Wednesday round-up, the Guard
 CBS Sports and OneFootball remain second sources outside the preferred list.
 
 Visual rules followed: text tiles in club colours for every club (no crests), no player photos, no AI faces, no competition logo, no footage, no broadcast audio, no commercial music, no betting.
+
+## 9. Post-publication re-check (10 Dec 2026, ~15:45 IST)
+Full-read sources: Yahoo Sports live report of 9 Dec (page read in full) and ESPN's league-phase standings data (read 10 Dec). Nothing in the posted video or caption is contradicted.
+- Arsenal 2-4 Real Madrid: Mbappé 2nd minute, Diomande 4th, Ødegaard 13th, Mbappé (1-3), Gyökeres 38th from a corner, Bellingham in first-half added time. All six before half-time. CONFIRMED (Yahoo). Mbappé's second has no minute in Yahoo's text; 19' still rests on the earlier sources.
+- Gyökeres 38': now has a second source (Yahoo). The video shows him without the minute; correct but more cautious than needed.
+- Hook, 4 conceded in the first 5 games: ESPN shows Arsenal with 8 conceded after 6 games, 4 of them in this match. CONFIRMED.
+- Table after 6 games (ESPN): Real Madrid 1st 18 pts (6 wins); Barcelona 15; PSG 14; Como, Real Betis, Dortmund 13; Liverpool 7th 12; Sporting CP 8th 11 (GD +4); Arsenal 9th 11 (GD +3). "9th, level on 11 points with 8th" CONFIRMED, and "on goal difference" is now confirmed too.
+- Real Madrid first club through: Yahoo/AFP say first team through to the last 16. CONFIRMED.
+- Liverpool 1-2 Porto: Wirtz put Liverpool ahead in the second half; Pepê (80') and Borja Sainz scored in the final 10 minutes (Yahoo, quoting Opta). "Led, then lost 2-1 to two late goals" CONFIRMED.

@@ -11,4 +11,7 @@ compositions/
 .hyperframes/
 work-*/
 .*hf-transaction*/
+*transaction*/
+.transaction*
 __pycache__/
+gate/

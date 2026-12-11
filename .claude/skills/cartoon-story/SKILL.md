@@ -8,6 +8,24 @@ description: Make an Offside Stories football story Reel as an old hand-inked ca
 Adapted from a public 7-part "animation director" prompt. What changed and why is at the bottom.
 The brand rules in `offside-stories/plan/AUTOMATION-RUNBOOK.md` win over anything here.
 
+## 0. Locked house style (owner, 11 Dec 2026): every ST- story Reel from ST-07 on
+
+The owner locked the round-2 look ("lock this design for all these stories"). Don't redesign it per story; reuse it.
+- **Base:** `offside-stories/cartoon-test-2/` (commit f1458b1). Copy the folder to the story's folder and reuse `figures.py` (jointed rigs, brush outlines, 4 body types), `build.py`, `build_audio.py`, `make_bed.py`, `mix.sh`, `sheet.py`. Reference look: `cartoon-test-2/design-sheet.png` and `contact-sheet.png`.
+- **Locked:** jointed figures (shoulder, elbow, wrist, hip, knee, ankle), uneven brush outline, cel shadow plus hatching, darker far limbs, 12 drawings/s on a 24 fps render, sunburst and paper backgrounds, 8-colour palette (Ink #1B1714, Paper #E8DBBF, Soot #4A4743, Ash #8F8A80, Umber #5B3A24, Skin #D49A6A, plus 2 accents chosen per story: the club or country colours replace City sky / Brick red), yellow #F4C543 captions with black outline, "Illustration · not real footage" label on screen throughout, a drum hit on every cut, sound effects made in code.
+- **Per story, change only:** costumes and era (kits in club colours with no crest; shirts carry a number or surname), backgrounds and props, the 2 accent colours, the cast. Body types can be reused.
+- **Living people (most ST stories are about living players):**
+  - The hero is drawn **faceless**: seen from behind (surname and number on the shirt), in silhouette, or with the face out of frame or hidden by a cap's shadow. Never a front or side face, never a likeness, not even in cartoon style.
+  - Recognition comes from the name in the captions and, optionally, one credited CC BY/CC0 photo shown as a pinned photo or card inside the cartoon world, labelled "PHOTO: <NAME> IN <YEAR> · CC BY 2.0".
+  - Recreated match moments (a penalty, a handball, a tackle): generic faceless figures only (runbook §3e), and YouTube altered content = Yes.
+  - Invented side characters (fans, a coach, a ref, a clerk) may have the round-2 cartoon faces.
+- **Before rendering, fix the round-2 bugs:**
+  - No prop or stamp may overlap caption or sign text. Check every card and sign at full size: round 2 had "?" covering a letter and a stamp that scrambled a name.
+  - Captions may not sit over a figure's head or face in medium shots; move the caption or the figure.
+  - Every crowd shot must show the action named in its line, not just a crowd standing.
+  - Limit the music mix to -2 dBTP.
+- **Unchanged:** the four render files, cover rules (§3t), the follow-hook, 2 sources per fact, legal wording, and the gate. If a story can't be told without a living person's face, use the photo-collage format for that row and say why in the report.
+
 ## 1. The role
 
 You are the animation director. Turn the chosen football story into a vertical cartoon, 1080x1920, that looks like an old hand-inked cartoon.

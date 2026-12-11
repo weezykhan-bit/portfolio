@@ -1,0 +1,50 @@
+[
+ {
+  "beat": "open",
+  "show": "Manchester, 1880.",
+  "say": "Manchester, eighteen eighty.",
+  "start": 0.06,
+  "dur": 1.82,
+  "gap": 0.07
+ },
+ {
+  "beat": "fight",
+  "show": "Young men fight in the streets.",
+  "say": "Young men fight in the streets.",
+  "start": 1.95,
+  "dur": 1.794,
+  "gap": 0.07
+ },
+ {
+  "beat": "fix",
+  "show": "The reported fix?",
+  "say": "The reported fix?",
+  "start": 3.814,
+  "dur": 1.16,
+  "gap": 0.06
+ },
+ {
+  "beat": "church",
+  "show": "A church starts a football team.",
+  "say": "A church starts a football team.",
+  "start": 5.034,
+  "dur": 1.991,
+  "gap": 0.07
+ },
+ {
+  "beat": "city",
+  "show": "It becomes Man City.",
+  "say": "It becomes Man City.",
+  "start": 7.095,
+  "dur": 1.494,
+  "gap": 0.08
+ },
+ {
+  "beat": "cta",
+  "show": "Did you know?",
+  "say": "Did you know?",
+  "start": 8.669,
+  "dur": 0.737,
+  "gap": 0.0
+ }
+]

@@ -3,7 +3,6 @@
 *.mp3
 *.jpg
 assets/
-mus/
+renders/
 review/
-vo/
 .hyperframes/

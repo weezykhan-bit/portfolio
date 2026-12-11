@@ -3,7 +3,7 @@ import numpy as np, soundfile as sf, json
 SR = 48000; T = json.load(open('vo/times.json')); END = T['END']; s = T['s']
 N = int((END + 0.5) * SR); out = np.zeros((N, 2))
 def load(n):
-    a, sr = sf.read(f'mus/{n}.wav'); a = a if a.ndim == 2 else np.stack([a, a], 1); return a
+    a, sr = sf.read(f'../o04/mus/{n}.wav'); a = a if a.ndim == 2 else np.stack([a, a], 1); return a
 K, H, Sn = load('kick_punch'), load('hat_closed'), load('snare_tight')
 def put(a, t, g):
     i = int(t * SR); j = min(N, i + len(a)); out[i:j] += a[:j - i] * g

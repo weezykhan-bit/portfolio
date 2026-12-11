@@ -1,0 +1,15 @@
+*.mp4
+*.wav
+*.mp3
+*.mkv
+*.jpg
+*.png
+assets/
+cover/assets/
+mus/
+review/
+vo/
+index.html
+.hyperframes/
+compositions/
+fonts/

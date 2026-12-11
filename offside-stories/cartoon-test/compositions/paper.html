@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #paper{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+    #paper svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  </style>
+  <div id="paper" data-composition-id="paper" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="paper-f" x="0" y="0" width="100%" height="100%"><feTurbulence id="paper-turb" type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0 0.14  0 0 0 -2.1 1.25"/></filter>
+      <radialGradient id="paper-v" cx="50%" cy="48%" r="70%"><stop offset="60%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#5B3A24" stop-opacity="0.45"/></radialGradient></defs>
+      <rect width="1080" height="1920" filter="url(#paper-f)" opacity="0.5"/>
+      <rect width="1080" height="1920" fill="url(#paper-v)"/>
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    for (let k = 0; k <= 120; k++) tl.set("#paper-turb", {attr:{seed:(k*13)%89+2}}, k/12);
+    window.__timelines["paper"] = tl;
+  </script>
+</template>

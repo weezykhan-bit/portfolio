@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #caps{position:absolute;inset:0;pointer-events:none}
+    #caps .cap{position:absolute;left:120px;top:1076px;width:768px;text-align:center}
+    #caps .cap span{display:inline-block;font-family:'Archivo Black';font-size:66px;line-height:1.04;color:#F4C543;-webkit-text-stroke:12px #1B1714;paint-order:stroke fill;letter-spacing:1px;max-width:640px}
+    #caps #label{position:absolute;left:120px;top:300px;width:768px;text-align:center}
+    #caps #label span{display:inline-block;font-family:'Archivo Black';font-size:30px;color:#E8DBBF;background:#1B1714;padding:8px 18px 6px;letter-spacing:1px}
+  </style>
+  <div id="caps" data-composition-id="caps" data-width="1080" data-height="1920">
+        <div id="cap0" class="clip cap" data-start="0.0000" data-duration="1.9167" data-track-index="0"><span>MANCHESTER, 1880.</span></div>
+    <div id="cap1" class="clip cap" data-start="1.9167" data-duration="0.9167" data-track-index="0"><span>YOUNG MEN FIGHT</span></div>
+    <div id="cap2" class="clip cap" data-start="2.8333" data-duration="1.0000" data-track-index="0"><span>IN THE STREETS.</span></div>
+    <div id="cap3" class="clip cap" data-start="3.8333" data-duration="1.1667" data-track-index="0"><span>THE REPORTED FIX?</span></div>
+    <div id="cap4" class="clip cap" data-start="5.0000" data-duration="1.0000" data-track-index="0"><span>A CHURCH STARTS</span></div>
+    <div id="cap5" class="clip cap" data-start="6.0000" data-duration="1.0833" data-track-index="0"><span>A FOOTBALL TEAM.</span></div>
+    <div id="cap6" class="clip cap" data-start="7.0833" data-duration="0.6667" data-track-index="0"><span>IT BECOMES</span></div>
+    <div id="cap7" class="clip cap" data-start="7.7500" data-duration="0.9167" data-track-index="0"><span>MAN CITY.</span></div>
+    <div id="cap8" class="clip cap" data-start="8.6667" data-duration="1.3333" data-track-index="0"><span>DID YOU KNOW?</span></div>
+    <div id="label" class="clip" data-start="8.5000" data-duration="1.5000" data-track-index="1"><span>Illustration · not real footage</span></div>
+  </div>
+  <script>
+    function Q(n,d){const e=gsap.parseEase(n),k=Math.max(1,Math.round(d*12));return p=>e(Math.min(1,Math.floor(p*k+0.02)/k));}
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#cap0 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},0.0000);
+    tl.fromTo("#cap1 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},1.9167);
+    tl.fromTo("#cap2 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},2.8333);
+    tl.fromTo("#cap3 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},3.8333);
+    tl.fromTo("#cap4 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},5.0000);
+    tl.fromTo("#cap5 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},6.0000);
+    tl.fromTo("#cap6 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},7.0833);
+    tl.fromTo("#cap7 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},7.7500);
+    tl.fromTo("#cap8 span",{scale:1.18},{scale:1,duration:0.1667,ease:Q("power2.out",0.1667),immediateRender:false},8.6667);
+    window.__timelines["caps"] = tl;
+  </script>
+</template>

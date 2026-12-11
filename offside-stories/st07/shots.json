@@ -1,0 +1,170 @@
+[
+ {
+  "id": "s01",
+  "start": 0.0,
+  "dur": 2.3,
+  "framing": "ECU",
+  "what": "red card flies at the lens over the 249 scoreboard",
+  "line": "hook+claim"
+ },
+ {
+  "id": "s02",
+  "start": 2.3,
+  "dur": 2.46,
+  "framing": "CU",
+  "what": "faceless referee holds the red card up, low angle",
+  "line": "claim"
+ },
+ {
+  "id": "s03",
+  "start": 4.76,
+  "dur": 1.54,
+  "framing": "wide",
+  "what": "both ends of the stand wave blue and red scarves",
+  "line": "match 1"
+ },
+ {
+  "id": "s04",
+  "start": 6.3,
+  "dur": 1.5,
+  "framing": "medium",
+  "what": "blue and red players square up at kick-off (from behind)",
+  "line": "match 2"
+ },
+ {
+  "id": "s05",
+  "start": 7.8,
+  "dur": 1.5,
+  "framing": "medium",
+  "what": "red player strikes the ball",
+  "line": "goal 1"
+ },
+ {
+  "id": "s06",
+  "start": 9.3,
+  "dur": 1.51,
+  "framing": "CU",
+  "what": "net bulges, clock 5, red arms go up",
+  "line": "goal 2"
+ },
+ {
+  "id": "s07",
+  "start": 10.81,
+  "dur": 1.69,
+  "framing": "medium",
+  "what": "red defender stretches, ball deflects into his own net",
+  "line": "og"
+ },
+ {
+  "id": "s08",
+  "start": 12.5,
+  "dur": 1.8,
+  "framing": "wide",
+  "what": "blue fans jump and cheer the equaliser",
+  "line": "level 1"
+ },
+ {
+  "id": "s09",
+  "start": 14.3,
+  "dur": 1.82,
+  "framing": "CU",
+  "what": "scoreboard flips to 1-1",
+  "line": "level 2"
+ },
+ {
+  "id": "s10",
+  "start": 16.12,
+  "dur": 2.18,
+  "framing": "medium",
+  "what": "referee reaches for his pocket and pulls a red card",
+  "line": "record"
+ },
+ {
+  "id": "s11",
+  "start": 18.3,
+  "dur": 2.0,
+  "framing": "CU",
+  "what": "red cards rain onto a pile, counter climbs",
+  "line": "count 1"
+ },
+ {
+  "id": "s12",
+  "start": 20.3,
+  "dur": 1.73,
+  "framing": "CU",
+  "what": "25 lands on the pile",
+  "line": "count 2"
+ },
+ {
+  "id": "s13",
+  "start": 22.03,
+  "dur": 2.57,
+  "framing": "medium-CU",
+  "what": "the biggest pile on a plinth, MOST IN THE PL plaque",
+  "line": "most"
+ },
+ {
+  "id": "s14",
+  "start": 24.6,
+  "dur": 1.4,
+  "framing": "wide",
+  "what": "old ground at night, GOODISON PARK \u00b7 FEB 2025 sign",
+  "line": "goodison"
+ },
+ {
+  "id": "s15",
+  "start": 26.0,
+  "dur": 1.27,
+  "framing": "CU",
+  "what": "referee blows the final whistle",
+  "line": "four 1"
+ },
+ {
+  "id": "s16",
+  "start": 27.27,
+  "dur": 1.33,
+  "framing": "medium",
+  "what": "players push and shove after the whistle",
+  "line": "four 2"
+ },
+ {
+  "id": "s17",
+  "start": 28.6,
+  "dur": 1.27,
+  "framing": "CU",
+  "what": "red card shown four times: 1 2 3 4",
+  "line": "four 3"
+ },
+ {
+  "id": "s18",
+  "start": 29.87,
+  "dur": 2.52,
+  "framing": "medium",
+  "what": "two players and two coaches walk off, a card above each",
+  "line": "who"
+ },
+ {
+  "id": "s19",
+  "start": 32.39,
+  "dur": 2.6,
+  "framing": "medium",
+  "what": "blue fan and red fan nose to nose, shouting",
+  "line": "q"
+ },
+ {
+  "id": "s20",
+  "start": 34.99,
+  "dur": 1.81,
+  "framing": "CU",
+  "what": "the two fans turn to us: one word?",
+  "line": "q / next"
+ },
+ {
+  "id": "s21",
+  "start": 36.8,
+  "dur": 2.404,
+  "framing": "CU",
+  "what": "TOMORROW card: hotel sign, suitcase",
+  "line": "next"
+ }
+]

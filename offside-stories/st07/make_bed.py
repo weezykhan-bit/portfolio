@@ -1,4 +1,4 @@
-# Original underscore (from o04/make_bed.py) for cartoon test 2 (round 2): 120 bpm percussion from earshot one-shots + synthesized sub-bass/pad. No third-party music.
+# Original underscore (from o04/make_bed.py) for ST-07 (locked cartoon style): 120 bpm percussion from earshot one-shots + synthesized sub-bass/pad. No third-party music.
 import numpy as np, soundfile as sf, json
 SR = 48000; T = json.load(open('vo/times.json')); END = T['END']; s = T['s']
 N = int((END + 0.5) * SR); out = np.zeros((N, 2))
@@ -12,7 +12,7 @@ roots = [55.0, 43.65, 65.41, 49.0]  # A1 F1 C2 G1, 2 bars each
 chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]]
 t = np.arange(N) / SR
 bass = np.zeros(N); pad = np.zeros(N)
-drop = (s[-1] - 0.1, s[-1] + 1.4)  # thin out for the payoff
+drop = (s[-2] - 1.0, s[-2] + 0.4)  # thin out for 1 s before the question (runbook 3b)
 for b in range(int(END / beat) + 1):
     tb = b * beat
     if drop[0] <= tb < drop[1]: continue

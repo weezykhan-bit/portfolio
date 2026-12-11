@@ -1,37 +1,13 @@
-"""Cartoon round 2 (35 s): Gorton, 1880. Draws every shot frame by frame (12 drawings a second, shown on twos at 24 fps)
-with the jointed rigs in figures.py. Writes index.html, compositions/s01..s20.html, caps.html, paper.html, shots.json.
-Facts: FACTS.md "Used". Times: vo/script.json (gen_vo.py)."""
+"""ST-07 (locked cartoon house style, from cartoon-test-2): Merseyside derby 249 and the red-card record.
+Draws every shot frame by frame (12 drawings a second, shown on twos at 24 fps) with the jointed rigs in figures.py.
+Writes index.html, compositions/s01..s21.html, caps.html, paper.html, shots.json.
+Players, referee and coaches are generic FACELESS figures (runbook 3e); fans are invented. Facts: FACTS.md. Times: vo/script.json."""
 import json, math
 from figures import *
 
 CAPY = '#F4C543'
 S = json.load(open('vo/script.json'))
-TOTAL = 35.0
 FPS_D = 12
-
-# ------------------------------------------------------------------ shot table (start, dur, framing, line)
-SHOTS = [
-    ('s01', 0.00, 2.00, 'ECU', 'ball flies at the lens over the MAN CITY banner', 'year+claim'),
-    ('s02', 2.00, 1.50, 'CU', 'churchman under the bell, eyebrows up', 'claim'),
-    ('s03', 3.50, 1.75, 'medium', 'Long Bert punches Brick', 'gangs'),
-    ('s04', 5.25, 1.75, 'CU', 'Brick takes it, then winds up', 'gangs'),
-    ('s05', 7.00, 1.50, 'medium', 'Brick kicks, Bert jumps', 'scuttle 1'),
-    ('s06', 8.50, 1.50, 'wide', 'hundreds brawling in a dust cloud', 'scuttle 2'),
-    ('s07', 10.00, 1.75, 'medium-wide', 'churchman on the church steps, tutting', 'church 1'),
-    ('s08', 11.75, 1.75, 'CU', 'churchman points: off the streets', 'church 2'),
-    ('s09', 13.50, 1.75, 'medium', 'Alfie bats in summer', 'cricket 1'),
-    ('s10', 15.25, 1.75, 'medium', 'snow: Alfie shivers, bat dropped', 'cricket 2'),
-    ('s11', 17.00, 1.50, 'medium-CU', 'churchman raises a football', 'football 1'),
-    ('s12', 18.50, 1.75, 'medium', 'Bert kicks, Brick chases', 'football 2'),
-    ('s13', 20.25, 1.75, 'medium', 'Brick and Alfie run after the ball', 'anna 1'),
-    ('s14', 22.00, 1.50, 'CU', 'notice: ANNA CONNELL?', 'anna 2'),
-    ('s15', 23.50, 1.50, 'CU', 'stamp: NO EVIDENCE', 'myth 1'),
-    ('s16', 25.00, 1.50, 'medium', 'churchman shrugs', 'myth 2'),
-    ('s17', 26.50, 2.00, 'wide', 'team runs past the ARDWICK 1887 sign', 'ardwick'),
-    ('s18', 28.50, 2.00, 'wide', 'MANCHESTER CITY 1894 banner drops, all cheer', 'city'),
-    ('s19', 30.50, 2.00, 'CU', 'boot kicks the ball at the lens', 'cta 1'),
-    ('s20', 32.50, 2.50, 'medium', 'the four look at us; churchman points', 'cta 2'),
-]
 
 # ------------------------------------------------------------------ helpers
 def ease(u, kind='io'):
@@ -249,426 +225,451 @@ SH = {}
 def shot(fn):
     SH[fn.__name__] = fn; return fn
 
+# ------------------------------------------------------------------ ST-07 shot table: times follow the VO beats (vo/script.json)
+B = {d['beat']: d for d in S}
+END_SPEECH = S[-1]['start'] + S[-1]['dur']
+TOTAL = round(END_SPEECH + 0.3, 3)
+SHOTS = [
+    ('s01', 0.00, 2.30, 'ECU', 'red card flies at the lens over the 249 scoreboard', 'hook+claim'),
+    ('s02', 2.30, 2.46, 'CU', 'faceless referee holds the red card up, low angle', 'claim'),
+    ('s03', 4.76, 1.54, 'wide', 'both ends of the stand wave blue and red scarves', 'match 1'),
+    ('s04', 6.30, 1.50, 'medium', 'blue and red players square up at kick-off (from behind)', 'match 2'),
+    ('s05', 7.80, 1.50, 'medium', 'red player strikes the ball', 'goal 1'),
+    ('s06', 9.30, 1.51, 'CU', 'net bulges, clock 5, red arms go up', 'goal 2'),
+    ('s07', 10.81, 1.69, 'medium', 'red defender stretches, ball deflects into his own net', 'og'),
+    ('s08', 12.50, 1.80, 'wide', 'blue fans jump and cheer the equaliser', 'level 1'),
+    ('s09', 14.30, 1.82, 'CU', 'scoreboard flips to 1-1', 'level 2'),
+    ('s10', 16.12, 2.18, 'medium', 'referee reaches for his pocket and pulls a red card', 'record'),
+    ('s11', 18.30, 2.00, 'CU', 'red cards rain onto a pile, counter climbs', 'count 1'),
+    ('s12', 20.30, 1.73, 'CU', '25 lands on the pile', 'count 2'),
+    ('s13', 22.03, 2.57, 'medium-CU', 'the biggest pile on a plinth, MOST IN THE PL plaque', 'most'),
+    ('s14', 24.60, 1.40, 'wide', 'old ground at night, GOODISON PARK · FEB 2025 sign', 'goodison'),
+    ('s15', 26.00, 1.27, 'CU', 'referee blows the final whistle', 'four 1'),
+    ('s16', 27.27, 1.33, 'medium', 'players push and shove after the whistle', 'four 2'),
+    ('s17', 28.60, 1.27, 'CU', 'red card shown four times: 1 2 3 4', 'four 3'),
+    ('s18', 29.87, 2.52, 'medium', 'two players and two coaches walk off, a card above each', 'who'),
+    ('s19', 32.39, 2.60, 'medium', 'blue fan and red fan nose to nose, shouting', 'q'),
+    ('s20', 34.99, 1.81, 'CU', 'the two fans turn to us: one word?', 'q / next'),
+]
+SHOTS.append(('s21', 36.80, round(TOTAL - 36.80, 3), 'CU', 'TOMORROW card: hotel sign, suitcase', 'next'))
+
+# ------------------------------------------------------------------ ST-07 props and backgrounds
+def redcard(pen, x, y, sc=1.0, rot=0.0, flip=1.0, col=None):
+    """A referee's red card: rounded rectangle, brush ink, paper glint. flip in -1..1 squeezes it (spin)."""
+    w, h = 150 * sc * max(0.06, abs(flip)), 210 * sc
+    a = math.radians(rot)
+    def R(px, py): return (x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a))
+    o = pen.blob([R(-w, -h), R(w, -h), R(w, h), R(-w, h)], col or RED, max(4, 9 * sc), smooth=False)
+    if abs(flip) > 0.3:
+        o += pen.blob([R(-w * 0.7, -h * 0.85), R(-w * 0.35, -h * 0.85), R(-w * 0.6, -h * 0.2), R(-w * 0.8, -h * 0.25)], PAPER, 0, ink=False, op=0.55)
+    return o
+
+def mball(pen, x, y, r, rot=0.0):
+    """A plain modern ball: paper with soot patches (no brand)."""
+    o = pen.blob([(x + r * math.cos(k * math.pi / 8), y + r * math.sin(k * math.pi / 8)) for k in range(16)], PAPER, max(4, r * 0.09))
+    for k in range(5):
+        a = math.radians(rot + k * 72)
+        cx, cy = x + math.cos(a) * r * 0.62, y + math.sin(a) * r * 0.62
+        o += pen.blob([(cx + r * 0.2 * math.cos(j * 1.2566 + a), cy + r * 0.2 * math.sin(j * 1.2566 + a)) for j in range(5)], SOOT, 0, ink=False)
+    o += pen.blob([(x + r * 0.22 * math.cos(j * 1.2566 + math.radians(rot)), y + r * 0.22 * math.sin(j * 1.2566 + math.radians(rot))) for j in range(5)], SOOT, 0, ink=False)
+    return o
+
+def scoreboard(pen, cx, cy, sc=1.0, big='249', l='0', r='0', top='DERBY'):
+    """Old stadium scoreboard: soot frame on legs, '249' in paper, score row underneath. Text never covered by props."""
+    W, H = 470 * sc, 290 * sc
+    o = rect(pen, cx - W * 0.7, cy + H, W * 0.1, H * 0.9, UMBER, 6) + rect(pen, cx + W * 0.6, cy + H, W * 0.1, H * 0.9, UMBER, 6)
+    o += rect(pen, cx - W, cy - H, 2 * W, 2 * H, INK, 10) + rect(pen, cx - W * 0.92, cy - H * 0.9, 1.84 * W, 1.8 * H, SOOT, 0, ink=False)
+    o += text(cx, cy - H * 0.55, top, 64 * sc, ASH, INK, 0, ls=8)
+    o += text(cx, cy + H * 0.25, big, 250 * sc, PAPER, INK, 0, ls=6)
+    o += rect(pen, cx - W * 0.92, cy + H * 0.42, 0.9 * W, H * 0.45, BLUE, 5) + rect(pen, cx + W * 0.02, cy + H * 0.42, 0.9 * W, H * 0.45, RED, 5)
+    o += text(cx - W * 0.6, cy + H * 0.8, 'EVE', 70 * sc, PAPER, INK, 0) + text(cx - W * 0.2, cy + H * 0.8, l, 80 * sc, CAPY, INK, 0)
+    o += text(cx + W * 0.3, cy + H * 0.8, 'LIV', 70 * sc, PAPER, INK, 0) + text(cx + W * 0.72, cy + H * 0.8, r, 80 * sc, CAPY, INK, 0)
+    return o
+
+def pitch(pen, top=1250):
+    """Grass in the locked palette: ash with mown stripes, paper lines."""
+    b = rect(pen, -300, top, 1680, 1400, ASH, 8)
+    for k in range(7):
+        y0 = top + (k * k * 14 + k * 70)
+        if k % 2 == 0: b += f'<rect x="-300" y="{f(y0)}" width="1680" height="{f(40 + k * 26)}" fill="{shade(ASH, 0.9)}"/>'
+    return b
+
+def stand(pen, top=420, bottom=1250, split=540, rows=7, seed=0, ccl=BLUE, ccr=RED):
+    """A stand of supporters: roof, tiers, heads in two colours (blue end / red end)."""
+    b = poly(pen, [(-300, top - 120), (1380, top - 160), (1380, top - 60), (-300, top - 20)], UMBER, 8)
+    b += rect(pen, -300, top - 40, 1680, bottom - top + 40, SOOT, 8)
+    for r in range(rows):
+        y = top + 20 + r * (bottom - top - 40) / rows
+        b += pen.stroke([(-300, y + 52), (1380, y + 50)], 4, 2, False, col=INK)
+        for k in range(-1, 16):
+            x = k * 76 + (r % 2) * 38 + ((k * 31 + r * 17 + seed) % 13) - 6
+            col = ccl if x < split else ccr
+            b += pen.dot(x, y + 20, 20 + (r % 3), shade(SKIN, 0.85 if (k + r) % 3 else 1.0)) + pen.blob([(x - 26, y + 52), (x + 26, y + 52), (x + 20, y + 34), (x - 20, y + 34)], col, 3, smooth=False)
+    return b
+
+def net(pen, x0, y0, w, h, bulge=0.0, bx=None):
+    """Goal frame + net; bulge pushes the net back around bx."""
+    o = ''
+    for k in range(9):
+        x = x0 + w * k / 8; d = bulge * math.exp(-((x - (bx or x0 + w / 2)) / 160) ** 2)
+        o += pen.stroke([(x, y0), (x + d * 0.3, y0 + h * 0.5 - d * 0.4), (x, y0 + h)], 3, 2, col=ASH)
+    for k in range(7):
+        y = y0 + h * k / 6
+        pts = [(x0 + w * j / 10, y - bulge * 0.35 * math.exp(-(((x0 + w * j / 10) - (bx or x0 + w / 2)) / 160) ** 2)) for j in range(11)]
+        o += pen.stroke(pts, 3, 2, col=ASH)
+    o += rect(pen, x0 - 22, y0 - 22, w + 44, 26, PAPER, 6) + rect(pen, x0 - 22, y0, 26, h, PAPER, 6) + rect(pen, x0 + w - 4, y0, 26, h, PAPER, 6)
+    return o
+
+def fans(t, pen, who, xs, ground, sc, action='cheer', ph0=0.0, d=1):
+    """Supporters doing the action the line names: 'cheer' = arms up and jumping, 'wave' = scarf over head, 'shout'."""
+    o = ''
+    for i, x in enumerate(xs):
+        ph = ph0 + i * 0.37
+        j = abs(math.sin((t + ph) * 8)) if action == 'cheer' else 0
+        if action in ('cheer', 'wave'):
+            sw = math.sin((t + ph) * 9) * 18
+            P = dict(view='front', sa1=150 + sw, ea1=-20, sa2=150 - sw, ea2=-20, hand1='fist', hand2='open', hip1=6, kn1=0, hip2=6, kn2=0,
+                     brow='up', mouth='grin' if (i % 2) else 'shout', look=(0, 0.6))
+        else:
+            P = dict(lean=10, sa1=60, ea1=60, sa2=20, ea2=90, brow='angry', mouth='shout', look=(1, 0), dir=d)
+        P.update(x=x + math.sin((t + ph) * 5) * 6, sc=sc)
+        P['y'] = hipy(who, ground, sc) - j * 46 * sc
+        o += shadow(x, ground + 4, 90 * sc) + figure(who, P, pen)
+        if action == 'wave':
+            (wx, wy), _ = wrist(who, P, 1); (vx, vy), _ = wrist(who, P, 2)
+            col = CAST[who].get('scarf') or BLUE
+            o += pen.stroke([(wx, wy - 10), ((wx + vx) / 2, min(wy, vy) - 50 - math.sin((t + ph) * 12) * 20), (vx, vy - 10)], 26 * sc / 0.5, 20 * sc / 0.5, col=col)
+    return o
+
+def coach(pen, x, ground, sc, back=True, ph=0.0):
+    """Generic faceless touchline figure in a long coat (a coach). Reuses the churchman's coat-skirt body, faceless."""
+    P = dict(view='back' if back else 'side', x=x, sc=sc, sa1=8, ea1=10, sa2=8, ea2=10, hip1=6 + 14 * math.sin(ph), kn1=-6, hip2=6 - 14 * math.sin(ph), kn2=-6, dir=1)
+    P['y'] = hipy('coach', ground, sc)
+    return shadow(x, ground + 4, 100 * sc) + figure('coach', P, pen)
+
+CAST['coach'] = dict(CAST['canon'], name='Coach (generic, faceless)', coat=SOOT, shirt=PAPER, legs=INK, hair=SOOT, hat='hair', collar=False, specs=False,
+                     whiskers=False, stoop=0, faceless=True)
+
+def plain_card(pen, x, y, w, h, fill=PAPER, rot=0):
+    a = math.radians(rot)
+    def R(px, py): return (x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a))
+    return pen.blob([R(-w / 2, -h / 2), R(w / 2, -h / 2), R(w / 2, h / 2), R(-w / 2, h / 2)], fill, 10, smooth=False)
+
+# ================================================================== shots
 @shot
 def s01(D):
     def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{ASH}"/>'
     def draw(t, pen):
-        o = burst(540, 1000, ASH, PAPER, 18, 90, 1900, t * 30)
-        o += wave_banner(pen, 540, 600 + math.sin(t * 2) * 10, 860, 280, 'MAN CITY', t + 0.2, 150, SKY, 1.0, -4)
-        # ball: already kicked on frame 0, arcs up, then rushes the lens
+        o = burst(540, 760, ASH, PAPER, 18, 90, 1900, t * 30)
+        o += scoreboard(pen, 540, 720 + math.sin(t * 3) * 6, 1.0, '249', '1', '1')
+        # card already flicked on frame 0: spins up from bottom left, then rushes the lens (lands right of the claim box)
         u = t / D
-        bx = lerp(250, 600, ease(min(1, u * 1.6), 'out')); by = 1480 - 600 * math.sin(min(1, u * 1.25) * math.pi * 0.55) + 120 * max(0, u - 0.7)
-        r = 130 + 120 * u + 420 * max(0, u - 0.62) ** 1.6 * 4
-        if u < 0.6: o += speedlines(pen, bx - r * 0.6, by + r * 0.5, math.atan2(-0.9, 0.6), 6, 300, r * 1.4)
-        # the kicker's boot leaving frame bottom-left
-        if t < 0.5:
-            k = t / 0.5; bx0, by0 = lerp(120, -260, k), lerp(1720, 2200, k)  # boot only, leaving frame
-            o += pen.blob(capsule((bx0 - 300, by0 + 420), (bx0, by0), 95, 80, 0.05), SOOT, 12)
-            o += pen.blob([(bx0 - 70, by0 - 80), (bx0 + 150, by0 - 140), (bx0 + 200, by0 - 40), (bx0 + 60, by0 + 70), (bx0 - 60, by0 + 60)], INK, 10)
-            o += impact(pen, 250, 1520, 110 * (1 - k), PAPER) if k < 0.6 else ''
-        o += ball(pen, bx, by, r, t * 400)
+        cx = lerp(300, 600, ease(min(1, u * 1.4), 'out')); cy = lerp(1820, 1700, ease(min(1, u * 1.2), 'out'))
+        sc = 0.85 + 0.35 * u + 1.0 * max(0, u - 0.6) ** 1.5
+        if u < 0.6: o += speedlines(pen, cx - 160, cy + 120, math.atan2(-0.5, 0.9), 6, 320, 220)
+        o += redcard(pen, cx, cy, sc, -18 + 40 * u, math.cos(t * 14))
         return o
-    return bg, draw, cam_push(1.02, 1.07, 540, 900, D, [(0, 14)])
+    return bg, draw, cam_push(1.02, 1.08, 540, 800, D, [(0, 14)])
 
 @shot
 def s02(D):
-    who = 'canon'; sc = 2.5
-    def bg(pen):
-        b = f'<rect x="-300" y="-300" width="1680" height="2520" fill="{ASH}"/>'
-        for r in range(12):
-            for k in range(6):
-                x = k * 220 - 60 + (r % 2) * 110; y = r * 170 - 40
-                b += rect(pen, x, y, 210, 160, shade(ASH, 0.92 if (r + k) % 3 else 0.84), 4)
-        b += poly(pen, [(640, 980), (640, 560), (820, 360), (1000, 560), (1000, 980)], SKY, 8)
-        b += pen.stroke([(820, 372), (820, 976)], 7, 7, False) + pen.stroke([(642, 700), (998, 700)], 7, 7, False)
-        b += rect(pen, -100, 120, 900, 44, UMBER, 7)  # bell beam
-        return b
+    def bg(pen): return bg_plain(pen, RED, shade(RED, 0.82), 540, 520, 0, 18) + stand(pen, 1360, 1960, 540, 4, 3)
     def draw(t, pen):
-        sw = math.sin(t * 7.5) * 26 * max(0.3, 1 - t / D)
-        a = math.radians(sw); px, py = 300, 160
-        def R(x, y): return (px + x * math.cos(a) - y * math.sin(a), py + x * math.sin(a) + y * math.cos(a))
-        o = pen.blob([R(-20, 0), R(20, 0), R(40, 60), R(70, 150), R(135, 260), R(-135, 260), R(-70, 150), R(-40, 60)], UMBER, 9)
-        o += pen.stroke([R(-120, 240), R(120, 240)], 6, 6, False, col=SKIN)
-        o += pen.blob([(R(0, 270)[0] + 26 * math.cos(q * math.pi / 4), R(0, 270)[1] + 26 * math.sin(q * math.pi / 4)) for q in range(8)], INK, 3)
-        if t < 0.35: o += ''.join(pen.stroke([R(150 + 30 * k, 200 + 40 * k), R(220 + 40 * k, 210 + 60 * k)], 9, 2, False) for k in range(3))
-        P = keyed(t, [(0, dict(x=560, y=1560, sc=sc, dir=1, lean=-6, head=-14, sa1=40, ea1=110, sa2=-10, ea2=30, hand1='point', brow='up', mouth='o', look=(-0.3, 1))),
-                      (0.45, dict(head=-4, look=(1, 0.2), mouth='smile', brow='up', sa1=120, ea1=-30, _e='back')),
-                      (1.0, dict(head=-8, look=(0.4, 0.1), brow='worried', mouth='grin')), (D, dict(head=-6))])
-        o += figure(who, P, pen)
+        o = burst(540, 520, RED, shade(RED, 0.82), 18, 100, 1800, -t * 18)
+        o += stand(pen, 1360, 1960, 540, 4, 3)
+        P = keyed(t, [(0, dict(x=470, y=1520, sc=2.0, dir=1, lean=-4, head=-8, sa1=40, ea1=60, sa2=-10, ea2=30, hand1='hold', hip1=6, kn1=-4, hip2=-6, kn2=-4)),
+                      (0.35, dict(sa1=172, ea1=-6, lean=-8, head=-14, _e='back')), (D, dict(sa1=176, head=-16))])
+        o += figure('ref', P, pen)
+        (wx, wy), _ = wrist('ref', P, 1)
+        o += redcard(pen, wx + 10, wy - 150, 0.9, 6 + math.sin(t * 9) * 2)
+        if t > 0.35: o += impact(pen, wx + 10, wy - 150, 40) if t < 0.5 else ''
         return o
-    return bg, draw, cam_push(1.0, 1.06, 560, 900, D)
-
-def brawl(t, pen, ground, keysB, keysK, scB=1.25, scK=1.3):
-    PB = keyed(t, keysB); PK = keyed(t, keysK)
-    PB['y'] = hipy('long', ground, scB) + PB.get('dy', 0); PK['y'] = hipy('brick', ground, scK) + PK.get('dy', 0)
-    PB.pop('dy', None); PK.pop('dy', None)
-    o = shadow(PB['x'], ground + 6, 120 * scB) + shadow(PK['x'], ground + 6, 120 * scK)
-    return o, PB, PK
+    return bg, draw, cam_push(1.0, 1.06, 540, 800, D, [(0.35, 10)])
 
 @shot
 def s03(D):
-    G = 1640
-    kB = [(0, dict(x=330, sc=1.25, lean=-8, head=4, sa1=-60, ea1=110, sa2=60, ea2=90, hip1=22, kn1=-14, hip2=-24, kn2=-10, brow='angry', mouth='grit', look=(1, 0))),
-          (0.33, dict(x=400, lean=18, head=-4, sa1=88, ea1=4, sa2=30, ea2=100, hip1=34, kn1=-20, _e='snap')),
-          (0.75, dict(x=380, lean=6, sa1=40, ea1=90, mouth='grin')),
-          (1.2, dict(x=360, lean=30, head=-12, dy=40, kn1=-50, kn2=-40, hip1=40, sa1=60, ea1=110, mouth='o', brow='up', _e='snap')),
-          (D, dict(x=350, lean=24, dy=30))]
-    kK = [(0, dict(x=730, sc=1.3, dir=-1, lean=4, head=0, sa1=50, ea1=100, sa2=70, ea2=100, hip1=20, kn1=-14, hip2=-16, kn2=-10, brow='angry', mouth='grit', look=(1, 0))),
-          (0.33, dict(x=740)), (0.42, dict(x=790, lean=-26, head=-30, sa1=-110, ea1=30, sa2=150, ea2=-20, hand1='open', hand2='open', brow='worried', mouth='o', look=(-0.6, 0.6), _e='snap')),
-          (0.9, dict(x=770, lean=-6, head=0, sa1=-40, ea1=100, sa2=40, ea2=100, hand1='fist', hand2='fist', brow='angry', mouth='shout', look=(1, 0))),
-          (1.25, dict(x=730, lean=22, sa1=95, ea1=10, hip1=34, kn1=-22, _e='snap')), (D, dict(x=725))]
-    def bg(pen): return bg_street(pen, G - 60)
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 300, 1180, 540, 8, 5) + pitch(pen, 1180)
     def draw(t, pen):
-        o, PB, PK = brawl(t, pen, G, kB, kK)
-        o += figure('brick', PK, pen) + figure('long', PB, pen)
-        if 0.33 <= t < 0.6: o += impact(pen, 690, 870, 110)
-        if 1.25 <= t < 1.45: o += impact(pen, 560, 960, 80)
+        o = fans(t, pen, 'fanb', [60, 250, 440], 1920, 0.5, 'wave') + fans(t, pen, 'fanr', [660, 850, 1040], 1920, 0.5, 'wave', 0.2)
+        o += plain_card(pen, 540, 200, 560, 150, PAPER, -2) + text(540, 230, '29 NOV 2026', 84, INK, PAPER, 0, -2)
         return o
-    return bg, draw, cam_push(1.02, 1.1, 560, 1150, D, [(0.33, 16), (1.25, 10)])
+    return bg, draw, cam_push(1.04, 1.0, 540, 1000, D)
 
 @shot
 def s04(D):
-    def bg(pen): return bg_plain(pen, SOOT, UMBER, 560, 760, 0, 16)
+    G = 1700
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 200, 900, 540, 5, 7) + pitch(pen, 900)
     def draw(t, pen):
-        o = burst(560, 760, SOOT, UMBER, 16, 100, 1800, t * 20)
-        P = keyed(t, [(0, dict(x=620, y=1640, sc=2.6, dir=-1, lean=4, head=0, sa1=60, ea1=100, sa2=40, ea2=110, brow='angry', mouth='grit', look=(1, 0))),
-                      (0.25, dict(x=700, lean=-18, head=-30, brow='worried', mouth='o', look=(-0.5, 0.8), blink=False, _e='snap')),
-                      (0.42, dict(blink=True)), (0.6, dict(blink=False, head=-20)),
-                      (1.0, dict(x=640, lean=6, head=6, brow='angry', mouth='shout', look=(1, 0), sa1=-50, ea1=120, sa2=60, ea2=100)),
-                      (D, dict(x=630, head=8, sa1=-70))])
-        o += figure('brick', P, pen)
-        # Bert's fist and sleeve come in from the left for the hit
-        if t < 0.7:
-            k = ease(min(1, t / 0.25), 'snap') if t < 0.25 else 1 - (t - 0.25) / 0.45
-            fx = lerp(-200, 360, k)
-            o += pen.blob(capsule((fx - 520, 640), (fx, 560), 70, 62, 0.05), UMBER, 12)
-            o += pen.blob([(fx - 30, 480), (fx + 90, 490), (fx + 120, 570), (fx + 80, 650), (fx - 30, 640)], SKIN, 10)
-            o += ''.join(pen.stroke([(fx + 100, 510 + 40 * q), (fx + 50, 515 + 40 * q)], 8, 3, False) for q in range(3))
-        if 0.25 <= t < 0.6:
-            o += impact(pen, 480, 560, 140)
-            hx, hy = headpos('brick', dict(x=700, y=1640, sc=2.6, dir=-1, lean=-18, head=-30))
-            for q in range(5):  # stars
-                a = t * 9 + q * 1.25
-                sx, sy = hx + math.cos(a) * 230, hy - 260 + math.sin(a) * 60
-                o += pen.blob([(sx + (28 if j % 2 == 0 else 12) * math.cos(j * math.pi / 5), sy + (28 if j % 2 == 0 else 12) * math.sin(j * math.pi / 5)) for j in range(10)], CAPY if False else PAPER, 4, smooth=False)
+        o = pen.stroke([(-300, 1320), (1380, 1300)], 8, 8, False, col=PAPER) + mball(pen, 540, G - 30, 34, 0)
+        for (w, x, sc, ph) in [('blue', 250, 1.0, 0.0), ('red', 830, 1.05, 0.5)]:
+            P = dict(view='back', x=x, sc=sc, sa1=16 + math.sin(t * 6 + ph) * 6, ea1=-12, sa2=16, ea2=-12, hip1=8, kn1=-4, hip2=8, kn2=-4, hand1='fist', hand2='fist')
+            P['y'] = hipy(w, G, sc) - abs(math.sin(t * 5 + ph)) * 8
+            o += shadow(x, G + 4, 110 * sc) + figure(w, P, pen)
         return o
-    return bg, draw, cam_push(1.0, 1.05, 560, 900, D, [(0.25, 20)])
+    return bg, draw, cam_push(1.0, 1.06, 540, 1100, D)
 
 @shot
 def s05(D):
-    G = 1660
-    kK = [(0, dict(x=640, sc=1.3, dir=-1, lean=-6, head=6, sa1=-40, ea1=60, sa2=50, ea2=70, hip1=-30, kn1=-20, hip2=-8, kn2=-10, brow='angry', mouth='shout', look=(1, 0))),
-          (0.4, dict(lean=-16, hip1=82, kn1=-6, sa1=-70, sa2=90, foot1=20, _e='snap')), (0.8, dict(hip1=40, kn1=-30)), (D, dict(hip1=10, kn1=-10, lean=0, mouth='grit'))]
-    kB = [(0, dict(x=300, sc=1.25, dir=1, lean=4, sa1=50, ea1=90, sa2=40, ea2=100, hip1=8, kn1=-10, hip2=-8, kn2=-8, brow='up', mouth='o', look=(1, -0.2))),
-          (0.33, dict(dy=-150, hip1=60, kn1=-100, hip2=30, kn2=-110, sa1=150, ea1=10, sa2=120, ea2=20, hand1='open', hand2='open', lean=-10, _e='out')),
-          (0.7, dict(dy=-10, hip1=20, kn1=-40, hip2=-10, kn2=-30, _e='in')), (0.85, dict(dy=24, kn1=-60, kn2=-50, _e='out')), (D, dict(dy=0, kn1=-10, kn2=-10, mouth='grit', brow='angry', hand1='fist', hand2='fist', sa1=60, sa2=40))]
-    def bg(pen): return bg_street(pen, G - 60)
+    G = 1640
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 260, 1060, 540, 6, 9) + pitch(pen, 1060)
     def draw(t, pen):
-        PK = keyed(t, kK); PB = keyed(t, kB)
-        PK['y'] = hipy('brick', G, 1.3); PB['y'] = hipy('long', G, 1.25) + PB.pop('dy', 0); PK.pop('dy', None)
-        o = shadow(PK['x'], G + 6, 150) + shadow(PB['x'], G + 6, 140 * (1 - max(0, hipy('long', G, 1.25) - PB['y']) / 400))
-        o += figure('long', PB, pen) + figure('brick', PK, pen)
-        if 0.4 <= t < 0.62: o += speedlines(pen, 420, 1420, math.pi, 4, 220, 140)
+        P = keyed(t, [(0, dict(x=360, sc=1.35, dir=1, lean=4, head=6, sa1=-40, ea1=40, sa2=60, ea2=40, hip1=-40, kn1=-60, hip2=-4, kn2=-8)),
+                      (0.45, dict(lean=-14, hip1=80, kn1=-8, sa1=-60, sa2=80, foot1=20, _e='snap')), (D, dict(hip1=50, kn1=-30, lean=-4))])
+        P['y'] = hipy('red', G, 1.35)
+        o = shadow(P['x'], G + 6, 150)
+        if t < 0.45: bx, by = 590, G - 40
+        else:
+            k = (t - 0.45) / (D - 0.45); bx, by = lerp(590, 1250, k), G - 40 - math.sin(k * math.pi * 0.7) * 520
+            o += speedlines(pen, bx, by, math.atan2(-520, 660), 5, 240, 80)
+        o += figure('red', P, pen) + mball(pen, bx, by, 40, t * 600)
+        if 0.45 <= t < 0.65: o += impact(pen, 600, G - 60, 100)
         return o
-    return bg, draw, cam_push(1.04, 1.0, 540, 1200, D, [(0.4, 10)])
+    return bg, draw, cam_push(1.02, 1.08, 560, 1200, D, [(0.45, 12)])
 
 @shot
 def s06(D):
-    crowd = []
-    whos = ['long', 'brick', 'kid', 'long', 'brick', 'long', 'brick', 'kid', 'long', 'brick', 'long', 'brick', 'long', 'kid', 'brick']
-    rows = [(1180, 0.34), (1400, 0.46), (1660, 0.6)]
-    for i, w in enumerate(whos):
-        r = i // 5; g, sc = rows[r]; x = 90 + (i % 5) * 225 + (r % 2) * 100 - 50
-        crowd.append((w, x, g, sc, 1 if ((i + r) % 2) else -1, i * 0.37))
-    def bg(pen): return bg_street(pen, 1100)
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 120, 760, 1400, 4, 11, RED, RED)
     def draw(t, pen):
-        o = ''
-        for k in range(6):  # dust kicked up behind the scrum
-            cx = 100 + k * 180 + math.sin(t * 5 + k) * 20; cy = 1080 + (k % 2) * 50 + math.cos(t * 4 + k) * 14; rr = 70 + (k % 3) * 24
-            o += pen.blob([(cx + rr * math.cos(a * math.pi / 5) * (1 + 0.12 * math.sin(a * 2 + t * 6)), cy + rr * 0.6 * math.sin(a * math.pi / 5)) for a in range(10)], shade(PAPER, 0.93), 4)
-        for (w, x, g, sc, d, ph) in crowd:
-            q = (t * 2.4 + ph) % 1
-            if q < 0.5: P = dict(lean=16, sa1=88, ea1=6, sa2=30, ea2=100, hip1=30, kn1=-16, hip2=-24, kn2=-14, brow='angry', mouth='grit')
-            else: P = dict(lean=-10, sa1=-50, ea1=110, sa2=60, ea2=90, hip1=10, kn1=-20, hip2=-18, kn2=-8, brow='angry', mouth='shout')
-            P.update(x=x + math.sin((t + ph) * 9) * 14, y=hipy(w, g, sc) - abs(math.sin((t + ph) * 8)) * 16, sc=sc, dir=d, look=(1, 0))
-            o += shadow(P['x'], g + 4, 110 * sc) + figure(w, P, pen)
-            if q < 0.12: o += impact(pen, P['x'] + d * 120 * sc, P['y'] - 120 * sc, 40 * sc / 0.4)
+        hit = min(1, t / 0.25)
+        bul = 140 * ease(hit, 'snap') * (1 - max(0, t - 0.6) / 1.5)
+        o = net(pen, 120, 520, 840, 700, bul, 560)
+        if t < 0.25: o += mball(pen, lerp(980, 560, t / 0.25), lerp(1500, 900, t / 0.25), lerp(80, 46, t / 0.25), t * 900)
+        else: o += mball(pen, 560 + bul * 0.1, 900 - bul * 0.2, 46, 0)
+        # red fans' arms shoot up along the bottom (the action: Liverpool score)
+        o += fans(max(0, t - 0.2), pen, 'fanr', [120, 360, 600, 840, 1060], 2050, 0.62, 'cheer') if t > 0.2 else fans(0, pen, 'fanr', [120, 360, 600, 840, 1060], 2050, 0.62, 'shout')
+        o += plain_card(pen, 830, 500, 300, 160, INK, 3) + text(830, 550, "5'", 140, CAPY, INK, 0, 3)
         return o
-    return bg, draw, cam_push(1.08, 1.0, 540, 1300, D)
+    return bg, draw, cam_push(1.0, 1.06, 540, 900, D, [(0.25, 14)])
 
 @shot
 def s07(D):
-    G = 1440
-    def bg(pen): return bg_church(pen, G)
+    G = 1640
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 200, 820, 540, 5, 13) + pitch(pen, 820)
     def draw(t, pen):
-        sh = math.sin(t * 9) * 10
-        P = keyed(t, [(0, dict(x=640, sc=1.05, dir=-1, lean=4, head=0, sa1=40, ea1=100, sa2=-5, ea2=30, hand1='point', brow='worried', mouth='frown', look=(1, -0.2))),
-                      (0.6, dict(head=10, sa1=60, ea1=95)), (1.2, dict(head=-6, brow='angry')), (D, dict(head=4))])
-        P['head'] += sh
-        P['y'] = hipy('canon', G - 20, 1.05)
-        o = shadow(P['x'], G - 14, 120) + figure('canon', P, pen)
-        # distant scuffle smoke off left
-        for k in range(3):
-            o += pen.blob([(60 + k * 60 + 50 * math.cos(a * math.pi / 4), 1350 - k * 20 + 30 * math.sin(a * math.pi / 4) + math.sin(t * 6 + k) * 6) for a in range(8)], PAPER, 4)
+        o = net(pen, 700, 900, 560, 560, 120 * ease(max(0, min(1, (t - 0.75) / 0.2)), 'snap'), 960)
+        P = keyed(t, [(0, dict(x=470, sc=1.25, dir=1, lean=10, head=0, sa1=-30, ea1=40, sa2=40, ea2=40, hip1=10, kn1=-30, hip2=-20, kn2=-20)),
+                      (0.45, dict(lean=-20, hip1=88, kn1=-4, sa1=-70, sa2=120, ea2=10, hand2='open', foot1=30, _e='snap')),
+                      (D, dict(lean=-34, head=-20, hip1=70, kn1=-10, sa1=-90, sa2=150, dy=40))])
+        P['y'] = hipy('red', G, 1.25) + P.pop('dy', 0)
+        o += shadow(P['x'], G + 6, 140) + figure('red', P, pen)
+        if t < 0.5: bx, by = lerp(-80, 700, t / 0.5), lerp(1200, 1520, t / 0.5)
+        else:
+            k = min(1, (t - 0.5) / 0.3); bx, by = lerp(700, 980, k), lerp(1520, 1200, k)
+        if t >= 0.5: o += speedlines(pen, bx, by, math.atan2(-320, 280), 4, 180, 60)
+        o += mball(pen, bx, by, 38, t * 800)
+        if 0.48 <= t < 0.64: o += impact(pen, 720, 1500, 80)
         return o
-    return bg, draw, cam_push(1.0, 1.08, 600, 1050, D)
+    return bg, draw, cam_push(1.0, 1.05, 600, 1200, D, [(0.5, 10), (0.78, 8)])
 
 @shot
 def s08(D):
-    def bg(pen): return bg_plain(pen, ASH, PAPER, 820, 700, 0, 18)
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + burst(540, 500, PAPER, BLUE, 20, 100, 1800, 0)
     def draw(t, pen):
-        o = burst(820, 700, ASH, PAPER, 18, 100, 1800, -t * 16)
-        P = keyed(t, [(0, dict(x=430, y=1720, sc=2.3, dir=1, lean=-4, head=4, sa1=20, ea1=90, sa2=-10, ea2=40, hand1='fist', brow='worried', mouth='flat', look=(1, 0))),
-                      (0.25, dict(sa1=-20, ea1=120, lean=-10, head=-6, _e='in')),
-                      (0.5, dict(sa1=100, ea1=-4, hand1='point', lean=6, head=-2, brow='angry', mouth='shout', _e='back')),
-                      (D, dict(sa1=104, head=2, mouth='grit'))])
-        o += figure('canon', P, pen)
+        o = burst(540, 500, PAPER, BLUE, 20, 100, 1800, t * 14)
+        o += fans(t, pen, 'fanb', [130, 400, 680, 950], 1240, 0.62, 'cheer') + fans(t, pen, 'kidb', [270, 545, 820], 1890, 0.85, 'cheer', 0.3)
         return o
-    return bg, draw, cam_push(1.0, 1.06, 560, 900, D, [(0.5, 8)])
+    return bg, draw, cam_push(1.05, 1.0, 540, 1000, D)
 
 @shot
 def s09(D):
-    G = 1560
-    def bg(pen):
-        b = bg_field(pen, False, 1380)
-        for k in range(3): b += rect(pen, 840 + k * 34, 1260, 16, 200, PAPER, 4)  # stumps
-        return b
+    def bg(pen): return bg_plain(pen, ASH, PAPER, 540, 760, 0, 18)
     def draw(t, pen):
-        P = keyed(t, [(0, dict(x=500, sc=1.6, dir=1, lean=10, head=6, sa1=-140, ea1=-30, sa2=-130, ea2=-20, hip1=20, kn1=-20, hip2=-20, kn2=-14, brow='flat', mouth='flat', look=(1, 0.1))),
-                      (0.5, dict(sa1=-160, ea1=-20, lean=-6, mouth='grit', brow='angry', _e='in')),
-                      (0.7, dict(sa1=60, ea1=-10, sa2=70, ea2=-20, lean=20, hip1=34, kn1=-30, mouth='grin', brow='up', look=(1, 0.6), _e='snap')),
-                      (D, dict(sa1=90, sa2=100, lean=24))])
-        P['y'] = hipy('kid', G, 1.6)
-        o = shadow(P['x'], G + 6, 120)
-        (wx, wy), ang = wrist('kid', P, 1)
-        o += figure('kid', P, pen) + bat(pen, wx, wy, ang + 180 - 180, 240)
-        if t >= 0.7:
-            k = (t - 0.7) / (D - 0.7)
-            bx, by = lerp(760, 1200, k), lerp(1300, 300, k)
-            o += speedlines(pen, bx, by, math.atan2(-1000, 440), 4, 200, 60) + ball(pen, bx, by, 30, t * 500)
-            if t < 0.9: o += impact(pen, 740, 1320, 80)
+        o = burst(540, 760, ASH, PAPER, 18, 100, 1800, -t * 12)
+        flip = t < 0.4
+        o += scoreboard(pen, 540, 760, 1.25, '249', '0' if flip and t < 0.2 else '1', '1')
+        if 0.15 <= t < 0.45: o += impact(pen, 315, 1120, 70, CAPY)
         return o
-    return bg, draw, cam_push(1.0, 1.06, 540, 1100, D, [(0.7, 8)])
+    return bg, draw, cam_push(1.0, 1.06, 540, 800, D, [(0.2, 12)])
 
 @shot
 def s10(D):
-    G = 1560
-    def bg(pen):
-        b = bg_field(pen, True, 1380)
-        b += bat(pen, 760, 1600, 100, 240)
-        return b
+    G = 1660
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 200, 900, 540, 5, 17) + pitch(pen, 900)
     def draw(t, pen):
-        shiv = math.sin(t * 40) * 4
-        P = dict(x=480 + shiv, sc=1.6, dir=1, lean=8, head=-4 + shiv * 0.6, sa1=40, ea1=118, sa2=46, ea2=112, hip1=4, kn1=-14, hip2=-6, kn2=-12,
-                 hand1='open', hand2='open', brow='worried', mouth='grit', look=(0.6, 0.4), blink=(int(t * 12) % 9 == 4))
-        P['y'] = hipy('kid', G, 1.6) + 10
-        o = shadow(P['x'], G + 6, 110) + figure('kid', P, pen)
-        hx, hy = headpos('kid', P)
-        for k in range(3):  # breath puffs
-            q = (t * 1.6 + k / 3) % 1
-            o += pen.blob([(hx + 120 + q * 120 + 24 * (1 + q) * math.cos(a * math.pi / 3), hy + 40 - q * 50 + 18 * (1 + q) * math.sin(a * math.pi / 3)) for a in range(6)], PAPER, 3)
-        for k in range(46):  # snow
-            x = (k * 97 + t * 60 * (1 + k % 3)) % 1180 - 50; y = (k * 211 + t * 260 * (1 + (k % 4) * 0.3)) % 2000 - 40
-            o += pen.dot(x, y, 7 + (k % 3) * 3, PAPER)
+        P = keyed(t, [(0, dict(x=500, sc=1.4, dir=1, lean=6, head=4, sa1=-20, ea1=-40, sa2=20, ea2=30, hand1='hold', hip1=6, kn1=-6, hip2=-6, kn2=-4)),
+                      (0.6, dict(sa1=-10, ea1=-70, lean=10, head=10)),
+                      (1.1, dict(sa1=170, ea1=-6, lean=-6, head=-12, _e='back')), (D, dict(sa1=174))])
+        P['y'] = hipy('ref', G, 1.4)
+        o = shadow(P['x'], G + 6, 140) + figure('ref', P, pen)
+        if t >= 0.6:
+            (wx, wy), _ = wrist('ref', P, 1)
+            o += redcard(pen, wx + 6, wy - (110 if t > 1.1 else 30), 0.7, 4)
         return o
-    return bg, draw, cam_push(1.04, 1.0, 540, 1100, D)
+    return bg, draw, cam_push(1.0, 1.08, 540, 1000, D, [(1.1, 10)])
+
+def card_pile(pen, n, cx=540, base=1260, t=0.0):
+    o = ''
+    for k in range(n):
+        o += redcard(pen, cx + ((k * 53) % 140) - 70, base - k * 22, 0.62, ((k * 37) % 50) - 25 + 90 * (k % 2), 1.0)
+    return o
 
 @shot
 def s11(D):
-    def bg(pen): return bg_church(pen, 1440)
+    def bg(pen): return bg_plain(pen, SOOT, INK, 540, 1000, 0, 16)
     def draw(t, pen):
-        P = keyed(t, [(0, dict(x=540, y=1500, sc=1.9, dir=1, lean=-6, head=-6, sa1=30, ea1=100, sa2=-20, ea2=90, hand1='open', hand2='open', brow='flat', mouth='smile', look=(0.4, 0.2))),
-                      (0.3, dict(lean=-2, head=-4, sa1=160, ea1=-10, sa2=150, ea2=10, brow='up', mouth='grin', look=(0.2, 1), _e='back')), (D, dict(sa1=168, sa2=158, head=-10))])
-        o = ''
-        (w1, _), (w2, _) = wrist('canon', P, 1), wrist('canon', P, 2)
-        bx, by = (w1[0] + w2[0]) / 2 + 10, min(w1[1], w2[1]) - 70
-        if t >= 0.3:
-            k = min(1, (t - 0.3) / 0.3)
-            o += ''.join(pen.stroke([(bx + math.cos(a) * 120, by + math.sin(a) * 120), (bx + math.cos(a) * (120 + 110 * k), by + math.sin(a) * (120 + 110 * k))], 10, 2, False) for a in [q * math.pi / 5 for q in range(10)])
-        o += figure('canon', P, pen) + ball(pen, bx, by, 80, t * 30)
+        o = burst(540, 1000, SOOT, INK, 16, 100, 1800, t * 16)
+        n = min(25, int(1 + 24 * ease(t / D, 'in')))
+        o += card_pile(pen, n, 540, 1500)
+        for k in range(3):  # cards still falling
+            q = (t * 2.2 + k / 3) % 1
+            o += redcard(pen, 200 + k * 330, lerp(-200, 1300, q), 0.55, q * 400 + k * 60, math.cos((t + k) * 11))
+        o += plain_card(pen, 540, 560, 460, 260, PAPER, -2) + text(540, 630, str(n), 200, RED, INK, 8, -2)
         return o
-    return bg, draw, cam_push(1.0, 1.1, 540, 1000, D)
+    return bg, draw, cam_push(1.0, 1.05, 540, 900, D)
 
 @shot
 def s12(D):
-    G = 1650
-    def bg(pen): return bg_street(pen, G - 60)
+    def bg(pen): return bg_plain(pen, RED, shade(RED, 0.8), 540, 760, 0, 18)
     def draw(t, pen):
-        PB = keyed(t, [(0, dict(x=330, sc=1.3, dir=1, lean=4, head=6, sa1=-40, ea1=40, sa2=60, ea2=40, hip1=-40, kn1=-60, hip2=-4, kn2=-8, brow='angry', mouth='grit', look=(1, -0.5))),
-                       (0.45, dict(lean=-14, hip1=78, kn1=-8, sa1=-60, sa2=80, mouth='grin', brow='up', look=(1, 0.3), foot1=20, _e='snap')), (D, dict(hip1=50, kn1=-30, lean=-4))])
-        PB['y'] = hipy('long', G, 1.3)
-        o = shadow(PB['x'], G + 6, 150)
-        if t < 0.45: bx, by, r = 520, G - 40, 42
-        else:
-            k = (t - 0.45) / (D - 0.45); bx, by, r = lerp(520, 1200, k), G - 40 - math.sin(k * math.pi * 0.8) * 600, 42
-        if t >= 0.45: o += speedlines(pen, bx, by, math.atan2(-600, 700) if t < 1.0 else 0.4, 4, 200, 60)
-        o += shadow(bx, G + 4, 46) if t < 0.6 else ''
-        # Brick bursting in from the right, chasing
-        PK = run_pose(t * 1.8, dict(x=lerp(1180, 860, t / D), sc=1.2, dir=-1, lean=16, brow='up', mouth='shout', look=(1, 0.4), y=hipy('brick', G + 20, 1.2)))
-        PK['dir'] = 1 if t > 0.8 else -1
-        o += shadow(PK['x'], G + 24, 120) + figure('brick', PK, pen)
-        o += figure('long', PB, pen) + ball(pen, bx, by, r, t * 600)
-        if 0.45 <= t < 0.65: o += impact(pen, 560, G - 60, 90)
+        o = burst(540, 760, RED, shade(RED, 0.8), 18, 100, 1800, -t * 20)
+        q = ease(min(1, t / 0.3), 'back')
+        o += f'<g transform="translate(540,640) scale({f(q)}) rotate(-3)">' + plain_card(pen, 0, 0, 640, 400, PAPER) + text(0, 120, '25', 330, RED, INK, 14) + '</g>'
+        o += card_pile(pen, 12, 540, 1820)
         return o
-    return bg, draw, cam_push(1.02, 1.08, 560, 1200, D, [(0.45, 10)])
+    return bg, draw, cam_push(1.0, 1.06, 540, 800, D, [(0.25, 14)])
 
 @shot
 def s13(D):
-    G = 1600
-    def bg(pen): return bg_street(pen, G - 40)
+    def bg(pen): return bg_plain(pen, PAPER, shade(PAPER, 0.9), 540, 700, 0, 20)
     def draw(t, pen):
-        pan = t * 160
-        o = f'<g transform="translate({f(-pan)},0)">' + '</g>'
-        PK = run_pose(t * 2.2, dict(x=380, sc=1.15, dir=1, lean=18, brow='up', mouth='shout', look=(1, 0), y=hipy('brick', G, 1.15)))
-        PA = run_pose(t * 2.6 + 0.4, dict(x=700, sc=1.4, dir=1, lean=14, brow='up', mouth='grin', look=(1, 0.3), y=hipy('kid', G + 40, 1.4)))
-        PA['sa2'] = 150; PA['ea2'] = -10; PA['hand2'] = 'open'
-        bx = 980 + math.sin(t * 3) * 20; by = G + 10 - abs(math.sin(t * 6)) * 120
-        o += shadow(PK['x'], G + 4, 120) + shadow(PA['x'], G + 44, 100) + shadow(bx, G + 50, 40)
-        o += figure('brick', PK, pen) + figure('kid', PA, pen) + ball(pen, bx, by, 40, t * 700)
+        o = burst(540, 700, PAPER, shade(PAPER, 0.9), 20, 100, 1800, t * 10)
+        o += rect(pen, 300, 960, 480, 300, UMBER, 9) + rect(pen, 250, 930, 580, 50, SOOT, 7)
+        o += card_pile(pen, 10, 540, 930)
+        o += plain_card(pen, 540, 1110, 420, 200, PAPER, 0) + text(540, 1090, 'MOST IN', 62, INK, PAPER, 0) + text(540, 1170, 'THE PL', 62, INK, PAPER, 0)
+        o += plain_card(pen, 540, 500, 760, 230, INK, -2) + text(540, 485, 'EVERTON', 92, BLUE, PAPER, 6, -2) + text(540, 580, 'v LIVERPOOL', 72, RED, PAPER, 5, -2)
         return o
-    return bg, draw, cam_push(1.0, 1.04, 540, 1150, D)
+    return bg, draw, cam_push(1.0, 1.06, 540, 800, D)
 
 @shot
 def s14(D):
-    def bg(pen): return bg_board(pen)
-    def draw(t, pen):
-        sw = math.sin(t * 5) * 2.5
-        a = math.radians(sw); cx, cy = 540, 360
-        def R(x, y): return (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a))
-        o = pen.blob([R(-380, 0), R(380, -10), R(400, 900), R(-390, 910)], PAPER, 10, smooth=False)
-        o += pen.dot(*R(0, 30), 18, RED)
-        o += f'<g transform="rotate({f(sw)} {cx} {cy})">'
-        o += text(540, 520, "THE RECTOR'S", 70, INK, PAPER, 0) + text(540, 600, 'DAUGHTER', 70, INK, PAPER, 0)
-        o += text(540, 790, 'ANNA', 150, UMBER, PAPER, 0) + text(540, 950, 'CONNELL', 130, UMBER, PAPER, 0)
-        o += '</g>'
-        for k in range(4): o += pen.stroke([R(-320, 680 + k * 300 * 0), R(-300 + k * 10, 690)], 1, 1, False) if False else ''
-        q = ease(min(1, t / 0.5), 'back')
-        o += f'<g transform="translate(830,1080) scale({f(q)}) rotate(12)">' + text(0, 0, '?', 380, CAPY, INK, 30) + '</g>'
-        return o
-    return bg, draw, cam_push(1.0, 1.06, 540, 700, D)
-
-@shot
-def s15(D):
-    def bg(pen): return bg_board(pen)
-    def draw(t, pen):
-        cx, cy = 540, 360
-        o = pen.blob([(160, 360), (920, 350), (940, 1260), (150, 1270)], PAPER, 10, smooth=False) + pen.dot(540, 390, 18, RED)
-        o += text(540, 520, "THE RECTOR'S", 70, INK, PAPER, 0) + text(540, 600, 'DAUGHTER', 70, INK, PAPER, 0)
-        o += text(540, 790, 'ANNA', 150, UMBER, PAPER, 0) + text(540, 950, 'CONNELL', 130, UMBER, PAPER, 0)
-        if t < 0.33:
-            k = ease(t / 0.33, 'in'); sy = lerp(-400, 760, k)
-            o += pen.blob(capsule((560, sy - 500), (560, sy - 160), 50, 50), UMBER, 8) + rect(pen, 330, sy - 160, 460, 120, SOOT, 8)
-        else:
-            k = min(1, (t - 0.33) / 0.15)
-            o += f'<g transform="translate(540,860) rotate(-12) scale({f(1.25 - 0.25 * k)})">'
-            o += f'<rect x="-420" y="-120" width="840" height="230" rx="16" fill="none" stroke="{RED}" stroke-width="22"/>'
-            o += text(0, 10, 'NO', 110, RED, 'none', 0) + text(0, 100, 'EVIDENCE', 96, RED, 'none', 0) + '</g>'
-            if t < 0.6:
-                sy = lerp(760, -400, ease((t - 0.33) / 0.27, 'out'))
-                o += pen.blob(capsule((560, sy - 500), (560, sy - 160), 50, 50), UMBER, 8) + rect(pen, 330, sy - 160, 460, 120, SOOT, 8)
-        return o
-    return bg, draw, cam_push(1.0, 1.04, 540, 860, D, [(0.33, 22)])
-
-@shot
-def s16(D):
-    G = 1600
-    def bg(pen): return bg_church(pen, 1440)
-    def draw(t, pen):
-        P = keyed(t, [(0, dict(x=520, sc=1.35, dir=1, lean=0, head=0, sa1=10, ea1=20, sa2=-6, ea2=20, hand1='open', hand2='open', brow='flat', mouth='flat', look=(0.3, 0))),
-                      (0.4, dict(sa1=70, ea1=-80, sa2=60, ea2=-80, head=-12, brow='worried', mouth='frown', look=(0.8, 0.4), lean=-4, _e='back')),
-                      (D, dict(head=-16, sa1=74, sa2=64))])
-        P['y'] = hipy('canon', G, 1.35)
-        o = shadow(P['x'], G + 6, 140) + figure('canon', P, pen)
-        q = ease(min(1, max(0, t - 0.4) / 0.4), 'back')
-        o += f'<g transform="translate(860,700) scale({f(q)}) rotate(10)">' + text(0, 0, '?', 300, PAPER, INK, 26) + '</g>'
-        return o
-    return bg, draw, cam_push(1.0, 1.06, 540, 1050, D)
-
-@shot
-def s17(D):
-    G = 1580
     def bg(pen):
-        b = bg_field(pen, False, 1300).replace(f'fill="{SKIN}"', f'fill="{SKIN}"', 1)
-        b += rect(pen, 150, 520, 40, 900, UMBER, 6) + rect(pen, 890, 520, 40, 900, UMBER, 6)
-        b += poly(pen, [(80, 520), (1000, 500), (1010, 820), (70, 840)], UMBER, 10)
-        b += text(540, 700, 'ARDWICK', 150, PAPER, INK, 14, -1.5) + text(540, 800, '1887', 90, PAPER, INK, 10, -1.5)
-        for k in range(20):
-            x = (k * 151) % 1180 - 40; y = 1420 + (k * 83) % 400
-            b += poly(pen, [(x, y), (x + 70, y - 8), (x + 90, y + 14), (x + 10, y + 22)], UMBER, 0, ink=False, smooth=True)
+        b = f'<rect x="-300" y="-300" width="1680" height="2520" fill="{SOOT}"/>'
+        for (x, y) in [(150, 180), (930, 210)]:
+            b += rect(pen, x - 14, y, 28, 520, ASH, 5) + rect(pen, x - 80, y - 60, 160, 80, PAPER, 6)
+        b += stand(pen, 640, 1300, 540, 6, 19) + pitch(pen, 1300)
         return b
     def draw(t, pen):
         o = ''
-        xs = [(-120, 'long', 1.0, 0.0), (-340, 'brick', 1.05, 0.3), (-500, 'kid', 1.2, 0.6)]
-        bx = -40 + t * 720
-        o += shadow(bx, G + 4, 34) + ball(pen, bx, G - 30 - abs(math.sin(t * 7)) * 90, 34, t * 700)
-        for (x0, w, sc, ph) in xs:
-            P = run_pose(t * 2.4 + ph, dict(x=x0 + t * 700, sc=sc, dir=1, lean=16, brow='up', mouth='grin' if w != 'brick' else 'shout', look=(1, 0.3), y=hipy(w, G, sc)))
-            o += shadow(P['x'], G + 4, 100 * sc) + figure(w, P, pen)
+        for (x, y) in [(150, 120), (930, 150)]:
+            o += f'<path d="{path([(x - 70, y + 40), (x + 70, y + 40), (x + 240, y + 900), (x - 240, y + 900)])}" fill="{PAPER}" opacity="{0.10 + 0.04 * math.sin(t * 20)}"/>'
+        o += plain_card(pen, 540, 560, 820, 230, UMBER, 1) + text(540, 555, 'GOODISON PARK', 86, PAPER, INK, 8, 1) + text(540, 635, 'FEB 2025', 64, CAPY, INK, 6, 1)
         return o
-    return bg, draw, cam_push(1.0, 1.05, 540, 1000, D)
+    return bg, draw, cam_push(1.06, 1.0, 540, 900, D)
+
+@shot
+def s15(D):
+    def bg(pen): return bg_plain(pen, ASH, PAPER, 700, 700, 0, 18)
+    def draw(t, pen):
+        o = burst(700, 700, ASH, PAPER, 18, 100, 1800, t * 20)
+        P = dict(x=430, y=1700, sc=2.4, dir=1, lean=-8, head=-10, sa1=150, ea1=-150, sa2=-10, ea2=40, hand1='hold')
+        o += figure('ref', P, pen)
+        hx, hy = headpos('ref', P)
+        o += pen.blob(capsule((hx + 110, hy + 40), (hx + 200, hy + 30), 16, 22), ASH, 5)  # whistle
+        if t > 0.15:
+            for k in range(4):
+                a = -0.6 + k * 0.4; L0 = 80 + ((t * 12 + k) % 3) * 20
+                o += pen.stroke([(hx + 240 + math.cos(a) * 30, hy + 30 + math.sin(a) * 30), (hx + 240 + math.cos(a) * (30 + L0), hy + 30 + math.sin(a) * (30 + L0))], 12, 3, False)
+        return o
+    return bg, draw, cam_push(1.0, 1.06, 540, 900, D, [(0.15, 8)])
+
+@shot
+def s16(D):
+    G = 1640
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{SOOT}"/>' + stand(pen, 300, 960, 540, 5, 23) + pitch(pen, 960)
+    def draw(t, pen):
+        o = ''
+        crew = [('blue', 230, 1, 0.0), ('red', 470, -1, 0.3), ('blue', 690, 1, 0.6), ('red', 900, -1, 0.9)]
+        for (w, x, d, ph) in crew:
+            q = (t * 2.6 + ph) % 1
+            if q < 0.5: P = dict(lean=16, sa1=88, ea1=8, sa2=70, ea2=20, hand1='open', hand2='open', hip1=30, kn1=-16, hip2=-24, kn2=-14)
+            else: P = dict(lean=-12, sa1=40, ea1=60, sa2=-30, ea2=60, hip1=10, kn1=-20, hip2=-18, kn2=-8)
+            P.update(x=x + d * math.sin((t + ph) * 9) * 18, sc=0.95, dir=d)
+            P['y'] = hipy(w, G, 0.95)
+            o += shadow(P['x'], G + 4, 100) + figure(w, P, pen)
+            if q < 0.1: o += impact(pen, x + d * 110, P['y'] - 150, 50)
+        return o
+    return bg, draw, cam_push(1.04, 1.0, 540, 1200, D, [(0.3, 8)])
+
+@shot
+def s17(D):
+    def bg(pen): return bg_plain(pen, RED, shade(RED, 0.8), 540, 900, 0, 18)
+    def draw(t, pen):
+        o = burst(540, 900, RED, shade(RED, 0.8), 18, 100, 1800, t * 24)
+        n = min(4, 1 + int(t / (D / 4)))
+        P = dict(x=380, y=2080, sc=2.0, dir=1, lean=-6, head=-12, sa1=165, ea1=-4, sa2=-10, ea2=30, hand1='hold')
+        o += figure('ref', P, pen)
+        (wx, wy), _ = wrist('ref', P, 1)
+        o += redcard(pen, wx + 10, wy - 140, 0.8, 4 + (n % 2) * 4)
+        for k in range(n):
+            o += f'<g transform="translate({760 + (k % 2) * 160},{520 + (k // 2) * 220})">' + plain_card(pen, 0, 0, 130, 170, PAPER, 0) + text(0, 50, str(k + 1), 130, RED, INK, 0) + '</g>'
+        return o
+    return bg, draw, cam_push(1.0, 1.05, 540, 900, D)
 
 @shot
 def s18(D):
-    G = 1600
-    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + burst(540, 650, PAPER, SKY, 20, 100, 1800, 0) + rect(pen, -300, G - 20, 1680, 1000, ASH, 8)
+    G = 1520
+    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{SOOT}"/>' + stand(pen, 140, 760, 540, 5, 29) + pitch(pen, 760)
     def draw(t, pen):
-        drop = ease(min(1, t / 0.5), 'back')
-        o = wave_banner(pen, 540, 330 + 220 * drop, 1000, 400 * max(0.05, drop), '', t, 150, SKY, 1.0, 2)
-        if drop > 0.6:
-            o += text(540, 520, 'MANCHESTER', 112, PAPER, INK, 13, 1) + text(540, 676, 'CITY · 1894', 106, PAPER, INK, 13, 1)
-        cast = [('long', 200, 0.95, 0.0), ('canon', 420, 0.95, 0.2), ('brick', 640, 1.0, 0.4), ('kid', 860, 1.2, 0.6)]
-        for (w, x, sc, ph) in cast:
-            j = abs(math.sin((t + ph) * 7)) if t > 0.4 else 0
-            up = t > 0.35
-            P = dict(view='front', x=x, sc=sc, sa1=150 if up else 20, ea1=-20 if up else 0, sa2=140 if up else 20, ea2=-20 if up else 0,
-                     hand1='fist', hand2='open', hip1=6, kn1=0, hip2=6, kn2=0, brow='up', mouth='grin' if up else 'o', look=(0, 0.6))
-            if w == 'canon': P.update(sa1=100 if up else 20, ea1=40 if up else 0, sa2=10, ea2=10, mouth='smile' if up else 'o')
-            P['y'] = hipy(w, G + 60, sc) - j * 40 * sc
-            o += shadow(x, G + 64, 100 * sc) + figure(w, P, pen)
+        o = ''
+        walk = t * 30
+        for k, (w, x) in enumerate([('blue', 150), ('red', 400), ('coach', 650), ('coach', 900)]):
+            if w == 'coach': o += coach(pen, x - walk * 0.4, G, 0.82, True, t * 7 + k)
+            else:
+                P = dict(view='back', x=x - walk * 0.4, sc=0.9, sa1=10, ea1=-8, sa2=10, ea2=-8, hip1=6 + 12 * math.sin(t * 7 + k), kn1=-4, hip2=6 - 12 * math.sin(t * 7 + k), kn2=-4)
+                P['y'] = hipy(w, G, 0.9)
+                o += shadow(P['x'], G + 4, 90) + figure(w, P, pen)
+            q = ease(min(1, max(0, t - 0.15 - k * 0.25) / 0.2), 'back')
+            if q > 0: o += f'<g transform="translate({f(x - walk * 0.4)},{870}) scale({f(q)})">' + redcard(pen, 0, 0, 0.42, 6) + '</g>'
+        o += plain_card(pen, 330, 590, 430, 120, PAPER, -2) + text(330, 615, '2 PLAYERS', 60, BLUE, PAPER, 0, -2)
+        o += plain_card(pen, 790, 590, 440, 120, PAPER, 2) + text(790, 615, '2 COACHES', 60, RED, PAPER, 0, 2)
         return o
-    return bg, draw, cam_push(1.0, 1.05, 540, 1000, D)
+    return bg, draw, cam_push(1.0, 1.05, 540, 1100, D)
 
 @shot
 def s19(D):
     G = 1560
-    def bg(pen): return bg_street(pen, G - 60)
+    def bg(pen): return bg_plain(pen, BLUE, RED, 540, 700, 0, 2)
     def draw(t, pen):
-        P = keyed(t, [(0, dict(x=420, sc=1.0, dir=1, lean=4, head=6, sa1=-40, ea1=40, sa2=60, ea2=40, hip1=-40, kn1=-60, hip2=-4, kn2=-8, brow='angry', mouth='grit', look=(1, -0.5))),
-                      (0.4, dict(lean=-14, hip1=78, kn1=-8, sa1=-60, sa2=80, mouth='grin', brow='up', look=(0.4, 0), foot1=20, _e='snap')), (D, dict(hip1=50, kn1=-30, lean=-4))])
-        P['y'] = hipy('long', G, 1.0)
-        o = shadow(P['x'], G + 6, 120) + figure('long', P, pen)
-        if t < 0.4: bx, by, r = 560, G - 30, 34
-        else:
-            u = (t - 0.4) / (D - 0.4); bx, by, r = lerp(560, 600, u), lerp(G - 30, 900, ease(u, 'out')), 34 + 620 * u ** 1.8
-            o += speedlines(pen, bx, by + r * 0.7, -math.pi / 2, 6, 160 + r * 0.6, r * 1.6) if u < 0.8 else ''
-        if 0.4 <= t < 0.6: o += impact(pen, 560, G - 40, 90)
-        o += ball(pen, bx, by, r, t * 300)
+        o = f'<rect x="-300" y="-300" width="840" height="2520" fill="{BLUE}"/><rect x="540" y="-300" width="840" height="2520" fill="{RED}"/>'
+        o += pen.stroke([(540, -300), (540, 2300)], 14, 14, False)
+        sh = math.sin(t * 16) * 8
+        PB = dict(x=290 + sh, sc=1.2, dir=1, lean=14, head=-4, sa1=40, ea1=70, sa2=-20, ea2=60, hand1='point', brow='angry', mouth='shout', look=(1, 0))
+        PR = dict(x=790 - sh, sc=1.3, dir=-1, lean=14, head=-4, sa1=30, ea1=80, sa2=-10, ea2=60, brow='angry', mouth='shout' if int(t * 6) % 2 else 'grit', look=(1, 0))
+        PB['y'] = hipy('fanb', G, 1.2); PR['y'] = hipy('fanr', G, 1.3)
+        o += shadow(PB['x'], G + 4, 120) + shadow(PR['x'], G + 4, 130) + figure('fanb', PB, pen) + figure('fanr', PR, pen)
+        q = ease(min(1, max(0, t - 0.5) / 0.4), 'back')
+        o += f'<g transform="translate(540,330) scale({f(q)})">' + text(0, 0, '?', 280, CAPY, INK, 26) + '</g>'
         return o
-    return bg, draw, cam_push(1.0, 1.04, 560, 1100, D, [(0.4, 10)])
+    return bg, draw, cam_push(1.0, 1.08, 540, 1000, D)
 
 @shot
 def s20(D):
-    G = 1560
-    def bg(pen): return bg_street(pen, G - 40)
+    G = 1700
+    def bg(pen): return f'<rect x="-300" y="-300" width="840" height="2520" fill="{BLUE}"/><rect x="540" y="-300" width="840" height="2520" fill="{RED}"/>'
     def draw(t, pen):
-        o = ''
-        cast = [('long', 190, 0.95), ('brick', 440, 1.0), ('kid', 670, 1.25), ('canon', 890, 0.95)]
-        for i, (w, x, sc) in enumerate(cast):
-            bl = int(t * 12 + i * 5) % 26 == 0
-            P = dict(view='front', x=x, sc=sc, sa1=12, ea1=-8, sa2=12, ea2=-8, hip1=5, kn1=0, hip2=5, kn2=0, hand1='open', hand2='open', brow='up', mouth='smile', look=(0, 0), blink=bl)
-            if w == 'long': P.update(sa1=40, ea1=-110, hand1='fist', mouth='grin')
-            if w == 'brick': P.update(sa1=30, ea1=-125, sa2=30, ea2=-125, hand1='fist', hand2='fist', brow='flat', mouth='flat')
-            if w == 'kid': P.update(sa1=20, ea1=-100, hand1='fist', mouth='grin')
-            if w == 'canon':
-                P = keyed(t, [(0, dict(P)), (0.5, dict(P, sa1=70, ea1=-40, hand1='point', brow='up', mouth='o', _e='back')), (D, dict(sa1=72))])
-                P['view'] = 'front'
-            P['y'] = hipy(w, G, sc) - (math.sin(t * 3 + i) + 1) * 3
-            o += shadow(x, G + 4, 90 * sc) + figure(w, P, pen)
-            if w == 'kid':
-                (wx, wy), _ = wrist('kid', P, 1)
-                o += ball(pen, wx + 10, wy - 30, 46, 0)
+        o = pen.stroke([(540, -300), (540, 2300)], 14, 14, False)
+        for (w, x, sc) in [('fanb', 300, 1.15), ('fanr', 790, 1.25)]:
+            turn = t > 0.3
+            P = dict(view='front' if turn else 'side', dir=1 if w == 'fanb' else -1, x=x, sc=sc, sa1=12, ea1=-8, sa2=12, ea2=-8, hip1=5, kn1=0, hip2=5, kn2=0,
+                     hand1='open', hand2='open', brow='up', mouth='o', look=(0, 0), blink=int(t * 12) % 17 == 0)
+            if turn and w == 'fanb': P.update(sa1=60, ea1=-80, hand1='point')
+            P['y'] = hipy(w, G, sc)
+            o += shadow(x, G + 4, 110 * sc) + figure(w, P, pen)
         return o
-    return bg, draw, cam_push(1.0, 1.08, 540, 1050, D)
+    return bg, draw, cam_push(1.0, 1.06, 540, 1000, D)
+
+@shot
+def s21(D):
+    def bg(pen): return bg_plain(pen, PAPER, shade(PAPER, 0.9), 540, 900, 0, 20)
+    def draw(t, pen):
+        o = burst(540, 900, PAPER, shade(PAPER, 0.9), 20, 100, 1800, t * 10)
+        q = ease(min(1, t / 0.35), 'back')
+        o += f'<g transform="translate(540,620) scale({f(q)}) rotate(-2)">' + plain_card(pen, 0, 0, 900, 240, INK) + text(0, 44, 'TOMORROW', 118, CAPY, INK, 0) + '</g>'
+        # a plain hotel sign + suitcase (no person is drawn)
+        o += rect(pen, 250, 880, 580, 170, UMBER, 8) + text(540, 995, 'HOTEL', 120, PAPER, INK, 8)
+        o += rect(pen, 400, 1600, 280, 200, UMBER, 8) + rect(pen, 500, 1560, 80, 50, SOOT, 6)
+        return o
+    return bg, draw, cam_push(1.0, 1.05, 540, 900, D)
 
 # ================================================================== emit compositions
 SEED = [0]
@@ -716,10 +717,11 @@ def chunks_for(i, words_per):
 
 def caption_plan():
     q = lambda x: round(x * 12) / 12
-    C = [('1880.', 0.0, 'year')]
-    claim = [('A', 15 / 12), ('CHURCH', 16 / 12), ('STARTED', 18 / 12), ('MAN CITY?', 19 / 12)]
-    splits = {2: [3, 2, 3], 3: [3, 1, 4], 4: [3, 3, 2, 3], 5: [3, 3, 2, 3], 6: [3, 3, 2], 7: [3, 2, 4], 8: [3, 4], 9: [2], 10: [3], 11: [3, 4]}
-    for i in range(2, 12):
+    C = [('DERBY 249.', 0.0, 'hook')]
+    claim = [('MOST', 15 / 12), ('RED', 16 / 12), ('CARDS', 18 / 12)]
+    for (s, a) in chunks_for(1, [3, 3, 2])[1:]: C.append((s.upper(), q(a), 'claim'))
+    splits = {2: [2, 3], 3: [2, 1, 3], 4: [2, 2, 4], 5: [1, 2, 2], 6: [3, 4], 7: [3, 4], 8: [2, 3, 2], 9: [2, 2], 10: [3, 4], 11: [2, 3], 12: [4, 2], 13: [1, 2, 3, 3, 3]}
+    for i in range(2, len(S)):
         for (s, a) in chunks_for(i, splits[i]): C.append((s.upper(), q(a), S[i]['beat']))
     return claim, C
 
@@ -736,11 +738,11 @@ if __name__ == "__main__":
     claim, C = caption_plan()
     caps, cj = [], []
     # claim: one box, words land one by one, then held until the next caption
-    nxt = [a for (_, a, _) in C if a > 2][0]
+    nxt = [a for (_, a, _) in C if a > 1.5][0]
     caps.append(f'<div id="claim" class="clip cap" data-start="{claim[0][1]:.4f}" data-duration="{nxt - claim[0][1]:.4f}" data-track-index="0"><span>' + ' '.join(f'<b id="w{j}">{w}</b>' for j, (w, a) in enumerate(claim)) + '</span></div>')
     for j, (w, a) in enumerate(claim):
         cj.append(f'tl.fromTo("#w{j}",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:0.0833,ease:"none",immediateRender:false}},{a - claim[0][1] + claim[0][1]:.4f});')
-    body = [(s, a) for (s, a, _) in C if a < claim[0][1] or a > 2]
+    body = [(s, a) for (s, a, _) in C if a < claim[0][1] or a > 1.5]
     ends = [b for (_, b) in body[1:]] + [TOTAL]
     for j, ((s, a), e) in enumerate(zip(body, ends)):
         if j == 0: e = claim[0][1]
@@ -752,12 +754,12 @@ if __name__ == "__main__":
     #caps .cap{{position:absolute;left:110px;top:1290px;width:800px;text-align:center}} #caps #claim{{top:1205px}}
     #caps .cap span{{display:inline-block;font-family:'Archivo Black';font-size:82px;line-height:1.04;color:{CAPY};-webkit-text-stroke:14px {INK};paint-order:stroke fill;letter-spacing:1px;max-width:780px}}
     #caps .cap b{{display:inline-block;font-weight:400}}
-    #caps #label{{position:absolute;left:110px;top:320px;width:800px;text-align:center}}
-    #caps #label span{{display:inline-block;font-family:'Archivo Black';font-size:30px;color:{PAPER};background:{INK};padding:8px 18px 6px;letter-spacing:1px}}
+    #caps #label{{position:absolute;left:0;top:320px;width:1080px;text-align:center}}
+    #caps #label span{{display:inline-block;white-space:nowrap;font-family:'Archivo Black';font-size:25px;color:{PAPER};background:{INK};padding:8px 18px 6px;letter-spacing:1px}}
   </style>
   <div id="caps" data-composition-id="caps" data-width="1080" data-height="1920">
     {chr(10).join('    ' + c for c in caps)}
-    <div id="label" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1"><span>Illustration · not real footage</span></div>
+    <div id="label" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1"><span>Illustration · generic figures · not real footage</span></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});

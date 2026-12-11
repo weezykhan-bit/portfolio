@@ -327,7 +327,7 @@ def figure(who, pose, pen, darkfar=0.72):
                 o += pen.blob(MM(capsule(kn, add(l[2], sv, 4), c['legr'][0] * 1.02, c['legr'][1] * 1.08, 0.05, 5)), shade(kit['socks'], dark), 5)
                 o += pen.stroke(MM([add(kn, (-c['legr'][0], 4)), add(kn, (c['legr'][0], 4))]), 5 * ws, 4 * ws, False, col=shade(PAPER if kit['socks'] != PAPER else INK, dark))
                 th = V(l[4], 1) if not front else V(l[4] * side, 1)
-                o += pen.blob(MM(capsule(add(l[0], th, -10), add(l[0], th, c['thigh'] * 0.5), c['legr'][0] * 1.5, c['legr'][0] * 1.4, 0.0, 5)), shade(kit['shorts'], dark), 6)
+                o += pen.blob(MM(capsule(add(l[0], th, -10), add(l[0], th, c['thigh'] * 0.44), c['legr'][0] * 1.3, c['legr'][0] * 1.22, 0.0, 5)), shade(kit['shorts'], dark), 6)
             if c.get('socks'):
                 sv = V(l[3], 1) if not front else V(l[3] * side, 1)
                 o += pen.blob(MM(capsule(add(l[2], sv, -26), add(l[2], sv, 2), c['legr'][1] * 1.05, c['legr'][1] * 1.0, 0, 5)), shade(c['socks'], dark), 5)

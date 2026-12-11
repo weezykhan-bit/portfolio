@@ -1,11 +1,11 @@
-"""Round 2 audio: VO track from vo/p*.wav, and an SFX track synthesised here in numpy (seeded, no sound files):
+"""ST-07 audio (round-2 engine, new cues): VO track from vo/p*.wav, and an SFX track synthesised here in numpy (seeded, no sound files):
 punches, kicks, ball thuds, bat crack, church bell, rubber stamp, whooshes, wind, a crowd made of filtered-noise voices,
 and a soft tom on every cut. Cue times come from build.py's shot table (same numbers)."""
 import json, numpy as np, soundfile as sf
 from build import SHOTS, TOTAL
 
 SR = 48000
-rng = np.random.default_rng(1880)
+rng = np.random.default_rng(249)
 S = json.load(open('vo/script.json'))
 s = [d['start'] for d in S]; e = [d['start'] + d['dur'] for d in S]
 json.dump(dict(s=s, e=e, END=TOTAL, cuts=[x[1] for x in SHOTS]), open('vo/times.json', 'w'))
@@ -103,28 +103,46 @@ CUES = []
 def cue(fn, t, g, pan=0.0, name=''):
     put(fn() if callable(fn) else fn, t, g, pan); CUES.append((round(t, 3), name))
 
-# hook: the ball is already kicked on frame 0
-cue(kick, 0.0, 0.9, -0.2, 'kick (frame 0)'); cue(lambda: whoosh(1.6, 300, 1800), 0.05, 0.35, 0.0, 'ball whoosh')
-cue(lambda: bell(392, 3.0), st['s02'], 0.45, -0.3, 'church bell')
-cue(lambda: punch(1.0), st['s03'] + 0.33, 1.0, -0.1, 'punch 1'); cue(lambda: punch(1.15), st['s03'] + 1.25, 0.85, 0.15, 'punch 2')
-cue(lambda: whoosh(0.25, 800, 2600), st['s04'] + 0.05, 0.4, -0.3, 'swing'); cue(lambda: punch(0.9), st['s04'] + 0.25, 1.0, 0.0, 'punch 3 (CU)')
-cue(lambda: whoosh(0.3, 600, 2200), st['s05'] + 0.25, 0.4, 0.2, 'kick swing'); cue(kick, st['s05'] + 0.42, 0.7, 0.2, 'boot'); cue(lambda: thud(0.8), st['s05'] + 0.85, 0.6, -0.2, 'landing')
-cue(lambda: crowd(2.2, 0.8, 1), st['s06'] - 0.1, 0.55, 0.0, 'scuttle crowd')
-for k, dt in enumerate([0.15, 0.45, 0.8, 1.1]): cue(lambda k=k: punch(0.8 + 0.15 * (k % 3)), st['s06'] + dt, 0.45, (-0.5 + 0.33 * k), 'crowd punch')
-cue(lambda: bell(330, 2.5), st['s07'] + 0.05, 0.25, 0.3, 'distant bell')
-cue(lambda: whoosh(0.2, 700, 2000), st['s08'] + 0.4, 0.35, 0.2, 'point')
-cue(bat, st['s09'] + 0.7, 0.8, 0.1, 'bat crack'); cue(lambda: crowd(1.0, 0.1, 2), st['s09'] + 0.75, 0.18, 0.0, 'polite applause-ish')
-cue(lambda: wind(1.8), st['s10'], 0.4, 0.0, 'winter wind'); cue(lambda: thud(1.4), st['s10'] + 0.1, 0.3, 0.2, 'bat in snow')
-cue(lambda: bell(523, 2.0), st['s11'] + 0.3, 0.3, 0.0, 'ding: the ball')
-cue(kick, st['s12'] + 0.45, 1.0, 0.0, 'kick'); cue(lambda: whoosh(0.5, 400, 2000), st['s12'] + 0.47, 0.35, 0.3, 'ball flies')
-for k in range(5): cue(lambda: thud(1.0 + 0.1 * (k % 2)), st['s13'] + 0.1 + k * 0.33, 0.35, -0.3 + 0.15 * k, 'footfall/bounce')
-cue(lambda: whoosh(0.3, 1200, 3000), st['s14'] + 0.05, 0.25, 0.0, 'question pop')
-cue(stamp, st['s15'] + 0.33, 1.0, 0.0, 'stamp')
-cue(lambda: whoosh(0.3, 400, 1500), st['s16'] + 0.35, 0.25, 0.0, 'shrug')
-cue(lambda: crowd(2.1, 0.3, 3), st['s17'], 0.35, 0.0, 'Ardwick crowd'); cue(kick, st['s17'] + 0.5, 0.5, 0.2, 'ball')
-cue(lambda: crowd(2.2, 0.6, 4), st['s18'] + 0.3, 0.55, 0.0, 'City cheer'); cue(lambda: bell(392, 3.0), st['s18'] + 0.35, 0.35, 0.0, 'bell')
-cue(kick, st['s19'] + 0.4, 1.0, 0.0, 'kick at lens'); cue(lambda: whoosh(1.2, 300, 2500), st['s19'] + 0.42, 0.4, 0.0, 'ball rush')
-cue(lambda: whoosh(0.2, 900, 2400), st['s20'] + 0.5, 0.25, 0.0, 'point')
+def whistle(d=0.5, f0=2900):  # pea whistle: tone with a fast trill (the pea) and breath noise
+    t = T(d); trill = 1 + 0.035 * np.sin(2 * np.pi * 38 * t)
+    tone = np.sin(2 * np.pi * np.cumsum(f0 * trill) / SR) + 0.3 * np.sin(2 * np.pi * np.cumsum(2 * f0 * trill) / SR)
+    am = 0.75 + 0.25 * np.sin(2 * np.pi * 38 * t)
+    return (tone * am + bp(rng.standard_normal(len(t)), f0, 3) * 0.4) * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.04) * 0.6
+
+def slap():  # card / paper slap
+    t = T(0.12)
+    return bp(rng.standard_normal(len(t)), 1800, 1.2) * np.exp(-t * 60) * 2.2
+
+def netswish():
+    t = T(0.6)
+    return bp(rng.standard_normal(len(t)), 3200, 1.5) * np.exp(-t * 7) * 1.4 + lp(rng.standard_normal(len(t)), 0.1) * np.exp(-t * 12) * 2
+
+cue(lambda: whoosh(0.5, 900, 3200), 0.0, 0.5, -0.2, 'card flick (frame 0)')
+for k in range(5): cue(lambda: whoosh(0.18, 1500, 3500), 0.25 + k * 0.32, 0.22, 0.2 * (k % 3 - 1), 'card spin')
+cue(lambda: crowd(2.3, 0.5, 11), 0.0, 0.22, 0.0, 'stadium bed')
+cue(lambda: whistle(0.55), st['s02'] + 0.35, 0.45, 0.1, 'whistle')
+cue(lambda: crowd(2.0, 0.7, 12), st['s02'] + 0.4, 0.35, 0.0, 'crowd reacts')
+cue(lambda: crowd(1.6, 0.6, 13), st['s03'], 0.5, 0.0, 'both ends sing')
+cue(lambda: whistle(0.3), st['s04'] + 0.6, 0.35, 0.0, 'kick-off whistle')
+cue(lambda: whoosh(0.3, 600, 2200), st['s05'] + 0.25, 0.4, -0.2, 'swing'); cue(kick, st['s05'] + 0.45, 1.0, 0.0, 'strike'); cue(lambda: whoosh(0.6, 400, 2200), st['s05'] + 0.5, 0.35, 0.3, 'ball flies')
+cue(netswish, st['s06'] + 0.22, 0.9, 0.0, 'net'); cue(lambda: crowd(1.4, 0.9, 14), st['s06'] + 0.25, 0.6, 0.2, 'red end roars')
+cue(kick, st['s07'] + 0.5, 0.7, 0.0, 'deflection'); cue(netswish, st['s07'] + 0.78, 0.8, 0.2, 'net')
+cue(lambda: crowd(1.9, 0.9, 15), st['s08'], 0.65, -0.2, 'blue end roars')
+cue(stamp, st['s09'] + 0.2, 0.7, 0.0, 'scoreboard flip')
+cue(lambda: whoosh(0.3, 500, 1600), st['s10'] + 0.6, 0.25, 0.0, 'hand to pocket'); cue(lambda: whistle(0.45), st['s10'] + 1.1, 0.4, 0.1, 'whistle')
+for k in range(16): cue(slap, st['s11'] + 0.05 + k * 0.12, 0.35 + 0.02 * (k % 4), 0.3 * ((k % 3) - 1), 'card slap')
+cue(stamp, st['s12'] + 0.25, 1.0, 0.0, '25 stamp')
+cue(lambda: thud(0.9), st['s13'] + 0.1, 0.5, 0.0, 'plinth')
+cue(lambda: wind(1.4), st['s14'], 0.3, 0.0, 'night air'); cue(lambda: crowd(1.4, 0.4, 16), st['s14'], 0.3, 0.0, 'distant crowd')
+cue(lambda: whistle(0.25), st['s15'] + 0.15, 0.4, 0.0, 'final whistle 1'); cue(lambda: whistle(0.25), st['s15'] + 0.45, 0.4, 0.0, 'final whistle 2'); cue(lambda: whistle(0.6), st['s15'] + 0.75, 0.45, 0.0, 'final whistle 3')
+for k, dt in enumerate([0.05, 0.4, 0.75, 1.05]): cue(lambda k=k: thud(0.8 + 0.2 * (k % 2)), st['s16'] + dt, 0.5, -0.4 + 0.27 * k, 'shove')
+cue(lambda: crowd(1.4, 0.8, 17), st['s16'], 0.45, 0.0, 'crowd boils')
+for k in range(4): cue(slap, st['s17'] + k * (1.27 / 4) + 0.02, 0.8, 0.0, 'card %d' % (k + 1))
+for k in range(6): cue(lambda: thud(1.3), st['s18'] + 0.1 + k * 0.4, 0.25, -0.2 + 0.08 * k, 'footsteps')
+cue(lambda: crowd(2.4, 0.5, 18), st['s18'], 0.35, 0.0, 'boos')
+cue(lambda: crowd(2.4, 0.3, 19), st['s19'], 0.3, 0.0, 'shouting'); cue(lambda: whoosh(0.3, 1200, 3000), st['s19'] + 0.5, 0.3, 0.0, 'question pop')
+cue(lambda: whoosh(0.25, 600, 2000), st['s20'] + 0.3, 0.3, 0.0, 'turn')
+cue(lambda: whoosh(0.3, 1200, 3000), st['s21'] + 0.05, 0.3, 0.0, 'tomorrow pop')
 for k, (sid, t0, *_r) in enumerate(SHOTS):
     put(tom(150 if k % 2 else 130, 78 if k % 2 else 70, 0.35), t0, 1.0, 0.0)
 

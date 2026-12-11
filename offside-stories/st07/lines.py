@@ -7,7 +7,7 @@ L = [
 ("goal",   "5 minutes: Szoboszlai scores for Liverpool.", "Five minutes in, Szoboszlai scores for Liverpool.",       0.12),
 ("og",     "Then Frimpong turns it into his own net.",    "Then Frimpong turns it into his own net.",                0.12),
 ("level",  "1-1. Derby 249 ends level.",                  "One-all. Derby two forty-nine ends level.",               0.16),
-("record", "But this fixture's real record is red.",      "But this fixture's real record is red.",                  0.10),
+("record", "But the real record? Red cards.",      "But this fixture's real record is red.",                  0.10),
 ("count",  "25 red cards in Premier League derbies.",     "Twenty-five red cards in Premier League derbies.",        0.12),
 ("most",   "No other Premier League fixture has more.",   "No other Premier League fixture has more.",               0.16),
 ("goodison","February 2025, Goodison Park:",              "February twenty twenty-five, Goodison Park.",             0.08),

@@ -7,6 +7,7 @@ from figures import *
 
 CAPY = '#F4C543'
 S = json.load(open('vo/script.json'))
+S[6]['show'] = "But the real record? Red cards."  # caption reword (coordinator review); VO unchanged
 FPS_D = 12
 
 # ------------------------------------------------------------------ helpers
@@ -307,6 +308,36 @@ def stand(pen, top=420, bottom=1250, split=540, rows=7, seed=0, ccl=BLUE, ccr=RE
             b += pen.dot(x, y + 20, 20 + (r % 3), shade(SKIN, 0.85 if (k + r) % 3 else 1.0)) + pen.blob([(x - 26, y + 52), (x + 26, y + 52), (x + 20, y + 34), (x - 20, y + 34)], col, 3, smooth=False)
     return b
 
+def pitchlow(pen, top=1000):
+    """Pitch-level view: paper sky, two floodlight pylons, a plain (unbranded) advertising-board strip, grass from `top`."""
+    b = f'<rect x="-300" y="-300" width="1680" height="2520" fill="{shade(PAPER, 0.94)}"/>'
+    for x in (120, 960):
+        b += poly(pen, [(x - 16, top - 80), (x + 16, top - 80), (x + 8, 60), (x - 8, 60)], ASH, 5)
+        b += rect(pen, x - 90, -20, 180, 100, PAPER, 6)
+        for k in range(3): b += pen.dot(x - 55 + k * 55, 30, 16, CAPY)
+    b += rect(pen, -300, top - 90, 1680, 90, SOOT, 7)
+    for k in range(-1, 9): b += rect(pen, k * 150 + 20, top - 70, 110, 50, BLUE if k % 2 else RED, 4)
+    return b + pitch(pen, top)
+
+def tunnel(pen):
+    """Players' tunnel: nested soot arches receding to a pale opening."""
+    b = f'<rect x="-300" y="-300" width="1680" height="2520" fill="{INK}"/>'
+    for k in range(6):
+        s = 1 - k * 0.15; w, h = 980 * s, 1500 * s; cx, base = 540, 1560 - k * 70
+        pts = [(cx - w / 2, base)] + [(cx - w / 2 * math.cos(a * math.pi / 10), base - h + w / 2 - w / 2 * math.sin(a * math.pi / 10)) for a in range(11)] + [(cx + w / 2, base)]
+        b += poly(pen, pts, shade(SOOT, 1.0 + k * 0.09) if k < 5 else PAPER, 6, smooth=True)
+    return b + rect(pen, -300, 1500, 1680, 1000, shade(SOOT, 0.8), 7)
+
+def dugout(pen):
+    """Touchline dugout: ash wall, curved shelter roof, a row of empty seats, grass strip."""
+    b = f'<rect x="-300" y="-300" width="1680" height="2520" fill="{ASH}"/>'
+    b += poly(pen, [(-300, 520), (200, 440), (880, 440), (1380, 520), (1380, 600), (-300, 600)], SOOT, 8)
+    b += rect(pen, -300, 600, 1680, 700, shade(ASH, 0.8), 7)
+    for k in range(-1, 9):
+        x = k * 140 + 20
+        b += rect(pen, x, 1000, 110, 110, BLUE if k < 4 else RED, 5) + rect(pen, x, 1110, 110, 40, SOOT, 4)
+    return b + pitch(pen, 1300)
+
 def net(pen, x0, y0, w, h, bulge=0.0, bx=None):
     """Goal frame + net; bulge pushes the net back around bx."""
     o = ''
@@ -411,7 +442,7 @@ def s04(D):
 @shot
 def s05(D):
     G = 1640
-    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 260, 1060, 540, 6, 9) + pitch(pen, 1060)
+    def bg(pen): return pitchlow(pen, 1060)
     def draw(t, pen):
         P = keyed(t, [(0, dict(x=360, sc=1.35, dir=1, lean=4, head=6, sa1=-40, ea1=40, sa2=60, ea2=40, hip1=-40, kn1=-60, hip2=-4, kn2=-8)),
                       (0.45, dict(lean=-14, hip1=80, kn1=-8, sa1=-60, sa2=80, foot1=20, _e='snap')), (D, dict(hip1=50, kn1=-30, lean=-4))])
@@ -444,7 +475,7 @@ def s06(D):
 @shot
 def s07(D):
     G = 1640
-    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 200, 820, 540, 5, 13) + pitch(pen, 820)
+    def bg(pen): return pitchlow(pen, 820)
     def draw(t, pen):
         o = net(pen, 700, 900, 560, 560, 120 * ease(max(0, min(1, (t - 0.75) / 0.2)), 'snap'), 960)
         P = keyed(t, [(0, dict(x=470, sc=1.25, dir=1, lean=10, head=0, sa1=-30, ea1=40, sa2=40, ea2=40, hip1=10, kn1=-30, hip2=-20, kn2=-20)),
@@ -484,7 +515,7 @@ def s09(D):
 @shot
 def s10(D):
     G = 1660
-    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{PAPER}"/>' + stand(pen, 200, 900, 540, 5, 17) + pitch(pen, 900)
+    def bg(pen): return dugout(pen)
     def draw(t, pen):
         P = keyed(t, [(0, dict(x=500, sc=1.4, dir=1, lean=6, head=4, sa1=-20, ea1=-40, sa2=20, ea2=30, hand1='hold', hip1=6, kn1=-6, hip2=-6, kn2=-4)),
                       (0.6, dict(sa1=-10, ea1=-70, lean=10, head=10)),
@@ -602,13 +633,14 @@ def s17(D):
         o += redcard(pen, wx + 10, wy - 140, 0.8, 4 + (n % 2) * 4)
         for k in range(n):
             o += f'<g transform="translate({760 + (k % 2) * 160},{520 + (k // 2) * 220})">' + plain_card(pen, 0, 0, 130, 170, PAPER, 0) + text(0, 50, str(k + 1), 130, RED, INK, 0) + '</g>'
+        o += plain_card(pen, 840, 950, 360, 96, INK, -2) + text(840, 972, 'FEB 2025', 60, CAPY, INK, 0, -2)  # not derby 249
         return o
     return bg, draw, cam_push(1.0, 1.05, 540, 900, D)
 
 @shot
 def s18(D):
     G = 1520
-    def bg(pen): return f'<rect x="-300" y="-300" width="1680" height="2520" fill="{SOOT}"/>' + stand(pen, 140, 760, 540, 5, 29) + pitch(pen, 760)
+    def bg(pen): return tunnel(pen)
     def draw(t, pen):
         o = ''
         walk = t * 30
@@ -666,7 +698,9 @@ def s21(D):
         q = ease(min(1, t / 0.35), 'back')
         o += f'<g transform="translate(540,620) scale({f(q)}) rotate(-2)">' + plain_card(pen, 0, 0, 900, 240, INK) + text(0, 44, 'TOMORROW', 118, CAPY, INK, 0) + '</g>'
         # a plain hotel sign + suitcase (no person is drawn)
-        o += rect(pen, 250, 880, 580, 170, UMBER, 8) + text(540, 995, 'HOTEL', 120, PAPER, INK, 8)
+        o += rect(pen, 250, 820, 580, 150, UMBER, 8) + text(540, 920, 'HOTEL', 104, PAPER, INK, 8)
+        q2 = ease(min(1, max(0, t - 0.3) / 0.3), 'back')
+        o += f'<g transform="translate(540,1080) scale({f(q2)}) rotate(1)">' + plain_card(pen, 0, 0, 760, 150, PAPER) + text(0, 34, 'LUKA MODRIĆ', 92, RED, PAPER, 0) + '</g>'
         o += rect(pen, 400, 1600, 280, 200, UMBER, 8) + rect(pen, 500, 1560, 80, 50, SOOT, 6)
         return o
     return bg, draw, cam_push(1.0, 1.05, 540, 900, D)
@@ -720,7 +754,7 @@ def caption_plan():
     C = [('DERBY 249.', 0.0, 'hook')]
     claim = [('MOST', 15 / 12), ('RED', 16 / 12), ('CARDS', 18 / 12)]
     for (s, a) in chunks_for(1, [3, 3, 2])[1:]: C.append((s.upper(), q(a), 'claim'))
-    splits = {2: [2, 3], 3: [2, 1, 3], 4: [2, 2, 4], 5: [1, 2, 2], 6: [3, 4], 7: [3, 4], 8: [2, 3, 2], 9: [2, 2], 10: [3, 4], 11: [2, 3], 12: [4, 2], 13: [1, 2, 3, 3, 3]}
+    splits = {2: [2, 3], 3: [2, 1, 3], 4: [2, 2, 4], 5: [1, 2, 2], 6: [4, 2], 7: [3, 4], 8: [2, 3, 2], 9: [2, 2], 10: [3, 4], 11: [2, 3], 12: [4, 2], 13: [1, 2, 3, 3, 3]}
     for i in range(2, len(S)):
         for (s, a) in chunks_for(i, splits[i]): C.append((s.upper(), q(a), S[i]['beat']))
     return claim, C

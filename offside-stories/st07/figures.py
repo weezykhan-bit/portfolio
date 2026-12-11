@@ -464,6 +464,11 @@ def head(c, P, hc, hu, hf, R, front, pen, MM, M, ws):
             fpts = [L(0.05, 0.55), L(0.75, 0.62), L(0.98, 0.05), L(0.9 * J, -0.45), L(0.62 * J, -0.86), L(0.1, -0.9), L(-0.05, -0.2)] if not front else \
                    [L(-0.62, 0.6), L(0.62, 0.6), L(0.82, 0.0), L(0.6 * J, -0.7), L(0, -0.9), L(-0.6 * J, -0.7), L(-0.82, 0.0)]
             o += pen.blob(MM(fpts), shade(SKIN, 0.6), 0, ink=False)
+            # deliberate faceless look: a hard inked cel shadow drops from the hairline over the eyes (brow shadow),
+            # leaving only a lit sliver of jaw - a styled anonymous figure, not an unfinished face
+            hpts = [L(-0.9, 0.62), L(0.9, 0.62), L(0.92, -0.05), L(0.45, -0.3), L(-0.2, -0.12), L(-0.92, -0.25)] if front else \
+                   [L(-0.2, 0.7), L(0.85, 0.66), L(1.0, -0.1), L(0.6, -0.42), L(0.15, -0.25), L(-0.35, -0.3)]
+            o += pen.blob(MM(hpts), shade(SKIN, 0.38), 3)
         return o
     # ---------- face
     br, mo, look, blink = P['brow'], P['mouth'], P['look'], P['blink']

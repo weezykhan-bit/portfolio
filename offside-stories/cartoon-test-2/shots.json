@@ -1,0 +1,162 @@
+[
+ {
+  "id": "s01",
+  "start": 0.0,
+  "dur": 2.0,
+  "framing": "ECU",
+  "what": "ball flies at the lens over the MAN CITY banner",
+  "line": "year+claim"
+ },
+ {
+  "id": "s02",
+  "start": 2.0,
+  "dur": 1.5,
+  "framing": "CU",
+  "what": "churchman under the bell, eyebrows up",
+  "line": "claim"
+ },
+ {
+  "id": "s03",
+  "start": 3.5,
+  "dur": 1.75,
+  "framing": "medium",
+  "what": "Long Bert punches Brick",
+  "line": "gangs"
+ },
+ {
+  "id": "s04",
+  "start": 5.25,
+  "dur": 1.75,
+  "framing": "CU",
+  "what": "Brick takes it, then winds up",
+  "line": "gangs"
+ },
+ {
+  "id": "s05",
+  "start": 7.0,
+  "dur": 1.5,
+  "framing": "medium",
+  "what": "Brick kicks, Bert jumps",
+  "line": "scuttle 1"
+ },
+ {
+  "id": "s06",
+  "start": 8.5,
+  "dur": 1.5,
+  "framing": "wide",
+  "what": "hundreds brawling in a dust cloud",
+  "line": "scuttle 2"
+ },
+ {
+  "id": "s07",
+  "start": 10.0,
+  "dur": 1.75,
+  "framing": "medium-wide",
+  "what": "churchman on the church steps, tutting",
+  "line": "church 1"
+ },
+ {
+  "id": "s08",
+  "start": 11.75,
+  "dur": 1.75,
+  "framing": "CU",
+  "what": "churchman points: off the streets",
+  "line": "church 2"
+ },
+ {
+  "id": "s09",
+  "start": 13.5,
+  "dur": 1.75,
+  "framing": "medium",
+  "what": "Alfie bats in summer",
+  "line": "cricket 1"
+ },
+ {
+  "id": "s10",
+  "start": 15.25,
+  "dur": 1.75,
+  "framing": "medium",
+  "what": "snow: Alfie shivers, bat dropped",
+  "line": "cricket 2"
+ },
+ {
+  "id": "s11",
+  "start": 17.0,
+  "dur": 1.5,
+  "framing": "medium-CU",
+  "what": "churchman raises a football",
+  "line": "football 1"
+ },
+ {
+  "id": "s12",
+  "start": 18.5,
+  "dur": 1.75,
+  "framing": "medium",
+  "what": "Bert kicks, Brick chases",
+  "line": "football 2"
+ },
+ {
+  "id": "s13",
+  "start": 20.25,
+  "dur": 1.75,
+  "framing": "medium",
+  "what": "Brick and Alfie run after the ball",
+  "line": "anna 1"
+ },
+ {
+  "id": "s14",
+  "start": 22.0,
+  "dur": 1.5,
+  "framing": "CU",
+  "what": "notice: ANNA CONNELL?",
+  "line": "anna 2"
+ },
+ {
+  "id": "s15",
+  "start": 23.5,
+  "dur": 1.5,
+  "framing": "CU",
+  "what": "stamp: NO EVIDENCE",
+  "line": "myth 1"
+ },
+ {
+  "id": "s16",
+  "start": 25.0,
+  "dur": 1.5,
+  "framing": "medium",
+  "what": "churchman shrugs",
+  "line": "myth 2"
+ },
+ {
+  "id": "s17",
+  "start": 26.5,
+  "dur": 2.0,
+  "framing": "wide",
+  "what": "team runs past the ARDWICK 1887 sign",
+  "line": "ardwick"
+ },
+ {
+  "id": "s18",
+  "start": 28.5,
+  "dur": 2.0,
+  "framing": "wide",
+  "what": "MANCHESTER CITY 1894 banner drops, all cheer",
+  "line": "city"
+ },
+ {
+  "id": "s19",
+  "start": 30.5,
+  "dur": 2.0,
+  "framing": "CU",
+  "what": "boot kicks the ball at the lens",
+  "line": "cta 1"
+ },
+ {
+  "id": "s20",
+  "start": 32.5,
+  "dur": 2.5,
+  "framing": "medium",
+  "what": "the four look at us; churchman points",
+  "line": "cta 2"
+ }
+]

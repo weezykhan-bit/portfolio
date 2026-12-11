@@ -1,0 +1,15 @@
+*.mp4
+*.wav
+*.mp3
+*.jpg
+*.m4a
+assets/
+mus/
+review/
+vo/
+renders/
+.hyperframes/
+work-*/
+*transaction*/
+__pycache__/
+compositions/

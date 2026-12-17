@@ -1,8 +1,8 @@
 # Raakh: 2-minute test scene ("Container 4471")
 
-Quality-check scene for look, chemistry and heat. Vertical 9:16, 24 fps, about 2 minutes, about 50 shots.
+Quality-check scene for look, chemistry and heat. Vertical 9:16, 24 fps, about 2 minutes, 51 shots.
 Look: the Blackwood reference in `house-style.md`, recast for Mumbai. Heat rule: light, rain, wet skin,
-closeness and eye contact. Fully clothed throughout, no exposure, no kiss on screen.
+closeness, eye contact and one on-screen kiss. Fully clothed throughout, no exposure.
 
 ## Cast and fixed costumes
 
@@ -15,7 +15,7 @@ closeness and eye contact. Fully clothed throughout, no exposure, no kiss on scr
 
 Monsoon night at Nhava Sheva port. Ira breaks the seal on a container that Kabir's syndicate shipped.
 Kabir finds her inside it. They have history. In the dark between the stacks, with the rain coming
-down, they get close enough to kiss, and don't. She walks away holding the manifest she came for.
+down, he pins her against the container wall and they kiss, until a crane light breaks it. She walks away holding the manifest she came for.
 Only at the end do we see that he slipped a key into her pocket while she was close.
 
 ## Shot list
@@ -51,42 +51,44 @@ Only at the end do we see that he slipped a key into her pocket while she was cl
 | 24 | 0:53 | Close-up, Ira | She reaches; he lifts it just out of reach | |
 | 25 | 0:55 | Two-shot, tight profile | Faces close; rain drips from his hair onto her collar | IRA: "Khel mat, Kabir." |
 | 26 | 0:58 | Close-up | Hearing her say his name, his smile drops | |
-| **4** | | **Almost** | | |
+| **4** | | **The kiss** | | |
 | 27 | 1:00 | Insert | Her hand closes on the manifest over his hand; neither lets go | |
-| 28 | 1:02 | Extreme close-up, profile | Their foreheads almost touch | Rain fades low |
-| 29 | 1:04 | Close-up, Ira | Eyes close for a beat | |
-| 30 | 1:06 | Close-up, Kabir | Lips part, about to speak | |
-| 31 | 1:08 | Wide, outside | A crane light sweeps over the container | Ship horn, siren far off |
-| 32 | 1:10 | Close-up, Ira | Eyes snap open; she pulls the manifest free | |
-| 33 | 1:12 | Two-shot | She steps back, breathing hard | IRA: "Yeh ek raat thi. Bas." |
-| 34 | 1:15 | Close-up, Kabir | Hurt behind the half-smile | KABIR: "Teen raatein, Sawant. Gin ke." |
-| 35 | 1:19 | Close-up, Ira | A flicker of a smile she kills at once | |
+| 28 | 1:01 | Medium two-shot | He backs her against the wet container wall, slowly; she lets him | Rain on steel, heartbeat |
+| 29 | 1:03 | Extreme close-up | His thumb wipes a raindrop from her lower lip | Rain fades low |
+| 30 | 1:05 | Insert | Her fist grabs the front of his leather jacket and pulls him in | Leather creak |
+| 31 | 1:06 | Close-up, profile, backlit by the crane light | They kiss: hungry, rain running down both faces, his hand at her jaw, her bun coming fully loose | Rain, breath, score drops out |
+| 32 | 1:10 | Extreme close-up | Her fingers slide up into his wet hair | |
+| 33 | 1:12 | Wide, outside | A crane light sweeps over the container | Ship horn, siren far off |
+| 34 | 1:14 | Close-up, Ira | She breaks the kiss, foreheads still pressed together, both breathing hard; she pulls the manifest free | |
+| 35 | 1:16 | Two-shot | She steps back, wiping her mouth with the back of her wrist, bangle catching the light | IRA: "Yeh ek raat thi. Bas." |
+| 36 | 1:19 | Close-up, Kabir | Hurt behind the half-smile, her lipstick faint on his mouth | KABIR: "Teen raatein, Sawant. Gin ke." |
+| 37 | 1:21 | Close-up, Ira | A flicker of a smile she kills at once | |
 | **5** | | **Exit** | | |
-| 36 | 1:21 | Medium, from behind | She walks out into the rain, not looking back | Rain returns full |
-| 37 | 1:24 | Close-up, Kabir in doorway | Watches her go, pulls his collar up | |
-| 38 | 1:27 | Wide | Ira crosses the yard under the sodium lamp, soaked, the manifest inside her shirt to keep it dry | |
-| 39 | 1:30 | Medium close-up | She stops beside her jeep and breathes | |
-| 40 | 1:33 | Insert | She opens the manifest: consignee "R. RANE" | |
-| 41 | 1:36 | Close-up | Her face hardens | |
-| 42 | 1:38 | Insert | Her hand goes to her pocket and finds something | |
-| 43 | 1:40 | Extreme close-up | A small brass key on a red thread, tag "4472" | Single piano note |
-| 44 | 1:43 | Close-up, Ira | Realises he slipped it in while she was close | IRA (whisper): "Kameena." |
-| 45 | 1:46 | Wide, back at the stacks | Kabir in the container doorway, lit by the crane, raising two fingers in a lazy salute | |
-| 46 | 1:49 | Close-up, Kabir | Half-smile returns | KABIR (to himself): "Kal raat. 4472." |
-| 47 | 1:52 | Insert | The next container, 4472, its seal already cut | Low drone |
-| 48 | 1:55 | Extreme wide, high | Port in rain, two small figures far apart | Music swells |
-| 49 | 1:58 | Title card over the last frame | RAAKH | |
+| 38 | 1:23 | Medium, from behind | She walks out into the rain, not looking back | Rain returns full |
+| 39 | 1:26 | Close-up, Kabir in doorway | Watches her go, pulls his collar up | |
+| 40 | 1:29 | Wide | Ira crosses the yard under the sodium lamp, soaked, the manifest inside her shirt to keep it dry | |
+| 41 | 1:32 | Medium close-up | She stops beside her jeep and breathes | |
+| 42 | 1:35 | Insert | She opens the manifest: consignee "R. RANE" | |
+| 43 | 1:38 | Close-up | Her face hardens | |
+| 44 | 1:40 | Insert | Her hand goes to her pocket and finds something | |
+| 45 | 1:42 | Extreme close-up | A small brass key on a red thread, tag "4472" | Single piano note |
+| 46 | 1:45 | Close-up, Ira | Realises he slipped it in while she was close | IRA (whisper): "Kameena." |
+| 47 | 1:48 | Wide, back at the stacks | Kabir in the container doorway, lit by the crane, raising two fingers in a lazy salute | |
+| 48 | 1:51 | Close-up, Kabir | Half-smile returns | KABIR (to himself): "Kal raat. 4472." |
+| 49 | 1:54 | Insert | The next container, 4472, its seal already cut | Low drone |
+| 50 | 1:57 | Extreme wide, high | Port in rain, two small figures far apart | Music swells |
+| 51 | 2:00 | Title card over the last frame | RAAKH | |
 
 ## What to approve
 
-1. **Story:** history between them, the near-kiss, and the key reveal at the end.
-2. **Heat level:** rain, wet clothes clinging, closeness, eye contact, foreheads almost touching. No kiss, no exposure.
+1. **Story:** history between them, the kiss against the container, and the key reveal at the end.
+2. **Heat level:** rain, wet clothes clinging, him backing her against the wall, his thumb on her lip, a hungry 4-second kiss, hands in hair. Fully clothed, no exposure.
 3. **Dialogue:** Hinglish, short lines. Should it be Marathi-flavoured or all Hindi?
 4. **Costumes:** fixed as above for every shot.
 
 ## What generating it would cost (Higgsfield quotes, 17 Dec 2026)
 
-About 120 seconds and 49 shots.
+About 120 seconds and 51 shots.
 
 | Model | Credits/sec | Usable only | With about 3.5 tries per shot |
 | --- | --- | --- | --- |

@@ -146,7 +146,7 @@ mixed in CapCut or DaVinci Resolve.
 
 1. **Story:** history between them, the kiss against the container, and the key reveal at the end.
 2. **Heat level:** rain, wet clothes clinging, him backing her against the wall, his thumb on her lip, a hungry 4-second kiss, hands in hair. Fully clothed, no exposure.
-3. **Dialogue and audio:** 21 Hinglish lines with subtitles, including the new radio beat where Ira lies that the container is empty; music drops out for the kiss. Should it stay Hinglish or go Marathi-flavoured?
+3. **Dialogue and audio:** 21 Hinglish lines with subtitles, including the new radio beat where Ira lies that the container is empty; music drops out for the kiss. Decided 17 Dec 2026: keep Hinglish.
 4. **Costumes:** fixed as above for every shot.
 
 ## What generating it would cost (Higgsfield quotes, 17 Dec 2026)

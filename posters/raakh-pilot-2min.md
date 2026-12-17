@@ -79,11 +79,74 @@ Only at the end do we see that he slipped a key into her pocket while she was cl
 | 50 | 1:57 | Extreme wide, high | Port in rain, two small figures far apart | Music swells |
 | 51 | 2:00 | Title card over the last frame | RAAKH | |
 
+## Dialogue script
+
+Hinglish with Mumbai street flavour. English subtitles burn in on the edit, not in the generated frames.
+This section is the master for dialogue; where it differs from the Sound column above, use this.
+
+| Time | Shot | Speaker | Line | Subtitle | Delivery |
+| --- | --- | --- | --- | --- | --- |
+| 0:24 | 12 | KABIR (off screen) | "Sawant. Raat ke teen baje? Itni mehnat kiske liye?" | 3 a.m., Sawant? Who's all this effort for? | Lazy, amused, echoing in the steel box |
+| 0:30 | 14 | IRA | "Tumhare liye nahi, Rane." | Not for you, Rane. | Flat, controlled |
+| 0:33 | 15 | KABIR | "Pehle toh tha." | It used to be. | Soft, a smile in it |
+| 0:36 | 16 | IRA | "Container 4471. Machine parts. Machine kahan hai, Kabir?" | Container 4471. Machine parts. So where's the machine? | Clipped, an officer's voice |
+| 0:40 | 18 | IRA | "Ek kadam aur." | One more step. | Warning, almost a whisper |
+| 0:43 | 19 | KABIR | "Aur? Goli maarogi?" | And then? You'll shoot me? | Teasing, stepping in |
+| 0:45 | 20 | IRA | "Mann toh bahut hai." | I'd love to. | Through her teeth |
+| 0:48 | 22 | KABIR | "Manifest chahiye na?" | You want the manifest, right? | Low, close to her ear |
+| 0:53 | 24 | IRA | "De do. Warna kal subah tumhara naam har file mein hoga." | Hand it over, or by morning your name's on every file. | Fast, losing control of her breath |
+| 0:56 | 25 | IRA | "Khel mat, Kabir." | Don't play with me, Kabir. | First time she says his name; it slips out |
+| 0:58 | 26 | KABIR | "Tumne mera naam liya." | You said my name. | Quiet, the smile gone |
+| 1:00 | 27 | KABIR | "Teen saal, Ira. Aur tum ab bhi baarish mein aati ho... mere liye." | Three years, Ira. And you still come out in the rain... for me. | Barely above the rain |
+| 1:03 | 29 | IRA | "Kabir..." | Kabir... | Half warning, half giving in |
+| 1:05-1:14 | 30-34 | none | Kiss: no lines | | Breath, rain, leather |
+| 1:16 | 35 | IRA | "Yeh ek raat thi. Bas." | It was one night. That's all. | Steadying herself, not convincing |
+| 1:19 | 36 | KABIR | "Teen raatein, Sawant. Gin ke." | Three nights, Sawant. I counted. | Wounded, then cocky |
+| 1:21 | 37 | IRA | "Agli baar handcuff lekar aaungi." | Next time I'm bringing handcuffs. | Over her shoulder, the flicker of a smile |
+| 1:22 | 37 | KABIR | "Promise?" | Promise? | Grin in the voice |
+| 1:32 | 41 | WALKIE (radio filter) | "Sawant, status? Over." | Sawant, status? Over. | Crackly, impatient |
+| 1:34 | 41 | IRA | "Container khaali hai. Over." | Container's empty. Over. | She lies, eyes shut |
+| 1:46 | 46 | IRA | "Kameena." | Bastard. | Whisper, half angry, half impressed |
+| 1:51 | 48 | KABIR | "Kal raat. 4472. Aana zaroor." | Tomorrow night. 4472. Be there. | To himself, satisfied |
+
+## Sound design
+
+| Section | Ambience | Foley and effects | Music |
+| --- | --- | --- | --- |
+| 1. Port (0:00-0:12) | Heavy monsoon rain, distant ship horn, sodium-lamp hum, waves on the quay | Boots in puddles, clipboard rattle, bolt-cutter crack, door groan | Low synth drone with a slow tabla-like pulse |
+| 2. Inside the container (0:13-0:34) | Rain drumming on the steel roof, a hollow box echo | Crate lid prised open, straw rustle, gold clink, footstep in the doorway | Drone holds; one low cello note when Kabir appears |
+| 3. Standoff (0:35-0:59) | Rain louder, wind through the stacks | Holster leather, torch clatter on the steel floor, wet fabric | Pulse speeds up; a heartbeat sub-bass rises under the dialogue |
+| 4. Kiss (1:00-1:22) | Rain falls to a muffled wash | Leather jacket creak, breath, a fist in the jacket, the bangle clink as she wipes her mouth | **All music drops out for the kiss**; returns on the crane light with a siren far off |
+| 5. Exit and reveal (1:23-2:00) | Full rain returns, jeep engine idling | Radio squelch, paper unfolding, key on its thread | Single piano note on the key; strings and a drum hit swell under the title |
+
+**Mix:** dialogue on top and close-miked, even in the rain; ambience never masks a line. Vertical
+video is mostly watched on phone speakers, so keep low-end music light and lift dialogue around
+2-4 kHz. Normalise the master to about -14 LUFS for Reels, Shorts and app playback.
+
+## Voices
+
+- **Ira:** low, controlled, a Marathi lilt in her Hindi; she gets breathy only in section 4.
+- **Kabir:** husky, unhurried, Bambaiya (Mumbai street Hindi); he never raises his voice.
+- **Radio voice:** older male, clipped, radio-filtered.
+
+Two ways to produce audio:
+
+1. **Built-in audio (cheaper, less control):** Seedance 2.5 generates dialogue, ambience and
+   lip movement in the same clip. The voice can change between clips, and Hinglish pronunciation
+   needs checking line by line.
+2. **Separate voices (recommended for the leads):** record or generate each lead's lines with one
+   fixed voice (ElevenLabs, or two real voice actors), then lip-sync the clips with Sync Lipsync 3
+   on Higgsfield. The voices stay identical across episodes. Not yet quoted: the estimator needs
+   real clips to price lip-sync.
+
+Ambience, effects and score: Higgsfield's sound-design workflow, or a stock library (Epidemic Sound),
+mixed in CapCut or DaVinci Resolve.
+
 ## What to approve
 
 1. **Story:** history between them, the kiss against the container, and the key reveal at the end.
 2. **Heat level:** rain, wet clothes clinging, him backing her against the wall, his thumb on her lip, a hungry 4-second kiss, hands in hair. Fully clothed, no exposure.
-3. **Dialogue:** Hinglish, short lines. Should it be Marathi-flavoured or all Hindi?
+3. **Dialogue and audio:** 21 Hinglish lines with subtitles, including the new radio beat where Ira lies that the container is empty; music drops out for the kiss. Should it stay Hinglish or go Marathi-flavoured?
 4. **Costumes:** fixed as above for every shot.
 
 ## What generating it would cost (Higgsfield quotes, 17 Dec 2026)

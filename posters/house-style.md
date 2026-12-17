@@ -64,6 +64,22 @@ Tested 17 Dec 2026: Figma `gpt-image-2.5-sunburst` returns an illustrated look f
 characters even as a single film still, so it cannot hit this reference. Use Higgsfield
 (Seedream 5.5 for stills, Seedance 2.5 720p for video) or the Gemini API instead.
 
+## Look and feel references, by show
+
+Mood board only: borrow light, grade, framing and wardrobe. Never put an actor's name in a prompt
+and never upload these frames as image references; the models copy faces, and every face on the
+slate must be original. Pull 6-10 stills per reference from ShotDeck (paid) or FilmGrab (free).
+
+| Show | References | Borrow |
+| --- | --- | --- |
+| Raakh | Sacred Games, Paatal Lok, Delhi Crime, Kohrra, Farzi | Mumbai grit and sodium-lit nights (Sacred Games); real uniforms and a muted grade (Paatal Lok); tube-lit offices, handheld (Delhi Crime); worn, attractive faces in desaturated fog (Kohrra); warm practical light for heat between the leads (Farzi) |
+| Mafia Ki Bahu | Made in Heaven, Bombay Begums, Sacred Games | Red bridal fabric in warm tungsten interiors; intense close-ups on women; crime-family menace |
+| Teen Raatein | Farzi, Kohrra, Made in Heaven | Night driving in practical light; tired faces; the red lehenga against a dark, wet road |
+| Nagpur Express | Delhi Crime, Paatal Lok, Farzi | Train interiors in cold tube light; a contract killer played straight, no glamour lighting; slick tension in close-ups |
+| Badle Ki Dulhan | Heeramandi, Made in Heaven, Bombay Begums | Candle-lit opulence and fabric for heat without exposure; maroon bridal saree in warm interiors; revenge played through the eyes |
+| Punarjanam | Kohrra, Paatal Lok, Made in Heaven | Soft daylight in a conservation studio; muted, slightly haunted grade; a grounded cop in a leather jacket |
+| Campus or young-adult titles | Class, Elite, Mismatched | The Indian version of the Blackwood sample: rich-vs-poor school coverage, uniforms, group confrontations (Class, Elite); natural daylight and Indian skin tones (Mismatched) |
+
 ## Limit
 
 Text prompts alone cannot keep the same face across images. Every new poster recasts the leads.

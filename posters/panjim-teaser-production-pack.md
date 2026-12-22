@@ -5,335 +5,330 @@ The separate source files stay in `posters/` and this pack is assembled from the
 
 ## Contents
 
-- **Part A. Teaser script:** "Ek Aur Haath", 30 shots, with the notes on what changed after the assessment.
+- **Part A. Final teaser script:** "Ek Aur Haath", 30 shots with timecodes, camera, light, sound and location references, ad cut-downs and the production checklist.
 - **Part B. Character and voice bible:** reference sets, face prompts for five characters, language histories, voice direction and audition sides.
 - **Part C. Location and colour bible:** seven locations with floor plans and plate prompts, props and casino mechanics, palette, lighting, lenses and a shot-by-shot colour map.
 - **Part D. Open items before generation.**
 
 ---
 
-# Part A. Teaser script (v2, 90 seconds)
+# Part A. Final teaser script
 
-*Source: `panjim-teaser-sample-script-v2.md`*
+*Source: `panjim-teaser-final-script.md`*
 
-### Sample teaser v2: "Ek Aur Haath" (One More Hand)
+### Teaser: "Ek Aur Haath" (One More Hand). Final shooting script
 
-Vertical 9:16 · 90 seconds · 30 shots · Hinglish with Konkani touches, English subtitles · 16+ (Smoulder)
-Rewritten from the character-arc assessment (v1). Replaces `panjim-teaser-sample-script.md` as the client sample.
+**Final, 22 Dec 2026.** Supersedes `panjim-teaser-sample-script-v2.md`; the story and dialogue are the same,
+now with timecodes, camera, light, sound and production references for every shot.
+References: characters in `panjim-face-sheets-and-voices.md`, locations (L1 to L7) and colour in
+`panjim-location-and-colour-bible.md`.
 
-**Heat code:** fully clothed throughout, no exposure, adults only. The heat comes from humidity, touch,
-breath, hair coming down and one short kiss filmed in silhouette.
-
-**Palette** (from the assessment): midnight navy #101C2B for river and night exteriors; casino green #164C40
-for tables; antique gold #B18A49 for wealth; oxblood #632D35 for danger and intimacy; warm ivory #E8DFCC for
-Augustine and the family estate; charcoal #252628 for costumes and service areas. No neon. Keep skin
-imperfections, sweat, fabric creases and uneven practical light.
-
----
-
-#### What changed from v1, and why
-
-| Assessment note | What the script does now |
+| | |
 | --- | --- |
-| Rhea needs one central contradiction | Opening and closing voice-over: she can calculate every card, but not herself |
-| Is Rhea a dealer or a player? | She's the dealer. She counts the shoe and signals the count to Zane, the player |
-| Give Rhea lived-in realism and a calculating habit | Tired eyes; her thumb rubs the edge of the shoe as she counts; a different, softer Rhea outside the casino |
-| Zane is close to cliché; why does he want his father to lose? | His line "Haarna bhi toh seekhna padega usse" is in. After the kiss he quietly pockets her staff key card: love or opportunity, the teaser doesn't say |
-| Make Augustine courteous, hospitable and occasionally funny | He remembers a waiter's daughter's First Communion and asks after Rhea's father's medicine. Then he's sitting at her kitchen table |
-| Use the new Augustine line | "Jeetne ke liye log yahan aate hain, beta. Hum toh yahin rehte hain." It closes the teaser |
-| Mario: former dealer, softer visuals, no skin-tone hierarchy | Mario is a lean, quiet former dealer with reading glasses and an old dealer badge on his desk. He counts along with the tape and gets her number |
-| Goa as the fifth character | The last 20 seconds leave the ship: ferry, church bell, Fontainhas, a bakery opening, Rhea's family home |
-| Konkani for Rhea in intimate moments; individual language histories | Rhea slips into Konkani in the changing room; Augustine uses English and Konkani and saves Hindi for the threat |
-| What if clearing the debt is the worst thing for her? | The cliffhanger hints that her father was a counter too, and Augustine has known it all along |
-| Cards are the hardest thing to generate | Card faces stay face-down or out of focus in generated shots; the critical inserts are flagged for photography or compositing |
+| Format | Vertical 9:16, 1080 × 1920, 24 fps |
+| Running time | 90 seconds, 30 shots plus title and end cards |
+| Language | Hinglish with Konkani touches; burned-in English subtitles |
+| Rating | 16+ (Smoulder). Fully clothed, no exposure, adults only, one 3-second kiss in silhouette |
+| Label | "AI-generated", small, top-right corner, on screen for the whole 90 seconds |
+| Track | Full AI, except four photographed tabletop inserts (shots 1, 6, 23, 24) |
+
+**Logline:** A dealer on a Goa casino ship can calculate every card that's coming. She can't calculate the
+owner's son, or the owner, who has been one move ahead of her family for years.
+
+**Cast:** Rhea Fernandes (28, dealer), Zane D'Souza (32, the owner's son), Augustine D'Souza (62, the owner),
+Mario Pereira (40, surveillance chief, former dealer), Francis Fernandes (63, Rhea's father), Joel (25, waiter).
+
+**Music:** one cue throughout. A low synth pulse with a slow ghatam pattern under it and a single mandolin line
+(a nod to Goan mando) that only enters in the changing room. The pulse drops out twice: at the hair-down shot
+(19) and at Augustine's last line (29).
+
+**Pacing note:** 90 seconds is tight for this dialogue. The timecodes below hold only if lines are cut close
+with no air between them, except where a pause is written in. If the edit runs long, cut shot 8 (Joel) first.
 
 ---
 
-#### CAST
+### ACT 1: THE TABLE (0:00 to 0:20)
 
-- **RHEA FERNANDES, 28:** dealer on the casino ship. Black waistcoat, white shirt, low bun. Mole above the
-  right corner of her upper lip (her right). Faint shadows under her eyes from working nights.
-- **ZANE D'SOUZA, 32:** Augustine's son. Black shirt, sleeves rolled. Same nose bridge and eyebrow line as his father.
-- **AUGUSTINE D'SOUZA, 62:** the owner. Ivory linen suit, warm medium-brown Goan skin, silver hair, the manners of a parish priest.
-- **MARIO PEREIRA, 40:** surveillance chief and former dealer. Lean, neat grey shirt, reading glasses pushed into his hair.
-- **FRANCIS FERNANDES, 63:** Rhea's father. Cardigan over a vest, steady hands.
-- **JOEL, 25:** a waiter.
+#### 1 · 0:00 to 0:03 · INSERT, TOP-DOWN
+**L1, table 4. 100mm macro. Overhead green lamp. PHOTOGRAPHED INSERT.**
+A card slides face-down across the green baize under Rhea's fingers. The oxblood back with the gold anchor.
+The face never shows.
+> **RHEA (V.O.)** *(low, tired, close-mic)*: Har agle patte ka hisaab hai mere paas.
+> *I can work out every card that's coming.*
 
----
+**Sound:** card hiss on felt. Pulse fades in.
 
-#### COLD OPEN
+#### 2 · 0:03 to 0:06 · EXTREME WIDE, AERIAL
+**L5, night. Slow drift toward the ship.**
+The *Dona Esperança*, lit gold, mid-river on the black Mandovi. Low fog. Old Panjim dark on the left bank.
+> **RHEA (V.O.)**: Bas apna nahi.
+> *Just not mine.*
 
-**1. INT. CASINO FLOOR · BLACKJACK TABLE · NIGHT** *(top-down insert)*
+**Sound:** river, a distant ship horn under the pulse.
 
-A card slides face-down across green baize. The face never turns to camera.
+#### 3 · 0:06 to 0:09 · MEDIUM CLOSE-UP, RHEA
+**L1. 85mm. Casino setup: green bounce from below, gold rim.**
+Rhea deals. Tired eyes, a blank face. Only her eyes move, card to card. Her thumb rubs the edge of the shoe.
+> **RHEA** *(barely a whisper)*: Plus do... plus teen...
 
-> RHEA (V.O.)
-> *(low, tired)*
-> Har agle patte ka hisaab hai mere paas.
-> *(I can work out every card that's coming.)*
+**Sound:** chips, murmur of the floor.
 
-**2. EXT. MANDOVI RIVER · NIGHT** *(aerial)*
+#### 4 · 0:09 to 0:11 · INSERT, HER LEFT EAR
+**L1. 100mm.**
+She touches her gold stud. Once. Twice. *(The stud must read clearly on a phone.)*
 
-The casino ship on black water, lit antique gold. Fog lies low on the river. On the bank, a few
-streetlamps and the dark bulk of old Panjim.
+**Sound:** the pulse ticks once with each touch.
 
-> RHEA (V.O.)
-> Bas apna nahi.
-> *(Just not mine.)*
+#### 5 · 0:11 to 0:14 · MEDIUM, RACK FOCUS
+**L1. 50mm, from behind Rhea's left shoulder.**
+Focus pulls from her ear to Zane in seat 5. He's watching her ear, not his cards. He pushes two stacks of
+black chips into the circle.
 
-**3. INT. BLACKJACK TABLE · CONTINUOUS** *(medium close-up)*
+**Sound:** a heavy clack as the chips land.
 
-RHEA deals. Her face gives the table nothing. Only her eyes move, and her thumb rubs the edge of the shoe as
-she counts, a habit she doesn't know she has.
+#### 6 · 0:14 to 0:16 · WIDE, THE TABLE
+**L1. 35mm. Top of shot: PHOTOGRAPHED INSERT of the bust (cards turning).**
+The dealer's card turns. Bust. The table erupts. Chips slide to Zane.
 
-> RHEA *(barely a whisper)*
-> Plus do... plus teen...
+**Sound:** the crowd cheers; the pulse hits harder.
 
----
-
-#### THE TABLE
-
-**4. INSERT: HER LEFT EAR**
-
-She touches her gold stud. Once. Twice.
-
-**5. MEDIUM, RACK FOCUS**
-
-Focus pulls past her shoulder to ZANE across the table. He's watching her ear, not his cards. He pushes his
-whole stack in.
-
-**6. WIDE**
-
-The dealer busts. The table erupts. Chips slide to Zane.
-
-**7. CLOSE-UP: ZANE**
-
-Raking in the chips, to no one in particular, smiling.
-
-> ZANE
-> Mere baap ka casino hai. Haarna bhi toh seekhna padega usse.
-> *(It's my father's casino. He has to learn how to lose too.)*
+#### 7 · 0:16 to 0:20 · CLOSE-UP, ZANE
+**L1. 85mm.**
+Raking in the chips, smiling, to no one in particular.
+> **ZANE**: Mere baap ka casino hai. Haarna bhi toh seekhna padega usse.
+> *It's my father's casino. He has to learn how to lose too.*
 
 ---
 
-#### THE HOST
+### ACT 2: THE HOST (0:20 to 0:32)
 
-**8. INT. CASINO FLOOR · CONTINUOUS** *(tracking)*
+#### 8 · 0:20 to 0:25 · TRACKING, AUGUSTINE
+**L2. 35mm, camera walking backward ahead of him.**
+Augustine moves up the floor in ivory linen, a parish priest at a wedding. He stops Joel at the bar.
+> **AUGUSTINE**: Joel! Your daughter's First Communion, how did it go? *(Joel beams.)* Dev borem korum.
+> *God bless.*
 
-AUGUSTINE moves through the room in ivory linen like a parish priest at a wedding. He stops a young waiter.
+#### 9 · 0:25 to 0:29 · MEDIUM CLOSE-UP, AUGUSTINE AND RHEA
+**L1. 50mm.**
+He pauses beside her table, warm and unhurried.
+> **AUGUSTINE**: Rhea. Francis kaisa hai? Dawai pahunch gayi?
+> *Rhea. How's Francis? Did his medicine arrive?*
+>
+> **RHEA** *(a beat too late)*: Haan, Mr D'Souza. Thank you.
 
-> AUGUSTINE
-> Joel! Your daughter's First Communion, how did it go?
-> *(Joel nods, delighted.)*
-> Dev borem korum.
-> *(God bless.)*
+#### 10 · 0:29 to 0:32 · MATCH CUT
+**L1. 85mm, matched framing on both faces.**
+Augustine's polite closed-mouth smile. Cut to Zane in seat 5 with exactly the same smile. Zane sees his
+father in himself. The smile drops.
 
-**9. CLOSE-UP: AUGUSTINE AT RHEA'S TABLE**
-
-He pauses beside her. Warm, unhurried.
-
-> AUGUSTINE
-> Rhea. Francis kaisa hai? Dawai pahunch gayi?
-> *(Rhea. How's Francis? Did his medicine arrive?)*
-
-> RHEA
-> *(a beat too late)*
-> Haan, Mr D'Souza. Thank you.
-
-**10. MATCH CUT**
-
-Augustine's polite, closed-mouth smile. Cut to Zane across the table with the identical smile. Zane sees his
-father, and the smile drops.
+**Sound:** the floor noise thins out. Hard cut.
 
 ---
 
-#### THE CHANGING ROOM
+### ACT 3: THE CHANGING ROOM (0:32 to 1:05)
 
-**11. INT. STAFF CHANGING ROOM · BELOW DECK · 3:40 A.M.**
+#### 11 · 0:32 to 0:36 · WIDE
+**L3. 28mm from the doorway. Below-deck setup: one bare bulb.**
+3:40 a.m. Broken AC, fogged porthole. Rhea at locker 14 hangs up her waistcoat; her shirt is damp at the back.
+The door opens. Zane leans on the lockers to the right of the door.
+> **ZANE**: Ek aur raat. Phir tumhare Pai ka karz khatam.
+> *One more night. Then your father's debt is cleared.*
 
-Steel lockers. One bare bulb. The air-conditioning is broken; the porthole is fogged. Sweat at Rhea's
-hairline. She hangs up her waistcoat, shirt sleeves pushed up, damp at the back.
+**Sound:** engine hum through the hull. The mandolin line enters.
 
-The door opens behind her. ZANE. He leans on the lockers.
+#### 12 · 0:36 to 0:39 · CLOSE-UP, RHEA
+**85mm.** She doesn't turn round.
+> **RHEA**: Aur kal ke baad tum mujhe kabhi nahi dekhoge.
+> *And after tomorrow you'll never see me again.*
 
-> ZANE
-> Ek aur raat. Phir tumhare Pai ka karz khatam.
-> *(One more night. Then your father's debt is cleared.)*
+#### 13 · 0:39 to 0:41 · CLOSE-UP, ZANE
+**85mm.**
+> **ZANE**: Yahi toh darr hai.
+> *That's exactly what I'm afraid of.*
 
-**12. CLOSE-UP: RHEA**
+#### 14 · 0:41 to 0:44 · TWO-SHOT, SIDE
+**50mm along the bench. Rhea screen-left, Zane screen-right.**
+She turns. He's close now. The bulb lights them from above; sweat on her collarbone.
+> **ZANE** *(quiet)*: Signal sikha do.
+> *Teach me the signal.*
+>
+> **RHEA**: Tumne dekha hai.
+> *You've watched it.*
+>
+> **ZANE**: Dekha hai. Kiya nahi.
+> *Watched it. Never done it.*
 
-She doesn't turn round.
+#### 15 · 0:44 to 0:46 · INSERT, HANDS
+**100mm.** She takes his wrist and lifts his fingers toward her face.
 
-> RHEA
-> Aur kal ke baad tum mujhe kabhi nahi dekhoge.
-> *(And after tomorrow you'll never see me again.)*
+#### 16 · 0:46 to 0:48 · EXTREME CLOSE-UP, THE GOLD STUD
+**100mm.** She guides his fingertips to the stud.
+> **RHEA** *(a breath)*: Ek. Do.
+> *One. Two.*
 
-**13. CLOSE-UP: ZANE**
+#### 17 · 0:48 to 0:52 · CLOSE-UP, ZANE, THEN RHEA
+**85mm.** His hand stays where it is.
+> **ZANE**: Aur teen?
+> *And three?*
 
-> ZANE
-> Yahi toh darr hai.
-> *(That's exactly what I'm afraid of.)*
+Her eyes go to his mouth, then back.
+> **RHEA**: Teen ka matlab... sab kuch daav pe.
+> *Three means... everything on the table.*
 
-**14. TWO-SHOT, SIDE**
+#### 18 · 0:52 to 0:54 · INSERT
+**100mm.** His fingers trace down the line of her jaw to her collar and stop. Her pulse jumps under his thumb.
 
-She turns. He's close now. The bulb lights them both from above, sweat on her collarbone.
+#### 19 · 0:54 to 0:57 · SLOW MOTION, MEDIUM CLOSE-UP
+**50mm, 48 fps played at 24. The showpiece: most retries go here.**
+He draws out the pin. Her bun falls loose over her damp shoulders, black hair in the bulb light.
 
-> ZANE *(quiet)*
-> Signal sikha do.
-> *(Teach me the signal.)*
+**Sound:** the music drops out completely. Engine hum, her breathing.
 
-> RHEA
-> Tumne dekha hai.
-> *(You've watched it.)*
+#### 20 · 0:57 to 0:59 · CLOSE-UP, RHEA
+**85mm.** She grips the front of his shirt in her fist.
+> **RHEA** *(Konkani, a whisper, to herself as much as to him)*: Naka...
+> *Don't...*
+>
+> *(against his mouth)* Teen.
+> *Three.*
 
-> ZANE
-> Dekha hai. Kiya nahi.
-> *(I've watched it. I've never done it.)*
+#### 21 · 0:59 to 1:02 · WIDE, SILHOUETTE
+**28mm against the fogged porthole. The only lens flare in the teaser.**
+She kisses him. Two black figures against the grey-gold porthole light. A locker door swings shut on its own.
+Three seconds, then cut on the locker's motion.
 
-**15. INSERT: HANDS**
+**Sound:** the mandolin returns, one held note.
 
-She takes his wrist and lifts his fingers to her ear.
+#### 22 · 1:02 to 1:05 · INSERT, OVER HER SHOULDER
+**50mm, tighter and darker.**
+Zane's eyes are open, unreadable. Behind her back his hand slides her white key card out of locker 14 and into
+his pocket.
 
-**16. EXTREME CLOSE-UP: THE GOLD STUD** *(must read clearly on a phone)*
-
-> RHEA *(a breath)*
-> Ek. Do.
-> *(One. Two.)*
-
-**17. CLOSE-UP: ZANE**
-
-His hand stays where it is.
-
-> ZANE
-> Aur teen?
-> *(And three?)*
-
-> RHEA
-> Teen ka matlab... sab kuch daav pe.
-> *(Three means... everything on the table.)*
-
-**18. INSERT**
-
-His fingers trace down the line of her jaw to her collar and stop. Her pulse jumps under his thumb.
-
-**19. SLOW MOTION, MEDIUM CLOSE-UP**
-
-He draws out the pin. Her bun comes down over her damp shoulders.
-*The music drops out. Only the engine hum and her breathing.*
-
-**20. CLOSE-UP: RHEA**
-
-She grips the front of his shirt. Konkani, a whisper, to herself as much as to him.
-
-> RHEA
-> Naka...
-> *(Don't...)*
-> *(beat, against his mouth)*
-> Teen.
-> *(Three.)*
-
-**21. WIDE, SILHOUETTE AGAINST THE FOGGED PORTHOLE**
-
-She kisses him. Two figures against the grey-gold light. A locker door swings shut on its own. Three seconds.
-
-**22. INSERT: OVER HER SHOULDER, ON ZANE**
-
-His eyes are open. Unreadable. Behind her back, his hand slides her staff key card out of her open locker and
-into his pocket.
-
-*Hard cut.*
+**Sound:** a faint plastic click. Hard cut; the music cuts with it.
 
 ---
 
-#### THE WATCHER
+### ACT 4: THE WATCHER (1:05 to 1:12)
 
-**23. INT. SURVEILLANCE ROOM · SAME TIME**
+#### 23 · 1:05 to 1:07 · MEDIUM, MARIO
+**L4. 35mm. Lit only by the monitors: cold blue-grey, the first cold light in the teaser.
+Monitor content: PHOTOGRAPHED or composited.**
+Mario, reading glasses on, scrubs the table 4 footage. His tarnished dealer badge sits beside the jog wheel.
 
-A wall of grey monitors. MARIO, reading glasses on now, scrubs the blackjack footage. On his desk, under the
-monitors: an old dealer's name badge, "M. PEREIRA", tarnished.
+**Sound:** tape-scrub whine, the room's electrical hum.
 
-**24. INSERT: MONITOR**
+#### 24 · 1:07 to 1:09 · INSERT, MONITOR
+**L4, middle row, second from left. PHOTOGRAPHED or composited.**
+Grainy freeze on Rhea's fingers at her ear. Scrub back. Touch, touch, Zane's stack goes in.
 
-Freeze on Rhea's fingers at her ear. Scrub back. Touch, touch, Zane's stack goes in.
+**Sound:** two clicks of the jog wheel.
 
-**25. CLOSE-UP: MARIO**
-
-His lips move, counting along with the tape. Her number. He gets it exactly. He takes off his glasses.
-For a moment it isn't anger on his face. It's recognition.
-
-He touches his earpiece.
-
-> MARIO *(flat)*
-> Boss. Yeh ladki gin rahi hai.
-> *(Boss. This girl is counting.)*
+#### 25 · 1:09 to 1:12 · CLOSE-UP, MARIO
+**85mm.**
+His lips move, counting along with the tape. He gets her number exactly. He takes off his glasses. It isn't
+anger on his face. It's recognition. He touches his earpiece.
+> **MARIO** *(flat)*: Boss. Yeh ladki gin rahi hai.
+> *Boss. This girl is counting.*
 
 ---
 
-#### GOA, BEFORE SUNRISE
+### ACT 5: GOA, BEFORE SUNRISE (1:12 to 1:32)
 
-**26. EXT. MANDOVI · FERRY · PREDAWN** *(wide)*
+#### 26 · 1:12 to 1:14 · WIDE
+**L5, predawn ferry. 28mm, handheld. Goa daylight setup.**
+Blue-grey light. The ferry crosses; the casino ship goes pale behind it. Rhea at the rail in a faded cotton
+dress, hair down. A different woman.
 
-Blue-grey light. A ferry engine thuds across the water. The casino ship is behind it now, its lights going
-pale. Rhea at the rail, hair down, a cotton dress, a different woman.
+**Sound:** ferry engine thud, gulls. The pulse is gone; only the mandolin, softly.
 
-**27. EXT. FONTAINHAS · DAWN**
+#### 27 · 1:14 to 1:16 · WIDE
+**L6, Fontainhas. 35mm, looking uphill.**
+She walks downhill toward camera, barefoot, sandals in her hand, almost smiling. The bread boy cycles past
+left to right.
 
-Narrow lane, weathered ochre walls, peeling blue window frames. A church bell. A bakery boy's bicycle horn
-as he passes with a basket of bread. Rhea walks home barefoot, sandals in her hand, almost smiling.
+**Sound:** a church bell, the bread boy's bicycle horn.
 
-**28. INT. FERNANDES HOME · KITCHEN · CONTINUOUS**
+#### 28 · 1:16 to 1:19 · MEDIUM, FROM THE DOORWAY
+**L7, kitchen. 28mm.**
+Rhea stops in the doorway. Francis at the table with tea, facing her. Opposite him, his back to the window,
+ivory linen: Augustine. He turns, holding a cup from her own kitchen.
 
-A modest kitchen. A crucifix and a calendar on the wall. FRANCIS, her father, at the table with tea.
-Rhea stops in the doorway.
+**Sound:** the mandolin stops mid-phrase.
 
-Opposite her father, in ivory linen, holding a cup of tea from her own kitchen: AUGUSTINE.
-
-**29. CLOSE-UP: AUGUSTINE**
-
+#### 29 · 1:19 to 1:26 · CLOSE-UP, AUGUSTINE
+**85mm. Dawn light behind him; the ivory suit is the brightest thing in the room.**
 He smiles at Francis, then at her.
+> **AUGUSTINE**: Francis, your daughter is very quick. Bilkul tumhari tarah.
+> *...Just like you were.*
 
-> AUGUSTINE
-> Francis, your daughter is very quick. Bilkul tumhari tarah.
-> *(...Just like you were.)*
-> *(He turns to Rhea. Gentle. Deliberate. In Hindi.)*
-> Jeetne ke liye log yahan aate hain, beta. Hum toh yahin rehte hain.
-> *(People come here to win, sweetheart. We live here.)*
+*(He turns to Rhea. Gentle, deliberate, in Hindi.)*
+> **AUGUSTINE**: Jeetne ke liye log yahan aate hain, beta. Hum toh yahin rehte hain.
+> *People come here to win, sweetheart. We live here.*
 
-**30. CLOSE-UP: RHEA**
+**Sound:** silence under the line, except a kettle ticking as it cools.
 
-The calculation stops behind her eyes. For the first time, she has no number.
+#### 30 · 1:26 to 1:29 · CLOSE-UP, RHEA
+**85mm.**
+The calculating stops behind her eyes. For the first time, she has no number.
+> **RHEA (V.O.)**: Har patte ka hisaab tha mere paas.
+> *I had every card worked out.*
 
-> RHEA (V.O.)
-> Har patte ka hisaab tha mere paas.
-> *(I had every card worked out.)*
+**Sound:** the pulse returns, one low hit.
 
-**TITLE CARD:** PANJIM AFTER MIDNIGHT
-**END CARD:** Episode 1 free · corner label: AI-generated
+#### TITLE CARD · 1:29 to 1:31
+**PANJIM AFTER MIDNIGHT** in antique gold (#B18A49) on midnight navy (#101C2B), over the river at night.
+
+#### END CARD · 1:31 to 1:32
+"Episode 1 free." The app's logo and call-to-action button go here.
+
+*(Total: 92 seconds including cards. For an exact 90, trim shot 8 to 3 seconds, or cut the end card into the
+title card.)*
 
 ---
 
-### Production notes
+### Versions to cut from this script
 
-- **Cards and chips (assessment, section 7):** no generated shot shows a readable card face. Shots 1, 6 and 24
-  are the critical tabletop inserts. Shoot them as controlled photography (real cards and chips on green baize)
-  or composite them, then use them as keyframes.
-- **Identity markers:** the mole is above the right corner of Rhea's upper lip, on *her* right. Zane's scar
-  is through *his* left eyebrow. Check every generated shot; models flip them.
-- **Augustine and Zane share a nose bridge, an eyebrow line and a smile.** Shot 10 depends on it, so the face sheets need it.
-- **The loose strand of hair is styling, not identity.** It can move between shots.
-- **The hair-down shot (19) is the showpiece.** Give it the most retries. The kiss stays three seconds, in
-  silhouette, cut on motion.
-- **Konkani lines** ("Dev borem korum", "Naka", "Pai") need a native Goan speaker to check them before recording.
-- **For the Meta ad cut:** cut from shot 20 straight to shot 22.
-- **Face sheets need revising before generation:** Mario is now 40, lean, ex-dealer and no longer the stocky
-  enforcer; Augustine's skin tone matches Zane's; the Rhea, Zane and Augustine family resemblance is new; Francis is a new
-  character. `panjim-face-sheets-and-voices.md` hasn't been updated yet.
+| Version | Length | What changes |
+| --- | --- | --- |
+| Client sample | 90 to 92 s | This script |
+| Meta / Instagram ad | about 35 s | Shots 1, 3 to 5, 11 to 13, 16 to 20, then 22, 25 and the title. No kiss: cut from 20 straight to 22 |
+| YouTube Shorts ad | about 75 s | Drop act 2 (shots 8 to 10) and shots 26 to 27 |
+| 6-second bumper | 6 s | Shots 19 and 20, then the title |
 
-### Cost
+---
 
-90 seconds at the 17 Dec Higgsfield quote (Seedance 2.5, 720p, 7 credits a second): about 630 credits if every
-clip works first time, roughly 2,200 with retries, plus about 200 for face sheets (five characters now) and
-keyframes. The photographed card inserts cost a small shoot or a compositor's time, not credits.
+### Production checklist
+
+**Before any generation**
+- [ ] Credits: about 2,450 Higgsfield credits (balance currently 0).
+- [ ] Native Goan speaker checks the Konkani: "Dev borem korum", "Naka", "Pai".
+- [ ] Ship name *Dona Esperança* checked against real Goa casino vessels.
+- [ ] Character reference sets approved (Rhea, Zane, Augustine first; Augustine generated from Zane's master).
+- [ ] Empty location plates L1 to L7 approved.
+
+**Shoot or composite**
+- [ ] One tabletop session: printed cards (oxblood back, gold anchor), a shoe, the chip set. Covers shots 1, 6, 23, 24.
+- [ ] Mario's badge: composite the name, or leave it blank.
+
+**Generate (in this order)**
+1. Shot 19 (hair down) first, as the quality test. If it doesn't look real, stop before spending more.
+2. The changing room, shots 11 to 22.
+3. The table and floor, shots 1 to 10.
+4. Surveillance, shots 23 to 25.
+5. Goa, shots 26 to 30.
+
+**Check every shot for**
+- [ ] Rhea's mole above the corner of her lip on **her** right; Zane's scar through **his** left eyebrow.
+- [ ] Zane in seat 5; Rhea screen-left, Zane screen-right in the changing room.
+- [ ] Locker 14, one bulb, fogged porthole; no camera inside the changing room.
+- [ ] No readable card faces; no garbled text anywhere in frame.
+- [ ] Palette only: no neon, no pure black, no pure white.
+
+**Voice and edit**
+- [ ] Each voice recorded in six registers before locking; one voice ID per character for the whole series.
+- [ ] Written consent covering AI use and lip-sync from any real voice actor.
+- [ ] Lip-sync, mix, burned-in subtitles, film grain added in the edit at one level throughout.
+- [ ] "AI-generated" label on screen for the full running time.
 
 ---
 
@@ -910,4 +905,4 @@ Everyone should look as if they've been awake since yesterday.
 3. **The ship's name**, *Dona Esperança*, needs checking against real Goa casino vessels.
 4. **The card and chip inserts** (shots 1, 6, 23, 24) need one small tabletop shoot or compositing.
 5. **The episode 1 screenplay**, which the assessment wants before the faces are final.
-6. **Running time:** as written the script probably runs 95 to 100 seconds. Trim shot 8 (Joel) if it must be 90.
+6. **Running time:** timed at 92 seconds with cards. Trim shot 8 to 3 seconds for an exact 90.

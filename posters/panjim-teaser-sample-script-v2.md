@@ -1,4 +1,7 @@
 # PANJIM AFTER MIDNIGHT
+
+**Status: superseded by `panjim-teaser-final-script.md` (same story, now with timecodes and full shot notes).**
+
 ## Sample teaser v2: "Ek Aur Haath" (One More Hand)
 
 Vertical 9:16 · 90 seconds · 30 shots · Hinglish with Konkani touches, English subtitles · 16+ (Smoulder)

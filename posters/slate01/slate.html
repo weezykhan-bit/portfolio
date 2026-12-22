@@ -229,6 +229,8 @@ const T=[
 "Full AI. Concerts, crowds and the hills at night.",
 "Urban 18 to 30; music-led, strong in the Northeast and the metros."],
 ];
+const IMG={'Mafia Ki Bahu':'mafia','Teen Raatein':'teen','Mehendi Raat':'mehendi','Jheel':'jheel','Kaali Saree':'kaali','Koyla':'koyla','Lal Batti':'lalbatti','Hawala':'hawala','Sangmarmar':'sangmarmar','Shillong Nights':'shillong'};
+T.forEach(x=>{if(!x[12])x[12]=IMG[x[0]]});
 const order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const trackTag=t=>t==='ai'?'<span class="tag ai">Full AI</span>':'<span class="tag live">Live action</span>';
@@ -247,7 +249,7 @@ const body=(x,full)=>`
  </div>`;
 const feats=T.filter(x=>x[12]);const rest=T.filter(x=>!x[12]);
 document.getElementById('features').outerHTML=feats.map(x=>`<section class="page feat"><img src="./${x[12]}.jpg"><div>
- <div class="kick">Featured · ${x[4]==='ai'?'Full AI':'Live action'} · No. ${String(T.indexOf(x)+1).padStart(2,'0')}</div>
+ <div class="kick">${x[4]==='ai'?'Full AI':'Live action'} · No. ${String(T.indexOf(x)+1).padStart(2,'0')}</div>
  <h2>${esc(x[0])}</h2><div class="tr">${esc(x[1]||'')}</div>${body(x,true)}</div>${foot()}</section>`).join('');
 let duo='';for(let i=0;i<rest.length;i+=2){const pair=rest.slice(i,i+2);
  duo+=`<section class="page"><div class="kick">${pair.every(x=>x[4]==='live')?'Live action':pair.every(x=>x[4]==='ai')?'Full AI':'The slate'}</div><div class="duo">${pair.map(x=>`<div class="card"><div class="note">No. ${String(T.indexOf(x)+1).padStart(2,'0')}</div><h2>${esc(x[0])}</h2><div class="tr">${esc(x[1]||' ')}</div>${body(x,false)}</div>`).join('')}</div>${foot()}</section>`;}

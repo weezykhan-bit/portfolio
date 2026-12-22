@@ -65,5 +65,7 @@ Low synth pulse under the casino; it drops out at the hand-touch (shot 6) and sl
 
 ## Status
 
+- Superseded as the client sample by the 90-second version, `panjim-teaser-sample-script.md` (22 Dec 2026). Kept as the short cut for ads.
+
 - Script, cast and costumes approved as final (22 Dec 2026). Earring signal added to shots 5 and 15 at your request.
 - Keyframes and animatic not made yet: waiting on locked faces. Higgsfield balance is 0 and no Gemini key reaches this session.

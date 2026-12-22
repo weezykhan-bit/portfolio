@@ -1,6 +1,6 @@
 # Panjim After Midnight: face-sheet prompts and voice brief
 
-Ready to run as soon as Higgsfield credits (or the Gemini key) are added. Goes with `panjim-teaser-60s.md`.
+Ready to run as soon as Higgsfield credits (or the Gemini key) are added. Goes with the 90-second sample, `panjim-teaser-sample-script.md`, and the 60-second ad cut, `panjim-teaser-60s.md`.
 
 ## Part 1: Face sheets
 

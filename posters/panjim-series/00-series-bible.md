@@ -18,8 +18,8 @@ shots S01 to S63, which are now episodes 1 to 3.
 | | Slate (sent to client) | This series |
 | --- | --- | --- |
 | Episodes | 60 | **36** |
-| Episode length | 90 to 120 s | **About 100 s** (90 to 110) |
-| Total | 90 to 120 min | **60 min** |
+| Episode length | 90 to 120 s | **About 100 s** (as scripted: 1:31 to 2:05, average 1:46) |
+| Total | 90 to 120 min | **60 min** (as scripted: 63:47 with cards; trim about 4 min in the edit) |
 | Act turns | Episodes 10, 25, 40, 52 | **Episodes 6, 15, 24, 31** |
 | Free episodes | 1 to 8 | **1 to 5.** The paywall lands on episode 6, the first big reveal |
 | Rating | 18+ gated, Fire | 18+ gated, Fire |
@@ -100,8 +100,8 @@ Savio. Lourdes's colour is **oxblood**: ivory stays Augustine's.
 | L17 | The ship's old engine room and the disused 2006 cash cage | 25, 28, 29 |
 | L18 | The ferry wheelhouse, at dawn | 26 |
 | L19 | The private VIP salon, deck 3, set for the New Year's Eve game | 31 to 34 |
-| L20 | Police lock-up visiting room, Panjim | 36 |
-| L21 | Zane's cabin, deck 3: a narrow bunk, charts, a desk lamp | 6 |
+| L20 | Police lock-up visiting room, Panjim | 35, 36 |
+| L21 | Zane's cabin, deck 3: a narrow bunk, charts, a desk lamp | 6, 35 |
 | L22 | Fontainhas lane and coastal road by motorbike, dusk | 4 |
 
 ---

@@ -696,10 +696,8 @@ coverage. Shot 7 (low angle up to him) keeps the gold balcony rail in the bottom
 - Mario's old dealer badge sits on the desk to the **left** of the jog wheel.
 - Lit almost entirely by the monitors: grey-blue light on his face, the room around him near black.
 
-> **Script change needed:** teaser v2 shot 24 shows the changing room on a monitor. A camera inside a staff
-> changing room is a privacy problem in-world and off-putting on screen. Change shot 24 to the
-> **corridor camera:** Zane coming out of the changing-room door, straightening his shirt, Rhea's key card
-> in his hand. It keeps the beat and adds the key card evidence.
+> **Continuity rule:** no camera in the series looks inside the changing room. Teaser v2 respects this:
+> shot 24 is the freeze-frame on Rhea's earring at table 4 (middle row, second from left).
 
 **Plate prompt:**
 > A real photograph, NOT an illustration. A small windowless CCTV surveillance room on an old ship. A wall of
@@ -898,10 +896,9 @@ Everyone should look as if they've been awake since yesterday.
 
 ### Still to lock before generation
 
-1. **Change teaser shot 24** to the corridor camera (see L4).
-2. **Clear the ship's name** against real Goa casino vessels.
-3. **Get the screenplay for episode 1**, which the assessment wants before faces are final.
-4. **Write the casino mechanics continuity sheet** for the series: which cards are dealt in each hand,
+1. **Clear the ship's name** against real Goa casino vessels.
+2. **Get the screenplay for episode 1**, which the assessment wants before faces are final.
+3. **Write the casino mechanics continuity sheet** for the series: which cards are dealt in each hand,
    chip counts per scene. The teaser only needs the props table above.
 
 ---
@@ -909,9 +906,8 @@ Everyone should look as if they've been awake since yesterday.
 # Part D. Open items before generation
 
 1. **Credits:** about 2,450 Higgsfield credits in total (about 2,200 for video with retries, 150 to 250 for the reference bible and keyframes). The balance is 0.
-2. **Shot 24:** change it from a monitor showing the changing room to the corridor camera (Part C, L4). The script in Part A still has the old version.
-3. **Konkani lines** ("Dev borem korum", "Naka", "Pai") need a native Goan speaker to check them.
-4. **The ship's name**, *Dona Esperança*, needs checking against real Goa casino vessels.
-5. **The card and chip inserts** (shots 1, 6, 23, 24) need one small tabletop shoot or compositing.
-6. **The episode 1 screenplay**, which the assessment wants before the faces are final.
-7. **Running time:** as written the script probably runs 95 to 100 seconds. Trim shot 8 (Joel) if it must be 90.
+2. **Konkani lines** ("Dev borem korum", "Naka", "Pai") need a native Goan speaker to check them.
+3. **The ship's name**, *Dona Esperança*, needs checking against real Goa casino vessels.
+4. **The card and chip inserts** (shots 1, 6, 23, 24) need one small tabletop shoot or compositing.
+5. **The episode 1 screenplay**, which the assessment wants before the faces are final.
+6. **Running time:** as written the script probably runs 95 to 100 seconds. Trim shot 8 (Joel) if it must be 90.

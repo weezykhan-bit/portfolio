@@ -2,7 +2,7 @@
 ## Sample teaser: "Do Baar" (Twice)
 
 Vertical 9:16 · about 90 seconds · 26 shots · Hinglish with English subtitles · 16+ (Smoulder)
-**Status: chosen as the client sample (22 Dec 2026).** Builds on the 60-second teaser (`panjim-teaser-60s.md`) and adds a full hot scene as the quality showcase.
+**Status: superseded by `panjim-teaser-sample-script-v2.md`, which is rewritten from the character-arc assessment.** Builds on the 60-second teaser (`panjim-teaser-60s.md`) and adds a full hot scene as the quality showcase.
 Cast, costumes and face anchors: `panjim-face-sheets-and-voices.md`.
 
 **Heat code:** fully clothed throughout, no exposure, adults only. The heat comes from touch, breath,

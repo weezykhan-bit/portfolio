@@ -214,6 +214,71 @@ coverage. Shot 7 (low angle up to him) keeps the gold balcony rail in the bottom
 
 ---
 
+---
+
+### L7 (dusk variant). Fernandes home, kitchen, at dusk
+
+**Used in:** episode 1, shots S03 to S08. Same room and layout as L7; only the light changes.
+
+**Plate prompt:**
+> Same as the L7 plate, but at dusk: deep blue light through the window grille, one warm tungsten bulb just
+> switched on over the table, a steel tiffin box and tablets on the table, a black waistcoat over a chair.
+
+---
+
+### L8. Casino jetty and launch boat
+
+**Used in:** episode 1, shots S09 to S15.
+
+- A wooden jetty on the Panjim waterfront under orange sodium lamps. A small open launch boat with a canvas
+  roof, a rope rail and a diesel engine at the stern ferries players out to the ship.
+- **Direction (FIXED):** the launch heads **away from camera toward the ship**, which is ahead and screen-right.
+  Passengers stand facing the ship.
+- At the ship: a steel boarding ladder with a rope rail runs up the hull to an open door spilling gold light.
+
+**Plate prompt:**
+> A real photograph at night, NOT an illustration. A wooden river jetty under orange sodium streetlamps, a small
+> open launch boat with a canvas roof and a rope rail tied alongside. Across the wide black river, a three-deck
+> ship lit warm gold. Wet planks, coiled ropes, humid haze. No people. No text, no logos. 28mm.
+
+---
+
+### L9. Service stairwell
+
+**Used in:** episode 1, shots S27 to S36.
+
+- A steep, narrow steel stairwell between deck 1 and deck 2, about 70 cm wide: **too narrow for two people to
+  pass without touching.** Painted pipes along one wall, a rope handrail on the other.
+- One caged **oxblood emergency light** on the wall at the landing. No other light.
+- **No camera** covers this stairwell. Zane checked three weeks before episode 1; this stays true for the series.
+- **Camera line:** Rhea comes down from above; at the landing she's screen-left, Zane screen-right.
+
+**Plate prompt:**
+> A real photograph, NOT an illustration. A steep, very narrow steel ship's stairwell between decks, painted
+> pipes running along one wall, a rope handrail on the other, a small landing at the bottom. Lit only by one
+> caged red emergency light on the wall, deep shadows, slight condensation on the metal. No people. No text.
+> 28mm, low angle from the landing looking up the stairs.
+
+---
+
+### L10. Augustine's office, deck 3
+
+**Used in:** episode 1, shots S37 to S43.
+
+- A former stateroom. Warm ivory (#E8DFCC) walls, dark carved rosewood Portuguese-era furniture, a brass desk
+  lamp, a framed old photograph of the ship (contents not readable), a tall window over the river.
+- A side table with a glass bottle of feni and small glasses, **screen-left of the window.**
+- The door is on the opposite wall to the window. Zane enters and stands in the doorway; Augustine stays by the window.
+- It is the only room on the ship that is lit like the D'Souza family house: ivory, calm, expensive.
+
+**Plate prompt:**
+> A real photograph at night, NOT an illustration. A ship's stateroom converted into a private office: warm ivory
+> walls, dark carved rosewood colonial Portuguese furniture, a leather-topped desk with a brass lamp, a side
+> table with a glass bottle of clear liquor and two small glasses, a tall window looking out on a black river with
+> gold reflections. Warm lamp light, calm and expensive. No people. No text. 28mm.
+
+---
+
 ### Series locations (not in the teaser; build when episode scripts need them)
 
 From the assessment's list, each to get the same treatment (floor plan, fixed items, plate prompt):

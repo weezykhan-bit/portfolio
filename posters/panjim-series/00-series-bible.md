@@ -18,8 +18,8 @@ shots S01 to S63, which are now episodes 1 to 3.
 | | Slate (sent to client) | This series |
 | --- | --- | --- |
 | Episodes | 60 | **36** |
-| Episode length | 90 to 120 s | **About 100 s** (as scripted: 1:31 to 2:05, average 1:46) |
-| Total | 90 to 120 min | **60 min** (as scripted: 63:47 with cards; trim about 4 min in the edit) |
+| Episode length | 90 to 120 s | **About 100 s** (as scripted: 1:31 to 1:48, average 1:40) |
+| Total | 90 to 120 min | **60 min** (as scripted: 59:55 with cards, after the 22 Dec trim) |
 | Act turns | Episodes 10, 25, 40, 52 | **Episodes 6, 15, 24, 31** |
 | Free episodes | 1 to 8 | **1 to 5.** The paywall lands on episode 6, the first big reveal |
 | Rating | 18+ gated, Fire | 18+ gated, Fire |

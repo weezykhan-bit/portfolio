@@ -293,7 +293,7 @@ MOTION: He rakes the chips in slowly, the smile widening slightly. He glances up
 **Action:** Augustine moves up the floor in ivory linen like a parish priest at a wedding. He stops Joel at the bar.
 > **AUGUSTINE**: Joel! Your daughter's First Communion, how did it go? *(Joel beams.)* Dev borem korum. *(God bless.)*
 ```text
-IMAGE: L2, the casino floor. AUGUSTINE, 62, silver hair combed back, neat silver moustache, ivory linen suit, walks between the tables toward camera, smiling warmly, one hand raised in greeting toward JOEL, 25, a young waiter in a charcoal waistcoat holding a tray at the bar. Gold light, haze, tables soft behind. 35mm.
+IMAGE: L2, the casino floor. AUGUSTINE, 62, silver hair combed back, neat silver moustache, ivory linen suit, walks between the tables toward camera, smiling warmly, one hand raised in greeting toward JOEL, 33, a waiter in a charcoal waistcoat holding a tray at the bar. Gold light, haze, tables soft behind. 35mm.
 MOTION: Camera walks backward ahead of Augustine. He reaches Joel and pats his shoulder. Joel beams.
 ```
 

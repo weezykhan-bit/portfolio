@@ -19,7 +19,7 @@ References: characters in `panjim-face-sheets-and-voices.md`, locations (L1 to L
 owner's son, or the owner, who has been one move ahead of her family for years.
 
 **Cast:** Rhea Fernandes (28, dealer), Zane D'Souza (32, the owner's son), Augustine D'Souza (62, the owner),
-Mario Pereira (40, surveillance chief, former dealer), Francis Fernandes (63, Rhea's father), Joel (25, waiter).
+Mario Pereira (40, surveillance chief, former dealer), Francis Fernandes (63, Rhea's father), Joel (33, waiter).
 
 **Music:** one cue throughout. A low synth pulse with a slow ghatam pattern under it and a single mandolin line
 (a nod to Goan mando) that only enters in the changing room. The pulse drops out twice: at the hair-down shot

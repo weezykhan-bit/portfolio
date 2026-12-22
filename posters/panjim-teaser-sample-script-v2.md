@@ -43,7 +43,7 @@ imperfections, sweat, fabric creases and uneven practical light.
 - **AUGUSTINE D'SOUZA, 62:** the owner. Ivory linen suit, warm medium-brown Goan skin, silver hair, the manners of a parish priest.
 - **MARIO PEREIRA, 40:** surveillance chief and former dealer. Lean, neat grey shirt, reading glasses pushed into his hair.
 - **FRANCIS FERNANDES, 63:** Rhea's father. Cardigan over a vest, steady hands.
-- **JOEL, 25:** a waiter.
+- **JOEL, 33:** a waiter.
 
 ---
 

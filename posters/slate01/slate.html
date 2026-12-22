@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Slate 01: Fifteen vertical originals</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+:root{--bg:#160a0f;--pan:#22111a;--pan2:#2d1622;--ink:#f6e9e4;--mut:#c8acaf;--acc:#ff5a3c;--line:#4a2735;--rose:#e9a3ae;--ai:#7fd1c7}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;padding:56px 64px;background:var(--bg)}
+h1,h2,h3{font-family:Gloock,serif;font-weight:400;margin:0}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font-size:11px;color:var(--mut);letter-spacing:.06em}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:6px}
+.tag.ai{color:#0f2421;background:var(--ai);border-color:var(--ai)}
+.tag.live{color:#2a0b05;background:var(--acc);border-color:var(--acc)}
+.tag.hot{color:var(--rose);border-color:var(--rose)}
+/* cover */
+.cover{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;padding:0}
+.cover .l{padding:64px 0 64px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-size:92px;line-height:.95;margin-top:18px}
+.cover .sub{font-size:22px;color:var(--mut);margin-top:22px;line-height:1.4;max-width:520px}
+.cover .meta{font-size:14px;color:var(--mut);line-height:1.7}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:720px;padding:0}
+.strip img{width:100%;height:100%;object-fit:cover}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:16px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:0 10px 8px;border-bottom:1px solid var(--line)}
+td{padding:5px 10px;border-bottom:1px solid #2b1520;vertical-align:top}
+td.t{font-family:Gloock,serif;font-size:16px;white-space:nowrap}
+td.n{color:var(--mut);width:34px}
+td .tag{padding:1px 8px;font-size:10px}
+td .tr{display:inline;margin-left:8px;font-family:"Instrument Sans";font-size:11px;color:var(--mut)}
+/* format */
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:30px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p,.card li{font-size:14.5px;line-height:1.55;color:#ead8d4;margin:0 0 8px}
+.card ul{padding-left:18px;margin:0}
+/* feature */
+.feat{display:grid;grid-template-columns:372px 1fr;gap:44px;padding:44px 64px 56px}
+.feat img{width:372px;height:620px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.feat h2{font-size:58px;line-height:1;margin:10px 0 4px}
+.feat .tr{color:var(--mut);font-size:15px;margin-bottom:14px}
+.log{font-size:19px;line-height:1.5;margin:14px 0 18px;max-width:700px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px}
+.lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:6px}
+.txt{font-size:13.5px;line-height:1.55;color:#ead8d4}
+.castl{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.5;color:#ead8d4}
+.castl b{color:var(--ink);font-weight:600}
+/* duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
+.duo .card{padding:20px 24px;height:570px;position:relative}
+.duo h2{font-size:40px;line-height:1;margin:10px 0 2px}
+.duo .tr{color:var(--mut);font-size:13px}
+.duo .log{font-size:15.5px;margin:12px 0 14px}
+.duo .grid2{gap:12px 22px}
+.duo .txt,.duo .castl{font-size:12.5px}
+.card ul.castl{padding-left:0}
+.card .castl li{font-size:inherit;margin:0 0 3px;line-height:1.4}
+.duo .log{font-size:14.5px}
+.note{font-size:12px;color:var(--mut);line-height:1.5}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+ <div class="l">
+  <div>
+   <div class="kick">Slate 01 · Vertical originals</div>
+   <h1>Fifteen<br>hot stories<br>to open with</h1>
+   <p class="sub">Steamy romance and crime for 9:16 phones and Indian audiences: ten fully AI-generated, five live action. Sixty episodes each.</p>
+  </div>
+  <div class="meta">Confidential draft for discussion · December 2026<br>Key art shown is AI-generated concept art for mood and casting direction.</div>
+ </div>
+ <div class="strip"><img src="./raakh.jpg"><img src="./panjim.jpg"><img src="./badle.jpg"><img src="./sona.jpg"></div>
+</section>
+
+<!-- 2 AT A GLANCE -->
+<section class="page">
+ <div class="kick">The slate at a glance</div>
+ <h2 style="font-size:36px;margin-top:6px">15 hot titles, two production tracks</h2>
+ <table id="glance"><thead><tr><th>#</th><th>Title</th><th>Genre</th><th>Language</th><th>Track</th><th>Rating / heat</th></tr></thead><tbody></tbody></table>
+ <div class="foot"><span>Slate 01</span><span>02</span></div>
+</section>
+
+<!-- 3 FORMAT -->
+<section class="page">
+ <div class="kick">How we make them</div>
+ <h2 style="font-size:40px;margin-top:8px">Format, tracks and rules</h2>
+ <div class="cols">
+  <div class="card"><h3>The format</h3><ul>
+   <li>60 episodes per title, 90 to 120 seconds each, shot or generated for 9:16.</li>
+   <li>Each episode ends on a hook. Acts turn at episodes 10, 25, 40 and 52.</li>
+   <li>Free episodes 1 to 8; the paywall lands on the first big reveal.</li>
+   <li>Full 60-episode beat sheets exist for the pilots and come with this deck on request.</li></ul></div>
+  <div class="card"><h3>Two tracks</h3>
+   <p><span class="tag ai">Full AI</span> Hot stories set where a camera is costly: casino ships, flights to Dubai, palace hotels, coal mines, rallies, concerts. Heat comes from looks and near-misses, and the intimate beats are implied and cut away. Faces are locked from reference sheets so they hold across 60 episodes.</p>
+   <p><span class="tag live">Live action</span> The most intimate two-handers, where touch and chemistry carry the scene. AI still looks uncanny in close physical contact, so these go to real actors with small crews.</p></div>
+  <div class="card"><h3>Ground rules</h3><ul>
+   <li>No nudity on any title. Heat comes from light, rain, closeness and eye contact.</li>
+   <li>All leads are adults; consent is on screen.</li>
+   <li>"Fire" titles carry an 18+ gate inside the app; promos use their milder scenes so ads clear review.</li>
+   <li>Every AI title carries a visible AI-generated label, as the February 2026 IT Rules amendment requires.</li>
+   <li>Heat levels: Smoulder (16+, tension and near-misses) and Fire (18+ gated, implied intimacy).</li></ul></div>
+ </div>
+ <div class="foot"><span>Slate 01</span><span>03</span></div>
+</section>
+
+<div id="features"></div>
+<div id="duos"></div>
+
+<!-- LAST -->
+<section class="page" id="last">
+ <div class="kick">Next steps</div>
+ <h2 style="font-size:40px;margin-top:8px">What we need from you</h2>
+ <div class="cols">
+  <div class="card"><h3>Pick the first wave</h3><p>Choose three to five titles to develop first. Our suggestion: <b>Badle Ki Dulhan</b> and <b>Nagpur Express</b> on the live track, <b>Panjim After Midnight</b> and <b>Sona Chaandi</b> on the AI track.</p><p>Each pick moves to full scripts for episodes 1 to 10 and a 60-second teaser.</p></div>
+  <div class="card"><h3>Lock the look</h3><p>For AI titles we build a character face sheet per lead and lock it before episode 1, so faces stay identical across the run.</p><p>For live titles we share a casting brief and a look-book built from the key art here.</p></div>
+  <div class="card"><h3>Agree the numbers</h3><p>Per-title budget, delivery dates and language versions depend on the titles you pick and how many dubs you want. We'll quote once the first wave is set.</p><p class="note" style="margin-top:14px">Key art in this deck is concept art made with AI image tools. It shows tone, wardrobe and casting direction, not final cast.</p></div>
+ </div>
+ <div class="foot"><span>Slate 01</span><span id="lastno"></span></div>
+</section>
+
+<script>
+const T=[
+["Raakh","Ash","Romantic crime thriller","Hindi","live","16+ · Smoulder",
+"A customs officer takes her first bribe from the smuggler she loved at nineteen. Each container he moves through her dock binds them closer and puts her brother's life on the scale.",
+"Mumbai's container port in monsoon: sodium light, wet steel, night shifts.",
+[["Ira Sawant, 29","customs officer, our lead"],["Kabir Rane, 31","runs freight for the syndicate; her first love"],["Mai Deshmukh, 63","the syndicate's head"],["Neel Sawant, 24","Ira's brother, deep in debt"]],
+"Episode 1 ends with Ira's hand closing on the envelope while Kabir watches from the rain.",
+"Live action. A slow-burn two-hander in real rain lives on real faces and real chemistry.",
+"Women 22 to 40, Hindi-belt metros and tier-2 cities.","raakh"],
+["Badle Ki Dulhan","The Revenge Bride","Revenge romance","Hindi","live","18+ gated · Fire",
+"A woman marries the businessman who drove her father to suicide, planning to ruin him from inside his house. On the wedding night her plan fails for the first time.",
+"A South Delhi business dynasty: farmhouse weddings, glass towers, old money.",
+[["Tara, 27","the bride with a plan"],["Aryan Oberoi, 35","the husband she came to destroy"],["Sunanda Oberoi, 60","his mother, who suspects Tara from day one"],["Vikram Oberoi, 30","Aryan's half-brother, who wants the company"]],
+"Wedding night: Tara reaches for Aryan's phone, and he's already holding the file on her father.",
+"Live action. The genre runs on close-ups and tension between two people in one locked room.",
+"The core micro-drama buyer: women 25 to 45, all India.","badle"],
+["Nagpur Express","","Assassin romance","Hindi","live","18+ gated · Fire",
+"A contract killer and her target share a first-class coupe for eighteen hours. She has until Itarsi to finish the job. He worked out who she is at Bhopal.",
+"One overnight train across central India, one locked two-berth coupe.",
+[["Zara, 30","the contract killer"],["Advait, 34","her target, a lawyer holding a witness file"],["Madam, 58","the woman who hired Zara"],["TT Gupta, 50","the ticket checker who keeps knocking"]],
+"At Bhopal, Advait pours her a drink and says her real name. She hasn't told it to anyone in nine years.",
+"Live action. Two actors and one coupe set: very cheap to shoot, all heat and tension.",
+"Women and men 22 to 40. The thriller pulls in male viewers the other romances don't.","nagpur"],
+["Mafia Ki Bahu","The Mafia's Daughter-in-Law","Crime romance","Hindi","live","18+ gated · Fire",
+"An undercover cop marries the heir of a Bhopal crime family to bring it down. Her husband found out on the wedding night and said nothing.",
+"Old Bhopal havelis, sand-mining trucks, a family hotel that launders the rest.",
+[["Meera Tomar, 27","crime branch sub-inspector, undercover"],["Vikrant Thakur, 32","the younger son, who runs the one honest hotel"],["Rajmata Saroj Thakur, 58","the matriarch"],["Ranveer Thakur, 38","the elder son: sand and liquor"]],
+"Episode 1 cuts from the wedding pheras to Vikrant quietly reading her police ID.",
+"Live action. Wedding and family scenes are cheap to shoot and look better real.",
+"Women 22 to 45, MP, UP, Rajasthan, Delhi NCR."],
+["Teen Raatein","Three Nights","Road romance","Hindi","live","18+ gated · Fire",
+"To cross a rival's territory, a getaway driver poses as the husband of a runaway bride for three nights. One room, one bed, and the rule she sets on night one.",
+"Rajasthan highways: dhabas, desert motels, a wedding the bride walked out of.",
+[["Gauri, 26","the runaway bride"],["Kartik, 30","the getaway driver paid to get her across"],["Bhanwar Singh, 55","the groom's father and highway strongman"],["Dilawar, 35","the tracker he sends after them"]],
+"Night one: she draws a line down the middle of the bed. By episode 3 she's the one who crosses it, hiding from Dilawar.",
+"Live action. Three nights, two actors, a handful of locations.",
+"Women 20 to 35, heavy on Instagram and YouTube Shorts."],
+["Panjim After Midnight","","Casino crime romance","Hindi, English","ai","18+ gated · Fire",
+"A croupier on a floating casino counts cards for the owner's son to clear her father's debt. One more winning night frees her, and ends the only nights she looks forward to.",
+"A floating casino on the Mandovi at 2 a.m.: emerald baize, gold light, river fog.",
+[["Rhea, 28","croupier who counts cards"],["Zane D'Souza, 32","the owner's son, playing against his father"],["Augustine D'Souza, 62","the owner"],["Mario, 30","the pit boss who's watching the numbers"]],
+"Zane wins big on Rhea's table. Mario rewinds the CCTV and freezes on her hand.",
+"Full AI. A working casino ship full of extras is the costliest set on this slate to shoot live.",
+"Urban 21 to 38, Goa-and-glamour aspiration.","panjim"],
+["Sona Chaandi","Gold, Silver","Smuggling romance","Malayalam","ai","16+ · Smoulder",
+"An air hostess flies gold home from Dubai in the heels of her shoes. The revenue officer who boards her flight every Thursday has started watching her instead of her bags.",
+"Night flights between Dubai and Kochi, airport lounges, a gold souk.",
+[["Anjali, 29","air hostess and gold carrier"],["Rohan Menon, 33","revenue intelligence officer"],["Kunjumon, 50","the Dubai gold dealer who runs her"],["Tessa, 27","fellow crew, who wants Anjali's route"]],
+"Rohan stops her at the green channel, kneels and takes off her shoe. Then he puts it back on and lets her go.",
+"Full AI. Aircraft cabins, airports and Dubai can't be shot cheaply or legally on a micro budget.",
+"Malayali viewers in Kerala and the Gulf, 22 to 40. Dubs well to Hindi and Tamil.","sona"],
+["Mehendi Raat","Henna Night","Wedding thriller romance","Hindi","ai","16+ · Smoulder",
+"The hitman hired to stop a Jaipur wedding poses as the henna artist. By the time his design reaches the bride's wrist, he has decided to steal her instead.",
+"A four-day Jaipur haveli wedding: courtyards, marigolds, five hundred guests.",
+[["Kabir Shekhawat, 31","the hitman with henna cones"],["Riddhima, 26","the bride he's paid to stop"],["Thakur Mahendra Singh, 60","her father"],["Yash, 30","the groom, who hired the hitman himself"]],
+"He hides a message in the henna on her palm. She reads it in the mirror: RUN TONIGHT.",
+"Full AI. Big-fat-wedding crowds and haveli sets at scale.",
+"Women 20 to 40, the wedding-season audience."],
+["Jheel","Lake","Palace-hotel romance","Hindi","ai","16+ · Smoulder",
+"An Udaipur hotel heiress hires a new waiter who turns out to be the buyer trying to take her hotel with dirty money. She finds out after she kisses him.",
+"A lake palace hotel in Udaipur: boats at dusk, mirrored suites, a debt-ridden family.",
+[["Devika Rathore, 29","the heiress keeping the hotel alive"],["Samar, 33","the 'waiter' who is really the buyer"],["Rani Sa, 64","her grandmother, who wants to sell"],["Oberoi, 50","the financier behind Samar"]],
+"Episode 1 ends on the kiss on the jetty, and his phone lighting up: 'Has she signed yet?'",
+"Full AI. Lake-palace luxury that would cost lakhs a day to hire.",
+"Women 22 to 45; the luxury-escape audience."],
+["Kaali Saree","The Black Saree","Gang widow romance","Bengali","ai","18+ gated · Fire",
+"A widow takes her murdered husband's seat at the head of a Howrah jute-mill gang. The rival who ordered the killing wants the mill first, and then he wants her.",
+"Howrah jute mills, the Ganga at night, Durga Puja crowds.",
+[["Mohini Das, 34","the widow who takes the chair"],["Arko Sen, 38","the rival who ordered the hit"],["Bapi-da, 55","her husband's loyal number two"],["Tanushree, 30","her sister-in-law, who wanted the chair"]],
+"At the funeral, Arko drapes a black saree over her shoulders, his gift. She wears it to his office the next day.",
+"Full AI. Mills, river and Puja crowds; intimate scenes kept to implication and shadow.",
+"Bengali viewers 25 to 50, in Bengal and abroad."],
+["Koyla","Coal","Promised-bride revenge romance","Hindi","ai","18+ gated · Fire",
+"A murdered union leader's daughter was promised as a child to the son of the family that killed him. Fifteen years later he arrives in Dhanbad to keep the promise.",
+"Dhanbad coalfields: fires burning underground, black dust, mafia family compounds.",
+[["Sunaina, 25","the union leader's daughter"],["Rudra Singh, 30","the son who comes back for her"],["Babu Rajendra Singh, 62","his father, the coal king"],["Comrade Lal, 58","her father's old ally"]],
+"Rudra arrives with the wedding shagun. Sunaina takes it, and hides a knife in the plate.",
+"Full AI. Open-cast mines and underground fires can't be shot safely or cheaply.",
+"Hindi belt, 20 to 45; coal-belt crime fans who want a love story."],
+["Lal Batti","Red Beacon","Political thriller romance","Hindi","ai","18+ gated · Fire",
+"An MLA's wife and her husband's head of security keep each other's secrets. Before the election, the MLA orders him to make her disappear.",
+"Indore in election season: rallies, convoys, a bungalow with too many guards.",
+[["Gayatri Chauhan, 36","the MLA's wife"],["Shekhar Rawat, 38","head of security"],["MLA Narendra Chauhan, 48","her husband"],["Pinky, 24","the party's social-media girl, who sees everything"]],
+"The order comes by voice note. Shekhar plays it to Gayatri, in her car, with the engine running.",
+"Full AI. Rallies of thousands and convoys at night.",
+"Adults 25 to 50; strong pull in MP, UP and Rajasthan."],
+["Hawala","","Long-distance crime romance","Gujarati, Hindi","ai","16+ · Smoulder",
+"The quiet accountant of an Ahmedabad hawala network meets the Dubai collector she has spoken to on the phone for six years. She knew his voice, and nothing prepared her for the rest of him.",
+"Ahmedabad's pol houses and Dubai's towers, joined by one phone line.",
+[["Hetal Shah, 32","the network's accountant"],["Imran Qureshi, 36","the Dubai collector"],["Sheth Jayantilal, 65","the boss who runs both of them"],["ED officer Kulkarni, 40","the agent closing in"]],
+"Six years of calls. Then he walks into her office in Ahmedabad and she recognises him before he speaks.",
+"Full AI. Dubai interiors and skyline without flying a crew.",
+"Gujarati audiences in India and the diaspora, 25 to 45."],
+["Sangmarmar","Marble","Enemies-to-lovers romance","Hindi","ai","16+ · Smoulder",
+"An architect restoring a temple must buy stone from the quarry lord who blasted her village. He sells to her only in person, and only at night.",
+"Makrana marble quarries under floodlights; white dust, deep pits, a ruined village.",
+[["Ira Bhati, 30","the restoration architect"],["Vir Pratap, 35","the quarry lord"],["Dadi, 80","her grandmother, who lost her home to his blasts"],["Lakhan, 40","Vir's foreman, who did the blasting"]],
+"Night one at the quarry: he names his price, and it isn't money. She pays in time, one night of drawings a week.",
+"Full AI. Floodlit quarries at night with heavy machinery.",
+"Women 22 to 40; the enemies-to-lovers crowd."],
+["Shillong Nights","","Rock-and-smuggling romance","English, Hindi","ai","16+ · Smoulder",
+"A Shillong rock singer moves packages across the border in her band's drum cases. The customs officer who checks them at every gig is her biggest fan.",
+"Shillong's live-music scene, misty hill roads, the border checkpost at Dawki.",
+[["Iba Lyngdoh, 26","the band's singer"],["Rahul Thapa, 29","customs officer and her biggest fan"],["Bah Kong, 45","the man who fills the drum cases"],["Dena, 24","her drummer, who doesn't know"]],
+"Rahul opens the drum case, sees the package and asks her to sign his ticket stub.",
+"Full AI. Concerts, crowds and the hills at night.",
+"Urban 18 to 30; music-led, strong in the Northeast and the metros."],
+];
+const order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const trackTag=t=>t==='ai'?'<span class="tag ai">Full AI</span>':'<span class="tag live">Live action</span>';
+const heatTag=r=>`<span class="tag ${/Fire|Smoulder/.test(r)?'hot':''}">${esc(r)}</span>`;
+// glance table
+document.querySelector('#glance tbody').innerHTML=T.map((x,i)=>`<tr><td class="n">${String(i+1).padStart(2,'0')}</td><td class="t">${esc(x[0])}${x[1]?`<span class="tr">${esc(x[1])}</span>`:''}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td><td>${trackTag(x[4])}</td><td>${esc(x[5])}</td></tr>`).join('');
+let pg=4;const foot=()=>`<div class="foot"><span>Slate 01</span><span>${String(pg++).padStart(2,'0')}</span></div>`;
+const body=(x,full)=>`
+ <div style="margin-top:${full?2:0}px">${trackTag(x[4])}${heatTag(x[5])}<span class="tag">${esc(x[3])}</span><span class="tag">${esc(x[2])}</span><span class="tag">60 × 90–120s</span></div>
+ <p class="log">${esc(x[6])}</p>
+ <div class="grid2">
+  <div><div class="lab">World</div><div class="txt">${esc(x[7])}</div></div>
+  <div><div class="lab">The hook</div><div class="txt">${esc(x[9])}</div></div>
+  <div><div class="lab">Characters</div><ul class="castl">${x[8].map(c=>`<li><b>${esc(c[0])}</b>, ${esc(c[1])}</li>`).join('')}</ul></div>
+  <div><div class="lab">Why this track</div><div class="txt">${esc(x[10])}</div><div class="lab" style="margin-top:12px">Audience</div><div class="txt">${esc(x[11])}</div></div>
+ </div>`;
+const feats=T.filter(x=>x[12]);const rest=T.filter(x=>!x[12]);
+document.getElementById('features').outerHTML=feats.map(x=>`<section class="page feat"><img src="./${x[12]}.jpg"><div>
+ <div class="kick">Featured · ${x[4]==='ai'?'Full AI':'Live action'} · No. ${String(T.indexOf(x)+1).padStart(2,'0')}</div>
+ <h2>${esc(x[0])}</h2><div class="tr">${esc(x[1]||'')}</div>${body(x,true)}</div>${foot()}</section>`).join('');
+let duo='';for(let i=0;i<rest.length;i+=2){const pair=rest.slice(i,i+2);
+ duo+=`<section class="page"><div class="kick">${pair.every(x=>x[4]==='live')?'Live action':pair.every(x=>x[4]==='ai')?'Full AI':'The slate'}</div><div class="duo">${pair.map(x=>`<div class="card"><div class="note">No. ${String(T.indexOf(x)+1).padStart(2,'0')}</div><h2>${esc(x[0])}</h2><div class="tr">${esc(x[1]||' ')}</div>${body(x,false)}</div>`).join('')}</div>${foot()}</section>`;}
+document.getElementById('duos').outerHTML=duo;
+document.getElementById('lastno').textContent=String(pg).padStart(2,'0');
+</script>
+</body></html>

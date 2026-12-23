@@ -192,5 +192,5 @@ and cut away. No nudity, ever.**
 
 About 3,600 seconds of video. At the 17 Dec Higgsfield quote (Seedance 2.5, 720p, 7 credits a second): about
 25,000 credits if every clip works first time, **roughly 88,000 with retries**, plus about 1,500 for references and
-plates. Episodes 1 to 3 (about 4 minutes, roughly 6,000 credits with retries; most of their shots are already prompted)
+plates. Episodes 1 to 3 (4:42, roughly 6,900 credits with retries; most of their shots are already prompted)
 are the place to prove the look before committing to the rest.

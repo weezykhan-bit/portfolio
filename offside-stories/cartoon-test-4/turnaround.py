@@ -5,7 +5,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 import lib
 from lib import *
 
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(lib.HERE, 'work/turnaround_raw.png')
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(lib.HERE, 'work/turnaround2_raw.png')
 sc = setup_render(1800, 1100, samples=24, line=2.6)
 world(PAPER, 1.0)
 views = [(0, 'front'), (90, 'side'), (180, 'back'), (-140, 'three-quarter')]

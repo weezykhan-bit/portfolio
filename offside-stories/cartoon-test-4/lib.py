@@ -208,7 +208,7 @@ def apply_pose(arm, pose, extra=None):
 
 def place(arm, x, y, yaw_deg, z=0.0):
     """yaw 0 = facing +Y, positive yaw turns toward -X (counter-clockwise from above)."""
-    arm.location = (x, y, z)
+    arm.location = (x, y, z + LEG_LIFT)
     arm.rotation_euler = (0, 0, math.pi + math.radians(yaw_deg))
 
 
@@ -230,7 +230,37 @@ def _dominant(obj):
     return dom
 
 
-def _shell(src, name, keep_face, planes, inflate, close_torso=False, skirt=None):
+def _fill_concave(bm, iters, strength=0.8):
+    """Cloth does not follow grooves: move every interior vertex outward (never inward) toward its neighbours'
+    mean, along its normal. Fills the mannequin's joint grooves and creases, leaves convex forms alone."""
+    import numpy as np
+    bm.verts.ensure_lookup_table()
+    bm.verts.index_update()
+    n = len(bm.verts)
+    ed = np.array([[e.verts[0].index, e.verts[1].index] for e in bm.edges], dtype=np.int64)
+    deg = np.maximum(np.bincount(ed.ravel(), minlength=n), 1).astype(np.float64)[:, None]
+    P = np.array([v.co[:] for v in bm.verts], dtype=np.float64)
+    fixed = np.array([v.is_boundary for v in bm.verts])
+    N = None
+    for it in range(iters):
+        if it % 6 == 0:
+            for v, p in zip(bm.verts, P):
+                v.co = p
+            bm.normal_update()
+            N = np.array([v.normal[:] for v in bm.verts], dtype=np.float64)
+        acc = np.zeros_like(P)
+        np.add.at(acc, ed[:, 0], P[ed[:, 1]])
+        np.add.at(acc, ed[:, 1], P[ed[:, 0]])
+        d = ((acc / deg - P) * N).sum(1)
+        d = np.clip(d, 0, None)
+        d[fixed] = 0
+        P += N * d[:, None] * strength
+    for v, p in zip(bm.verts, P):
+        v.co = p
+    bm.normal_update()
+
+
+def _shell(src, name, keep_face, planes, inflate, close_torso=False, skirt=None, fill=0, crotch=None, collar=None):
     """Cloth shell cut out of the body mesh in rest pose: keep faces, trim with clean planes, inflate.
     close_torso: fill the mannequin's waist/back grooves by raising each torso vertex's radius (about the
     vertical body axis) to at least its neighbours' mean, so the cloth hangs instead of hugging every groove."""
@@ -247,6 +277,12 @@ def _shell(src, name, keep_face, planes, inflate, close_torso=False, skirt=None)
     imw = mw.inverted()
     for co, no in planes:   # plane given in world space; the side the normal points to is removed
         geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=imw @ Vector(co), plane_no=(imw.to_3x3() @ Vector(no)).normalized(),
+                               clear_outer=True, clear_inner=False, dist=1e-5)
+    if collar:      # clean neckline: a tilted plane (lower at the front) applied only around the neck
+        co, no, rad = collar
+        fs = [f for f in bm.faces if all(math.hypot((mw @ v.co).x, (mw @ v.co).y) < rad for v in f.verts)]
+        geom = list({v for f in fs for v in f.verts}) + list({e for f in fs for e in f.edges}) + fs
         bmesh.ops.bisect_plane(bm, geom=geom, plane_co=imw @ Vector(co), plane_no=(imw.to_3x3() @ Vector(no)).normalized(),
                                clear_outer=True, clear_inner=False, dist=1e-5)
     bm.verts.ensure_lookup_table()
@@ -281,6 +317,20 @@ def _shell(src, name, keep_face, planes, inflate, close_torso=False, skirt=None)
         for _ in range(4):
             inner = [v for v in bm.verts if not v.is_boundary]
             bmesh.ops.smooth_vert(bm, verts=inner, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    if fill:
+        _fill_concave(bm, fill)
+        for _ in range(3):
+            inner = [v for v in bm.verts if not v.is_boundary]
+            bmesh.ops.smooth_vert(bm, verts=inner, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        for _ in range(40):      # clean the cut edges (collar, cuffs): each edge vertex to the mean of its edge neighbours
+            new = {}
+            for v in bm.verts:
+                if v.is_boundary:
+                    nb = [e.other_vert(v).co for e in v.link_edges if e.is_boundary]
+                    if len(nb) == 2:
+                        new[v] = v.co * 0.5 + (nb[0] + nb[1]) * 0.25
+            for v, c in new.items():
+                v.co = c
     if skirt:       # free-hanging hem: extrude the bottom loop straight down with a slight flare
         z_cut, z_to, flare = skirt
         for step in (0.5, 1.0):
@@ -295,8 +345,29 @@ def _shell(src, name, keep_face, planes, inflate, close_torso=False, skirt=None)
             z_cut = z_cut if step == 1.0 else z_cut
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     bm.normal_update()
+    side = {v: (1.0 if (mw @ v.co).x >= 0 else -1.0) for v in bm.verts}
     for v in bm.verts:
         v.co += v.normal * (inflate(mw @ v.co) if callable(inflate) else inflate)
+    if crotch is not None:
+        # Inflated inner thighs run into each other. Above the crotch line: cut away what crossed the middle and
+        # weld the two halves into one front panel. Below it: keep two separate legs with a small gap.
+        clamped = set()
+        for v in bm.verts:
+            w = mw @ v.co
+            if w.z >= crotch:
+                if side[v] * w.x < 0.002:
+                    v.co = imw @ Vector((0.0, w.y, w.z))
+                    clamped.add(v)
+            elif side[v] * w.x < 0.007:
+                v.co = imw @ Vector((side[v] * 0.007, w.y, w.z))
+        dead = [f for f in bm.faces if all(v in clamped for v in f.verts)]
+        bmesh.ops.delete(bm, geom=dead, context='FACES')
+        seam = [v for v in bm.verts if v.is_valid and v in clamped]
+        bmesh.ops.remove_doubles(bm, verts=seam, dist=0.012 / max(1e-9, mw.to_scale().x))
+        near = [v for v in bm.verts if abs((mw @ v.co).x) < 0.05 and (mw @ v.co).z > crotch - 0.02 and not v.is_boundary]
+        for _ in range(6):
+            bmesh.ops.smooth_vert(bm, verts=near, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     bm.to_mesh(o.data)
     bm.free()
     return o
@@ -326,7 +397,7 @@ def _print_image(surname, number, w=512, h=512):
     return img
 
 
-def _continuous_skin(arm, src, voxel=0.0055, smooth_w=36):
+def _continuous_skin(arm, src, voxel=float(os.environ.get('SKIN_VOXEL', 0.0055)), smooth_w=36, fatten=0.0, name='BodyT'):
     """The library mannequin is built from separate rigid segments with ball joints (knee, elbow, shoulder,
     waist), which open up like a crash-test dummy when posed. Fuse it into ONE continuous skin: voxel-remesh
     the T-pose body, copy the bone weights over from the nearest original surface, then blur the weights
@@ -339,6 +410,9 @@ def _continuous_skin(arm, src, voxel=0.0055, smooth_w=36):
     bpy.context.scene.collection.objects.link(tmp)
     for md in list(tmp.modifiers):
         tmp.modifiers.remove(md)
+    if fatten:      # cloth base: swell every rigid segment so they overlap; the remesh union then has no joint grooves
+        for v in tmp.data.vertices:
+            v.co = v.co + v.normal * fatten
     rm = tmp.modifiers.new('Remesh', 'REMESH')
     rm.mode = 'VOXEL'
     rm.voxel_size = voxel
@@ -349,7 +423,7 @@ def _continuous_skin(arm, src, voxel=0.0055, smooth_w=36):
     bpy.data.objects.remove(tmp, do_unlink=True)
     bm = bmesh.new()
     bm.from_mesh(me)
-    for _ in range(3):
+    for _ in range(10 if fatten else 3):
         bmesh.ops.smooth_vert(bm, verts=bm.verts[:], factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bm.to_mesh(me)
     bm.free()
@@ -384,7 +458,7 @@ def _continuous_skin(arm, src, voxel=0.0055, smooth_w=36):
         W = Wn
     # keep the 4 strongest bones per vertex
     idx = np.argsort(-W, axis=1)[:, :4]
-    o = bpy.data.objects.new('BodyT', me)
+    o = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(o)
     o.parent = arm
     o.matrix_parent_inverse = src.matrix_parent_inverse.copy()
@@ -415,15 +489,17 @@ def build_kit_templates():
     def in_shirt(c, d):
         if not (c.z > 0.88 and abs(c.x) < 0.42 and all(x in torso for x in d)):
             return False
-        return not (c.z > 1.46 and math.hypot(c.x, c.y + 0.012) < 0.082)      # neck hole
-    shirt = _shell(body, 'ShirtT', in_shirt,
+        return not (c.z > 1.46 and math.hypot(c.x, c.y + 0.012) < 0.088)      # neck hole
+    fat = _continuous_skin(arm, raw, voxel=0.007, fatten=CLOTH_FAT, name='FatT')
+    shirt = _shell(fat, 'ShirtT', in_shirt,
                    [((0, 0, 1.045), (0, 0, -1)), ((0.39, 0, 0), (1, 0, 0)), ((-0.39, 0, 0), (-1, 0, 0))],
-                   inflate=0.017, close_torso=12, skirt=(1.045, 0.925, 1.17))
+                   inflate=0.0, fill=SHIRT_FILL, skirt=(1.045, 0.915, 1.15), collar=((0, 0, 1.487), (0, 0.40, 1), 0.125))
     hips = ('pelvis', 'thigh_l', 'thigh_r', 'spine_01', 'spine_02')
-    shorts = _shell(body, 'ShortsT',
+    shorts = _shell(fat, 'ShortsT',
                     lambda c, d: all(x in hips for x in d) and 0.58 < c.z < 1.03,
                     [((0, 0, 0.640), (0, 0, -1)), ((0, 0, 0.955), (0, 0, 1))],
-                    inflate=lambda w: 0.004 + 0.026 * max(0.0, min(1.0, (0.93 - w.z) / 0.29)))
+                    inflate=lambda w: 0.012 * max(0.0, min(1.0, (0.93 - w.z) / 0.29)) - 0.030 * max(0.0, min(1.0, (w.z - 0.875) / 0.05)), fill=SHORTS_FILL)
+    fat.hide_render = True
     # UVs for the back print: planar projection from behind (figure faces +Y, so the back is the -Y half)
     me = shirt.data
     while me.uv_layers:
@@ -457,7 +533,7 @@ def build_kit_templates():
     hidden = []
     for f in bm.faces:
         ws = [mwb @ v.co for v in f.verts]
-        if all(abs(w.x) < 0.35 and 0.70 < w.z < 1.455 for w in ws):
+        if all(abs(w.x) < 0.35 and 0.70 < w.z < 1.43 for w in ws):
             hidden.append(f)
     bmesh.ops.delete(bm, geom=hidden, context='FACES')
     bm.to_mesh(body.data)
@@ -492,6 +568,33 @@ def build_kit_templates():
     return body, shirt, shorts
 
 
+# Footballer build, applied as pose-bone scale (length along the bone, thickness across it). The clips only
+# write location and rotation, so this survives every pose. Children do not inherit the scale.
+SHIRT_FILL, SHORTS_FILL, CLOTH_FAT = 8, 0, 0.018
+BUILD = {                       # bone: (length, thickness)
+    'clavicle': (0.84, 0.90), 'upperarm': (1.0, 0.84), 'lowerarm': (1.0, 0.80), 'hand': (0.90, 0.90),
+    'neck_01': (1.0, 0.90), 'spine_03': (1.0, 0.89), 'spine_02': (1.0, 0.92), 'spine_01': (1.0, 0.96),
+    'thigh': (1.045, 0.94), 'calf': (1.05, 0.94),
+}
+LEG_LIFT = 0.0                  # how much longer legs raise the hips; set by apply_build, used by place()
+
+
+def apply_build(arm):
+    global LEG_LIFT
+    for b in arm.data.bones:
+        if not any(k in b.name for k in ('index', 'middle', 'ring', 'pinky', 'thumb')):
+            b.inherit_scale = 'NONE'
+    lift = 0.0
+    for pb in arm.pose.bones:
+        key = pb.name[:-2] if pb.name[-2:] in ('_l', '_r') else pb.name
+        if key in BUILD:
+            ln, th = BUILD[key]
+            pb.scale = (th, ln, th)
+            if pb.name in ('thigh_l', 'calf_l'):
+                lift += (ln - 1) * pb.bone.length
+    LEG_LIFT = lift
+
+
 _tmpl = {}
 HAIR_P0, HAIR_N = (0, 0.085, 1.765), (0, -0.62, 0.78)
 
@@ -505,6 +608,7 @@ def make_figure(name, shirt_col, shorts_col, sock_col, surname=None, number=None
     arm.name = name
     arm.animation_data_clear()
     bpy.context.scene.collection.objects.link(arm)
+    apply_build(arm)
     tex = _print_image(surname, number) if surname else None
     mats = {
         'body': [toon(name + '_skin', SKIN, emit=0.12), toon(name + '_sock', sock_col), toon(name + '_boot', boot_col, emit=0.03),

@@ -115,7 +115,7 @@ Cartoon v collage: the two cartoon posts are compared with the Rivalry Files aro
 These override the runbook where they differ. Change them here, not in the scheduled tasks.
 
 - **Queue:** `content-queue-jan-2027.csv`. The slot is in the `platforms` column ("@ 13:12 IST" or "@ 20:12 IST"). Rows with `produce_date` equal to `publish_date` are made the same morning.
-- **Voice:** Kokoro `am_michael` at speed 1.06 (provisional, until the owner picks from `voice-audition/`). This replaces `bm_george` at 1.14 for January rows only.
+- **Voice:** Kokoro `bm_george` at speed 1.14, the voice of the first videos (owner, 2 Jan 2027: "Keep the same voice which was used earlier in the first videos"). This is final until the owner says otherwise. `am_michael` at 1.06 was a trial used on ST-32, RF-00 and LF-20 only; do not use it for new videos.
 - **Script register:** conversational, as in the audition: short spoken sentences, present tense for the action, contractions. Facts and legal wording rules are unchanged.
 - **Look:** Rivalry File, Why did they? and Match Explained rows use the photo-collage and kinetic-type style already in use for lunch pillars. Rows marked CARTOON use the cartoon-story skill. If the owner approves the 3D figure look (`cartoon-test-4/`), this line changes.
 - **Every Reel:** line 1 names two clubs (or a club and a player) with a contrast number or a stake; the last line is a share prompt aimed at one fan base.

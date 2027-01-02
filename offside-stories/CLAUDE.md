@@ -123,3 +123,4 @@ For every football video in this folder (story, rivalry, match explained, tactic
 2. Script first: hooks, script and script audit before any video file (`plan/STRATEGY-JAN-2027.md`, "Script gate").
 3. Show both clubs' crests, the player's name, and a free-licence player photo when one exists.
 4. Report which techniques were used and which were left out, with the reason.
+5. Voice: Kokoro `bm_george` at speed 1.14, the voice of the first videos (owner, 2 Jan 2027). Do not use another voice unless the owner asks.

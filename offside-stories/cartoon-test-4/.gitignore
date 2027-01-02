@@ -1,0 +1,13 @@
+*.mp4
+*.wav
+*.mp3
+.venv/
+work/
+frames/
+__pycache__/
+*.blend
+*.blend1
+*.blend[0-9]*
+assets/quaternius/*.fbx
+assets/print_*.png
+.build_start

@@ -138,3 +138,11 @@ dressing-room floor.
 - 2D (HyperFrames): a flipped, faded, slightly blurred copy of the hero element under a "floor" line,
   with a gradient mask, for covers, score reveals and trophy shots. Static transform, not per-frame.
 - Do not put reflections under body text.
+
+## Emissive bloom (owner, 2 Jan 2027)
+
+An extension of bloom (#12): the glow comes from surfaces that emit light, not from a blanket filter.
+Give floodlight banks, the scoreboard, LED ad boards, the referee's card at the hit stop and the key
+number or score an emission strength above 1 (3D: Emission on the Principled BSDF, then the compositor
+Glare node with a threshold so only emitters bloom; 2D: a bright element plus a blurred, additive
+duplicate). Threshold it so kits, skin and text do not glow. One or two emitters per shot.

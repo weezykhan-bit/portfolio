@@ -72,3 +72,22 @@ set-up, building into the twist, out or down for the last line. Duck the bed abo
 voice; target about -14 LUFS integrated, true peak under -1 dBTP.
 Music and effects must be original (code-made) or CC0 / public domain with the source recorded. No
 commercial tracks, no broadcast or crowd recordings from real matches.
+
+## Colour grading (owner, 2 Jan 2027)
+
+Every video gets a final grade as the last picture step, after compositing and before captions and
+labels are added (text, crests and the "Illustration" label are never graded: club colours must stay true).
+
+- Order: balance (white point, exposure) -> contrast curve (gentle S, keep shadow detail) -> look
+  (split tone: cool shadows, warm highlights for floodlit scenes; follow the colour script per beat) ->
+  saturation (club reds and sky blues stay clean, everything else slightly muted) -> vignette and fine grain.
+- One grade per beat, matched across cuts inside a beat so shots do not jump.
+- 3D: do it in the Blender compositor (Color Balance, RGB Curves, Hue/Saturation, Glare, Lens
+  Distortion off) or in compose.py; render with the Standard or AgX view transform and grade from there.
+- 2D (HyperFrames): one full-frame grade layer per scene above the artwork and below the captions
+  (blend-mode tint plus a fixed CSS filter on the scene container; never animate the filter per frame).
+  For real footage or photos, use the canonical treatments in the `media-use` skill's
+  references/media-treatments.md rather than improvising filters.
+- Check: skin and kit colours look right, blacks are not crushed, whites are not clipped (no large
+  areas at 0 or 255), captions still pass contrast, and the cover matches the graded video.
+- Show a before/after frame pair for each beat in the report.

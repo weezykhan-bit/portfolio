@@ -21,7 +21,13 @@ RED, SKY, YELLOW = '#C8232B', '#6CABDD', '#F4C543'
 # ---------------------------------------------------------------- materials
 
 
-def toon(name, col, emit=0.10, tex=None, ink_col='#FFFFFF', size=0.62, smooth=0.12):
+def lighter(col, k=0.5):
+    """Hex colour blended k of the way to white."""
+    h = col.lstrip('#')
+    return '#' + ''.join(f'{round(int(h[i:i + 2], 16) * (1 - k) + 255 * k):02X}' for i in (0, 2, 4))
+
+
+def toon(name, col, emit=0.10, tex=None, ink_col='#FFFFFF', size=0.62, smooth=0.12, badge=None, badge_col=None):
     """Cel-ish material: Cycles Toon BSDF + a little self-colour so night shadows stay readable.
     tex: optional RGBA image (name/number print) mixed over the base colour by its alpha."""
     m = bpy.data.materials.new(name)
@@ -50,6 +56,29 @@ def toon(name, col, emit=0.10, tex=None, ink_col='#FFFFFF', size=0.62, smooth=0.
     else:
         t.inputs['Color'].default_value = base
         e.inputs['Color'].default_value = base
+    if badge is not None:
+        # CREST SLOT. `badge` is an RGBA image mapped on the shirt's "badge" UV layer (left chest, 80 x 96 mm).
+        # badge_col given: the image is only a mask (the plain placeholder shield) filled with that colour.
+        # badge_col None: the image's own colours are used, so a real crest PNG can be dropped in later.
+        uvn = nt.nodes.new('ShaderNodeUVMap')
+        uvn.uv_map = 'badge'
+        bi = nt.nodes.new('ShaderNodeTexImage')
+        bi.image = badge
+        bi.extension = 'CLIP'
+        nt.links.new(uvn.outputs['UV'], bi.inputs['Vector'])
+        bm_ = nt.nodes.new('ShaderNodeMix')
+        bm_.data_type = 'RGBA'
+        if tex is not None:
+            nt.links.new(mix.outputs['Result'], bm_.inputs['A'])
+        else:
+            bm_.inputs['A'].default_value = base
+        if badge_col is not None:
+            bm_.inputs['B'].default_value = hexc(badge_col)
+        else:
+            nt.links.new(bi.outputs['Color'], bm_.inputs['B'])
+        nt.links.new(bi.outputs['Alpha'], bm_.inputs['Factor'])
+        nt.links.new(bm_.outputs['Result'], t.inputs['Color'])
+        nt.links.new(bm_.outputs['Result'], e.inputs['Color'])
     nt.links.new(t.outputs[0], add.inputs[0])
     nt.links.new(e.outputs[0], add.inputs[1])
     nt.links.new(add.outputs[0], out.inputs['Surface'])
@@ -397,6 +426,63 @@ def _print_image(surname, number, w=512, h=512):
     return img
 
 
+BADGE_C, BADGE_W, BADGE_H = (-0.082, 1.372), 0.080, 0.096     # chest badge: centre (x, z) in the rest pose, size in metres
+
+
+def badge_image(path=None):
+    """RGBA image for the chest-badge slot. Default: a plain shield mask (no crest, no marks) written to
+    assets/badge_shield.png. Pass the path of a crest PNG (RGBA, about 5:6, transparent corners) to use that instead."""
+    if path is None:
+        from PIL import Image, ImageDraw
+        w, h = 250, 300
+        im = Image.new('RGBA', (w, h), (255, 255, 255, 0))
+        d = ImageDraw.Draw(im)
+        pts = [(22, 20), (w - 22, 20), (w - 22, 150)]
+        for i in range(0, 21):           # rounded point at the bottom
+            a = i / 20
+            x = (w - 22) - (w / 2 - 22) * a
+            pts.append((x, 150 + 128 * (1 - (1 - a) ** 2.2)))
+        pts += [(w - p[0], p[1]) for p in reversed(pts[2:-1])]
+        d.polygon(pts, fill=(255, 255, 255, 255))
+        path = os.path.join(HERE, 'assets', 'badge_shield.png')
+        im.save(path)
+    img = bpy.data.images.load(path)
+    img.colorspace_settings.name = 'sRGB'
+    return img
+
+
+def _blur_weights(o, passes, keep=None):
+    """Blur an object's bone weights along its surface. keep(world_co) -> 0..1 limits where the blur applies."""
+    import numpy as np
+    me = o.data
+    n, nb = len(me.vertices), len(o.vertex_groups)
+    W = np.zeros((n, nb), dtype=np.float32)
+    for v in me.vertices:
+        for g in v.groups:
+            W[v.index, g.group] = g.weight
+    ed = np.array([e.vertices[:] for e in me.edges], dtype=np.int64)
+    deg = np.maximum(np.bincount(ed.ravel(), minlength=n), 1).astype(np.float32)[:, None]
+    mw = o.matrix_world
+    k = np.ones((n, 1), dtype=np.float32) if keep is None else np.array([[keep(mw @ v.co)] for v in me.vertices], dtype=np.float32)
+    for _ in range(passes):
+        acc = np.zeros_like(W)
+        np.add.at(acc, ed[:, 0], W[ed[:, 1]])
+        np.add.at(acc, ed[:, 1], W[ed[:, 0]])
+        W = W + k * 0.5 * (acc / deg - W)
+    idx = np.argsort(-W, axis=1)[:, :4]
+    groups = list(o.vertex_groups)
+    for g in groups:
+        g.remove(range(n))
+    for vi in range(n):
+        ws = W[vi, idx[vi]]
+        tot = float(ws.sum())
+        if tot <= 0:
+            continue
+        for j in range(4):
+            if ws[j] > 0.01:
+                groups[idx[vi, j]].add([vi], float(ws[j] / tot), 'REPLACE')
+
+
 def _continuous_skin(arm, src, voxel=float(os.environ.get('SKIN_VOXEL', 0.0055)), smooth_w=36, fatten=0.0, name='BodyT'):
     """The library mannequin is built from separate rigid segments with ball joints (knee, elbow, shoulder,
     waist), which open up like a crash-test dummy when posed. Fuse it into ONE continuous skin: voxel-remesh
@@ -520,6 +606,20 @@ def build_kit_templates():
         for li in poly.loop_indices:
             co = W[me.loops[li].vertex_index]
             uv.data[li].uv = ((co.x + 0.21) / 0.42, (co.z - 1.04) / 0.42) if back else (0.001, 0.001)
+    # second UV layer: the chest-badge slot, a planar projection of the front of the shirt around BADGE_C
+    uvb = me.uv_layers.new(name='badge')
+    for poly in me.polygons:
+        ws = [W[i] for i in poly.vertices]
+        front = all(abs(w.x) < 0.19 and w.y > ymid.get(round(w.z / 0.04), 0) + 0.01 for w in ws)
+        for li in poly.loop_indices:
+            co = W[me.loops[li].vertex_index]
+            uvb.data[li].uv = (0.5 + (BADGE_C[0] - co.x) / BADGE_W * BADGE_SIGN, 0.5 + (co.z - BADGE_C[1]) / BADGE_H) if front else (0.001, 0.001)
+    me.uv_layers.active = uv
+    # round 3: the hem and the armpits get extra weight blur, so the hem moves as one soft ring and sleeves do not crease hard
+    _blur_weights(shirt, 10)
+    _blur_weights(shirt, 50, lambda w: max(0.0, min(1.0, (1.13 - w.z) / 0.08)))
+    _blur_weights(shirt, 24, lambda w: max(0.0, min(1.0, (abs(w.x) - 0.11) / 0.06)) * max(0.0, min(1.0, (w.z - 1.22) / 0.06)))
+    _blur_weights(shorts, 8)
     # body: clean loops where sock meets skin and along the hairline; drop skin hidden under the kit
     bm = bmesh.new()
     bm.from_mesh(body.data)
@@ -571,10 +671,13 @@ def build_kit_templates():
 # Footballer build, applied as pose-bone scale (length along the bone, thickness across it). The clips only
 # write location and rotation, so this survives every pose. Children do not inherit the scale.
 SHIRT_FILL, SHORTS_FILL, CLOTH_FAT = 8, 0, 0.018
+BADGE_SIGN = 1.0
+# Round 3: a lean professional footballer. Against round 2: shoulders another 9 % narrower, upper arm 12 % and forearm
+# 10 % thinner, neck and trapezius smaller, chest flatter, thighs 9 % slimmer, calves 5 %.
 BUILD = {                       # bone: (length, thickness)
-    'clavicle': (0.84, 0.90), 'upperarm': (1.0, 0.84), 'lowerarm': (1.0, 0.80), 'hand': (0.90, 0.90),
-    'neck_01': (1.0, 0.90), 'spine_03': (1.0, 0.89), 'spine_02': (1.0, 0.92), 'spine_01': (1.0, 0.96),
-    'thigh': (1.045, 0.94), 'calf': (1.05, 0.94),
+    'clavicle': (0.765, 0.80), 'upperarm': (1.0, 0.74), 'lowerarm': (1.0, 0.72), 'hand': (0.90, 0.88),
+    'neck_01': (1.0, 0.81), 'spine_03': (1.0, 0.82), 'spine_02': (1.0, 0.86), 'spine_01': (1.0, 0.91),
+    'thigh': (1.045, 0.855), 'calf': (1.05, 0.89),
 }
 LEG_LIFT = 0.0                  # how much longer legs raise the hips; set by apply_build, used by place()
 
@@ -596,10 +699,14 @@ def apply_build(arm):
 
 
 _tmpl = {}
+CORRECTIVE = int(os.environ.get('CORRECTIVE', 10))
 HAIR_P0, HAIR_N = (0, 0.085, 1.765), (0, -0.62, 0.78)
 
 
-def make_figure(name, shirt_col, shorts_col, sock_col, surname=None, number=None, hair_col=UMBER, boot_col=INK, print_col='#FFFFFF', subsurf=0, outline=0.011):
+def make_figure(name, shirt_col, shorts_col, sock_col, surname=None, number=None, hair_col=UMBER, boot_col=INK, print_col='#FFFFFF', subsurf=0, outline=0.011,
+                badge=True, crest=None):
+    # badge=True reserves a plain shield on the left chest in a lighter tone of the shirt. crest='path/to/crest.png'
+    # puts that image in the same slot instead (not used in this test: no real crests).
     """A dressed, rigged copy of the mannequin. Returns the armature object (children: body, shirt, shorts)."""
     if not _tmpl:
         _tmpl['body'], _tmpl['shirt'], _tmpl['shorts'] = build_kit_templates()
@@ -610,10 +717,12 @@ def make_figure(name, shirt_col, shorts_col, sock_col, surname=None, number=None
     bpy.context.scene.collection.objects.link(arm)
     apply_build(arm)
     tex = _print_image(surname, number) if surname else None
+    bimg = badge_image(crest) if (badge or crest) else None
     mats = {
         'body': [toon(name + '_skin', SKIN, emit=0.12), toon(name + '_sock', sock_col), toon(name + '_boot', boot_col, emit=0.03),
                  toon(name + '_hair', hair_col, emit=0.05)],
-        'shirt': [toon(name + '_shirt', shirt_col, emit=0.12, tex=tex, ink_col=print_col)],
+        'shirt': [toon(name + '_shirt', shirt_col, emit=0.12, tex=tex, ink_col=print_col, badge=bimg,
+                       badge_col=None if crest else lighter(shirt_col, 0.55))],
         'shorts': [toon(name + '_shorts', shorts_col, emit=0.10)],
     }
     for key in ('body', 'shirt', 'shorts'):
@@ -634,6 +743,9 @@ def make_figure(name, shirt_col, shorts_col, sock_col, surname=None, number=None
             o.modifiers.remove(md)
         am = o.modifiers.new('Armature', 'ARMATURE')
         am.object = arm
+        if key != 'body' and CORRECTIVE:
+            cs = o.modifiers.new('Relax', 'CORRECTIVE_SMOOTH')      # irons out skinning creases (armpit, hem) against the rest shape
+            cs.factor, cs.iterations, cs.smooth_type, cs.rest_source = 0.6, CORRECTIVE, 'LENGTH_WEIGHTED', 'ORCO'
         if key != 'body':
             so = o.modifiers.new('Hem', 'SOLIDIFY')
             so.thickness = 0.008

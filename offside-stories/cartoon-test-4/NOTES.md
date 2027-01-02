@@ -198,3 +198,181 @@ The "Illustration · not real footage" label is unchanged.
    and the sky and roof are flat dark shapes with one glow.
 7. Contact at the tackle is staged, not solved: the boot meets the leg on the contact frame, but Haaland's
    reaction is two frames of a generic knock-back before the flash hides it.
+
+---
+
+## Round 3 (2 Jan 2027)
+
+New files: `cartoon-test-4-v3.mp4`, `contact-sheet-v3.png`, `figure-turnaround-v3.png`, `round2-vs-round3.png`,
+`grade-before-after-v3.png`. Round 1 and round 2 outputs are untouched; round 2's scripts are in `round2/` (copy them
+over the root scripts to rebuild that round). Build: `./build.sh`. Not committed, not posted.
+
+Honest scope note: I judged this round from stills (previews, the contact sheet, frame grabs around the hit stops)
+and from measurements. I did not watch the video in motion or listen to the mix, so timing feel, the whip-pan, the
+shake and the sound balance are unverified by eye and ear.
+
+### What changed (the six original fixes)
+
+1. **Brightness.** Dusk-blue gradient sky, two-tier stands that close at the corners, balcony front, roof with pale
+   edge and a strip of lamps, plain colour-block boards (no text, no brands), a crowd in home red, brighter key and
+   pitch. Mean luma (Rec.709, 8-bit) of the top 40 % of the frame, averaged over all 210 drawings:
+
+   | | top 40 % | whole frame |
+   |---|---|---|
+   | round 2 video | 18.3 | 51.5 |
+   | round 3 raw renders | 75.7 | 118.4 |
+   | round 3 video (graded) | **61.2** | 106.3 |
+
+   That is 3.3x round 2, a little over the 2-3x target. It still reads as a floodlit evening on the contact sheet
+   (dark sky, lit pitch), but if it should come down, `--stand` (default 0.42) and the sky ramp in `dusk_world()` are
+   the two dials; the grade's `SKY_BURN` already pulls the top of the frame back by up to 20 %.
+2. **Captions.** The wide dark box is gone. Captions are two or three words at a time, bold white with a dark outline,
+   the spoken word in yellow, one line centred at 80 % of the height (rectangle 77.4-82.6 %, inside 70-84 %).
+   Composition does the clearing: every camera pins the ground at about 73.5 % and then shifts the lens so nothing
+   protected sits lower than 75.2 %. `shots.py --check` now tests, for every drawing at both of its video frames, the
+   ball, all boots (ankle, ball of foot, toe), heads, torso joints and the point of contact as circles against the
+   chip rectangle (at its largest pop size) and the name-tag rectangles with an 8 px margin. Result: **CHECK OK, 0
+   frames flagged**, lowest protected point 0.752 in every set-up. Legs between knee and ankle are not in the test.
+3. **Build.** Clavicle width 0.84 -> 0.765 (about 9 % narrower), upper arm 0.84 -> 0.74, forearm 0.80 -> 0.72, neck
+   0.90 -> 0.81, chest (spine_03) 0.89 -> 0.82, thigh 0.94 -> 0.855, calf 0.94 -> 0.89. Shirt weights are blurred at
+   the hem and armpits and the shirt and shorts get a Corrective Smooth after the armature, which removes most of the
+   jagged hem and the hard armpit crease. The collar front is still slightly ragged in the turnaround.
+4. **Slide (2b).** The camera now crashes in as Keane goes to ground and ends nearly static, holding Haaland's size.
+   The larger player fills 47-58 % of the frame for the whole set-up (round 2 dropped to 38-44 %), and Keane's joints
+   stay inside the frame (checked every frame).
+5. **Referee.** Feet are pinned by IK: slip is 1.9 cm per drawing at most (round 2: up to 11 cm). The arm dips before
+   the card goes up, the pointing arm arrives later with a soft elbow and a dragging forearm, the head leads the turn.
+6. **Identification.** Surname and number stay large on the backs. Lower-third name tags with a plain club-colour
+   block: "ROY KEANE · MAN UNITED" (0.75-2.12 s, in the hook) and "ALFIE HAALAND · MAN CITY" (3.10-4.95 s).
+   Weak point: Keane's tag appears in the hook beside Haaland's legs, because only Keane's boot is in that shot.
+   **Crest slot:** each shirt has a plain shield in a lighter tone on the wearer's left chest. It is a second UV layer
+   named `badge` on the shirt mesh (`lib.build_kit_templates`, position and size `BADGE_C`, `BADGE_W`, `BADGE_H`), read
+   by the "CREST SLOT" block in `lib.toon()`. The placeholder mask is `assets/badge_shield.png`. To use a real crest
+   later, pass a PNG path: `lib.make_figure(..., crest='path/to/crest.png')`; its own colours are then used. No real
+   crest is on any shirt or on the set in this round.
+
+Hard rules kept: featureless heads, no sponsors, generic stadium, no footage, no commercial music, CC0 assets only,
+the "Illustration · not real footage" label, the same three voice lines and story beats.
+
+### Render cost (measured)
+
+- Final render: two processes, two threads each, 210 drawings at 720x1280. 1,119 s render wall, about 1,180 s from launch to
+  finish including scene set-up: **5.3 s per unique frame (5.6 s with set-up)**; 10.65 s per frame per process. Inside the 4.6-6 s range.
+- To stay in range I dropped Cycles samples from 8 to 6 (crops at 6 and even 4 samples were indistinguishable after
+  denoising). At 8 samples the same scene measured about 14 s per process frame, i.e. 7 s per unique frame. Round 2's
+  own scripts re-timed today under the same conditions: 10.0 s per process frame (5.0 s per unique frame).
+- Another job was using the CPU for part of the session, so my A/B timings of individual additions are noisy
+  (about +/- 2 s per process frame). Read the per-feature costs below as rough.
+- Other steps: crowd bake about 1 min (once), `--check` about 1 min, composite 3 min, audio 10 s.
+- **Estimate for a 35 s Reel** at this quality: 420 drawings x 5.3 s = 37 min render, plus about 6 min composite and
+  2-3 min for bake, check and audio: **about 45-50 minutes** on four idle cores.
+
+### Motion techniques: added and left out
+
+Added, character: anticipation (crouch and lean before the run, drop before the slide, arm dip before the card);
+eased starts (the run distance is the integral of an ease curve, the referee decelerates into his stand); follow-through
+on the referee's pointing arm; head leads the referee's turn; body squash on the crouch and on the referee's plant.
+Added, camera: speed ramp on the tackle (real time -> 0.42x -> hit stop -> real time); hit stop of two drawings at
+contact and three in the hook, each with a three-frame flash, a short shake and a small punch-in; a whip-pan out of
+the hook into the walk-up; slow push-in on every held set-up; seeded handheld drift on every camera.
+Added, render/composite: a motion smear in `compose.py` on the run and the slide (horizontal blur where a drawing
+differs from the previous one); a ground-dust streak, puffs and grass clods on the slide; chips pop in per word group.
+Left out: **Cycles motion blur** (the staging is set per frame from Python, so there are no motion vectors, and
+sub-frame rendering would roughly double the cost). **A strict 2-3 frame hold on every shot's strongest pose**: only
+the two hit stops are true holds; elsewhere the handheld drift keeps the frame moving. **Shirt follow-through**: there
+is no cloth simulation, so the kit does not settle after the body. Cost of this group: within timing noise, except
+the smear, which adds about 0.1 s per video frame in the composite.
+
+### The twelve techniques (3D column)
+
+| # | Technique | Used | How | Cost impact |
+|---|---|---|---|---|
+| 1 | Colour script | yes | Key and rim colour and level per beat in `BEAT` (shots.py); matching grade per beat (grade.py) | none measurable |
+| 2 | Parallax layers | yes | Foreground player in the hook and the over-the-shoulder shot, flags as a mid layer, stands behind; orbiting and crashing cameras | none |
+| 3 | Atmospheric perspective | yes | Stand, crowd, flags mix towards sky colour with view depth in the shader (up to 28 %) | none measurable |
+| 4 | Inverse kinematics | yes | Analytic two-bone leg solve; planted feet pinned where they touched down (walkers, run start, referee) | staging about 0.1 s per frame |
+| 5 | Squash and stretch | partly | Ball stretches 1.3x for the one drawing after contact; body squash on crouch and plant (2-4 %) | none |
+| 6 | Secondary motion | partly | Referee's forearm and hand drag behind the upper arm; wind flags. No cloth or hair | none |
+| 7 | Procedural wind | yes | Plain red and white flags on the balcony fronts, seeded sine waves, one wind direction | negligible |
+| 8 | Rim lighting | yes | One sun per shot aimed from behind the subject, 38 degrees off the camera axis (`set_rim`) | within noise |
+| 9 | Volumetric light | weakly | Camera-facing beam billboards under the floodlight glows, no volume scatter. Barely visible at strength 0.16 | none measurable |
+| 10 | Particle system | yes, hand-made | Seeded ballistic grass clods, soft puffs and dust streaks on the slide; not Blender's particle system | none |
+| 11 | Hit stop | yes | Three drawings in the hook, two at the tackle, with flash, shake and punch-in in the composite | none |
+| 12 | Bloom | yes | Compositor (compose.py), thresholded on the minimum channel at 0.935 so only the lamp strip, glows and white highlights bloom | composite only |
+
+### Cinematic shots, hook, motion graphics and sound
+
+- **Hook (0-2.33 s):** the film now opens on the tackle: low side-on close-up of boot and ball, fast push-in, slow
+  motion easing into a hit stop at 1.92 s on "£5,000", flash, Keane's name tag, then a whip-pan into the walk-up.
+- **Named shot and one move each:** hook = close-up, fast push-in; 1a = medium from behind, slow push-in; 1b =
+  low-angle hero, orbiting track; 2a = over-the-shoulder with a rack focus from Haaland's back to Keane; 2b = low
+  reverse, crash-in; 3 = low-angle hero, slow push-in.
+- **Motion graphics:** animated lower-third name tags (wipe in with overshoot, wipe out); caption chips with a scale
+  pop; the "£150,000" chip counts up from £5,000 and locks.
+- **Sound (all made in code, plus the three unchanged Kokoro voice lines):** 21 events, listed in
+  `work/audio3.json`: slide whoosh, riser, impact and sub drop on both hit stops, whip-pan whoosh, ticks for tags and
+  the counter, footfalls, a speed-ramp "whoom", whistle, card sting, and a crowd made from filtered noise that swells
+  into the tackle and after the card. The music bed builds (drone, heartbeat, plucks from the run, hats under the
+  challenge) and cuts out on the hit. It ducks **11 dB** under the voice (bed -26 dBFS while the voice speaks, voice
+  -20.7 dBFS). Measured on the final file: **-14.0 LUFS integrated, true peak -1.6 dBTP**.
+- Not done from the always-on rules: real club crests and player photos. The brief for this test ruled out crests on
+  shirts and set, and no photos were in scope.
+
+### Colour grading
+
+Applied in `compose.py` through `grade.py` as the last picture step, before chips, tags and the label are drawn, so
+text is ungraded. Order: white balance and exposure -> gentle S-curve -> split tone -> saturation -> vignette, a
+graduated burn on the top of the frame, fine grain. Club red and sky blue are masked out of the desaturation. The
+hook and the slide are the same beat and share one grade. Settings (white balance r,g,b / exposure / S / saturation):
+
+| Beat | Look | WB | Exp | S | Sat |
+|---|---|---|---|---|---|
+| tackle (hook, slide) | warm, hot | 1.015, 1.000, 0.975 | 1.00 | 0.20 | 1.04 |
+| walk-up | cool, calm | 0.985, 1.000, 1.020 | 0.97 | 0.12 | 0.92 |
+| run | warm tension | 1.010, 1.000, 0.985 | 0.99 | 0.17 | 0.98 |
+| over the shoulder | cool blue | 0.990, 1.000, 1.012 | 0.98 | 0.15 | 0.95 |
+| red card | cold, drained | 0.985, 1.000, 1.015 | 0.95 | 0.19 | 0.80 |
+
+Split tones are cool shadows throughout, warm highlights on the tackle and run, cool on the card (exact values in
+`grade.GRADES` and printed on `grade-before-after-v3.png`). Vignette 0.34 (floor 0.74), sky burn 0.80, grain 1.3/255.
+Clipping in the graded picture before overlays: 0.000 % of pixels at 0, 0.023 % at 255.
+
+### Procedural instancing
+
+- One low-poly featureless supporter (a few dozen triangles) instanced on a seeded grid of seat quads
+  over both tiers of all four stands: **16,681 instances**, each with its own height, lean, turn and a club-palette
+  colour from Object Info > Random; a seeded minority stand. `--people 1` renders them live.
+- The final render uses `--people 2` (default): the same instances are rendered once, square-on, into a 42 m tile per
+  tier (1,111 instances in the tile, `work/crowd_lo.png`, `work/crowd_up.png`, made by `shots.py --bake-crowd`) and the
+  tile repeats along the stands. I did this to protect the render budget. Live instances measured between no
+  difference and about +1.3 s per unique frame in noisy A/B runs, so the saving is not proven; the cost of the baked
+  version is zero per frame. What is lost: heads no longer break the top edge of a tier, and the tile repeats every
+  42 m (not visible through the depth of field on the contact sheet).
+- Not instanced: seats, ad-board panels (they are shader colour blocks) and grass tufts near the camera.
+
+### PBR textures and planar reflections
+
+- Principled materials, all procedural, no image textures: pitch (stripe mask, blade-scale and tuft bump, roughness
+  lower on the mown stripe), ball (semi-gloss with a Voronoi panel bump), boots (dark glossy leather with a coat layer),
+  ad boards (glossy, roughness 0.16, with a little emission so they read as lit boards).
+- Left out: stand concrete, roof and seats stay flat emission (they are far, out of focus and unlit by design); the
+  goal frame does not exist in the set; **no fabric weave on the kits**. The kits keep the toon shader with the ink
+  outline: a weave bump under a toon threshold turns into speckle, and at 720p it is below a pixel.
+- Planar reflections: damp patches on the pitch (roughness down by up to 0.42, stronger towards the touchlines) and
+  the glossy boards. The effect is subtle in the final frames; the boots show it most.
+- Render-time change for PBR: about +0.2 to +1 s per process frame in A/B runs, inside the timing noise.
+- Emissive bloom: the lamp strip and floodlight glows bloom; the card does not glow at the hit stop.
+
+### Remaining weak points
+
+- Not watched in motion or listened to (see the scope note). The three flash frames at the tackle plus the flash
+  through the cut to the referee may be too much white in a quarter of a second.
+- Top-of-frame brightness is 3.3x round 2, above the 2-3x asked for.
+- Keane's name tag in the hook sits beside Haaland's legs.
+- Captions still paraphrase the voice in places ("was fined £5,000" for "gets fined five grand"), as in round 2.
+- Planted-foot slip is not zero: up to 5.3 cm per drawing as Keane breaks into the run, 4.4 cm as he walks off in
+  the last shot, 3.5 cm on Haaland at contact; 1.3 cm or less in the walks.
+- The crowd is a repeating baked tile; stand structure is flat colour; no goal, dugouts or corner flags.
+- The figure turnaround was rendered before the PBR boots were added, so it shows the old flat boots.
+- Kits have no cloth motion; shirt collars are slightly ragged.
+- `shots.py` has grown to about 1,600 lines with many command-line dials; it wants splitting before a full Reel.

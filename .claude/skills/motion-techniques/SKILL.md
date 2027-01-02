@@ -46,3 +46,29 @@ atmospheric fade on the half of the pitch not in play.
 - Is the hero separated from the background by a rim light or light edge?
 - Is text still readable where bloom, haze or particles are near it?
 - List which of the twelve were used and which were left out, with the reason and the render cost.
+
+## Cinematic shots, visual hooks, motion graphics and sound (owner, 2 Jan 2027)
+
+The owner wants every video to look premium. On top of the twelve techniques:
+
+**Shot language.** Plan a shot list before building, with a size and a move for each line of script:
+establishing wide, hero low angle, over-the-shoulder, close-up on the detail (boot, ball, card, number),
+top-down for tactics. Use one deliberate camera move per shot: push-in, pull-back reveal, orbit, crane up,
+whip-pan, rack focus. Never a locked-off frame; never two moves fighting each other. Shallow depth of field
+on close shots. Letterbox bars are allowed for the hook shot only.
+
+**Visual hook shot (first 1.5 s).** Open on the most dramatic image of the story, not the start of it:
+the ball already in flight, the card already up, the score already flipping. Fast push-in or snap zoom,
+a hit stop on the claim word, crests and the player's name on screen in the first frame.
+
+**Motion graphics.** Kinetic type on the key words, animated lower-third name tags, crest stingers,
+score bugs that flip, stat counters that race and lock, map/timeline wipes for dates, line-draw arrows
+for movement, match-cut transitions on shape or colour. One graphic idea per line, not three.
+
+**Sound.** Every visual event has a sound on the same frame: whoosh on whip-pans and wipes, impact on
+landings and hit stops, riser into the twist, sub drop on the payoff, crowd swell under the stadium
+shots, paper and stamp foley for collage. Music bed (BGM) follows the colour script: sparse under the
+set-up, building into the twist, out or down for the last line. Duck the bed about 10-12 dB under the
+voice; target about -14 LUFS integrated, true peak under -1 dBTP.
+Music and effects must be original (code-made) or CC0 / public domain with the source recorded. No
+commercial tracks, no broadcast or crowd recordings from real matches.

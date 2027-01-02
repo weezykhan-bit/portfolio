@@ -134,3 +134,7 @@ The script audit, all must pass before rendering:
 - Last line is a share prompt to one fan base.
 
 Look fixes from the 2 Jan audit (apply to collage Reels): fill the frame (no black bottom quarter), club-colour background fields instead of plain black, bold sans captions two or three words at a time at about twice the old size, one short source line on screen (full sources in the caption). Club crests: ON (owner, 2 Jan 2027: "Clubs logo players names images these all works try to include them into videos always"). Every Reel shows both clubs' crests (identification only, with the not-affiliated line in the caption), the player's name big and early, and a player photo when a CC BY / CC0 / public-domain one exists (never CC BY-SA, press or agency photos, or AI faces of real people). If no clean photo exists, use the drawn shirt with the name.
+
+## Motion techniques (owner instruction, 2 Jan 2027)
+
+Every football video, 3D or 2D, tactical and match-explained included, applies the twelve techniques in `.claude/skills/motion-techniques/SKILL.md`: colour script, parallax layers, atmospheric perspective, inverse kinematics, squash and stretch, secondary motion, procedural wind, rim lighting, volumetric light, particles, hit stop, bloom. Each build reports which were used and which were left out, with the reason. Blender work also follows the `blender-animation`, `blender-lighting`, `blender-rendering`, `blender-cameras` and `animation-quality-gate` skills (from github.com/RobLe3/cc-blender-skill, MIT).

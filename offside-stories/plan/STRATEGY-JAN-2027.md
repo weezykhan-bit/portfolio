@@ -75,6 +75,7 @@ Four of five hit the floor. The one that broke out is a feud, not a biography. T
 | **Match Explained** (25–35 s; day after a big match) | 8 | 1 of 2 on Instagram, best Facebook post. Thin: two posts | 13:12 IST next day |
 | **Why did they?** (25–35 s; a sale or signing with a named player and a fee) | 5 | Sancho: 604 Instagram, 5,305 Facebook. One post | 20:12 IST |
 | **Cartoon story** (test) | 2 | None yet | 20:12 IST |
+| **Tactics Explainer** (test, added by the owner on 2 Jan 2027; 30–40 s, one idea on an animated pitch) | 3 | None yet. Extra lunch posts on 6, 14 and 22 Jan, so those days have two posts at least 3 hours apart | 13:12 IST |
 | **Squad-cost comparison** (YouTube test) | 1 | 1.0K–1.2K on YouTube only | 20:12 IST |
 
 **Dropped until February:** star biographies, head-to-head stat cards, origin trivia, carousels, long-form, the Monday news Short. ST-06 (Messi 2016) stays unposted.

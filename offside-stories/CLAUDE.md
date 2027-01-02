@@ -114,3 +114,12 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+
+## Offside Stories: always-on video rules (owner, 2 Jan 2027)
+
+For every football video in this folder (story, rivalry, match explained, tactical, 3D):
+
+1. Read `.claude/skills/motion-techniques/SKILL.md` before building and apply it: the twelve motion techniques, cinematic shots, a visual hook shot, motion graphics, sound effects and an original music bed, colour grading, procedural instancing, PBR textures, planar reflections and emissive bloom. For Blender work also read `blender-animation`, `blender-lighting`, `blender-rendering`, `blender-cameras` and `animation-quality-gate`.
+2. Script first: hooks, script and script audit before any video file (`plan/STRATEGY-JAN-2027.md`, "Script gate").
+3. Show both clubs' crests, the player's name, and a free-licence player photo when one exists.
+4. Report which techniques were used and which were left out, with the reason.

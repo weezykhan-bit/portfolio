@@ -106,3 +106,21 @@ placing each copy.
   from a seeded layout function, with per-instance delay, scale and hue offsets computed from the index.
   Use it for crowds, confetti, formation markers in tactical videos, and stat grids.
 - Always seeded and deterministic; report instance counts and the render cost.
+
+## PBR textures (owner, 2 Jan 2027)
+
+Give surfaces physically based materials (base colour, roughness, normal/bump, and metallic where it
+applies) so they catch light like the real thing.
+
+- 3D: Principled BSDF on the set and props first: grass (stripe mask + blade-scale normal + roughness
+  variation), ball (panel normal map, semi-gloss), kit fabric (fine weave normal, high roughness, slight
+  sheen), boots (leather, lower roughness), goal frame and ad boards (painted metal/plastic), stand
+  concrete and seats. Prefer procedural textures made in the shader (seeded noise, Voronoi, brick/wave)
+  so nothing needs downloading; if image textures are used they must be CC0 (for example ambientCG or
+  Poly Haven) with the source recorded. Texture resolution 1K-2K is enough at Reel size.
+- Keep the chosen look coherent: for the figure test, "stylised PBR" means Principled materials with
+  the ink outline kept and faces still featureless. Do not mix flat toon figures with a photoreal set.
+- 2D (HyperFrames): the equivalent is material texture on the layers: paper fibre, print halftone,
+  fabric weave on shirts, chalk on tactical boards, with a soft light-direction shading that matches
+  the scene's rim light. Fixed textures, not animated noise.
+- Report the render-time change: PBR with bump and extra bounces costs more on CPU.

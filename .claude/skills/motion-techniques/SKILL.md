@@ -91,3 +91,18 @@ labels are added (text, crests and the "Illustration" label are never graded: cl
 - Check: skin and kit colours look right, blacks are not crushed, whites are not clipped (no large
   areas at 0 or 255), captions still pass contrast, and the cover matches the graded video.
 - Show a before/after frame pair for each beat in the report.
+
+## Procedural instancing (owner, 2 Jan 2027)
+
+Build repeated things once and scatter instances, with seeded variation, instead of modelling or
+placing each copy.
+
+- 3D: crowd (a few low-poly seated/standing figures instanced over the stand tiers with Geometry Nodes
+  or collection instances; seeded variation in colour within the club palette, height, rotation, and a
+  small offset bounce for celebration), seats, grass tufts near the camera, floodlight banks, ad-board
+  panels, confetti. Instances share mesh data, so memory and render cost stay low; keep far instances
+  very simple and let depth of field do the rest. No real faces, no real sponsor names.
+- 2D (HyperFrames): one component (a crowd dot, a paper scrap, a pitch marker, a stat tile) repeated
+  from a seeded layout function, with per-instance delay, scale and hue offsets computed from the index.
+  Use it for crowds, confetti, formation markers in tactical videos, and stat grids.
+- Always seeded and deterministic; report instance counts and the render cost.

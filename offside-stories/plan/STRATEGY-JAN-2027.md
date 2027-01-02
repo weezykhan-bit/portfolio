@@ -119,3 +119,18 @@ These override the runbook where they differ. Change them here, not in the sched
 - **Look:** Rivalry File, Why did they? and Match Explained rows use the photo-collage and kinetic-type style already in use for lunch pillars. Rows marked CARTOON use the cartoon-story skill. If the owner approves the 3D figure look (`cartoon-test-4/`), this line changes.
 - **Every Reel:** line 1 names two clubs (or a club and a player) with a contrast number or a stake; the last line is a share prompt aimed at one fan base.
 - **Sheet:** January IDs have no rows in the Calendar tab. Append a row per post instead of searching for one.
+
+## Script gate (owner instruction, 2 Jan 2027)
+
+Order of work for every Reel: (1) write three hooks and the full script, (2) audit them, (3) only then build the video.
+
+The script audit, all must pass before rendering:
+- Line 1 names both clubs (or club and player) and the stake, and the claim word is spoken inside 1.5 s.
+- Frame 0 already moves and shows something a fan recognises; the biggest element fills 40% or more of the frame.
+- The payoff or twist is on screen by 1.5 s, not at 5 s.
+- One idea per line, 12 words or fewer; a new visual for every line; 90 to 105 spoken words (30 to 36 s).
+- A mid-Reel turn ("Here's the twist") between 55% and 75% of the way through.
+- Every fact has 2 sources; quotes with one source are cut.
+- Last line is a share prompt to one fan base.
+
+Look fixes from the 2 Jan audit (apply to collage Reels): fill the frame (no black bottom quarter), club-colour background fields instead of plain black, bold sans captions two or three words at a time at about twice the old size, one short source line on screen (full sources in the caption). Club crests stay off until the owner decides.

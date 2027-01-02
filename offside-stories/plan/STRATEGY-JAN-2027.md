@@ -116,6 +116,6 @@ These override the runbook where they differ. Change them here, not in the sched
 - **Queue:** `content-queue-jan-2027.csv`. The slot is in the `platforms` column ("@ 13:12 IST" or "@ 20:12 IST"). Rows with `produce_date` equal to `publish_date` are made the same morning.
 - **Voice:** Kokoro `am_michael` at speed 1.06 (provisional, until the owner picks from `voice-audition/`). This replaces `bm_george` at 1.14 for January rows only.
 - **Script register:** conversational, as in the audition: short spoken sentences, present tense for the action, contractions. Facts and legal wording rules are unchanged.
-- **Look:** Rivalry File, Why did they? and Match Explained rows use the photo-collage and kinetic-type style already in use for lunch pillars. Rows marked CARTOON use the cartoon-story skill. If the owner approves the upgraded cartoon look (`cartoon-test-3/`), this line changes.
+- **Look:** Rivalry File, Why did they? and Match Explained rows use the photo-collage and kinetic-type style already in use for lunch pillars. Rows marked CARTOON use the cartoon-story skill. If the owner approves the 3D figure look (`cartoon-test-4/`), this line changes.
 - **Every Reel:** line 1 names two clubs (or a club and a player) with a contrast number or a stake; the last line is a share prompt aimed at one fan base.
 - **Sheet:** January IDs have no rows in the Calendar tab. Append a row per post instead of searching for one.

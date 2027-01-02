@@ -124,3 +124,17 @@ applies) so they catch light like the real thing.
   fabric weave on shirts, chalk on tactical boards, with a soft light-direction shading that matches
   the scene's rim light. Fixed textures, not animated noise.
 - Report the render-time change: PBR with bump and extra bounces costs more on CPU.
+
+## Planar reflections (owner, 2 Jan 2027)
+
+Reflections on flat surfaces: a rain-wet pitch or touchline, glossy ad boards, a trophy plinth, a
+dressing-room floor.
+
+- 3D: we render with Cycles, which ray-traces reflections, so no reflection-plane probe is needed
+  (that is an EEVEE feature). Lower the roughness of the flat surface where the story calls for it
+  (wet-pitch mask with puddle noise, glossy boards) and keep a bright source in the reflected direction
+  (floodlights, kit colours). Use it with intent: rain scenes, night games, hero low angles. Costs a
+  little more noise; report it.
+- 2D (HyperFrames): a flipped, faded, slightly blurred copy of the hero element under a "floor" line,
+  with a gradient mask, for covers, score reveals and trophy shots. Static transform, not per-frame.
+- Do not put reflections under body text.

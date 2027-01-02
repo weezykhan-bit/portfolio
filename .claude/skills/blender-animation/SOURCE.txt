@@ -1,0 +1,2 @@
+Source: https://github.com/RobLe3/cc-blender-skill (MIT), commit a2634b5, copied 2 Jan 2027.
+Copied: blender-animation, blender-lighting, blender-rendering, blender-cameras, animation-quality-gate (SKILL.md and references only; no scripts).

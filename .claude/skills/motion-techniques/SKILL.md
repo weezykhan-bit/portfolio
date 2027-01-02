@@ -1,0 +1,48 @@
+---
+name: motion-techniques
+description: The twelve motion and look techniques the Offside Stories owner wants in every football video (colour script, parallax, atmospheric perspective, inverse kinematics, squash and stretch, secondary motion, procedural wind, rim lighting, volumetric light, particles, hit stop, bloom). Use before building or reviewing any Reel, 3D (Blender) or 2D (HyperFrames collage, tactical, match explained).
+---
+
+# Motion techniques for Offside Stories
+
+Owner instruction, 2 Jan 2027: apply these in all football videos, 3D and 2D, tactical included.
+Read this before building. For Blender work also read the sibling skills `blender-animation`,
+`blender-lighting`, `blender-rendering`, `blender-cameras` and `animation-quality-gate`.
+
+Two limits that do not move: everything must be deterministic (no Math.random, no Date.now;
+use seeded noise) and, in HyperFrames, seek-safe on the GSAP timeline. Render on CPU only, so
+prefer the cheap version of each effect and say what it cost.
+
+| # | Technique | 3D (Blender / bpy, Cycles CPU) | 2D (HyperFrames: collage, tactical, match explained) |
+|---|---|---|---|
+| 1 | Colour script | One palette per story beat, written down before building: calm (cool, low contrast), tension (club colours, harder contrast), impact (red/white flash), aftermath (desaturated). Drive world colour, key-light colour and a final colour-balance node per shot. | Same beats as background field colour plus a full-frame tint layer that changes per scene. Put the beat list in SCRIPT.md next to the script. |
+| 2 | Parallax layers | Real depth: foreground element (ad board, corner flag, shoulder) close to lens, subject, far stand. Move the camera sideways a little in every shot. | At least three layers (background field, paper/pitch layer, foreground stickers) translating at different rates under one slow camera drift: 0.3x, 1x, 1.6x. |
+| 3 | Atmospheric perspective | Far objects lighter, bluer, lower contrast: mist pass or a depth-based mix to the sky colour in the compositor; stronger depth of field on the far stand. | Back layers lighter, less saturated and slightly blurred (CSS filter on the layer, fixed value, not animated per frame). |
+| 4 | Inverse kinematics | IK constraints on both legs (foot targets pinned to the ground while planted, so feet never slide) and on the arm for pointing/holding (referee card). Pole targets for knees and elbows. Check planted-foot slip per frame. | For jointed 2D figures, solve two-bone limbs from the hand/foot target (law of cosines) rather than rotating joints by hand. Not used where there is no figure. |
+| 5 | Squash and stretch | Ball squashes on bounce and stretches along its velocity; a small scale stretch on the body along the run direction on launch, squash on landing (keep volume: scale the other axes inversely). Never on the head alone. | Every landing label, crest and number: stretch on the way in, squash on impact, settle (scaleX/scaleY with back or elastic ease). Ball and score digits too. |
+| 6 | Secondary motion | Shirt hem, shorts, hair and arms lag the torso by 2-4 frames and overshoot; the head settles after the body stops; net and corner flags react. | Attached pieces lag: tape corners, torn-paper edges, stamps rocking after a slam, shirt sleeves swinging, caption chips trailing the camera move. |
+| 7 | Procedural wind | Seeded noise driving corner flags, net, shirt hem, grass tips and crowd banners; same direction for everything in a shot. | Seeded sine/noise on paper edges, flags and confetti: low amplitude, one direction per scene, computed from timeline time only. |
+| 8 | Rim lighting | A back/side light per hero (club-colour tint allowed) so the silhouette separates from the stand; check the outline reads at thumbnail size. | Light edge on the hero cut-out: an offset lighter duplicate or drop-shadow with a light colour on the side facing the "floodlight". |
+| 9 | Volumetric light | Floodlight cones. Real volume scatter is expensive on CPU: use cone meshes with a gradient emission/transparent shader, or a compositor glare/sun-beams pass. Report the cost. | Soft gradient light shafts from the top corners with low opacity, slowly rotating a few degrees. |
+| 10 | Particle system | Grass clods and dust on slides and shots, breath/mist in cold scenes, confetti on wins, rain where the match had it. Seeded, a few dozen particles, short life. | Seeded particle sprites: paper scraps on a slam, chalk dust on tactical arrows, confetti on a result, sparks on a red card. Positions computed from time and index. |
+| 11 | Hit stop | At contact (tackle, shot, card): hold 2-4 frames, flash, short camera shake, then resume, ideally into a speed ramp. Audio hit on the same frame. | Same: freeze the scene timeline for 2-4 frames on the key number or result, scale punch, flash, shake, sound hit. At most three per Reel. |
+| 12 | Bloom | Compositor glare (bloom/fog glow) on floodlights, the white of kits and the flash frames. Keep it under control: it must not wash out shirt names. | Soft glow on the brightest elements (score, flash, floodlights): a blurred duplicate at low opacity. Never on body text. |
+
+## Tactical and match-explained videos
+
+These are diagrams, so figures are dots, arrows and zones, but the list still applies:
+colour script by phase (build-up, press, break, goal), parallax between pitch, markers and labels,
+squash and stretch on player markers when they start and stop, secondary motion on arrow heads and
+trails, chalk-dust particles as arrows draw, hit stop and bloom on the decisive pass or shot,
+atmospheric fade on the half of the pitch not in play.
+
+## Review checklist (before rendering, and again on the contact sheet)
+
+- Is the colour script written down, and does each beat look different on the contact sheet?
+- Can you name the three depth layers in every shot?
+- Do planted feet stay planted (3D)? Is anything sliding?
+- Does every landing element overshoot and settle? Does anything start or stop linearly?
+- Is there one clear hit stop on the main moment, with sound on the same frame?
+- Is the hero separated from the background by a rim light or light edge?
+- Is text still readable where bloom, haze or particles are near it?
+- List which of the twelve were used and which were left out, with the reason and the render cost.
